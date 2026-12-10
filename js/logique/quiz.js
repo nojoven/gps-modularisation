@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  LOGIQUE PURE DU MOTEUR DE QUIZ — GPS DE LA MODULARISATION INNOP'IA
+ *  LOGIQUE PURE DU MOTEUR DE QUIZ — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
  *  Fonctions pures (sans DOM) pour préparer une partie, mélanger questions et
  *  propositions en préservant la bonne réponse, corriger une réponse, calculer

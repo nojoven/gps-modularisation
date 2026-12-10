@@ -15,7 +15,7 @@ import { ROLES } from '../../donnees/processus.js';
 const COULEURS_PHASES = [
   'var(--phase-1, #4F46E5)',
   'var(--phase-2, #0D9488)',
-  'var(--phase-3, #EA580C)',
+  'var(--phase-3, #0284C7)',
   'var(--phase-4, #9333EA)',
   'var(--phase-5, #16A34A)'
 ];
@@ -110,7 +110,7 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
           <rect x="-8" y="-12" width="16" height="8" rx="3" fill="#3730A3" />
           <circle cx="-8" cy="11" r="4" fill="#191929" />
           <circle cx="8" cy="11" r="4" fill="#191929" />
-          <circle cx="9" cy="1" r="2.2" fill="#F17127" />
+          <circle cx="9" cy="1" r="2.2" fill="#FFFFFF" />
         </g>
 
         <!-- Confettis aux couleurs des rôles -->
@@ -124,6 +124,9 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
         <button type="button" class="bouton bouton-secondaire bouton-petit" data-action="rejouer-animation">
           Rejouer l'animation
         </button>
+        <button type="button" class="bouton bouton-secondaire bouton-petit" data-action="passer-animation">
+          Passer l'animation
+        </button>
       </div>
     </div>
   `;
@@ -135,6 +138,7 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
   const barreControles = conteneur.querySelector('.quiz-route-controles');
   const boutonPause = conteneur.querySelector('[data-action="pause-animation"]');
   const boutonRejouer = conteneur.querySelector('[data-action="rejouer-animation"]');
+  const boutonPasser = conteneur.querySelector('[data-action="passer-animation"]');
 
   let timelineReussite = null;
   let enReussite = false;
@@ -295,6 +299,10 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
       return;
     }
     jouerCelebrationAnimee();
+  });
+
+  boutonPasser?.addEventListener('click', () => {
+    appliquerArriveeStatique();
   });
 
   // Synchronisation avec l'interrupteur global « Réduire les animations » et gsap.matchMedia

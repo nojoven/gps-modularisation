@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  VUE DU MOTEUR DE QUIZ — GPS DE LA MODULARISATION INNOP'IA
+ *  VUE DU MOTEUR DE QUIZ — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
  *  Gère l'affichage d'un quiz (par phase ou sur toute la route) selon les
  *  critères ergonomiques de Bastien et Scapin :

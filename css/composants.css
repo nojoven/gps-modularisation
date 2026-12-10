@@ -468,9 +468,9 @@
 
 .quiz-badge-situation {
   font-weight: 700;
-  color: var(--couleur-orange-texte);
-  background: var(--couleur-orange-fond);
-  border: 1px solid var(--couleur-orange-picto);
+  color: var(--couleur-indigo-fonce);
+  background: var(--couleur-indigo-survol);
+  border: 1px solid var(--couleur-indigo);
   padding: 0.2rem 0.7rem;
   border-radius: var(--rayon-pilule);
   font-size: 0.88rem;
