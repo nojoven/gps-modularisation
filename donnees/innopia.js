@@ -47,7 +47,7 @@ export const EN_BREF =
 
 /** Les quatre centres d'INNOP'IA 2 (§ 1 et § 3). */
 export const CENTRES = [
-  { nom: "IFA Campus Marcel Sauvage", ville: "Mont-Saint-Aignan", precision: "chef de file" },
+  { nom: "IFA Campus Marcel Sauvage", ville: "Mont-Saint-Aignan", precision: "" },
   { nom: "ICEP", ville: "Caen", precision: "" },
   { nom: "ESCCI", ville: "Évreux", precision: "" },
   { nom: "FIM", ville: "Saint-Lô", precision: "" }

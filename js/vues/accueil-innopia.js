@@ -79,9 +79,7 @@ function rendreSectionEnBref() {
         <span class="centre-point" aria-hidden="true"></span>
         <span class="centre-texte">
           <strong class="centre-nom">${echapperHtml(centre.nom)}</strong>
-          <span class="centre-ville">${echapperHtml(centre.ville)}${
-            centre.precision ? ` (${echapperHtml(centre.precision)})` : ''
-          }</span>
+          <span class="centre-ville">${echapperHtml(centre.ville)}</span>
         </span>
       </li>`
   ).join('');
