@@ -2,11 +2,13 @@
  * ============================================================================
  *  VUE EN-TÊTE ET PIED DE PAGE COMMUNS — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
- *  Injecte l'en-tête commun sur une ligne (titre « GPS de la modularisation ·
- *  INNOPIA », menu dont l'élément actif tient lieu de marqueur de position,
- *  numéro et couleur pour chaque phase, interrupteur « Réduire les animations »,
- *  version mobile), le fil d'Ariane sur les pages de phase uniquement, et le
- *  pied de page sur chacune des six pages.
+ *  Injecte :
+ *  - l'en-tête fixe sur une ligne (marque GPS + INNOPIA à gauche, onglets des
+ *    6 pages au centre avec pastille colorée et numéro, icône « Réduire les
+ *    animations » avec infobulle à droite, ombre au défilement, menu mobile) ;
+ *  - le fil d'Ariane sur les pages de phase uniquement ;
+ *  - le pied de page sombre (#191929) en trois colonnes (INNOPIA + REGLE_IA,
+ *    liens colorés des six pages, mention stockage local).
  */
 
 import {
@@ -18,7 +20,8 @@ import {
   lireAnimationsReduites,
   ecrireAnimationsReduites
 } from '../logique/stockage.js';
-import { pictogrammeSvg } from './pictogrammes.js';
+import { EN_BREF, REGLE_IA } from '../../donnees/innopia.js';
+import { pictogrammeSvg } from './pictogrammes.js?v=4.1';
 
 /**
  * Détermine l'état initial de la préférence « Réduire les animations » :
@@ -39,18 +42,25 @@ function etatInitialAnimations() {
 
 /**
  * Applique l'état « animations réduites » sur la racine HTML, met à jour
- * l'interrupteur et notifie les scripts d'animation de la page.
+ * le bouton icône (icône, infobulle, nom accessible) et notifie la page.
  *
  * @param {boolean} actif `true` pour réduire les animations.
- * @param {HTMLButtonElement|null} bouton Bouton interrupteur de l'en-tête.
+ * @param {HTMLButtonElement|null} bouton Bouton icône de l'en-tête.
  */
 function appliquerPreferenceAnimations(actif, bouton) {
   document.documentElement.classList.toggle('animations-reduites', actif);
   if (bouton) {
-    bouton.setAttribute('aria-pressed', String(actif));
-    bouton.textContent = actif
-      ? 'Animations réduites : activé'
+    const libelle = actif
+      ? 'Animations réduites (cliquer pour réactiver)'
       : 'Réduire les animations';
+    bouton.setAttribute('aria-pressed', String(actif));
+    bouton.setAttribute('aria-label', libelle);
+    bouton.setAttribute('title', libelle);
+    bouton.setAttribute('data-infobulle', libelle);
+    bouton.innerHTML = pictogrammeSvg(
+      actif ? 'animations-reduites' : 'animations',
+      { taille: 19 }
+    );
   }
   window.dispatchEvent(
     new CustomEvent('gps:animations-changees', { detail: { reduites: actif } })
@@ -58,8 +68,18 @@ function appliquerPreferenceAnimations(actif, bouton) {
 }
 
 /**
- * Initialise l'en-tête commun, le fil d'Ariane (pages de phase seulement)
- * et le pied de page.
+ * Raccourcit `EN_BREF` (issu de `donnees/innopia.js`) en une phrase unique
+ * fidèle pour le pied de page.
+ *
+ * @returns {string} Présentation d'INNOPIA en une phrase.
+ */
+function presentationUnePhrase() {
+  return EN_BREF.replace('. Elle vise', ' visant');
+}
+
+/**
+ * Initialise l'en-tête commun fixe, le fil d'Ariane (pages de phase seulement)
+ * et le pied de page sombre en trois colonnes.
  *
  * @param {{pageCourante: string}} options `'accueil'` ou id de phase (`cadrer`…).
  */
@@ -77,11 +97,12 @@ export function initialiserMiseEnPage({ pageCourante }) {
         return `
           <li>
             <a
-              class="navigation-lien navigation-lien-phase navigation-phase-${phase.numero}"
+              class="navigation-onglet navigation-phase-${phase.numero}"
               href="${urlDeLaPhase(phase.id)}"${courant}
             >
               <span class="navigation-pastille" style="background-color: var(--phase-${phase.numero});" aria-hidden="true"></span>
-              <span>${phase.numero}. ${phase.nom}</span>
+              <span class="navigation-numero">${phase.numero}.</span>
+              <span>${phase.nom}</span>
             </a>
           </li>`;
       })
@@ -89,11 +110,11 @@ export function initialiserMiseEnPage({ pageCourante }) {
 
     conteneurEntete.innerHTML = `
       <a class="lien-evitement" href="#contenu-principal">Aller au contenu principal</a>
-      <header class="entete">
+      <header class="entete" id="entete-barre-fixe">
         <div class="conteneur entete-barre">
           <a class="entete-marque" href="index.html">
             <span class="entete-icone" aria-hidden="true">
-              ${pictogrammeSvg('marqueur', { taille: 20 })}
+              ${pictogrammeSvg('marqueur', { taille: 18 })}
             </span>
             <span>GPS de la modularisation · INNOPIA</span>
           </a>
@@ -105,7 +126,7 @@ export function initialiserMiseEnPage({ pageCourante }) {
           >
             <ul class="navigation-liste">
               <li>
-                <a class="navigation-lien" href="index.html"${accueilActif}>Accueil</a>
+                <a class="navigation-onglet navigation-accueil" href="index.html"${accueilActif}>Accueil</a>
               </li>
               ${itemsPhasesHtml}
             </ul>
@@ -115,10 +136,13 @@ export function initialiserMiseEnPage({ pageCourante }) {
             <button
               type="button"
               id="bouton-animations"
-              class="bouton-animations"
+              class="bouton-icone bouton-animations"
               aria-pressed="false"
+              aria-label="Réduire les animations"
+              title="Réduire les animations"
+              data-infobulle="Réduire les animations"
             >
-              Réduire les animations
+              ${pictogrammeSvg('animations', { taille: 19 })}
             </button>
             <button
               type="button"
@@ -126,13 +150,24 @@ export function initialiserMiseEnPage({ pageCourante }) {
               class="bouton-menu-mobile"
               aria-expanded="false"
               aria-controls="navigation-principale"
+              aria-label="Ouvrir le menu"
             >
-              Menu
+              ${pictogrammeSvg('menu', { taille: 18 })}
+              <span>Menu</span>
             </button>
           </div>
         </div>
       </header>
     `;
+
+    const enteteEl = document.getElementById('entete-barre-fixe');
+    const actualiserOmbre = () => {
+      if (enteteEl) {
+        enteteEl.classList.toggle('est-defilee', window.scrollY > 8);
+      }
+    };
+    actualiserOmbre();
+    window.addEventListener('scroll', actualiserOmbre, { passive: true });
 
     const boutonAnimations = document.getElementById('bouton-animations');
     let animationsReduites = etatInitialAnimations();
@@ -149,7 +184,8 @@ export function initialiserMiseEnPage({ pageCourante }) {
     boutonMenu?.addEventListener('click', () => {
       const estOuvert = nav?.classList.toggle('est-ouverte') ?? false;
       boutonMenu.setAttribute('aria-expanded', String(estOuvert));
-      boutonMenu.textContent = estOuvert ? 'Fermer' : 'Menu';
+      boutonMenu.setAttribute('aria-label', estOuvert ? 'Fermer le menu' : 'Ouvrir le menu');
+      boutonMenu.innerHTML = `${pictogrammeSvg(estOuvert ? 'fermer' : 'menu', { taille: 18 })}<span>${estOuvert ? 'Fermer' : 'Menu'}</span>`;
     });
   }
 
@@ -171,17 +207,55 @@ export function initialiserMiseEnPage({ pageCourante }) {
     }
   }
 
+  // Pied de page sombre (#191929) en trois colonnes sur toutes les pages
   if (conteneurPied) {
+    const liensPhasesPied = phases
+      .map(
+        (phase) => `
+        <li>
+          <a class="pied-lien" href="${urlDeLaPhase(phase.id)}">
+            <span class="pied-pastille" style="background-color: var(--phase-${phase.numero});" aria-hidden="true"></span>
+            <span>${phase.numero}. ${phase.nom}</span>
+          </a>
+        </li>`
+      )
+      .join('');
+
     conteneurPied.innerHTML = `
-      <footer class="pied-page">
-        <div class="conteneur">
-          <p>
-            <strong>GPS de la modularisation INNOPIA</strong> — Guide pédagogique des quatre centres du consortium.
-          </p>
-          <p>
-            Votre progression et vos préférences sont enregistrées uniquement dans ce navigateur :
-            rien n'est synchronisé entre appareils et aucune donnée personnelle n'est collectée.
-          </p>
+      <footer class="pied-page section-sombre">
+        <div class="conteneur pied-grille">
+          <div class="pied-colonne">
+            <p class="pied-marque">
+              <span class="pied-icone" aria-hidden="true">
+                ${pictogrammeSvg('marqueur', { taille: 16 })}
+              </span>
+              <strong>GPS de la modularisation · INNOPIA</strong>
+            </p>
+            <p class="pied-texte">${presentationUnePhrase()}</p>
+            <p class="pied-regle-ia">« ${REGLE_IA} »</p>
+          </div>
+
+          <nav class="pied-colonne" aria-label="Navigation de pied de page">
+            <h2 class="pied-titre">Les six pages</h2>
+            <ul class="pied-liens">
+              <li>
+                <a class="pied-lien" href="index.html">
+                  <span class="pied-pastille pied-pastille-accueil" aria-hidden="true"></span>
+                  <span>Accueil</span>
+                </a>
+              </li>
+              ${liensPhasesPied}
+            </ul>
+          </nav>
+
+          <div class="pied-colonne">
+            <h2 class="pied-titre">Stockage local</h2>
+            <p class="pied-texte">
+              Votre progression, vos scores aux quiz et vos préférences d'affichage sont
+              enregistrés uniquement dans ce navigateur : rien n'est synchronisé entre
+              appareils et aucune donnée personnelle n'est collectée.
+            </p>
+          </div>
         </div>
       </footer>
     `;

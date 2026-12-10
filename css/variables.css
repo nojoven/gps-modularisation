@@ -28,6 +28,8 @@
   --couleur-fond-sombre: #191929;
   --couleur-texte-sur-sombre: #F8F8FC;
   --couleur-texte-secondaire-sombre: #C9C9DF;
+  --couleur-lien-sur-sombre: #C7D2FE;
+  --couleur-bordure-sombre: #2E2E48;
   --couleur-bordure: #E2E2EE;
   --couleur-bordure-forte: #C7C7DA;
 
@@ -105,5 +107,5 @@
   --courbe-standard: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Mise en page */
-  --largeur-conteneur: 76rem;
+  --largeur-conteneur: 75rem; /* 1200 px */
 }

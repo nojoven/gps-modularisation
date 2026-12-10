@@ -2,6 +2,9 @@
  * ============================================================================
  *  STYLES DE BASE — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
+ *  Normalise les listes et liens sur tout le site (aucune puce ni lien bleu
+ *  souligné par défaut), fixe la lisibilité (≥ 17 px, 50-75 caractères) et
+ *  fournit les classes de rythme des bandes pleine largeur.
  */
 
 *,
@@ -49,20 +52,38 @@ h3 {
   margin-bottom: var(--espace-s);
 }
 
-p, li {
+p {
   max-width: var(--largeur-ligne-max);
+  margin-top: 0;
+}
+
+/* Aucune liste brute avec puces ou numéros par défaut sur le site */
+ul, ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .chapeau {
   font-size: var(--taille-chapeau);
   line-height: 1.58;
   color: var(--couleur-texte-secondaire);
-  max-width: 60ch;
+  max-width: 62ch;
 }
 
+/* Liens cohérents sur tout le site : jamais de bleu souligné par défaut */
 a {
+  color: var(--couleur-indigo-fonce);
+  text-decoration: none;
+  border-radius: 3px;
+  transition: color var(--duree-rapide) var(--courbe-standard),
+              background-color var(--duree-rapide) var(--courbe-standard);
+}
+
+a:hover {
   color: var(--couleur-indigo);
-  text-underline-offset: 0.2em;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
 }
 
 a:focus-visible,
@@ -79,6 +100,7 @@ select:focus-visible {
 }
 
 .section-bande {
+  width: 100%;
   padding-block: var(--espace-xxl);
 }
 
@@ -109,6 +131,19 @@ select:focus-visible {
   color: var(--couleur-texte-secondaire-sombre);
 }
 
+.section-sombre a {
+  color: var(--couleur-lien-sur-sombre);
+}
+
+.section-sombre a:hover {
+  color: var(--couleur-surface);
+}
+
+.section-sombre a:focus-visible,
+.section-sombre button:focus-visible {
+  outline-color: var(--couleur-lien-sur-sombre);
+}
+
 .section-longue {
   content-visibility: auto;
   contain-intrinsic-size: auto 480px;
@@ -128,11 +163,17 @@ select:focus-visible {
   border-radius: var(--rayon-s);
   z-index: 1000;
   font-weight: 600;
+  text-decoration: none;
 }
 
 .lien-evitement:focus {
   left: var(--espace-m);
   top: var(--espace-m);
+}
+
+.lien-evitement:hover {
+  color: var(--couleur-surface);
+  text-decoration: none;
 }
 
 .sr-seulement {

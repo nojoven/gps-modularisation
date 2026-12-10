@@ -10,6 +10,7 @@
 
 import { gsap } from 'gsap';
 import { ROLES } from '../../donnees/processus.js';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=4.1';
 
 /** Les cinq couleurs de phase utilisées pour illuminer la route à l'arrivée. */
 const COULEURS_PHASES = [
@@ -117,15 +118,36 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
         <g class="route-confettis" aria-hidden="true">${confettisHtml}</g>
       </svg>
 
-      <div class="quiz-route-controles" hidden>
-        <button type="button" class="bouton bouton-secondaire bouton-petit" data-action="pause-animation">
-          Mettre en pause l'animation
+      <div class="controles-animation quiz-route-controles" role="group" aria-label="Commandes de l'animation de réussite" hidden>
+        <button
+          type="button"
+          class="bouton-icone bouton-icone-discret"
+          data-action="pause-animation"
+          aria-label="Mettre en pause l'animation"
+          title="Mettre en pause l'animation"
+          data-infobulle="Mettre en pause"
+        >
+          ${pictogrammeSvg('pause', { taille: 15 })}
         </button>
-        <button type="button" class="bouton bouton-secondaire bouton-petit" data-action="rejouer-animation">
-          Rejouer l'animation
+        <button
+          type="button"
+          class="bouton-icone bouton-icone-discret"
+          data-action="rejouer-animation"
+          aria-label="Rejouer l'animation"
+          title="Rejouer l'animation"
+          data-infobulle="Rejouer"
+        >
+          ${pictogrammeSvg('rejouer', { taille: 15 })}
         </button>
-        <button type="button" class="bouton bouton-secondaire bouton-petit" data-action="passer-animation">
-          Passer l'animation
+        <button
+          type="button"
+          class="bouton-icone bouton-icone-discret"
+          data-action="passer-animation"
+          aria-label="Passer l'animation"
+          title="Passer l'animation"
+          data-infobulle="Passer"
+        >
+          ${pictogrammeSvg('passer', { taille: 15 })}
         </button>
       </div>
     </div>
@@ -191,7 +213,10 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
       barreControles.hidden = false;
     }
     if (boutonPause) {
-      boutonPause.textContent = "Mettre en pause l'animation";
+      boutonPause.setAttribute('aria-label', "Mettre en pause l'animation");
+      boutonPause.setAttribute('title', "Mettre en pause l'animation");
+      boutonPause.setAttribute('data-infobulle', 'Mettre en pause');
+      boutonPause.innerHTML = pictogrammeSvg('pause', { taille: 15 });
     }
 
     gsap.set(troncons, { opacity: 0.25 });
@@ -286,10 +311,16 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
     }
     if (timelineReussite.paused()) {
       timelineReussite.resume();
-      boutonPause.textContent = "Mettre en pause l'animation";
+      boutonPause.setAttribute('aria-label', "Mettre en pause l'animation");
+      boutonPause.setAttribute('title', "Mettre en pause l'animation");
+      boutonPause.setAttribute('data-infobulle', 'Mettre en pause');
+      boutonPause.innerHTML = pictogrammeSvg('pause', { taille: 15 });
     } else {
       timelineReussite.pause();
-      boutonPause.textContent = "Reprendre l'animation";
+      boutonPause.setAttribute('aria-label', "Reprendre l'animation");
+      boutonPause.setAttribute('title', "Reprendre l'animation");
+      boutonPause.setAttribute('data-infobulle', 'Reprendre');
+      boutonPause.innerHTML = pictogrammeSvg('lecture', { taille: 15 });
     }
   });
 

@@ -85,9 +85,10 @@ test('toutes les couleurs de texte de css/variables.css atteignent au moins 4,5:
     ['--phase-5-texte', '--couleur-surface'],
     ['--phase-5-texte', '--couleur-fond-page'],
     ['--couleur-surface', '--phase-5-texte'],
-    // Section sombre : texte principal et secondaire clairs sur fond sombre
+    // Section sombre : texte principal, secondaire et liens clairs sur fond sombre
     ['--couleur-texte-sur-sombre', '--couleur-fond-sombre'],
     ['--couleur-texte-secondaire-sombre', '--couleur-fond-sombre'],
+    ['--couleur-lien-sur-sombre', '--couleur-fond-sombre'],
     ['--couleur-surface', '--couleur-encre'],
     // Texte encre sur chacun des 9 fonds de rôles du logigramme
     ['--couleur-encre', '--role-commanditaire'],

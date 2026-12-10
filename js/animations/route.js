@@ -3,13 +3,16 @@
  *  ANIMATION DE LA ROUTE GPS (DrawSVG + ScrollTrigger) — INNOPIA
  * ============================================================================
  *  Dessine progressivement les cinq tronçons colorés de la route, fait
- *  apparaître les 20 points de passage, les 6 postes de contrôle en losange
- *  et pose le marqueur GPS. Repli statique complet si animations réduites.
+ *  apparaître les 20 points de passage, les 6 postes de contrôle en losange,
+ *  les étiquettes accrochées et pose le marqueur GPS. Commandes discrètes par
+ *  icônes (pause/reprendre, rejouer, passer). Repli statique complet si
+ *  animations réduites.
  */
 
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=4.1';
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
 
@@ -27,6 +30,28 @@ function estAnimationReduite() {
         window.matchMedia('(prefers-reduced-motion: reduce)').matches
     )
   );
+}
+
+/**
+ * Met à jour l'icône, l'infobulle et le nom accessible du bouton pause/reprendre.
+ *
+ * @param {HTMLButtonElement|null} bouton Bouton pause/reprendre.
+ * @param {boolean} enPause `true` si l'animation est en pause.
+ */
+function majBoutonPause(bouton, enPause) {
+  if (!bouton) {
+    return;
+  }
+  const libelle = enPause
+    ? "Reprendre l'animation"
+    : "Mettre en pause l'animation";
+  const infobulle = enPause ? 'Reprendre' : 'Mettre en pause';
+  bouton.setAttribute('aria-label', libelle);
+  bouton.setAttribute('title', libelle);
+  bouton.setAttribute('data-infobulle', infobulle);
+  bouton.innerHTML = pictogrammeSvg(enPause ? 'lecture' : 'pause', {
+    taille: 15
+  });
 }
 
 /**
@@ -81,9 +106,7 @@ export function animerRouteSvg(conteneur, { declencheurScroll = true } = {}) {
     if (barreControles) {
       barreControles.hidden = false;
     }
-    if (boutonPause) {
-      boutonPause.textContent = "Mettre en pause l'animation";
-    }
+    majBoutonPause(boutonPause, false);
 
     gsap.set(troncons, { drawSVG: '0% 0%', opacity: 1 });
     gsap.set(points, { opacity: 0, scale: 0.6, transformOrigin: 'center center' });
@@ -91,7 +114,7 @@ export function animerRouteSvg(conteneur, { declencheurScroll = true } = {}) {
       gsap.set(marqueur, { opacity: 0, y: -14 });
     }
     if (etiquettes.length > 0) {
-      gsap.set(etiquettes, { opacity: 0, y: 8 });
+      gsap.set(etiquettes, { opacity: 0, y: 6 });
     }
 
     const configTl = avecScroll
@@ -127,7 +150,7 @@ export function animerRouteSvg(conteneur, { declencheurScroll = true } = {}) {
       0.18
     );
 
-    // 3. Étiquettes éventuelles (variante héro)
+    // 3. Les 5 étiquettes reliées à leur tronçon apparaissent
     if (etiquettes.length > 0) {
       tl.to(
         etiquettes,
@@ -159,17 +182,17 @@ export function animerRouteSvg(conteneur, { declencheurScroll = true } = {}) {
     timeline = tl;
   }
 
-  // Contrôles utilisateur : pause, rejouer, passer
+  // Commandes icônes : pause/reprendre, rejouer, passer
   boutonPause?.addEventListener('click', () => {
     if (!timeline) {
       return;
     }
     if (timeline.paused()) {
       timeline.resume();
-      boutonPause.textContent = "Mettre en pause l'animation";
+      majBoutonPause(boutonPause, false);
     } else {
       timeline.pause();
-      boutonPause.textContent = "Reprendre l'animation";
+      majBoutonPause(boutonPause, true);
     }
   });
 

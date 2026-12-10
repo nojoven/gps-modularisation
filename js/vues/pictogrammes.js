@@ -3,8 +3,8 @@
  *  JEU DE PICTOGRAMMES SVG MAISON — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
  *  Pictogrammes au trait uniforme (stroke-width 1.85, extrémités arrondies) :
- *  un par phase (1 à 5), plus le losange de contrôle, le marqueur GPS,
- *  le rôle, l'alerte et l'aide.
+ *  un par phase (1 à 5), losange de contrôle, marqueur GPS, rôle, alerte,
+ *  aide, et commandes d'interface (animations, pause, lecture, rejouer, passer).
  */
 
 /** Tracés internes de chaque pictogramme dans un repère 24×24. */
@@ -38,13 +38,30 @@ const TRACES_PICTOGRAMMES = Object.freeze({
     '<path d="M10.3 4.2L2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9.5" x2="12" y2="13.5"/><circle cx="12" cy="16.8" r="0.7" fill="currentColor"/>',
   // Aide / accompagnement
   aide:
-    '<circle cx="12" cy="12" r="9"/><path d="M9.4 9.5a2.7 2.7 0 0 1 5.2.9c0 1.8-2.6 2.3-2.6 3.8"/><circle cx="12" cy="17.2" r="0.7" fill="currentColor"/>'
+    '<circle cx="12" cy="12" r="9"/><path d="M9.4 9.5a2.7 2.7 0 0 1 5.2.9c0 1.8-2.6 2.3-2.6 3.8"/><circle cx="12" cy="17.2" r="0.7" fill="currentColor"/>',
+  // Commandes d'animation et de navigation
+  animations:
+    '<path d="M3 12c2.5-4 5.5-4 8 0s5.5 4 8 0"/><path d="M3 7c2.5-3 5.5-3 8 0"/><path d="M11 17c2.5 3 5.5 3 8 0"/>',
+  'animations-reduites':
+    '<path d="M3 12c2.5-4 5.5-4 8 0s5.5 4 8 0" opacity="0.4"/><line x1="4" y1="4" x2="20" y2="20"/>',
+  pause:
+    '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',
+  lecture:
+    '<polygon points="7 5 19 12 7 19 7 5"/>',
+  rejouer:
+    '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/>',
+  passer:
+    '<polygon points="5 5 14 12 5 19 5 5"/><line x1="18" y1="5" x2="18" y2="19"/>',
+  menu:
+    '<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>',
+  fermer:
+    '<line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>'
 });
 
 /**
  * Renvoie le code HTML d'un pictogramme SVG maison au trait uniforme.
  *
- * @param {string} nom Identifiant du pictogramme (`phase-1`…`phase-5`, `controle`, `marqueur`, `role`, `alerte`, `aide`).
+ * @param {string} nom Identifiant du pictogramme.
  * @param {object} [options={}] Dimensions et classe CSS optionnelles.
  * @param {number} [options.taille=20] Largeur et hauteur en pixels.
  * @param {string} [options.classe='picto'] Classe CSS ajoutée au `<svg>`.
