@@ -2657,13 +2657,14 @@
   justify-content: space-between;
   gap: var(--espace-s);
   width: 100%;
-  padding: var(--espace-l);
+  padding: var(--espace-m);
   border-radius: var(--rayon-m);
   background: var(--couleur-case-role, var(--couleur-fond-page));
   border: 2px solid rgba(25, 25, 41, 0.16);
   color: var(--couleur-encre);
   text-decoration: none;
   box-shadow: var(--ombre-carte);
+  overflow-wrap: break-word;
   transition: transform var(--duree-rapide) var(--courbe-standard),
               box-shadow var(--duree-rapide) var(--courbe-standard),
               border-color var(--duree-rapide) var(--courbe-standard);
@@ -4057,5 +4058,622 @@
   .bouton-menu-mobile {
     padding: 0.36rem 0.6rem;
     font-size: 0.84rem;
+  }
+}
+
+/* ============================================================================
+ *  VUES ÉCLATÉES PROPRES AUX PHASES 2 À 5, CYCLE 21-24 ET LOGIGRAMME COMPLET
+ * ============================================================================ */
+.schema-phase-pile {
+  display: grid;
+  gap: var(--espace-xl);
+  margin-top: var(--espace-l);
+}
+
+.schema-bloc-carte {
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-l);
+  padding: var(--espace-xl);
+  box-shadow: var(--ombre-carte);
+}
+
+.schema-bloc-entete {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  margin-bottom: var(--espace-l);
+}
+
+.schema-bloc-entete h3 {
+  margin: 0 0 var(--espace-xs);
+}
+
+.schema-bloc-entete p {
+  margin: 0;
+  color: var(--couleur-texte-secondaire);
+}
+
+.schema-bloc-picto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--rayon-s);
+  flex-shrink: 0;
+}
+
+/* Phase 2 — Concevoir : 4 niveaux + tableau de modularisation feuille par feuille */
+.schema-niveaux-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--espace-s);
+}
+
+.schema-niveau {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+  padding: var(--espace-m);
+  border-radius: var(--rayon-m);
+  background: var(--phase-2-fond);
+  border: 1.5px solid rgba(13, 148, 136, 0.25);
+}
+
+.schema-niveau-rang {
+  font-family: var(--police-titre);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--phase-2-texte);
+}
+
+.schema-niveau-titre {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--couleur-encre);
+}
+
+.schema-niveau-texte {
+  margin: 0;
+  font-size: var(--taille-texte);
+  line-height: 1.48;
+  color: var(--couleur-encre);
+}
+
+.schema-fleche-flux {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--phase-2-texte);
+}
+
+.tableau-feuilles-liste {
+  display: grid;
+  gap: var(--espace-s);
+  margin: 0;
+  padding: 0;
+}
+
+.tableau-feuille-item {
+  display: grid;
+  grid-template-columns: minmax(14rem, 19rem) minmax(0, 1fr);
+  gap: var(--espace-m);
+  align-items: center;
+  padding: var(--espace-m) var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  border-left: 5px solid var(--phase-2);
+}
+
+.tableau-feuille-item.est-controle {
+  background: var(--couleur-orange-fond);
+  border-color: rgba(241, 113, 39, 0.4);
+  border-left-color: var(--couleur-orange-picto);
+}
+
+.tableau-feuille-item.est-hors-phase {
+  border-left-color: var(--couleur-bordure-forte);
+  background: var(--couleur-surface);
+}
+
+.tableau-feuille-onglet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-xs);
+}
+
+.tableau-feuille-etape {
+  font-size: var(--taille-texte);
+  font-weight: 700;
+  color: var(--couleur-encre);
+}
+
+.tableau-feuille-nom {
+  margin: 0 0 0.2rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--couleur-encre);
+}
+
+.tableau-feuille-detail {
+  margin: 0;
+  font-size: var(--taille-texte);
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Phase 3 — Identifier : arborescence RESSOURCES + tri */
+.arbo-ressources {
+  display: grid;
+  justify-items: center;
+  gap: var(--espace-m);
+}
+
+.arbo-noeud {
+  width: min(100%, 38rem);
+  padding: var(--espace-m) var(--espace-l);
+  border-radius: var(--rayon-m);
+  text-align: center;
+  background: var(--phase-3-fond);
+  border: 1.5px solid rgba(2, 132, 199, 0.3);
+}
+
+.arbo-racine {
+  background: var(--couleur-indigo-survol);
+  border-color: var(--couleur-indigo);
+}
+
+.arbo-etiquette {
+  display: inline-block;
+  margin-bottom: 0.25rem;
+  padding: 0.14rem 0.6rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-surface);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--phase-3-texte);
+}
+
+.arbo-noeud strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--couleur-encre);
+}
+
+.arbo-sous {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: var(--taille-texte);
+  color: var(--couleur-texte-secondaire);
+}
+
+.arbo-connecteur {
+  color: var(--phase-3-texte);
+}
+
+.arbo-branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-l);
+  width: 100%;
+}
+
+.arbo-branche {
+  padding: var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-page);
+  border: 1.5px solid var(--couleur-bordure);
+}
+
+.arbo-branche-distanciel {
+  border-color: rgba(2, 132, 199, 0.4);
+  background: var(--phase-3-fond);
+}
+
+.arbo-branche strong {
+  display: block;
+  font-size: 1.15rem;
+  margin-bottom: var(--espace-xs);
+}
+
+.arbo-branche p {
+  margin: 0;
+  font-size: var(--taille-texte);
+  color: var(--couleur-texte-secondaire);
+}
+
+.arbo-sous-dossiers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-s);
+  margin-top: var(--espace-m);
+}
+
+.arbo-feuille {
+  padding: var(--espace-s) var(--espace-m);
+  border-radius: var(--rayon-s);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure-forte);
+}
+
+.arbo-feuille strong {
+  font-size: var(--taille-texte);
+  margin-bottom: 0.15rem;
+}
+
+.arbo-feuille span {
+  display: block;
+  font-size: var(--taille-texte);
+  color: var(--couleur-texte-secondaire);
+}
+
+.tri-ressources-grille {
+  display: grid;
+  gap: var(--espace-l);
+}
+
+.tri-entree {
+  padding: var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-orange-fond);
+  border: 1.5px solid var(--couleur-orange-picto);
+}
+
+.tri-entree h4,
+.tri-issue h4 {
+  margin: var(--espace-xs) 0;
+  font-size: 1.18rem;
+}
+
+.tri-entree p,
+.tri-issue p {
+  margin: 0;
+  font-size: var(--taille-texte);
+  line-height: 1.52;
+}
+
+.tri-sorties {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-l);
+}
+
+.tri-issue {
+  padding: var(--espace-l);
+  border-radius: var(--rayon-m);
+  border: 1.5px solid var(--couleur-bordure);
+}
+
+.tri-issue-valide {
+  background: var(--phase-5-fond);
+  border-color: rgba(22, 163, 74, 0.35);
+}
+
+.tri-issue-commande {
+  background: var(--phase-3-fond);
+  border-color: rgba(2, 132, 199, 0.35);
+}
+
+.tri-issue-etiquette {
+  display: inline-block;
+  padding: 0.16rem 0.65rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-surface);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--couleur-encre);
+}
+
+/* Phase 4 — Produire : boucle bac à sable -> recettage -> ajustement -> publication */
+.boucle-produire-schema {
+  display: grid;
+  gap: var(--espace-l);
+}
+
+.boucle-produire-entree {
+  padding: var(--espace-m) var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--phase-4-fond);
+  border: 1.5px solid rgba(147, 51, 234, 0.3);
+}
+
+.boucle-produire-entree h4,
+.boucle-noeud h4 {
+  margin: var(--espace-xs) 0;
+  font-size: 1.15rem;
+}
+
+.boucle-produire-entree p,
+.boucle-noeud p {
+  margin: 0;
+  font-size: var(--taille-texte);
+  line-height: 1.48;
+}
+
+.boucle-etape-badge {
+  display: inline-block;
+  padding: 0.16rem 0.65rem;
+  border-radius: var(--rayon-pilule);
+  background: rgba(255, 255, 255, 0.88);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--couleur-encre);
+}
+
+.boucle-produire-cadre {
+  display: grid;
+  gap: var(--espace-m);
+}
+
+.boucle-produire-svg {
+  display: block;
+  width: 100%;
+  height: 4.5rem;
+}
+
+.boucle-retour-legende {
+  margin: 0;
+  padding: 0.65rem var(--espace-m);
+  border-radius: var(--rayon-s);
+  background: var(--couleur-orange-fond);
+  border-left: 4px solid var(--couleur-orange-picto);
+  color: var(--couleur-orange-texte);
+  font-size: var(--taille-texte);
+  font-weight: 600;
+}
+
+.boucle-produire-grille {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espace-m);
+}
+
+.boucle-noeud {
+  padding: var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-case-role, var(--couleur-fond-page));
+  border: 2px solid rgba(25, 25, 41, 0.16);
+  box-shadow: var(--ombre-carte);
+}
+
+.boucle-noeud.est-controle {
+  border-color: var(--couleur-orange-picto);
+  border-width: 3px;
+}
+
+.boucle-noeud.est-sortie {
+  border-color: var(--phase-4-texte);
+}
+
+/* Phase 5 — Intégrer : alignement des 3 codes + arrivée */
+.alignement-codes {
+  display: grid;
+  gap: var(--espace-m);
+}
+
+.alignement-rail {
+  display: grid;
+  grid-template-columns: minmax(14rem, 19rem) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--espace-m);
+  padding: var(--espace-m) var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+}
+
+.alignement-etape {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--phase-5-texte);
+}
+
+.alignement-support strong {
+  font-size: 1.12rem;
+}
+
+.alignement-code-bloc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-s);
+  padding: 0.65rem var(--espace-l);
+  border-radius: var(--rayon-s);
+  background: var(--phase-5-fond);
+  border: 2px solid var(--phase-5);
+}
+
+.alignement-code-puce {
+  font-family: var(--police-titre);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--phase-5-texte);
+}
+
+.alignement-code-etat {
+  font-size: var(--taille-texte);
+  color: var(--couleur-encre);
+}
+
+.alignement-arrivee {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  padding: var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-orange-fond);
+  border: 2px solid var(--couleur-orange-picto);
+}
+
+.alignement-arrivee h4 {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+}
+
+.alignement-arrivee p {
+  margin: 0;
+  font-size: var(--taille-texte);
+}
+
+/* Après l'arrivée (étapes 21 à 24 : cycle fermé) */
+.cycle-maj-visuel {
+  margin: var(--espace-l) 0;
+  padding: var(--espace-m) var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+}
+
+.cycle-maj-svg {
+  display: block;
+  width: 100%;
+  height: 4.5rem;
+}
+
+.cycle-maj-legende {
+  margin: var(--espace-xs) 0 0;
+  text-align: center;
+  font-size: var(--taille-texte);
+  font-weight: 600;
+  color: var(--couleur-indigo-fonce);
+}
+
+.cycle-maj-grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-l);
+}
+
+.cycle-maj-carte {
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-m);
+  padding: var(--espace-l);
+  box-shadow: var(--ombre-carte);
+}
+
+.cycle-maj-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-xs);
+  margin-bottom: var(--espace-s);
+}
+
+.cycle-maj-num {
+  display: inline-block;
+  padding: 0.18rem 0.65rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.cycle-maj-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.cycle-maj-carte h4 {
+  margin: 0 0 var(--espace-s);
+  font-size: 1.18rem;
+}
+
+.cycle-maj-moyen {
+  margin: var(--espace-m) 0 0;
+  font-size: var(--taille-texte);
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Logigramme complet (5 rangées rassemblées sur la page Intégrer) */
+.logi-complet-empilement {
+  display: grid;
+  gap: var(--espace-xl);
+  margin-top: var(--espace-l);
+}
+
+.logi-complet-ligne {
+  display: grid;
+  gap: var(--espace-m);
+  padding: var(--espace-l);
+  border-radius: var(--rayon-l);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+}
+
+.logi-complet-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-m);
+  padding: var(--espace-s) var(--espace-m);
+  border-radius: var(--rayon-m);
+}
+
+.logi-complet-lien-phase {
+  font-family: var(--police-titre);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logi-complet-lien-phase:hover {
+  text-decoration: underline;
+}
+
+.logi-complet-plage {
+  margin-left: auto;
+  font-size: var(--taille-texte);
+  font-weight: 600;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Responsive pour les vues éclatées phases 2 à 5 */
+@media (max-width: 1024px) {
+  .schema-niveaux-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .schema-fleche-flux svg {
+    transform: rotate(90deg);
+  }
+
+  .tableau-feuille-item,
+  .arbo-branches,
+  .tri-sorties,
+  .boucle-produire-grille,
+  .alignement-rail,
+  .cycle-maj-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .boucle-produire-svg,
+  .cycle-maj-svg {
+    height: 3.4rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .schema-bloc-carte,
+  .logi-complet-ligne {
+    padding: var(--espace-m);
+  }
+
+  .arbo-sous-dossiers {
+    grid-template-columns: 1fr;
+  }
+
+  .logi-complet-plage {
+    margin-left: 0;
   }
 }

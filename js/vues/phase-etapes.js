@@ -9,8 +9,8 @@
  *  sur les étapes concernées.
  */
 
-import { monterPosteDeControle } from './controle.js?v=6.0';
-import { pictogrammeSvg } from './pictogrammes.js?v=6.0';
+import { monterPosteDeControle } from './controle.js?v=7.0';
+import { pictogrammeSvg } from './pictogrammes.js?v=7.0';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -95,7 +95,10 @@ function rendreCarteEtapeEclatee(item, phaseNumero) {
     ? `<span class="badge-controle"><span class="losange" aria-hidden="true"></span>Poste de contrôle</span>`
     : '';
 
-  const zoneControle = item.estPointDeControle
+  // Les trois réponses de la revue de validation s'affichent uniquement sur
+  // les postes explicitement cités par le kit (5, 8, 11, 15, 20). Le losange
+  // 18 reste un poste de contrôle affichant ce que dit l'Excel, sans ces 3 réponses.
+  const zoneControle = item.aRevueDeValidation
     ? `<div class="etape-zone-controle" data-controle-hote="${item.numero}"></div>`
     : '';
 

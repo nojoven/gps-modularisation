@@ -27,8 +27,8 @@ import {
   GESTE_PROFESSIONNEL,
   MODULARISATION
 } from '../../donnees/innopia.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=6.0';
-import { CARTE_NORMANDIE_SVG } from './carte-normandie.js?v=6.0';
+import { pictogrammeSvg } from './pictogrammes.js?v=7.0';
+import { CARTE_NORMANDIE_SVG } from './carte-normandie.js?v=7.0';
 
 /**
  * Échappe les caractères spéciaux HTML.

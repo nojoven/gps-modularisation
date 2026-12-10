@@ -19,7 +19,7 @@ import {
   enregistrerRoleChoisi
 } from '../logique/roles.js';
 import { urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=6.0';
+import { pictogrammeSvg } from './pictogrammes.js?v=7.0';
 
 /**
  * Échappe les caractères spéciaux HTML.

@@ -10,7 +10,7 @@
  */
 
 import { statutsPosteDeControle } from '../logique/logigramme.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=6.0';
+import { pictogrammeSvg } from './pictogrammes.js?v=7.0';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -77,27 +77,27 @@ export function monterPosteDeControle(conteneur, numeroEtape) {
       <div class="controle-retour" data-controle-retour aria-live="polite" hidden></div>
 
       <div class="controle-demi-tour" data-controle-demi-tour hidden>
-        <svg viewBox="0 0 520 92" class="controle-demi-tour-svg" role="img" aria-label="Recalcul d'itinéraire : demi-tour obligatoire vers l'étape ${etapeRetour}, puis nouveau passage par le poste de contrôle ${numeroEtape}">
-          <rect x="24" y="34" width="136" height="44" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" />
-          <text x="92" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#191929">Étape ${etapeRetour} (reprise)</text>
+        <svg viewBox="0 0 520 106" class="controle-demi-tour-svg" role="img" aria-label="Recalcul d'itinéraire : demi-tour obligatoire vers l'étape ${etapeRetour}, puis nouveau passage par le poste de contrôle ${numeroEtape}">
+          <rect x="24" y="48" width="136" height="44" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" />
+          <text x="92" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#191929">Étape ${etapeRetour} (reprise)</text>
 
-          <line x1="162" y1="56" x2="346" y2="56" stroke="#C7C7DA" stroke-width="3" />
+          <line x1="162" y1="70" x2="346" y2="70" stroke="#C7C7DA" stroke-width="3" />
 
-          <polygon points="392,28 424,56 392,84 360,56" fill="#F17127" stroke="#FFFFFF" stroke-width="2.5" />
-          <text x="392" y="61" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">${numeroEtape}</text>
+          <polygon points="392,42 424,70 392,98 360,70" fill="#F17127" stroke="#FFFFFF" stroke-width="2.5" />
+          <text x="392" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">${numeroEtape}</text>
 
           <!-- Flèche de demi-tour qui renvoie à l'étape précédente sans jamais contourner le losange -->
           <path
             class="controle-arc-retour"
-            d="M372 36 C320 6 196 6 122 32"
+            d="M372 48 C320 22 196 22 122 46"
             fill="none"
             stroke="#B4500F"
             stroke-width="3"
             stroke-linecap="round"
             stroke-dasharray="6 5"
           />
-          <polyline points="131 24 120 33 134 36" fill="none" stroke="#B4500F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-          <text x="252" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B4500F">Recalcul : demi-tour obligatoire</text>
+          <polyline points="131 38 120 47 134 50" fill="none" stroke="#B4500F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="252" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#B4500F">Recalcul : demi-tour obligatoire</text>
         </svg>
         <p class="controle-demi-tour-texte">
           Un recalcul d'itinéraire ne contourne jamais un poste de contrôle :

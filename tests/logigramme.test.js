@@ -69,6 +69,34 @@ describe('Logigramme — reconstruction des cinq phases', () => {
     assert.equal(cadrer.transitions[1].changementDeRole, false);
   });
 
+  it('attribue à l’étape 17 la couleur du Gestionnaire LMS comme dans le logigramme officiel', () => {
+    const couleursParId = new Map(ROLES.map((r) => [r.id, r.couleur]));
+    const produire = construireRangeeLogigramme('produire');
+    const etape17 = produire.cases.find((c) => c.numero === 17);
+    assert.ok(etape17);
+    assert.equal(etape17.couleurPrincipale, couleursParId.get('lms'));
+    assert.equal(etape17.couleurPrincipale, '#FFD6F5');
+  });
+
+  it('n’active la revue de validation (3 réponses) qu’aux postes 5, 8, 11, 15 et 20, pas au poste 18', () => {
+    const avecRevue = [];
+    for (const id of ['cadrer', 'concevoir', 'identifier', 'produire', 'integrer']) {
+      const rangee = construireRangeeLogigramme(id);
+      for (const c of rangee.cases) {
+        if (c.aRevueDeValidation) {
+          avecRevue.push(c.numero);
+        }
+      }
+    }
+    assert.deepEqual(avecRevue, [5, 8, 11, 15, 20]);
+
+    const integrer = construireRangeeLogigramme('integrer');
+    const etape18 = integrer.cases.find((c) => c.numero === 18);
+    assert.equal(etape18.estPointDeControle, true);
+    assert.equal(etape18.forme, 'losange');
+    assert.equal(etape18.aRevueDeValidation, false);
+  });
+
   it('nettoie les points d’interrogation des étapes en POINTS_OUVERTS sans prendre parti', () => {
     const integrer = construireRangeeLogigramme('integrer');
     const etape19 = integrer.cases.find((c) => c.numero === 19);
@@ -104,6 +132,10 @@ describe('Postes de contrôle — trois réponses et demi-tour sur refus', () =>
 
     assert.equal(valide.declencheDemiTour, false);
     assert.equal(reserves.declencheDemiTour, false);
+    assert.equal(
+      reserves.consequence,
+      'Validé avec réserves : les réserves sont listées par écrit.'
+    );
     assert.equal(refuse.declencheDemiTour, true);
     assert.equal(refuse.etapeRetour, 4);
 

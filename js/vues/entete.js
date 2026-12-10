@@ -22,7 +22,7 @@ import {
   ecrireAnimationsReduites
 } from '../logique/stockage.js';
 import { EN_BREF, REGLE_IA } from '../../donnees/innopia.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=6.0';
+import { pictogrammeSvg } from './pictogrammes.js?v=7.0';
 
 /**
  * Détermine l'état initial de la préférence « Réduire les animations » :

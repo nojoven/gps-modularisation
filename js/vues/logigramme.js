@@ -12,7 +12,8 @@
  */
 
 import { construireRangeeLogigramme } from '../logique/logigramme.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=6.0';
+import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=7.0';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -35,7 +36,7 @@ function echapperHtml(texte) {
  * @param {object} item Case construite par `construireRangeeLogigramme`.
  * @returns {string} HTML de la case cliquable.
  */
-function rendreCaseLogigramme(item) {
+function rendreCaseLogigramme(item, hrefBase = '') {
   const nomsRoles = item.porteurs.map((r) => r.libelle).join(' & ');
   const classeForme = item.estPointDeControle
     ? 'logi-case logi-case-losange'
@@ -50,7 +51,7 @@ function rendreCaseLogigramme(item) {
 
   return `
     <a
-      href="#etape-${item.numero}"
+      href="${echapperHtml(hrefBase)}#etape-${item.numero}"
       class="${classeForme}"
       data-logi-etape="${item.numero}"
       style="--couleur-case-role: ${echapperHtml(item.couleurPrincipale)};"
@@ -235,4 +236,55 @@ export function surlignerRoleLogigramme(conteneur, numerosEtapes = []) {
     const num = Number(el.dataset.logiEtape ?? el.dataset.sommaireEtape);
     el.classList.toggle('est-etape-du-role', filtreActif && ensemble.has(num));
   });
+}
+
+/**
+ * Rassemble les cinq rangées officielles (phases 1 à 5) en un logigramme
+ * complet récapitulatif, en réutilisant le même rendu de cases et de flèches.
+ * Chaque case renvoie directement à son étape sur sa page de phase.
+ *
+ * @param {HTMLElement|null} conteneur Conteneur cible.
+ */
+export function monterLogigrammeComplet(conteneur) {
+  if (!conteneur) {
+    return;
+  }
+
+  const rangeesHtml = phasesPrincipales()
+    .map((phase) => {
+      const modele = construireRangeeLogigramme(phase.id);
+      if (!modele) {
+        return '';
+      }
+      const urlPage = urlDeLaPhase(phase.id);
+      const elements = modele.cases
+        .map((item, idx) => {
+          const fleche =
+            idx < modele.transitions.length
+              ? rendreFlecheTransition(modele.transitions[idx])
+              : '';
+          return `<div class="logi-element">${rendreCaseLogigramme(item, urlPage)}</div>${fleche}`;
+        })
+        .join('');
+
+      return `
+        <div class="logi-complet-ligne" data-logi-complet-phase="${modele.phase.numero}">
+          <div class="logi-complet-entete phase-fond-${modele.phase.numero}">
+            <span class="logi-bloc-picto phase-picto-${modele.phase.numero}" aria-hidden="true">
+              ${pictogrammeSvg(pictoDeLaPhase(modele.phase.numero), { taille: 20 })}
+            </span>
+            <a href="${urlPage}" class="logi-complet-lien-phase phase-texte-${modele.phase.numero}">
+              Phase ${modele.phase.numero} · ${echapperHtml(modele.phase.nom)}
+            </a>
+            <span class="logi-complet-plage">Étapes ${modele.phase.debut} à ${modele.phase.fin}</span>
+          </div>
+          <div class="logi-rangee logi-rangee-compacte">
+            ${elements}
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+
+  conteneur.innerHTML = `<div class="logi-complet-empilement" data-anim-schema="logigramme-complet">${rangeesHtml}</div>`;
 }

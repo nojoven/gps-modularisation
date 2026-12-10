@@ -27,21 +27,21 @@ import {
   lireRoleChoisi,
   enregistrerRoleChoisi
 } from '../logique/roles.js';
-import { monterRoute, surlignerEtapesRoute } from './route.js?v=6.0';
+import { monterRoute, surlignerEtapesRoute } from './route.js?v=7.0';
 import {
   monterLogigramme,
   marquerEtapeCouranteLogigramme,
   surlignerRoleLogigramme
-} from './logigramme.js?v=6.0';
+} from './logigramme.js?v=7.0';
 import {
   monterEtapesEclatees,
   surlignerRoleEtapesEclatees
-} from './phase-etapes.js?v=6.0';
-import { monterCarrouselKit } from './carrousel-kit.js?v=6.0';
-import { monterVideo } from './video.js?v=6.0';
-import { monterQuiz } from './quiz.js?v=6.0';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=6.0';
-import { initialiserAnimationsPhase } from '../animations/phase.js?v=6.0';
+} from './phase-etapes.js?v=7.0';
+import { monterCarrouselKit } from './carrousel-kit.js?v=7.0';
+import { monterVideo } from './video.js?v=7.0';
+import { monterQuiz } from './quiz.js?v=7.0';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=7.0';
+import { initialiserAnimationsPhase } from '../animations/phase.js?v=7.0';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -150,7 +150,8 @@ export function monterPagePhase({
   titreQuiz,
   monterSectionSpecifique = null,
   titreSectionSpecifique = '',
-  surtitreSectionSpecifique = ''
+  surtitreSectionSpecifique = '',
+  monterSuiteFin = null
 }) {
   const racine = document.getElementById('page-phase-racine');
   const phase = phaseParId(idPhase);
@@ -306,6 +307,9 @@ export function monterPagePhase({
       </div>
     </section>
 
+    <!-- 8b. Sections complémentaires de fin (ex. Après l'arrivée, logigramme complet et quiz global sur Intégrer) -->
+    ${monterSuiteFin ? '<div id="hote-suite-fin"></div>' : ''}
+
     <!-- 9. Navigation vers la phase suivante -->
     <section
       class="section-bande ${fondNav}"
@@ -359,7 +363,12 @@ export function monterPagePhase({
     phaseNumero: phase.numero
   });
 
-  // Synchronisation du rôle mémorisé sur la route, le logigramme, le sommaire et les étapes
+  const hoteSuiteFin = document.getElementById('hote-suite-fin');
+  const suiteFinRefs =
+    monterSuiteFin && hoteSuiteFin ? monterSuiteFin(hoteSuiteFin) ?? {} : {};
+  const hoteLogiComplet = suiteFinRefs.conteneurLogigrammeComplet ?? null;
+
+  // Synchronisation du rôle mémorisé sur la route, le logigramme, le sommaire, les étapes et le logigramme complet
   monterBandeauRolePhase(hoteRole, phase.id, (resume) => {
     const numeros = resume ? resume.numerosPrincipaux : [];
     const role = resume ? resume.role : null;
@@ -367,6 +376,9 @@ export function monterPagePhase({
     surlignerRoleLogigramme(hoteLogi, numeros);
     surlignerRoleLogigramme(hoteSommaire, numeros);
     surlignerRoleEtapesEclatees(hoteEtapes, numeros);
+    if (hoteLogiComplet) {
+      surlignerRoleLogigramme(hoteLogiComplet, numeros);
+    }
   });
 
   // Suivi de l'étape active dans la rangée et le sommaire collant du logigramme

@@ -20,6 +20,17 @@ import {
 import { QUI_FAIT_QUOI, STATUTS_DE_VALIDATION } from '../../donnees/kit.js';
 import { phaseParId, etapesDeLaPhase, roleParId } from './navigation.js';
 
+/** Postes de contrôle explicitement cités par la revue de validation du kit (§ 6). */
+export const POSTES_AVEC_REVUE_KIT = Object.freeze([5, 8, 11, 15, 20]);
+
+/**
+ * Surcharge de couleur de case issue du logigramme PDF officiel lorsque
+ * plusieurs porteurs figurent dans l'Excel (étape 17 : couleur Gestionnaire LMS).
+ */
+const COULEUR_ROLE_LOGIGRAMME_PAR_ETAPE = Object.freeze({
+  17: 'lms'
+});
+
 /**
  * Nettoie un libellé issu de l'Excel pour l'affichage public, conformément à
  * `AGENTS.md § 5` (supprime le point d'interrogation des points ouverts sans
@@ -78,7 +89,11 @@ export function construireRangeeLogigramme(
       .filter(Boolean);
 
     const complement = kitParEtape.get(etape.numero) ?? null;
-    const couleurPrincipale = porteurs[0]?.couleur ?? '#EFEFFE';
+    const idRoleCouleur = COULEUR_ROLE_LOGIGRAMME_PAR_ETAPE[etape.numero];
+    const roleCouleur = idRoleCouleur
+      ? roleParId(idRoleCouleur, roles, collectifs)
+      : porteurs[0];
+    const couleurPrincipale = roleCouleur?.couleur ?? '#EFEFFE';
     const estControle = Boolean(etape.estPointDeControle);
 
     return {
@@ -86,6 +101,8 @@ export function construireRangeeLogigramme(
       intitule: etape.intitule.replace(/\s*\n\s*/g, ' — ').trim(),
       forme: estControle ? 'losange' : 'rectangle',
       estPointDeControle: estControle,
+      aRevueDeValidation:
+        estControle && POSTES_AVEC_REVUE_KIT.includes(etape.numero),
       porteurs,
       couleurPrincipale,
       actions: (etape.actions ?? []).map((a) => nettoyerTexteEtape(a, etape.numero)),
@@ -163,7 +180,7 @@ export function statutsPosteDeControle(
       consequence: estRefus
         ? `Demi-tour obligatoire vers l'étape ${etapeRetour} pour reprise, puis nouveau passage par le poste de contrôle ${num}.`
         : estReserves
-          ? 'Passage autorisé avec réserves écrites et suivies dans la grille de qualité.'
+          ? 'Validé avec réserves : les réserves sont listées par écrit.'
           : 'Passage validé par écrit dans la grille de qualité : la route continue.'
     };
   });
