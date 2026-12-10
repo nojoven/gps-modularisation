@@ -55,24 +55,38 @@ function obtenirRecetteAnimation(type, section) {
   };
 
   if (type === 'trois-temps') {
+    const centres = section.querySelectorAll('.carte-normandie__centre');
     const trait = section.querySelector('.trois-temps-trait');
     const panneaux = section.querySelectorAll('.panneau-eclate');
     return {
       statique() {
+        if (centres.length > 0) gsap.set(centres, { opacity: 1, scale: 1 });
         if (trait) gsap.set(trait, { drawSVG: '0% 100%', opacity: 1 });
         gsap.set(panneaux, { opacity: 1, y: 0, scale: 1 });
       },
       construire() {
+        if (centres.length > 0) {
+          gsap.set(centres, { opacity: 0, scale: 0.85, transformOrigin: 'center center' });
+        }
         if (trait) gsap.set(trait, { drawSVG: '0% 0%', opacity: 1 });
         gsap.set(panneaux, { opacity: 0, y: 22, scale: 0.96 });
         const tl = gsap.timeline(optionScroll);
+        if (centres.length > 0) {
+          tl.to(centres, {
+            opacity: 1,
+            scale: 1,
+            duration: 0.36,
+            stagger: 0.11,
+            ease: 'power2.out'
+          });
+        }
         if (trait) {
-          tl.to(trait, { drawSVG: '0% 100%', duration: 0.7, ease: 'power2.out' });
+          tl.to(trait, { drawSVG: '0% 100%', duration: 0.7, ease: 'power2.out' }, 0.15);
         }
         tl.to(
           panneaux,
           { opacity: 1, y: 0, scale: 1, duration: 0.45, stagger: 0.22, ease: 'power2.out' },
-          0.12
+          0.2
         );
         return tl;
       }

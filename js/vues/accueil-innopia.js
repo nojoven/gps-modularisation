@@ -27,7 +27,8 @@ import {
   GESTE_PROFESSIONNEL,
   MODULARISATION
 } from '../../donnees/innopia.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=5.2';
+import { pictogrammeSvg } from './pictogrammes.js?v=5.3';
+import { CARTE_NORMANDIE_SVG } from './carte-normandie.js?v=5.3';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -58,45 +59,6 @@ function decouperVerbes(phrase) {
     .filter(Boolean);
 }
 
-/**
- * Coordonnées stylisées des quatre centres normands sur la silhouette SVG
- * de la Normandie (repère `0 0 480 250`, sans fond de carte réel).
- */
-const POSITIONS_CENTRES_NORMANDIE = Object.freeze({
-  'IFA Campus Marcel Sauvage': {
-    x: 344,
-    y: 94,
-    labelX: 334,
-    labelY: 54,
-    ancre: 'middle',
-    couleur: 'var(--phase-1)'
-  },
-  ICEP: {
-    x: 208,
-    y: 138,
-    labelX: 208,
-    labelY: 168,
-    ancre: 'middle',
-    couleur: 'var(--phase-2)'
-  },
-  ESCCI: {
-    x: 364,
-    y: 170,
-    labelX: 364,
-    labelY: 199,
-    ancre: 'middle',
-    couleur: 'var(--phase-3)'
-  },
-  FIM: {
-    x: 112,
-    y: 130,
-    labelX: 112,
-    labelY: 160,
-    ancre: 'middle',
-    couleur: 'var(--phase-4)'
-  }
-});
-
 /** Pictogrammes distincts associés dans l'ordre aux 4 cartes `CE_QUE_CE_N_EST_PAS`. */
 const PICTOS_MYTHES = Object.freeze([
   'mythe-label',
@@ -106,99 +68,41 @@ const PICTOS_MYTHES = Object.freeze([
 ]);
 
 /**
- * Construit la carte stylisée SVG de la Normandie portant les quatre centres
- * issus de `CENTRES` (sans fond de carte réel).
+ * Construit le bloc « Quatre centres » : la carte SVG officielle importée de
+ * `js/vues/carte-normandie.js` (tracé et points intacts) et, à côté, la liste
+ * en texte des quatre centres avec leur ville, présentés à l'identique.
  *
- * @returns {string} Fragment HTML de la figure cartographique stylisée.
+ * @returns {string} Fragment HTML de la figure cartographique et de sa liste.
  */
 function rendreCarteCentresNormandie() {
-  const points = CENTRES.map((centre) => {
-    const pos = POSITIONS_CENTRES_NORMANDIE[centre.nom] ?? {
-      x: 240,
-      y: 130,
-      labelX: 240,
-      labelY: 156,
-      ancre: 'middle',
-      couleur: 'var(--couleur-indigo)'
-    };
-    return { ...centre, ...pos };
-  });
-
-  // Liaisons en réseau entre les quatre centres normands
-  const liaisons = [
-    [points[3], points[1]], // FIM - ICEP
-    [points[1], points[0]], // ICEP - IFA
-    [points[1], points[2]], // ICEP - ESCCI
-    [points[0], points[2]]  // IFA - ESCCI
-  ]
-    .filter(([a, b]) => a && b)
-    .map(
-      ([a, b]) =>
-        `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#4F46E5" stroke-opacity="0.35" stroke-width="1.8" stroke-dasharray="4 4" />`
-    )
-    .join('');
-
-  const reperePointsSvg = points
-    .map((pt) => {
-      const estChefDeFile = Boolean(pt.precision);
-      const halo = estChefDeFile
-        ? `<circle cx="${pt.x}" cy="${pt.y}" r="13" fill="rgba(79, 70, 229, 0.14)" stroke="var(--phase-1)" stroke-width="1.4" />`
-        : `<circle cx="${pt.x}" cy="${pt.y}" r="10" fill="rgba(79, 70, 229, 0.08)" />`;
-
-      const precisionSvg = pt.precision
-        ? `<rect x="${pt.labelX - 38}" y="${pt.labelY + 7}" width="76" height="18" rx="9" fill="#EEF0FF" stroke="#4F46E5" stroke-width="1" />
-           <text x="${pt.labelX}" y="${pt.labelY + 19.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#3730A3">${echapperHtml(pt.precision)}</text>`
-        : '';
-
-      return `
-        <g class="carte-normandie-point">
-          ${halo}
-          <circle cx="${pt.x}" cy="${pt.y}" r="${estChefDeFile ? 6.5 : 5.5}" fill="${pt.couleur}" stroke="#FFFFFF" stroke-width="2.2" />
-          <text x="${pt.labelX}" y="${pt.labelY}" text-anchor="${pt.ancre}" font-size="${estChefDeFile ? 12.5 : 12}" font-weight="700" fill="#191929">${echapperHtml(pt.nom)}</text>
-          ${precisionSvg}
-        </g>`;
-    })
-    .join('');
-
-  const listeAccessible = CENTRES.map(
-    (c) => `<li>${echapperHtml(c.nom)}${c.precision ? ` (${echapperHtml(c.precision)})` : ''}</li>`
+  const centresListeHtml = CENTRES.map(
+    (centre) => `
+      <li class="centre-item">
+        <span class="centre-point" aria-hidden="true"></span>
+        <span class="centre-texte">
+          <strong class="centre-nom">${echapperHtml(centre.nom)}</strong>
+          <span class="centre-ville">${echapperHtml(centre.ville)}${
+            centre.precision ? ` (${echapperHtml(centre.precision)})` : ''
+          }</span>
+        </span>
+      </li>`
   ).join('');
 
   return `
-    <figure class="carte-normandie-cadre">
-      <svg
-        class="carte-normandie-svg"
-        viewBox="0 0 480 250"
-        role="img"
-        aria-label="Carte stylisée de la Normandie situant les quatre centres de la démarche INNOPIA : IFA Campus Marcel Sauvage (chef de file), ICEP, ESCCI et FIM"
-      >
-        <!-- Silhouette géométrique épurée de la Normandie (sans fond de carte réel) -->
-        <path
-          class="carte-normandie-silhouette"
-          d="M78 72 L106 62 L124 84 L126 112 L160 116 L206 112 L252 108 L286 90 L328 56 L382 40 L420 62 L434 114 L424 166 L396 206 L342 214 L276 226 L198 220 L134 214 L92 198 L76 154 L84 112 Z"
-          fill="#F1F3FD"
-          stroke="#C7C7DA"
-          stroke-width="2"
-          stroke-linejoin="round"
-        />
-        <!-- Courbe stylisée évoquant la vallée de la Seine -->
-        <path
-          d="M276 106 C306 108 326 96 346 100 C366 104 388 122 426 128"
-          fill="none"
-          stroke="#CBD5E1"
-          stroke-width="2"
-          stroke-linecap="round"
-        />
-        <!-- Liaisons entre les 4 centres -->
-        <g aria-hidden="true">${liaisons}</g>
-        <!-- Quatre points des centres -->
-        ${reperePointsSvg}
-      </svg>
-      <figcaption class="carte-normandie-legende">
-        Quatre centres consulaires normands du réseau CCI Normandie
-      </figcaption>
-      <ul class="sr-seulement">${listeAccessible}</ul>
-    </figure>
+    <div class="centres-ensemble">
+      <figure class="carte-normandie-cadre">
+        <div class="carte-normandie-svg-wrap">
+          ${CARTE_NORMANDIE_SVG}
+        </div>
+        <figcaption class="carte-normandie-legende">
+          Limites simplifiées d'après © les contributeurs d'OpenStreetMap
+        </figcaption>
+      </figure>
+
+      <ul class="centres-liste-texte" aria-label="Les quatre centres de la démarche INNOPIA">
+        ${centresListeHtml}
+      </ul>
+    </div>
   `;
 }
 
@@ -227,14 +131,11 @@ function rendreSectionEnBref() {
       data-anim-section="trois-temps"
     >
       <div class="conteneur">
-        <div class="bref-haut-grille">
-          <div>
-            <p class="section-surtitre">La démarche</p>
-            <h2 id="titre-innopia-en-bref">INNOPIA en bref</h2>
-            <p class="chapeau bref-chapeau">${echapperHtml(EN_BREF)}</p>
-          </div>
-          ${rendreCarteCentresNormandie()}
-        </div>
+        <p class="section-surtitre">La démarche</p>
+        <h2 id="titre-innopia-en-bref">INNOPIA en bref</h2>
+        <p class="chapeau section-chapeau">${echapperHtml(EN_BREF)}</p>
+
+        ${rendreCarteCentresNormandie()}
 
         <div class="trois-temps-bloc">
           <div class="trois-temps-connecteur" aria-hidden="true">

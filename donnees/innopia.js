@@ -47,10 +47,10 @@ export const EN_BREF =
 
 /** Les quatre centres d'INNOP'IA 2 (§ 1 et § 3). */
 export const CENTRES = [
-  { nom: "IFA Campus Marcel Sauvage", precision: "chef de file" },
-  { nom: "ICEP", precision: "" },
-  { nom: "ESCCI", precision: "" },
-  { nom: "FIM", precision: "" }
+  { nom: "IFA Campus Marcel Sauvage", ville: "Mont-Saint-Aignan", precision: "chef de file" },
+  { nom: "ICEP", ville: "Caen", precision: "" },
+  { nom: "ESCCI", ville: "Évreux", precision: "" },
+  { nom: "FIM", ville: "Saint-Lô", precision: "" }
 ];
 
 /** Le principe en trois temps (§ 1). */
