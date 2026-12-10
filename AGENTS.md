@@ -1,0 +1,210 @@
+# AGENTS.md — Consignes permanentes du site « GPS de la modularisation INNOP'IA »
+
+> Antigravity charge ce fichier automatiquement à chaque demande.
+> Il prime sur toute autre instruction, sauf si je te dis explicitement le contraire.
+
+---
+
+## 1. Le projet en une phrase
+
+Un site pédagogique statique qui fait comprendre, retenir et respecter le **processus de modularisation INNOP'IA** à **tous les responsables de filière de tous les établissements du consortium**, en déconstruisant chaque idée sous leurs yeux, au fil du défilement, comme un moteur dont on verrait les pièces s'écarter pour révéler leur fonctionnement.
+
+### Public
+Des professionnels de la formation, d'environ quarante ans en moyenne, compétents dans leur métier mais pas forcément familiers de la gestion de projet ni du vocabulaire du processus. Ils viennent une première fois pour comprendre, puis reviennent chercher une information précise.
+
+### Cadre pédagogique (ce que le site doit obtenir)
+1. Les sensibiliser à l'importance de **suivre le processus**.
+2. Les rendre capables de **citer les cinq phases** : Cadrer, Concevoir, Identifier, Produire, Intégrer.
+3. Leur permettre de **se situer** : retrouver leur rôle et les étapes où ils interviennent.
+4. Leur faire mesurer l'importance de **respecter les délais**.
+
+Ce cadre fixe la destination, pas la quantité de moyens. **Mets des animations, des visualisations, des carrousels, des quiz et des emplacements vidéo partout où ils aident à comprendre**, et nulle part où ils ne font que décorer.
+
+---
+
+## 2. Direction artistique : la route et la vue éclatée
+
+### Le GPS, fil conducteur unique
+- Le processus est un **itinéraire**. Les cinq phases sont des **régions** traversées par une route continue, les 20 étapes des **points de passage** numérotés, et les 6 points de contrôle (étapes 5, 8, 11, 15, 18, 20) des **postes de contrôle** en forme de **losange**, comme dans le logigramme officiel.
+- Un **marqueur de position** (« Vous êtes ici ») accompagne l'utilisateur sur chaque page.
+- Le vocabulaire du GPS sert de repère : itinéraire, étape, alerte trafic (retard), recalcul (correction après un refus), arrivée (mise en exploitation). Le vrai terme métier figure **toujours** à côté de la métaphore.
+- Un recalcul d'itinéraire ne contourne **jamais** un poste de contrôle.
+
+### La vue éclatée, procédé visuel principal
+Chaque concept, chaque phase et chaque étape importante se présente d'abord **fermé**, sous la forme d'un bloc compact et lisible, puis **s'ouvre au défilement** : les pièces s'écartent, se nomment, se relient par des traits, et l'on comprend de quoi le tout est fait. Le défilement inverse referme le bloc. Ce procédé s'applique par exemple :
+- à une **phase**, qui s'éclate en ses étapes ;
+- à une **étape**, qui s'éclate en porteur, actions, moyens, livrable, critère de sortie et relais ;
+- au **tableau de modularisation**, qui s'éclate en ses feuilles (0 à 6, feuilles modules, POSI, EVAL) ;
+- à la **formation**, qui s'éclate en blocs de compétences, modules, objectifs et activités ;
+- au **dossier RESSOURCES**, qui s'éclate en son arborescence (BC, modules, OP, présentiel, distanciel capsules et non capsules) ;
+- à la **codification unique**, dont les trois occurrences (tableau, import, LMS) viennent s'aligner ;
+- à la **rotation** : une rotation s'éclate en une semaine d'école et deux semaines en entreprise ; puis des modules génériques (« Module A », « Module B »…) viennent se répartir sur une suite de rotations, sans aucun chiffre.
+
+### Le LEGO, modèle mental de l'accueil
+Sur l'accueil uniquement, des briques **génériques** (aucune marque, aucun logo) expliquent ce qu'est la modularisation : une formation monobloc se décompose en briques, que des parcours différents assemblent pour atteindre la même certification. Le LEGO explique *ce qu'on construit*, et la route *comment on y arrive*.
+
+### Inspirations, pas modèles
+Les sites de l'équipe (« INNOP'IA · Prise en main », première version du GPS) et le kit de lancement HTML sont des **sources d'inspiration**. Ne les recopie pas : fais mieux, en restant plus lisible, plus guidant et plus cohérent avec la route et la vue éclatée. Ce qu'on en garde : l'emplacement vidéo « bientôt disponible », la carte « le principe à retenir », les mises en situation concrètes, une palette indigo et orange. Ce qu'on améliore : des retours d'erreur qui expliquent, un sens jamais porté par la seule couleur, des colonnes assez larges pour éviter un texte haché, et une navigation libre.
+
+### Identité visuelle
+Les couleurs relevées sur les captures de l'équipe sont un point de départ, à ajuster pour respecter les contrastes :
+- **Indigo** (couleur principale, actions) : `#4F46E5` ; fond de survol et de sélection `#EFEFFE`.
+- **Orange INNOP'IA** (alertes, points d'attention, retards) : `#F17127` **uniquement** pour les pictogrammes, les fonds de badge, les bordures et les tracés, car il n'atteint que 2,94:1 sur blanc. Tout texte orange utilise `#B4500F` (5,13:1 sur blanc).
+- **Encre** `#191929`, **texte secondaire** `#626274`, **fond de page** `#F8F8FC`, **fond d'alerte** `#FEF8F4`.
+- **Couleurs des rôles** : celles du logigramme (`ROLES[].couleur` dans `donnees/processus.js`). Partout où un rôle apparaît, il porte sa couleur **et** son nom.
+- **Typographie** : « Source Sans 3 » pour le texte et « Source Serif 4 » pour les titres, les polices du kit de lancement que les utilisateurs connaissent déjà.
+
+---
+
+## 3. Pile technique (non négociable)
+
+- **HTML, CSS et JavaScript vanille** en modules ES (`<script type="module">`). Aucun framework, aucune compilation, aucun TypeScript, aucun `npm install` pour faire tourner le site.
+- Bibliothèques, chargées par une **importmap** commune depuis `cdn.jsdelivr.net`, avec un **numéro de version exact** (jamais `latest`) :
+  - **GSAP**, avec ScrollTrigger, MotionPathPlugin, Flip et DrawSVGPlugin si utile : vues éclatées au défilement, route qui se dessine, marqueur qui avance, relais d'un livrable.
+  - **Three.js** : **en bonus seulement, une fois le site terminé et en ligne**. Deux scènes au plus : la route en survol (accueil) et le tableau de modularisation en couches qui s'écartent (Concevoir). D'ici là, ces deux scènes sont des animations SVG et GSAP de même intention. Chargement différé (`import()` dynamique) quand la scène approche de l'écran, rendu suspendu hors de l'écran, repli SVG si WebGL manque.
+  - **Splide** : carrousels accessibles.
+- **Pas de htmx, pas de jQuery, pas d'autre bibliothèque** sans mon accord écrit. Pour charger un fichier : `fetch()` natif.
+- **CSS optimisé et animé** :
+  - toutes les valeurs (couleurs, espacements, rayons, ombres, durées, courbes d'accélération) sont des **variables CSS** dans `css/variables.css` ;
+  - on n'anime que `transform` et `opacity`, jamais `width`, `height`, `top` ou `left` ; `will-change` seulement pendant l'animation ;
+  - les micro-interactions (survol, focus, apparition d'une carte, bouton pressé) se font en **CSS pur** (`transition`, `@keyframes`), et GSAP prend le relais pour les séquences et le défilement ;
+  - `content-visibility: auto` sur les longues sections ; images en `loading="lazy"` avec dimensions déclarées ;
+  - un seul fichier de composants, aucune règle dupliquée, aucun `!important`.
+- **Six pages HTML, pas une de plus** : l'accueil et une page par phase, reliées par des liens classiques. Cela fonctionne tel quel sur GitHub Pages. Ne crée aucune autre page sans mon accord écrit.
+- Stockage : `localStorage` seulement (progression, scores, rôle choisi, préférences), toujours dans un `try/catch`, avec une phrase indiquant que rien n'est synchronisé entre appareils.
+- Aucune donnée personnelle, aucun compte, aucune API payante, aucun traceur.
+
+---
+
+## 4. Arborescence
+
+```
+LES SIX PAGES DU SITE
+index.html                       Accueil : INNOP'IA, la modularisation (LEGO), la rotation,
+                                 l'exemple concret, la carte des 5 phases, et « Où suis-je ? »
+                                 (choix du rôle, qui surligne ensuite « vos étapes » partout)
+phase-1-cadrer.html              Étapes 1 à 3, avec la section sur les délais
+phase-2-concevoir.html           Étapes 4 à 8
+phase-3-identifier.html          Étapes 9 à 12
+phase-4-produire.html            Étapes 13 à 17
+phase-5-integrer.html            Étapes 18 à 20, puis « Après l'arrivée » (étapes 21 à 24),
+                                 puis le quiz de toute la route
+Il n'y a PAS de page séparée pour les rôles, le quiz final, la boîte à outils ou les étapes 21 à 24 :
+ces contenus sont des sections des six pages. Les pièces du kit, les mails et les documents utiles
+apparaissent dans la page de la phase où ils servent (carrousel « Les pièces du kit pour cette phase »).
+
+LES AUTRES FICHIERS
+donnees/processus.js             Étapes, rôles, phases (tiré de l'Excel — NE PAS MODIFIER sans accord)
+donnees/kit.js                   Livrables, critères, mails, risques (tiré du kit — idem)
+donnees/quiz.js                  Banque de questions sourcées
+donnees/rotations.js             La définition de la rotation
+donnees/medias.js                Vidéos et images : adresse, légende, transcription (à créer)
+js/logique/                      Fonctions pures, sans DOM, toutes testées
+js/vues/                         Code qui touche le DOM, le plus mince possible
+js/animations/                   GSAP, Three.js, une animation par fichier
+css/                             variables.css, base.css, composants.css, animations.css
+medias/                          Images, vidéos légères, sous-titres .vtt
+tests/                           Tests unitaires (node:test)
+outils/serveur.mjs               Serveur local (fourni)
+sources/                         Documents internes : à LIRE, JAMAIS à publier ni à copier dans le site
+```
+
+---
+
+## 5. Données : règles absolues
+
+- Tout numéro, intitulé, rôle, action, moyen, livrable, critère de sortie, relais ou point de contrôle **vient de `donnees/`**. Rien en dur dans le HTML.
+- **N'invente aucun rôle, document, délai, chiffre ou règle.**
+- **Le site concerne toutes les formations du consortium (plusieurs dizaines), jamais une formation en particulier.** Aucune formation précise ne sert d'exemple chiffré.
+- **Aucune durée, aucun calcul d'heures, aucun simulateur de calendrier** : n'affiche jamais qu'une étape, une phase, un module ou une formation dure tant de temps, ni ne le fais calculer à l'utilisateur. On ne le sait pas pour les autres formations. Pour parler des délais, montre l'**ordre** et les **dépendances** (une étape attend la précédente, un retard se répercute sur toutes les suivantes), jamais des jours, des semaines ou des dates. Seule exception : la définition de la rotation (3 semaines, 1 à l'école, 2 en entreprise).
+- **Aucune rubrique « Points à clarifier », aucun badge « À confirmer » sur le site.** `POINTS_OUVERTS` est à usage interne : tant qu'un point n'est pas tranché, affiche pour l'étape concernée uniquement ce que dit l'Excel officiel (sans son point d'interrogation), ne prends pas parti, et n'affiche rien de ce qui reste incertain (par exemple, n'affirme pas qu'il existe une revue de validation à l'étape 18, ni que le parcours EVAL est saisi à l'étape 19 : écris « et, s'il est retenu, le parcours d'évaluation », comme le kit). Signale-moi ces points dans tes comptes rendus.
+- Corps des mails M1 à M9 et textes détaillés du kit : à recopier **mot pour mot** depuis `sources/Kit_lancement_modularisation_INNOPIA2_v2.html` dans `donnees/`, sans reformuler.
+- **La rotation** (définition de l'équipe, dans `donnees/rotations.js`) : une période de **3 semaines**, **1 semaine à l'école et 2 semaines en entreprise**. Dans le tableau de modularisation, onglet « 4. ORDONNANCEMENT HORAIRE », chaque rotation s'appelle un **« Stage »**. Utilise toujours les deux mots ensemble : « rotation (appelée Stage dans le tableau) ». Illustre-la avec des modules génériques, sans heures ni nombre de rotations.
+- Plages : Cadrer 1-3, Concevoir 4-8, **Identifier 9-12**, **Produire 13-17**, Intégrer 18-20, puis 21-24 après la mise en exploitation.
+
+---
+
+## 6. Ergonomie : les critères de Bastien et Scapin appliqués
+
+| Critère | Règle concrète sur ce site |
+|---|---|
+| **Guidage — incitation** | Le marqueur « Vous êtes ici » et un fil d'Ariane sur chaque page ; « Question 3 sur 8 » dans les quiz ; une durée de lecture indicative par page ; chaque bouton dit ce qu'il fait (« Valider ma réponse », jamais « OK »). |
+| **Guidage — groupement et distinction** | Une couleur et un nom par rôle, un losange pour les contrôles, un orange réservé aux alertes. Les zones de lecture, d'action et de retour se distinguent visuellement. |
+| **Guidage — feedback immédiat** | Toute action produit une réponse visible en moins de 0,1 s : bouton pressé, réponse cochée, progression mise à jour. |
+| **Guidage — lisibilité** | Texte sombre sur fond clair, 17 px minimum, lignes de 50 à 75 caractères, pas de colonnes étroites qui hachent le texte, pas de paragraphe en capitales, contraste WCAG AA vérifié par un test. |
+| **Charge de travail — brièveté** | Une idée par écran ; l'explication simple d'abord, le détail dans « En savoir plus ». Au plus deux actions pour atteindre n'importe quelle étape depuis le menu. |
+| **Charge de travail — densité** | Jamais plus de 3 à 5 éléments nouveaux à la fois. On ne demande pas à l'utilisateur de retenir une information d'un écran à l'autre : le rappel est affiché. |
+| **Contrôle explicite — actions explicites** | Dans un quiz, choisir une réponse ne la valide pas : un bouton « Valider ma réponse » le fait. Aucune page ne change sans action de l'utilisateur. |
+| **Contrôle explicite — contrôle utilisateur** | Toute animation se met en pause, se rejoue et se passe. Un interrupteur global « Réduire les animations » existe en plus du réglage du système. Le défilement n'est jamais détourné. |
+| **Adaptabilité — flexibilité** | Navigation libre : aucune phase verrouillée. On peut entrer par la carte, par le menu, par son rôle ou par le quiz. |
+| **Adaptabilité — expérience** | Deux niveaux : « L'essentiel » (parcours guidé) et « Accès direct » (sommaire de toutes les étapes, recherche par numéro). |
+| **Gestion des erreurs — protection** | Effacer toute sa progression demande une confirmation. Recommencer un quiz se fait en un clic, mais un bandeau « Annuler » permet de revenir en arrière pendant 8 secondes. |
+| **Gestion des erreurs — qualité des messages** | Après une mauvaise réponse : la bonne réponse, la raison, et le lien vers l'étape concernée. Ton neutre, ni reproche, ni humour, ni « Raté ! ». Le sens n'est jamais porté par la couleur seule (icône et texte). |
+| **Gestion des erreurs — correction** | Avant de valider, on peut changer de réponse. Après une erreur, « Réessayer cette question » est proposé. |
+| **Homogénéité / cohérence** | Le même gabarit pour toutes les pages de phase, la même place pour les mêmes boutons, les mêmes mots pour les mêmes choses (on ne dit pas tantôt « contrôle », tantôt « jalon »). |
+| **Signifiance des codes et dénominations** | Losange = contrôle ; couleur = rôle ; orange = attention. Les intitulés officiels des étapes sont conservés. |
+| **Compatibilité** | Le vocabulaire des utilisateurs et du processus (Planner, Teams, Loop, LMS, feuilles 0 à 6, POSI, EVAL) ; dates au format jj/mm/aaaa ; ordre des étapes identique au logigramme. |
+
+---
+
+## 7. Les quiz
+
+- **Un quiz à la fin de chaque page de phase**, et un **quiz de toute la route** en fin de page Intégrer (pas de page à part). Questions tirées de `donnees/quiz.js`, propositions mélangées à chaque partie.
+- Deux formes de questions : la question directe (« Qui valide en premier… ? ») et la **mise en situation** sur la route (« Vous êtes à l'étape 5. L'expert métier ne répond pas depuis huit jours. Que faites-vous ? »). Les mises en situation sont écrites dans `donnees/quiz.js`, avec leur source.
+- Déroulé d'une question : l'utilisateur choisit, peut changer d'avis, puis clique sur « Valider ma réponse » ; le site affiche aussitôt si c'est juste, la bonne réponse, l'explication, la source et un lien vers l'étape.
+- **Recommencer le quiz en un clic**, toujours visible, avec un bandeau « Annuler » de 8 secondes.
+- **Animation de réussite** : à chaque bonne réponse, le marqueur avance d'un point de passage sur une mini-route. Quand le quiz est réussi (seuil réglable en un seul endroit du code, 80 % par défaut), le véhicule franchit la ligne d'arrivée, la route s'illumine aux couleurs des cinq phases et des confettis aux couleurs des rôles retombent. Avec les animations réduites, un message et une icône statiques remplacent l'animation.
+- En dessous du seuil : le score, la liste des questions à revoir avec un lien vers chaque étape, et « Recommencer ».
+- Le meilleur score de chaque quiz est mémorisé. Aucun classement, aucune certification.
+
+---
+
+## 8. Animations
+
+- Chaque animation **explique** quelque chose ; si on ne sait pas dire quoi, on la supprime.
+- Elles se déclenchent au défilement (ScrollTrigger) ou à l'action de l'utilisateur, se rejouent, se mettent en pause et respectent `prefers-reduced-motion` ainsi que l'interrupteur global. Utilise `gsap.matchMedia()` pour basculer proprement.
+- Aucune information n'est transmise **seulement** par une animation, une couleur ou une vidéo : il existe toujours un texte équivalent.
+- Fluidité visée : 60 images par seconde sur un ordinateur de bureau ordinaire. Aucune animation ne bloque la lecture.
+
+---
+
+## 9. Vidéos et images
+
+- Un composant réutilisable `js/vues/video.js` accepte un fichier mp4 local (moins de 50 Mo, sous-titres `.vtt`) **ou** une adresse de vidéo intégrée, et affiche une transcription dépliable.
+- Tant qu'une vidéo n'existe pas : emplacement « Vidéo explicative — bientôt disponible », avec une phrase qui dit ce qu'elle montrera.
+- Toutes les vidéos et images sont déclarées dans `donnees/medias.js`. Pour en ajouter une, je modifie seulement ce fichier.
+
+---
+
+## 10. Qualité du code
+
+- **Commentaires en français**, clairs : un en-tête par fichier (son rôle), une JSDoc par fonction exportée (ce qu'elle fait, paramètres, valeur renvoyée), un commentaire avant chaque bloc dont l'intention n'est pas évidente. On commente le *pourquoi*.
+- Noms en français, explicites (`etapesDuRole`, pas `f2`).
+- Une fonction, une responsabilité ; environ 300 lignes au plus par fichier.
+- Toute la logique (filtres, navigation, quiz, score, progression, propagation d'un retard dans l'ordre des étapes, contrastes) vit dans `js/logique/` en **fonctions pures**, testables sans navigateur.
+
+---
+
+## 11. Tests : toujours joués
+
+- Tests avec `node:test` et `node:assert/strict`, **sans aucune dépendance**, dans `tests/*.test.js`.
+- **Chaque fonction de `js/logique/` a ses tests**, cas limites compris.
+- **Après chaque modification, lance `node --test` et montre-moi le résultat.** Ne me présente jamais un travail dont les tests échouent. Ne modifie jamais un test pour le faire passer sans mon accord.
+- Un test vérifie que les couleurs de `css/variables.css` utilisées pour du texte atteignent un contraste de 4,5:1.
+- Les tests sont rejoués sur GitHub à chaque envoi (`.github/workflows/deploiement.yml`) : le site n'est publié que si tout passe.
+- Node.js est installé en version portable sur ce poste : utilise le chemin que je t'indique.
+
+---
+
+## 12. Méthode de travail
+
+1. Avant d'écrire du code, **présente un plan court et attends mon accord.**
+2. Travaille par petits lots. À la fin de chacun :
+   - lance `node --test` ;
+   - lance `node outils/serveur.mjs`, **ouvre http://localhost:8080 dans ton navigateur intégré**, vérifie la page et la console, fais une capture d'écran ;
+   - corrige toi-même les erreurs que tu vois avant de me rendre la main ;
+   - résume en cinq lignes ce qui a changé.
+3. Si une consigne te paraît contradictoire ou impossible, dis-le au lieu de contourner.
+4. Ne crée aucun bouton ou lien qui ne mène nulle part.
+5. **Tiens à jour `JOURNAL.md`** à la fin de chaque lot : date, prompt traité, ce qui est fait, ce qui reste, problèmes connus. Un autre agent (Claude Code, par exemple) doit pouvoir reprendre le travail en lisant `PASSATION.md` puis `JOURNAL.md`.
+6. **Git** : n'utilise git que si je t'ai donné le chemin complet de `git.exe`. N'installe jamais rien et ne modifie pas le PATH.

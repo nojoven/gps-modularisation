@@ -1,0 +1,9 @@
+# Documents internes de travail : ne JAMAIS les publier (dépôt public).
+sources/
+# Fichiers système
+Thumbs.db
+.DS_Store
+
+# Notes internes de travail (contexte du projet, suivi) : jamais publiées.
+PASSATION.md
+JOURNAL.md

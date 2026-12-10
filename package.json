@@ -1,0 +1,10 @@
+{
+  "name": "gps-modularisation",
+  "private": true,
+  "type": "module",
+  "description": "Site pédagogique statique : le GPS de la modularisation INNOP'IA",
+  "scripts": {
+    "test": "node --test",
+    "serveur": "node outils/serveur.mjs"
+  }
+}
