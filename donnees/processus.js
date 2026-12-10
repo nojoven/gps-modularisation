@@ -743,9 +743,9 @@ export const POINTS_OUVERTS = [
     constat: "L'étape 18 est un point de contrôle (ligne ombrée de l'Excel, losange du logigramme), mais le kit (§6) ne prévoit la revue de validation qu'aux étapes 5, 8, 11, 15 et 20."
   },
   {
-    etape: 14,
+    etape: 13,
     sujet: "Faut-il valider les capsules avant leur intégration au LMS ?",
-    constat: "Un commentaire de l'Excel pose la question ; la réponse renvoie au recettage dans le LMS. Question posée puis écartée, à mentionner sans la rouvrir."
+    constat: "Un commentaire de l'Excel (cellule H14, ligne de l'étape 13) pose la question ; la réponse renvoie au recettage dans le LMS. Question posée puis écartée, à mentionner sans la rouvrir."
   },
   {
     etape: null,
