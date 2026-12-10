@@ -68,13 +68,11 @@ const PICTOS_MYTHES = Object.freeze([
 ]);
 
 /**
- * Construit le bloc « Quatre centres » : la carte SVG officielle importée de
- * `js/vues/carte-normandie.js` (tracé et points intacts) et, à côté, la liste
- * en texte des quatre centres avec leur ville, présentés à l'identique.
+ * Construit la section 1 : « INNOPIA en bref ».
  *
- * @returns {string} Fragment HTML de la figure cartographique et de sa liste.
+ * @returns {string} Fragment HTML de la section 1.
  */
-function rendreCarteCentresNormandie() {
+function rendreSectionEnBref() {
   const centresListeHtml = CENTRES.map(
     (centre) => `
       <li class="centre-item">
@@ -88,30 +86,6 @@ function rendreCarteCentresNormandie() {
       </li>`
   ).join('');
 
-  return `
-    <div class="centres-ensemble">
-      <figure class="carte-normandie-cadre">
-        <div class="carte-normandie-svg-wrap">
-          ${CARTE_NORMANDIE_SVG}
-        </div>
-        <figcaption class="carte-normandie-legende">
-          Limites simplifiées d'après © les contributeurs d'OpenStreetMap
-        </figcaption>
-      </figure>
-
-      <ul class="centres-liste-texte" aria-label="Les quatre centres de la démarche INNOPIA">
-        ${centresListeHtml}
-      </ul>
-    </div>
-  `;
-}
-
-/**
- * Construit la section 1 : « INNOPIA en bref ».
- *
- * @returns {string} Fragment HTML de la section 1.
- */
-function rendreSectionEnBref() {
   const tempsHtml = TROIS_TEMPS.map(
     (temps, index) => `
       <article class="panneau-eclate" data-panneau-eclate="${index + 1}">
@@ -135,7 +109,20 @@ function rendreSectionEnBref() {
         <h2 id="titre-innopia-en-bref">INNOPIA en bref</h2>
         <p class="chapeau section-chapeau">${echapperHtml(EN_BREF)}</p>
 
-        ${rendreCarteCentresNormandie()}
+        <div class="centres-ensemble">
+          <figure class="carte-normandie-cadre">
+            <div class="carte-normandie-svg-wrap">
+              ${CARTE_NORMANDIE_SVG}
+            </div>
+            <figcaption class="carte-normandie-legende">
+              Limites simplifiées d'après © les contributeurs d'OpenStreetMap
+            </figcaption>
+          </figure>
+
+          <ul class="centres-liste-texte" aria-label="Les quatre centres de la démarche INNOPIA">
+            ${centresListeHtml}
+          </ul>
+        </div>
 
         <div class="trois-temps-bloc">
           <div class="trois-temps-connecteur" aria-hidden="true">
