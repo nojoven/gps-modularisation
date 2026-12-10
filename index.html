@@ -7,10 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/variables.css?v=5.0">
-  <link rel="stylesheet" href="css/base.css?v=5.0">
-  <link rel="stylesheet" href="css/composants.css?v=5.0">
-  <link rel="stylesheet" href="css/animations.css?v=5.0">
+  <link rel="stylesheet" href="css/variables.css?v=5.1">
+  <link rel="stylesheet" href="css/base.css?v=5.1">
+  <link rel="stylesheet" href="css/composants.css?v=5.1">
+  <link rel="stylesheet" href="css/animations.css?v=5.1">
   <script type="importmap">
     {
       "imports": {
@@ -28,41 +28,96 @@
   <div id="entete-site"></div>
 
   <main id="contenu-principal">
-    <!-- Haut de page (≥ 80 % hauteur visible), texte + route animée sur fond de carte -->
+    <!-- Haut de page : paysage de carte topographique, texte + 3 grands chiffres, route animée sans boîte -->
     <section class="hero-accueil" aria-labelledby="titre-accueil">
-      <div class="conteneur hero-grille">
-        <div class="apparition">
-          <p class="hero-surtitre">
-            INNOPIA · Le GPS de la modularisation
-          </p>
-          <h1 id="titre-accueil" class="hero-titre">
-            Modulariser votre formation, étape par étape
-          </h1>
-          <p class="chapeau">
-            Cinq phases, vingt étapes et six postes de contrôle : l'itinéraire commun
-            aux quatre centres de la démarche INNOPIA pour passer d'un parcours identique
-            pour tous à plusieurs combinaisons de modules possibles, en sachant à chaque
-            étape qui fait quoi.
-          </p>
-          <div class="hero-actions">
-            <a class="bouton bouton-principal" href="phase-1-cadrer.html">
-              Commencer l'itinéraire →
-            </a>
-            <a class="bouton bouton-secondaire" href="#ou-suis-je">
-              Trouver mon rôle
-            </a>
+      <svg
+        class="hero-paysage-svg"
+        viewBox="0 0 1440 760"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <g fill="none" stroke-linecap="round">
+          <!-- Courbes de niveau topographiques visibles -->
+          <path d="M-80 610 C180 510 380 650 660 540 C930 435 1140 530 1520 390" stroke="#4F46E5" stroke-opacity="0.14" stroke-width="1.6" />
+          <path d="M-80 560 C190 465 390 600 675 492 C945 388 1150 475 1520 335" stroke="#0D9488" stroke-opacity="0.14" stroke-width="1.3" />
+          <path d="M-80 505 C205 415 410 545 695 438 C960 338 1165 420 1520 278" stroke="#0284C7" stroke-opacity="0.13" stroke-width="1.2" />
+          <path d="M-80 395 C235 315 445 430 730 328 C995 232 1200 310 1520 170" stroke="#9333EA" stroke-opacity="0.11" stroke-width="1.3" />
+          <path d="M-80 285 C255 215 475 315 760 218 C1025 128 1225 198 1520 68" stroke="#16A34A" stroke-opacity="0.12" stroke-width="1.4" />
+          <path d="M-60 170 C240 120 480 200 770 112 C1040 32 1235 88 1520 -20" stroke="#4F46E5" stroke-opacity="0.10" stroke-width="1.1" />
+          <!-- Reliefs concentriques topographiques -->
+          <ellipse cx="1220" cy="145" rx="190" ry="118" stroke="#16A34A" stroke-opacity="0.13" stroke-width="1.4" />
+          <ellipse cx="1220" cy="145" rx="132" ry="80" stroke="#0284C7" stroke-opacity="0.14" stroke-width="1.2" />
+          <ellipse cx="1220" cy="145" rx="74" ry="44" stroke="#9333EA" stroke-opacity="0.13" stroke-width="1.1" />
+          <ellipse cx="890" cy="595" rx="220" ry="115" stroke="#0D9488" stroke-opacity="0.13" stroke-width="1.3" />
+          <ellipse cx="890" cy="595" rx="145" ry="74" stroke="#4F46E5" stroke-opacity="0.13" stroke-width="1.2" />
+          <ellipse cx="145" cy="655" rx="175" ry="95" stroke="#4F46E5" stroke-opacity="0.12" stroke-width="1.2" />
+        </g>
+      </svg>
+
+      <div class="conteneur hero-contenu">
+        <div class="hero-grille">
+          <div class="apparition hero-texte">
+            <p class="hero-surtitre">
+              INNOPIA · Le GPS de la modularisation
+            </p>
+            <h1 id="titre-accueil" class="hero-titre">
+              Modulariser votre formation, étape par étape
+            </h1>
+            <p class="chapeau hero-chapeau">
+              Cinq phases, vingt étapes et six postes de contrôle : l'itinéraire commun
+              aux quatre centres de la démarche INNOPIA pour passer d'un parcours identique
+              pour tous à plusieurs combinaisons de modules possibles, en sachant à chaque
+              étape qui fait quoi.
+            </p>
+            <div class="hero-actions">
+              <a class="bouton bouton-principal" href="phase-1-cadrer.html">
+                Commencer l'itinéraire →
+              </a>
+              <a class="bouton bouton-secondaire" href="#ou-suis-je">
+                Trouver mon rôle
+              </a>
+            </div>
+
+            <!-- Trois chiffres clés graphiques avec pictogrammes maison -->
+            <dl class="hero-chiffres" aria-label="Repères clés du processus">
+              <div class="hero-chiffre">
+                <span class="hero-chiffre-picto hero-chiffre-picto-phases" aria-hidden="true">
+                  <svg class="picto" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>
+                </span>
+                <dt class="hero-chiffre-valeur hero-chiffre-valeur-phases">5</dt>
+                <dd class="hero-chiffre-libelle">phases de la route</dd>
+              </div>
+
+              <div class="hero-chiffre">
+                <span class="hero-chiffre-picto hero-chiffre-picto-etapes" aria-hidden="true">
+                  <svg class="picto" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+                </span>
+                <dt class="hero-chiffre-valeur hero-chiffre-valeur-etapes">20</dt>
+                <dd class="hero-chiffre-libelle">étapes jusqu'à l'arrivée</dd>
+              </div>
+
+              <div class="hero-chiffre">
+                <span class="hero-chiffre-picto hero-chiffre-picto-controles" aria-hidden="true">
+                  <svg class="picto" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 21 12 12 21 3 12 12 3"/><polyline points="9 12 11 14 15.5 9.5"/></svg>
+                </span>
+                <dt class="hero-chiffre-valeur hero-chiffre-valeur-controles">6</dt>
+                <dd class="hero-chiffre-libelle">postes de contrôle</dd>
+              </div>
+            </dl>
           </div>
-          <div class="hero-reperes" aria-label="Repères clés du processus">
-            <span class="hero-repere">5 phases</span>
-            <span class="hero-repere">20 étapes jusqu'à la mise en exploitation</span>
-            <span class="hero-repere">
-              <span class="losange" aria-hidden="true"></span>
-              6 postes de contrôle
-            </span>
-          </div>
+
+          <div id="route-hero" class="hero-route-colonne" aria-label="Aperçu visuel de la route INNOPIA"></div>
         </div>
 
-        <div id="route-hero" aria-label="Aperçu visuel de la route INNOPIA"></div>
+        <div class="hero-defiler-zone">
+          <a class="hero-defiler" href="#innopia-en-bref">
+            <span>Défiler</span>
+            <svg class="hero-defiler-fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -98,12 +153,12 @@
   <div id="pied-page"></div>
 
   <script type="module">
-    import { initialiserMiseEnPage } from './js/vues/entete.js?v=5.0';
-    import { monterRoute, surlignerEtapesRoute } from './js/vues/route.js?v=5.0';
-    import { monterSectionsInnopia } from './js/vues/accueil-innopia.js?v=5.0';
-    import { monterSectionsConcepts } from './js/vues/accueil-concepts.js?v=5.0';
-    import { monterSectionsRolesEtAide } from './js/vues/accueil-roles.js?v=5.0';
-    import { initialiserAnimationsAccueil } from './js/animations/accueil.js?v=5.0';
+    import { initialiserMiseEnPage } from './js/vues/entete.js?v=5.1';
+    import { monterRoute, surlignerEtapesRoute } from './js/vues/route.js?v=5.1';
+    import { monterSectionsInnopia } from './js/vues/accueil-innopia.js?v=5.1';
+    import { monterSectionsConcepts } from './js/vues/accueil-concepts.js?v=5.1';
+    import { monterSectionsRolesEtAide } from './js/vues/accueil-roles.js?v=5.1';
+    import { initialiserAnimationsAccueil } from './js/animations/accueil.js?v=5.1';
 
     const routeHero = document.getElementById('route-hero');
     const routeComplete = document.getElementById('route-complete');

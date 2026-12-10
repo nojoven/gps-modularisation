@@ -19,7 +19,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=5.0';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=5.1';
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
 

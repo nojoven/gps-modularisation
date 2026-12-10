@@ -29,7 +29,7 @@ import {
 import {
   pictogrammeSvg,
   barreCommandesAnimation
-} from './pictogrammes.js?v=5.0';
+} from './pictogrammes.js?v=5.1';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -108,11 +108,12 @@ function rendreSectionEnBref() {
           ${barreCommandesAnimation('la vue éclatée en trois temps')}
         </div>
 
-        <p class="chapeau section-chapeau">${echapperHtml(EN_BREF)}</p>
-
-        <ul class="centres-liste" aria-label="Les quatre centres de la démarche INNOPIA">
-          ${centresHtml}
-        </ul>
+        <div class="bref-haut-grille">
+          <p class="chapeau bref-chapeau">${echapperHtml(EN_BREF)}</p>
+          <ul class="centres-liste" aria-label="Les quatre centres de la démarche INNOPIA">
+            ${centresHtml}
+          </ul>
+        </div>
 
         <div class="trois-temps-bloc">
           <div class="trois-temps-connecteur" aria-hidden="true">
@@ -219,17 +220,19 @@ function rendreSectionPourquoi() {
           ${barreCommandesAnimation('la frise historique 2022 à 2029')}
         </div>
 
-        <p class="chapeau section-chapeau">${echapperHtml(CONSTAT)}</p>
+        <div class="pourquoi-haut-grille">
+          <p class="chapeau pourquoi-constat">${echapperHtml(CONSTAT)}</p>
 
-        <div class="citations-grille">
-          <blockquote class="citation-carte">
-            <span class="citation-etiquette">Raison d'être</span>
-            <p class="citation-texte">« ${echapperHtml(RAISON_D_ETRE)} »</p>
-          </blockquote>
-          <blockquote class="citation-carte citation-carte-ambition">
-            <span class="citation-etiquette">Ambition</span>
-            <p class="citation-texte">« ${echapperHtml(AMBITION)} »</p>
-          </blockquote>
+          <div class="citations-colonne">
+            <blockquote class="citation-carte">
+              <span class="citation-etiquette">Raison d'être</span>
+              <p class="citation-texte">« ${echapperHtml(RAISON_D_ETRE)} »</p>
+            </blockquote>
+            <blockquote class="citation-carte citation-carte-ambition">
+              <span class="citation-etiquette">Ambition</span>
+              <p class="citation-texte">« ${echapperHtml(AMBITION)} »</p>
+            </blockquote>
+          </div>
         </div>
 
         <div class="frise-enveloppe">

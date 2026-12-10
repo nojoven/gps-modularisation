@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  ANIMATIONS CSS — GPS DE LA MODULARISATION INNOP'IA
+ *  ANIMATIONS CSS — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
  *  Micro-interactions uniquement sur transform et opacity.
  *  Désactivées proprement si prefers-reduced-motion ou .animations-reduites.
@@ -19,6 +19,20 @@
 
 .apparition {
   animation: apparition-douce var(--duree-normale) var(--courbe-standard) both;
+}
+
+@keyframes rebond-defiler {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.hero-defiler-fleche {
+  animation: rebond-defiler 1.9s var(--courbe-standard) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

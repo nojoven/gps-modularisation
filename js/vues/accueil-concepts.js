@@ -15,7 +15,7 @@
 
 import { ROTATION } from '../../donnees/rotations.js';
 import { NOMS } from '../../donnees/innopia.js';
-import { barreCommandesAnimation } from './pictogrammes.js?v=5.0';
+import { barreCommandesAnimation } from './pictogrammes.js?v=5.1';
 
 /**
  * Échappe les caractères spéciaux HTML.

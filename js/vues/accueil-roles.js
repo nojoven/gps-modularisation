@@ -19,7 +19,7 @@ import {
   enregistrerRoleChoisi
 } from '../logique/roles.js';
 import { urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=5.0';
+import { pictogrammeSvg } from './pictogrammes.js?v=5.1';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -167,25 +167,29 @@ function rendreSectionRoles() {
       aria-labelledby="titre-ou-suis-je"
     >
       <div class="conteneur">
-        <p class="section-surtitre">Se situer sur l'itinéraire</p>
-        <h2 id="titre-ou-suis-je">Où suis-je ?</h2>
-        <p class="chapeau section-chapeau">
-          Choisissez votre rôle pour allumer vos étapes sur la route et retrouver
-          directement les moments où vous intervenez.
-        </p>
+        <div class="roles-haut-grille">
+          <div>
+            <p class="section-surtitre">Se situer sur l'itinéraire</p>
+            <h2 id="titre-ou-suis-je">Où suis-je ?</h2>
+            <p class="chapeau roles-chapeau">
+              Choisissez votre rôle pour allumer vos étapes sur la route et retrouver
+              directement les moments où vous intervenez.
+            </p>
+          </div>
 
-        <aside class="role-rappel-filiere" aria-label="Précision pour les responsables de filière">
-          <span class="role-rappel-icone" aria-hidden="true">
-            ${pictogrammeSvg('aide', { taille: 20 })}
-          </span>
-          <p>
-            <strong>Repère important :</strong> être responsable de filière n'équivaut
-            pas automatiquement à occuper un rôle précis. Selon la formation et
-            l'organisation de votre centre, vous pouvez assurer l'un ou plusieurs de ces
-            neuf rôles (par exemple <em>Pilote de programme</em>, <em>Expert métier</em>
-            ou <em>Contrôleur qualité pédagogique</em>).
-          </p>
-        </aside>
+          <aside class="role-rappel-filiere" aria-label="Précision pour les responsables de filière">
+            <span class="role-rappel-icone" aria-hidden="true">
+              ${pictogrammeSvg('aide', { taille: 20 })}
+            </span>
+            <p>
+              <strong>Repère important :</strong> être responsable de filière n'équivaut
+              pas automatiquement à occuper un rôle précis. Selon la formation et
+              l'organisation de votre centre, vous pouvez assurer l'un ou plusieurs de ces
+              neuf rôles (par exemple <em>Pilote de programme</em>, <em>Expert métier</em>
+              ou <em>Contrôleur qualité pédagogique</em>).
+            </p>
+          </aside>
+        </div>
 
         <div class="roles-grille" role="group" aria-label="Les neuf rôles officiels du processus">
           ${cartesRolesHtml}

@@ -4,8 +4,9 @@
  * ============================================================================
  *  Injecte :
  *  - l'en-tête fixe sur une ligne (marque GPS + INNOPIA à gauche, onglets des
- *    6 pages au centre avec pastille colorée et numéro, icône « Réduire les
- *    animations » avec infobulle à droite, ombre au défilement, menu mobile) ;
+ *    6 pages au centre avec pastille colorée et numéro, véritable interrupteur
+ *    avec curseur glissant et libellé « Animations : activées / réduites » à
+ *    droite, replacé dans le menu replié sur mobile, ombre au défilement) ;
  *  - le fil d'Ariane sur les pages de phase uniquement ;
  *  - le pied de page sombre (#191929) en trois colonnes (INNOPIA + REGLE_IA,
  *    liens colorés des six pages, mention stockage local).
@@ -21,7 +22,7 @@ import {
   ecrireAnimationsReduites
 } from '../logique/stockage.js';
 import { EN_BREF, REGLE_IA } from '../../donnees/innopia.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=5.0';
+import { pictogrammeSvg } from './pictogrammes.js?v=5.1';
 
 /**
  * Détermine l'état initial de la préférence « Réduire les animations » :
@@ -42,28 +43,32 @@ function etatInitialAnimations() {
 
 /**
  * Applique l'état « animations réduites » sur la racine HTML, met à jour
- * le bouton icône (icône, infobulle, nom accessible) et notifie la page.
+ * l'interrupteur à curseur glissant (libellé, `aria-pressed`, classe visuelle)
+ * et notifie la page via `gps:animations-changees`.
  *
- * @param {boolean} actif `true` pour réduire les animations.
- * @param {HTMLButtonElement|null} bouton Bouton icône de l'en-tête.
+ * @param {boolean} reduites `true` pour réduire les animations, `false` pour les activer.
+ * @param {HTMLButtonElement|null} bouton Interrupteur de l'en-tête.
  */
-function appliquerPreferenceAnimations(actif, bouton) {
-  document.documentElement.classList.toggle('animations-reduites', actif);
+function appliquerPreferenceAnimations(reduites, bouton) {
+  const activees = !reduites;
+  document.documentElement.classList.toggle('animations-reduites', reduites);
   if (bouton) {
-    const libelle = actif
-      ? 'Animations réduites (cliquer pour réactiver)'
-      : 'Réduire les animations';
-    bouton.setAttribute('aria-pressed', String(actif));
-    bouton.setAttribute('aria-label', libelle);
-    bouton.setAttribute('title', libelle);
-    bouton.setAttribute('data-infobulle', libelle);
-    bouton.innerHTML = pictogrammeSvg(
-      actif ? 'animations-reduites' : 'animations',
-      { taille: 19 }
+    const texte = activees ? 'Animations : activées' : 'Animations : réduites';
+    bouton.setAttribute('aria-pressed', String(activees));
+    bouton.classList.toggle('est-active', activees);
+    bouton.setAttribute(
+      'title',
+      activees
+        ? 'Cliquer pour réduire les animations'
+        : 'Cliquer pour réactiver les animations'
     );
+    const libelleEl = bouton.querySelector('[data-libelle-animations]');
+    if (libelleEl) {
+      libelleEl.textContent = texte;
+    }
   }
   window.dispatchEvent(
-    new CustomEvent('gps:animations-changees', { detail: { reduites: actif } })
+    new CustomEvent('gps:animations-changees', { detail: { reduites } })
   );
 }
 
@@ -119,6 +124,18 @@ export function initialiserMiseEnPage({ pageCourante }) {
             <span>GPS de la modularisation · INNOPIA</span>
           </a>
 
+          <button
+            type="button"
+            id="bouton-menu-mobile"
+            class="bouton-menu-mobile"
+            aria-expanded="false"
+            aria-controls="navigation-principale"
+            aria-label="Ouvrir le menu"
+          >
+            ${pictogrammeSvg('menu', { taille: 18 })}
+            <span>Menu</span>
+          </button>
+
           <nav
             id="navigation-principale"
             class="navigation-principale"
@@ -130,32 +147,19 @@ export function initialiserMiseEnPage({ pageCourante }) {
               </li>
               ${itemsPhasesHtml}
             </ul>
-          </nav>
 
-          <div class="entete-actions">
             <button
               type="button"
               id="bouton-animations"
-              class="bouton-icone bouton-animations"
-              aria-pressed="false"
-              aria-label="Réduire les animations"
-              title="Réduire les animations"
-              data-infobulle="Réduire les animations"
+              class="interrupteur-animations est-active"
+              aria-pressed="true"
             >
-              ${pictogrammeSvg('animations', { taille: 19 })}
+              <span class="interrupteur-libelle" data-libelle-animations>Animations : activées</span>
+              <span class="interrupteur-piste" aria-hidden="true">
+                <span class="interrupteur-curseur"></span>
+              </span>
             </button>
-            <button
-              type="button"
-              id="bouton-menu-mobile"
-              class="bouton-menu-mobile"
-              aria-expanded="false"
-              aria-controls="navigation-principale"
-              aria-label="Ouvrir le menu"
-            >
-              ${pictogrammeSvg('menu', { taille: 18 })}
-              <span>Menu</span>
-            </button>
-          </div>
+          </nav>
         </div>
       </header>
     `;

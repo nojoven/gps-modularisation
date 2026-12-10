@@ -3,10 +3,11 @@
  *  VUE DU COMPOSANT ROUTE GPS RÉUTILISABLE — INNOPIA
  * ============================================================================
  *  Deux variantes complémentaires :
- *  - `'hero'` : la route SVG unique du haut de l'accueil (5 tronçons colorés,
- *    20 points de passage, 6 losanges de contrôle, marqueur GPS, 5 étiquettes
- *    cliquables reliées à leur tronçon par un trait de rappel sans coupure,
- *    et une barre discrète de 3 icônes d'animation) ;
+ *  - `'hero'` : la route SVG du haut de l'accueil posée directement sur le
+ *    paysage de carte (sans boîte blanche), avec 5 tronçons colorés, 20 points
+ *    de passage, 6 losanges de contrôle, marqueur GPS qui parcourt la route,
+ *    5 étiquettes reliées à leur tronçon sans coupure, et un unique bouton
+ *    pause discret visible au survol et au focus clavier ;
  *  - `'complete'` : les cinq cartes de phase posées le long d'un axe de route
  *    continu (horizontal > 1024 px, vertical ≤ 1024 px), avec option d'afficher
  *    les 4 étapes après la mise en exploitation (21 à 24) et surlignage
@@ -15,8 +16,8 @@
 
 import { construireModeleRoute } from '../logique/route.js';
 import { etapesDeLaPhase, urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=5.0';
-import { animerRouteSvg } from '../animations/route.js?v=5.0';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=5.1';
+import { animerRouteSvg } from '../animations/route.js?v=5.1';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -62,7 +63,7 @@ function rendreSvgRouteInterne(modele) {
         d="${troncon.chemin}"
         fill="none"
         stroke="${troncon.couleurs.couleur}"
-        stroke-width="9"
+        stroke-width="9.5"
         stroke-linecap="round"
         stroke-linejoin="round"
       />`
@@ -72,16 +73,16 @@ function rendreSvgRouteInterne(modele) {
   const pointsHtml = modele.points
     .map((pt) => {
       if (pt.estPointDeControle) {
-        const taille = 9;
+        const taille = 9.5;
         return `
           <g class="route-point-etape route-point-controle" data-etape="${pt.numero}">
             <title>Étape ${pt.numero} (Poste de contrôle) : ${echapperHtml(pt.intitule)}</title>
-            <circle class="route-point-halo" cx="${pt.x}" cy="${pt.y}" r="14" fill="none" stroke="var(--couleur-encre)" stroke-width="2.5" opacity="0" />
+            <circle class="route-point-halo" cx="${pt.x}" cy="${pt.y}" r="14.5" fill="none" stroke="var(--couleur-encre)" stroke-width="2.5" opacity="0" />
             <polygon
               points="${pt.x},${pt.y - taille} ${pt.x + taille},${pt.y} ${pt.x},${pt.y + taille} ${pt.x - taille},${pt.y}"
               fill="var(--couleur-orange-picto)"
               stroke="#FFFFFF"
-              stroke-width="2"
+              stroke-width="2.2"
             />
           </g>`;
       }
@@ -90,27 +91,27 @@ function rendreSvgRouteInterne(modele) {
       return `
         <g class="route-point-etape" data-etape="${pt.numero}">
           <title>Étape ${pt.numero} : ${echapperHtml(pt.intitule)}</title>
-          <circle class="route-point-halo" cx="${pt.x}" cy="${pt.y}" r="12" fill="none" stroke="var(--couleur-encre)" stroke-width="2.5" opacity="0" />
-          <circle cx="${pt.x}" cy="${pt.y}" r="5.5" fill="#FFFFFF" stroke="${couleurPhase}" stroke-width="2.4" />
+          <circle class="route-point-halo" cx="${pt.x}" cy="${pt.y}" r="12.5" fill="none" stroke="var(--couleur-encre)" stroke-width="2.5" opacity="0" />
+          <circle cx="${pt.x}" cy="${pt.y}" r="5.8" fill="#FFFFFF" stroke="${couleurPhase}" stroke-width="2.4" />
         </g>`;
     })
     .join('');
 
-  // Marqueur GPS posé au-dessus du point de départ (groupe externe fixe pour préserver translate avec GSAP)
+  // Marqueur GPS mobile qui parcourt la route via MotionPathPlugin (position initiale au départ)
   const mx = modele.marqueur.x;
-  const my = modele.marqueur.y - 18;
+  const my = modele.marqueur.y;
   const marqueurHtml = `
-    <g transform="translate(${mx}, ${my})">
-      <g class="route-marqueur-gps">
-        <title>${echapperHtml(modele.marqueur.libelle)}</title>
-        <path d="M0 12 C-8 3 -11 -2 -11 -7 A11 11 0 1 1 11 -7 C11 -2 8 3 0 12 Z" fill="var(--couleur-encre)" stroke="#FFFFFF" stroke-width="2" />
-        <circle cx="0" cy="-7" r="4" fill="#FFFFFF" />
-      </g>
+    <g class="route-marqueur-gps" transform="translate(${mx}, ${my})">
+      <title>${echapperHtml(modele.marqueur.libelle)}</title>
+      <circle class="route-marqueur-onde" cx="0" cy="-18" r="14" fill="rgba(79, 70, 229, 0.18)" />
+      <path d="M0 -4 C-8.5 -13 -12 -18 -12 -23 A12 12 0 1 1 12 -23 C12 -18 8.5 -13 0 -4 Z" fill="var(--couleur-encre)" stroke="#FFFFFF" stroke-width="2.2" />
+      <circle cx="0" cy="-23" r="4.2" fill="#FFFFFF" />
     </g>
   `;
 
   return `
-    <path d="${modele.cheminGlobal}" fill="none" stroke="var(--couleur-bordure)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+    <path class="route-chemin-global" d="${modele.cheminGlobal}" fill="none" stroke="rgba(255, 255, 255, 0.9)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="${modele.cheminGlobal}" fill="none" stroke="var(--couleur-bordure-forte)" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
     <g class="route-troncons-groupe">${tronconsHtml}</g>
     <g class="route-points-groupe">${pointsHtml}</g>
     ${marqueurHtml}
@@ -118,52 +119,9 @@ function rendreSvgRouteInterne(modele) {
 }
 
 /**
- * Rend la barre discrète de trois commandes d'animation par icônes
- * (pause/reprendre, rejouer, passer) avec infobulles et noms accessibles.
- *
- * @returns {string} Fragment HTML de la barre de commandes.
- */
-function rendreBarreCommandesRoute() {
-  return `
-    <div class="controles-animation route-controles" role="group" aria-label="Commandes de l'animation de la route" hidden>
-      <button
-        type="button"
-        class="bouton-icone bouton-icone-discret"
-        data-action="pause-route"
-        aria-label="Mettre en pause l'animation"
-        title="Mettre en pause l'animation"
-        data-infobulle="Mettre en pause"
-      >
-        ${pictogrammeSvg('pause', { taille: 15 })}
-      </button>
-      <button
-        type="button"
-        class="bouton-icone bouton-icone-discret"
-        data-action="rejouer-route"
-        aria-label="Rejouer l'animation"
-        title="Rejouer l'animation"
-        data-infobulle="Rejouer"
-      >
-        ${pictogrammeSvg('rejouer', { taille: 15 })}
-      </button>
-      <button
-        type="button"
-        class="bouton-icone bouton-icone-discret"
-        data-action="passer-route"
-        aria-label="Passer l'animation"
-        title="Passer l'animation"
-        data-infobulle="Passer"
-      >
-        ${pictogrammeSvg('passer', { taille: 15 })}
-      </button>
-    </div>
-  `;
-}
-
-/**
- * Rend la variante « hero » : la seule route SVG de l'accueil, avec ses cinq
- * étiquettes reliées à leur tronçon par un trait de rappel et sa barre discrète
- * de trois icônes de commande.
+ * Rend la variante « hero » : posée directement sur le paysage de carte
+ * (sans boîte blanche), avec les cinq étiquettes reliées à leur tronçon et
+ * un unique bouton pause discret visible au survol et au focus clavier.
  *
  * @param {HTMLElement} conteneur Élément hôte.
  * @param {object} modele Modèle en mode `'hero'`.
@@ -186,14 +144,14 @@ function rendreVarianteHero(conteneur, modele) {
             x2="${pos.attacheX}"
             y2="${pos.attacheY}"
             stroke="${troncon.couleurs.couleur}"
-            stroke-width="1.6"
+            stroke-width="1.8"
             stroke-dasharray="3 3"
-            opacity="0.85"
+            opacity="0.9"
           />
           <circle
             cx="${troncon.ancre.x}"
             cy="${troncon.ancre.y}"
-            r="3.2"
+            r="3.5"
             fill="${troncon.couleurs.couleur}"
           />
           <a
@@ -204,17 +162,17 @@ function rendreVarianteHero(conteneur, modele) {
             <g transform="translate(${pos.x}, ${pos.y})">
               <rect
                 x="0"
-                y="-15"
+                y="-16"
                 width="${pos.largeur}"
-                height="30"
-                rx="15"
-                fill="#FFFFFF"
+                height="32"
+                rx="16"
+                fill="rgba(255, 255, 255, 0.96)"
                 stroke="${troncon.couleurs.couleur}"
-                stroke-width="1.8"
+                stroke-width="2"
               />
-              <circle cx="15" cy="0" r="9.5" fill="${troncon.couleurs.texte}" />
-              <text x="15" y="3.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">${troncon.numero}</text>
-              <text x="31" y="4" font-size="12" font-weight="700" fill="#191929">${echapperHtml(troncon.nom)}</text>
+              <circle cx="16" cy="0" r="10" fill="${troncon.couleurs.texte}" />
+              <text x="16" y="3.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">${troncon.numero}</text>
+              <text x="32" y="4" font-size="12.5" font-weight="700" fill="#191929">${echapperHtml(troncon.nom)}</text>
             </g>
           </a>
         </g>`;
@@ -222,28 +180,24 @@ function rendreVarianteHero(conteneur, modele) {
     .join('');
 
   conteneur.innerHTML = `
-    <div class="route-hero-carte">
+    <div class="route-hero-zone">
       <svg class="route-svg-hero" viewBox="${modele.viewBox}" role="img" aria-label="Route des cinq phases du processus INNOPIA : 20 étapes numérotées et 6 postes de contrôle en losange">
-        <!-- Courbes de niveau topographiques discrètes -->
-        <g stroke="#4F46E5" stroke-opacity="0.08" stroke-width="1.2" fill="none" aria-hidden="true">
-          <path d="M-20 330 Q130 270 230 315 T580 260" />
-          <path d="M-20 225 Q160 175 290 218 T580 148" />
-          <path d="M-20 120 Q180 78 320 112 T580 58" />
-          <circle cx="485" cy="78" r="46" />
-          <circle cx="485" cy="78" r="76" />
-          <circle cx="88" cy="348" r="58" />
-        </g>
         ${rendreSvgRouteInterne(modele)}
         <g class="route-etiquettes-groupe">${etiquettesHtml}</g>
       </svg>
 
-      <div class="route-hero-pied">
-        <span class="route-legende-item">
-          <span class="losange" aria-hidden="true"></span>
-          6 postes de contrôle (étapes 5, 8, 11, 15, 18, 20)
-        </span>
-        ${rendreBarreCommandesRoute()}
-      </div>
+      <button
+        type="button"
+        class="bouton-icone route-hero-pause"
+        data-action="pause-route"
+        aria-pressed="false"
+        aria-label="Mettre en pause l'animation de la route"
+        title="Mettre en pause l'animation"
+        data-infobulle="Mettre en pause"
+        hidden
+      >
+        ${pictogrammeSvg('pause', { taille: 15 })}
+      </button>
     </div>
   `;
 }
@@ -461,7 +415,7 @@ export function surlignerEtapesRoute(
  * @param {object} [options={}] Options d'affichage.
  * @param {string|null} [options.phaseActive=null] Phase active (`cadrer`…).
  * @param {'complete'|'hero'} [options.variante='complete'] Variante de présentation.
- * @param {boolean} [options.animer=true] Active l'animation DrawSVG (variante `'hero'`).
+ * @param {boolean} [options.animer=true] Active l'animation DrawSVG + MotionPath (variante `'hero'`).
  * @param {boolean} [options.afficherApresExploitation=false] Affiche le prolongement 21–24.
  * @returns {{detruire: () => void}|null} Contrôleur d'animation.
  */
