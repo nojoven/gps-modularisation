@@ -990,7 +990,8 @@
 
 .quiz-bandeau-annuler[hidden],
 .quiz-route-controles[hidden],
-.route-controles[hidden] {
+.route-controles[hidden],
+.controles-animation[hidden] {
   display: none;
 }
 
@@ -1212,6 +1213,1036 @@
   margin-top: 0;
 }
 
+/* --- Sections de l'accueil complet (INNOPIA, concepts, rôles, aide) --- */
+.section-surtitre {
+  margin: 0 0 var(--espace-xs);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--couleur-indigo-fonce);
+}
+
+.section-surtitre-sombre {
+  color: var(--couleur-lien-sur-sombre);
+}
+
+.section-entete-avec-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--espace-m);
+  margin-bottom: var(--espace-m);
+}
+
+.section-entete-avec-controles h2 {
+  margin-bottom: 0;
+}
+
+.section-chapeau {
+  max-width: 72ch;
+  margin-bottom: var(--espace-l);
+}
+
+/* Optimisation de rendu sur les longues sections statiques */
+#ce-que-ce-nest-pas,
+#ou-suis-je,
+#ou-trouver-aide,
+#commencer-itineraire {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 420px;
+}
+
+/* Section 1 : Les 4 centres et la vue éclatée en trois temps */
+.centres-liste {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espace-m);
+  margin-bottom: var(--espace-xl);
+}
+
+.centre-puce {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem var(--espace-m);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  font-weight: 600;
+}
+
+.centre-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+  flex-shrink: 0;
+}
+
+.centre-nom {
+  color: var(--couleur-encre);
+  font-size: 0.98rem;
+}
+
+.centre-precision {
+  margin-left: auto;
+  padding: 0.14rem 0.55rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.trois-temps-bloc {
+  position: relative;
+}
+
+.trois-temps-connecteur {
+  margin-bottom: var(--espace-s);
+}
+
+.trois-temps-ligne-svg {
+  display: block;
+  width: 100%;
+  height: 24px;
+}
+
+.trois-temps-grille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espace-l);
+}
+
+.panneau-eclate {
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  border-top: 4px solid var(--couleur-indigo);
+  border-radius: var(--rayon-m);
+  padding: var(--espace-l);
+  box-shadow: var(--ombre-carte);
+  transition: transform var(--duree-normale) var(--courbe-standard),
+              box-shadow var(--duree-normale) var(--courbe-standard);
+}
+
+.panneau-eclate[data-panneau-eclate="2"] {
+  border-top-color: var(--phase-2);
+}
+
+.panneau-eclate[data-panneau-eclate="3"] {
+  border-top-color: var(--phase-5);
+}
+
+.panneau-eclate:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ombre-survol);
+}
+
+.panneau-eclate-entete {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-bottom: var(--espace-s);
+}
+
+.panneau-eclate-num {
+  font-family: var(--police-titre);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--couleur-indigo-fonce);
+  opacity: 0.85;
+}
+
+.panneau-eclate[data-panneau-eclate="2"] .panneau-eclate-num {
+  color: var(--phase-2-texte);
+}
+
+.panneau-eclate[data-panneau-eclate="3"] .panneau-eclate-num {
+  color: var(--phase-5-texte);
+}
+
+.panneau-eclate-titre {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.panneau-eclate-texte {
+  margin: 0;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Section 2 : Section sombre REGLE_IA */
+.regle-ia-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: var(--espace-xl);
+  align-items: center;
+}
+
+.regle-ia-citation {
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  line-height: 1.18;
+  color: var(--couleur-texte-sur-sombre);
+  margin-bottom: var(--espace-m);
+}
+
+.regle-ia-detail {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--couleur-texte-secondaire-sombre);
+  max-width: 58ch;
+}
+
+.regle-ia-detail strong {
+  color: var(--couleur-texte-sur-sombre);
+}
+
+.regle-ia-visuel {
+  margin: 0;
+  padding: var(--espace-m);
+  border-radius: var(--rayon-l);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--couleur-bordure-sombre);
+}
+
+/* Section 3 : Pourquoi INNOPIA, citations et frise 2022-2029 */
+.citations-grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-l);
+  margin-bottom: var(--espace-xl);
+}
+
+.citation-carte {
+  margin: 0;
+  padding: var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-left: 5px solid var(--couleur-indigo);
+  box-shadow: var(--ombre-carte);
+}
+
+.citation-carte-ambition {
+  border-left-color: var(--phase-2);
+}
+
+.citation-etiquette {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--couleur-indigo-fonce);
+  margin-bottom: var(--espace-s);
+}
+
+.citation-carte-ambition .citation-etiquette {
+  color: var(--phase-2-texte);
+}
+
+.citation-texte {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: 1.2rem;
+  line-height: 1.45;
+  color: var(--couleur-encre);
+}
+
+.frise-enveloppe {
+  margin-bottom: var(--espace-xl);
+}
+
+.frise-titre {
+  margin-bottom: var(--espace-m);
+}
+
+.frise-rail-svg-wrap {
+  margin-bottom: var(--espace-s);
+}
+
+.frise-rail-svg {
+  display: block;
+  width: 100%;
+  height: 16px;
+}
+
+.frise-liste {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--espace-m);
+}
+
+.frise-jalon {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-s);
+}
+
+.frise-point {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-indigo);
+  border: 3px solid var(--couleur-surface);
+  box-shadow: 0 0 0 2px var(--couleur-indigo);
+}
+
+.frise-carte {
+  flex: 1;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-m);
+  padding: var(--espace-m);
+  box-shadow: var(--ombre-carte);
+}
+
+.frise-periode {
+  margin: 0 0 0.35rem;
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--couleur-indigo-fonce);
+}
+
+.frise-etape {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--couleur-texte-secondaire);
+  line-height: 1.48;
+}
+
+.lecon-encart {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  padding: var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure-forte);
+  border-left: 5px solid var(--phase-3);
+  box-shadow: var(--ombre-carte);
+}
+
+.lecon-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--rayon-s);
+  background: var(--phase-3-fond);
+  color: var(--phase-3-texte);
+  flex-shrink: 0;
+}
+
+.lecon-titre {
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+  color: var(--phase-3-texte);
+}
+
+.lecon-texte {
+  margin: 0;
+  max-width: 72ch;
+}
+
+/* Section 4 : Ce qu'INNOPIA n'est pas */
+.mythes-grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-l);
+  margin-top: var(--espace-l);
+}
+
+.carte-mythe {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  padding: var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  box-shadow: var(--ombre-carte);
+}
+
+.carte-mythe-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+  flex-shrink: 0;
+}
+
+.carte-mythe-titre {
+  margin: 0 0 0.35rem;
+  font-size: 1.12rem;
+}
+
+.carte-mythe-texte {
+  margin: 0;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Section 5 : Ce qui change pour vous */
+.geste-bloc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.35fr);
+  gap: var(--espace-l);
+  align-items: center;
+  margin-bottom: var(--espace-xl);
+}
+
+.geste-colonne {
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-m);
+  padding: var(--espace-l);
+  box-shadow: var(--ombre-carte);
+}
+
+.geste-apres {
+  border-color: var(--couleur-indigo);
+  box-shadow: var(--ombre-elevee);
+}
+
+.geste-etiquette {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--couleur-texte-secondaire);
+  margin-bottom: var(--espace-s);
+}
+
+.geste-etiquette-apres {
+  color: var(--couleur-indigo-fonce);
+}
+
+.geste-phrase-complete {
+  margin: 0 0 var(--espace-m);
+  font-family: var(--police-titre);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--couleur-encre);
+}
+
+.geste-puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.geste-puce {
+  display: inline-block;
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--rayon-pilule);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.geste-puce-avant {
+  background: var(--couleur-fond-page);
+  color: var(--couleur-texte-secondaire);
+  border: 1px solid var(--couleur-bordure-forte);
+}
+
+.geste-puce-apres {
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+  border: 1px solid var(--couleur-indigo);
+}
+
+.geste-pivot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.geste-fleche {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-indigo);
+  color: var(--couleur-surface);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.modularisation-bloc {
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-l);
+  padding: var(--espace-l);
+  box-shadow: var(--ombre-carte);
+}
+
+.modularisation-principe {
+  margin: 0 0 var(--espace-l);
+  max-width: 75ch;
+}
+
+.modularisation-schema {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espace-m);
+}
+
+.modularisation-etape {
+  padding: var(--espace-m);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+}
+
+.modularisation-etape p {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.modularisation-pont {
+  background: var(--couleur-indigo-survol);
+  border-color: var(--couleur-indigo);
+}
+
+.modularisation-apres {
+  background: var(--phase-5-fond);
+  border-color: var(--phase-5);
+}
+
+.modularisation-etiquette {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--couleur-texte-secondaire);
+  margin-bottom: var(--espace-xs);
+}
+
+.modularisation-etiquette-pont {
+  color: var(--couleur-indigo-fonce);
+}
+
+.modularisation-etiquette-apres {
+  color: var(--phase-5-texte);
+}
+
+/* Sections 6 à 8 : Cadres de schémas SVG */
+.schema-cadre {
+  margin: 0;
+  padding: var(--espace-l);
+  border-radius: var(--rayon-l);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  box-shadow: var(--ombre-carte);
+}
+
+.section-fond-blanc .schema-cadre {
+  background: var(--couleur-fond-page);
+}
+
+.schema-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.schema-legende {
+  margin-top: var(--espace-m);
+  font-size: 0.94rem;
+  color: var(--couleur-texte-secondaire);
+  max-width: 74ch;
+}
+
+/* Section 9 : Extensions de la route (filtre de rôle + étapes 21 à 24) */
+.route-bandeau-filtre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-s);
+  margin-bottom: var(--espace-l);
+  padding: 0.7rem var(--espace-m);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-indigo);
+  box-shadow: var(--ombre-carte);
+}
+
+.route-bandeau-filtre[hidden] {
+  display: none;
+}
+
+.route-filtre-texte {
+  font-weight: 600;
+  color: var(--couleur-encre);
+}
+
+.route-apres-exploitation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-m);
+  margin-top: var(--espace-l);
+  padding: var(--espace-m) var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-surface);
+  border: 1px dashed var(--couleur-bordure-forte);
+}
+
+.route-apres-etiquette {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--couleur-indigo-fonce);
+  margin-bottom: 0.2rem;
+}
+
+.route-apres-desc {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+.route-apres-droite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-m);
+}
+
+.route-puce-apres {
+  border-color: var(--couleur-bordure-forte);
+}
+
+/* Surlignage dynamique des étapes d'un rôle sur les deux routes */
+.route-filtree .route-arret {
+  opacity: 0.45;
+  transition: opacity var(--duree-normale) var(--courbe-standard);
+}
+
+.route-filtree .route-arret.est-concernee {
+  opacity: 1;
+}
+
+.route-filtree .route-arret.est-concernee .route-arret-carte {
+  box-shadow: var(--ombre-elevee);
+  border-right-color: var(--couleur-encre);
+  border-bottom-color: var(--couleur-encre);
+  border-left-color: var(--couleur-encre);
+}
+
+.route-filtree .route-puce-etape:not(.est-surlignee),
+.route-filtree .route-puce-controle:not(.est-surlignee) {
+  opacity: 0.3;
+}
+
+.route-filtree .route-puce-etape.est-surlignee {
+  background: var(--couleur-role-actif, var(--couleur-indigo-survol));
+  border-color: var(--couleur-encre);
+  color: var(--couleur-encre);
+  transform: scale(1.16);
+  box-shadow: 0 0 0 2px rgba(25, 25, 41, 0.25);
+}
+
+.route-filtree .route-puce-controle.est-surlignee {
+  transform: rotate(45deg) scale(1.18);
+  box-shadow: 0 0 0 3px var(--couleur-encre);
+}
+
+.route-filtree .route-point-etape:not(.est-surlignee) {
+  opacity: 0.28;
+}
+
+.route-filtree .route-point-etape.est-surlignee .route-point-halo {
+  opacity: 1;
+  fill: var(--couleur-role-actif, #EFEFFE);
+}
+
+/* Section 10 : « Où suis-je ? » (9 cartes de rôles + synthèse) */
+.role-rappel-filiere {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  padding: var(--espace-m) var(--espace-l);
+  margin-bottom: var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-indigo-survol);
+  border: 1px solid var(--couleur-indigo);
+}
+
+.role-rappel-filiere p {
+  margin: 0;
+  max-width: 74ch;
+  color: var(--couleur-encre);
+}
+
+.role-rappel-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-surface);
+  color: var(--couleur-indigo-fonce);
+  flex-shrink: 0;
+}
+
+.roles-grille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espace-m);
+  margin-bottom: var(--espace-l);
+}
+
+.role-carte {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  padding: 0;
+  border-radius: var(--rayon-m);
+  background: var(--couleur-surface);
+  border: 2px solid var(--couleur-bordure);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--ombre-carte);
+  transition: transform var(--duree-rapide) var(--courbe-standard),
+              box-shadow var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard);
+}
+
+.role-carte:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ombre-survol);
+  border-color: var(--couleur-encre);
+}
+
+.role-carte:active {
+  transform: scale(0.985);
+}
+
+.role-carte.est-selectionne {
+  border-color: var(--couleur-encre);
+  box-shadow: 0 0 0 3px var(--couleur-indigo-survol), var(--ombre-elevee);
+}
+
+.role-carte-bandeau {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.9rem;
+  color: var(--couleur-encre);
+  border-bottom: 1px solid rgba(25, 25, 41, 0.1);
+}
+
+.role-carte-picto {
+  display: inline-flex;
+  align-items: center;
+}
+
+.role-carte-compteur {
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.12rem 0.5rem;
+  border-radius: var(--rayon-pilule);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--couleur-encre);
+}
+
+.role-carte-nom {
+  padding: 0.85rem 0.95rem;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--couleur-encre);
+  line-height: 1.3;
+}
+
+.role-synthese {
+  border-radius: var(--rayon-l);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  padding: var(--espace-l);
+}
+
+.role-synthese-vide {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-m);
+}
+
+.role-synthese-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+  flex-shrink: 0;
+}
+
+.role-synthese-invitation {
+  margin: 0;
+  color: var(--couleur-texte-secondaire);
+}
+
+.role-synthese-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espace-m);
+  margin-bottom: var(--espace-m);
+}
+
+.role-synthese-compteur {
+  margin: var(--espace-s) 0 0.25rem;
+  font-size: 1.45rem;
+}
+
+.role-synthese-meta {
+  margin: 0;
+  color: var(--couleur-texte-secondaire);
+}
+
+.role-synthese-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+}
+
+.role-etapes-liste {
+  display: grid;
+  gap: var(--espace-s);
+  margin-bottom: var(--espace-m);
+}
+
+.role-etape-lien {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--espace-m);
+  padding: 0.75rem var(--espace-m);
+  border-radius: var(--rayon-s);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  color: var(--couleur-encre);
+  text-decoration: none;
+  transition: transform var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard);
+}
+
+.role-etape-lien:hover {
+  transform: translateX(3px);
+  border-color: var(--couleur-indigo);
+  text-decoration: none;
+}
+
+.role-etape-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--couleur-indigo-fonce);
+  white-space: nowrap;
+}
+
+.role-etape-num.est-controle {
+  color: var(--couleur-orange-texte);
+}
+
+.role-etape-intitule {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.role-etape-phase {
+  padding: 0.18rem 0.6rem;
+  border-radius: var(--rayon-pilule);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.phase-etiquette-1 { background: var(--phase-1-fond); color: var(--phase-1-texte); }
+.phase-etiquette-2 { background: var(--phase-2-fond); color: var(--phase-2-texte); }
+.phase-etiquette-3 { background: var(--phase-3-fond); color: var(--phase-3-texte); }
+.phase-etiquette-4 { background: var(--phase-4-fond); color: var(--phase-4-texte); }
+.phase-etiquette-5 { background: var(--phase-5-fond); color: var(--phase-5-texte); }
+
+.role-synthese-apres {
+  margin: 0 0 var(--espace-s);
+  font-size: 0.95rem;
+}
+
+.role-synthese-note {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Section 11 : Où trouver de l'aide */
+.aide-grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-l);
+  margin-top: var(--espace-l);
+}
+
+.aide-carte {
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-m);
+  padding: var(--espace-l);
+  box-shadow: var(--ombre-carte);
+}
+
+.aide-carte-pilotes {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 4px solid var(--couleur-indigo);
+}
+
+.aide-carte-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+  margin-bottom: var(--espace-m);
+}
+
+.aide-message-fort {
+  margin: var(--espace-l) 0 0;
+  padding: 0.75rem var(--espace-m);
+  border-radius: var(--rayon-s);
+  background: var(--phase-5-fond);
+  color: var(--phase-5-texte);
+  font-weight: 700;
+}
+
+.aide-supports-liste {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.aide-support-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+}
+
+.aide-support-icone {
+  display: inline-flex;
+  color: var(--couleur-indigo-fonce);
+  flex-shrink: 0;
+}
+
+.aide-support-nom {
+  flex: 1;
+  font-weight: 600;
+}
+
+.aide-badge-bientot {
+  padding: 0.14rem 0.55rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure-forte);
+  color: var(--couleur-texte-secondaire);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Section 12 : Bloc final Commencer l'itinéraire */
+.depart-carte {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-l);
+  padding: var(--espace-xl);
+  border-radius: var(--rayon-l);
+  background: var(--phase-1-fond);
+  border: 1px solid var(--couleur-bordure);
+  border-left: 6px solid var(--phase-1);
+  box-shadow: var(--ombre-carte);
+}
+
+.depart-visuel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-xs);
+}
+
+.depart-picto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: var(--rayon-m);
+  background: var(--phase-1-texte);
+  color: var(--couleur-surface);
+}
+
+.depart-badge-phase {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--phase-1-texte);
+}
+
+.depart-contenu {
+  flex: 1;
+  min-width: 15rem;
+}
+
+.depart-contenu h2 {
+  margin-bottom: var(--espace-xs);
+}
+
+.depart-texte {
+  margin: 0;
+  color: var(--couleur-texte-secondaire);
+}
+
+.depart-bouton {
+  flex-shrink: 0;
+}
+
 /* --- Pied de page sombre (#191929) en trois colonnes --- */
 .pied-page {
   width: 100%;
@@ -1413,12 +2444,74 @@
     grid-template-columns: 1fr;
     gap: var(--espace-l);
   }
+
+  .centres-liste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trois-temps-connecteur,
+  .frise-rail-svg-wrap {
+    display: none;
+  }
+
+  .trois-temps-grille,
+  .regle-ia-grille,
+  .citations-grille,
+  .mythes-grille,
+  .modularisation-schema,
+  .aide-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .frise-liste {
+    grid-template-columns: 1fr;
+    padding-left: 1.4rem;
+    border-left: 3px solid var(--couleur-indigo);
+  }
+
+  .frise-jalon {
+    position: relative;
+  }
+
+  .frise-point {
+    position: absolute;
+    left: -1.92rem;
+    top: 1.15rem;
+  }
+
+  .geste-bloc {
+    grid-template-columns: 1fr;
+  }
+
+  .geste-fleche {
+    transform: rotate(90deg);
+  }
+
+  .roles-grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
   .bandeau-phase,
-  .quiz-cadre {
+  .quiz-cadre,
+  .schema-cadre,
+  .depart-carte {
     padding: var(--espace-m);
+  }
+
+  .centres-liste,
+  .roles-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .role-etape-lien {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .role-etape-phase {
+    justify-self: start;
   }
 
   .bandeau-phase-deco {

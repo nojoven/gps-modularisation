@@ -4,7 +4,7 @@
  * ============================================================================
  *  Pictogrammes au trait uniforme (stroke-width 1.85, extrémités arrondies) :
  *  un par phase (1 à 5), losange de contrôle, marqueur GPS, rôle, alerte,
- *  aide, et commandes d'interface (animations, pause, lecture, rejouer, passer).
+ *  aide, notions clés de l'accueil et commandes d'interface.
  */
 
 /** Tracés internes de chaque pictogramme dans un repère 24×24. */
@@ -39,6 +39,18 @@ const TRACES_PICTOGRAMMES = Object.freeze({
   // Aide / accompagnement
   aide:
     '<circle cx="12" cy="12" r="9"/><path d="M9.4 9.5a2.7 2.7 0 0 1 5.2.9c0 1.8-2.6 2.3-2.6 3.8"/><circle cx="12" cy="17.2" r="0.7" fill="currentColor"/>',
+  // Centre de formation / campus
+  centre:
+    '<path d="M4 20h16"/><path d="M6 20V8l6-4 6 4v12"/><path d="M10 20v-5h4v5"/><line x1="9.5" y1="10.5" x2="9.5" y2="10.6"/><line x1="14.5" y1="10.5" x2="14.5" y2="10.6"/>',
+  // Ce que ce n'est pas (précision factuelle, neutre)
+  non:
+    '<circle cx="12" cy="12" r="9"/><line x1="7.5" y1="7.5" x2="16.5" y2="16.5"/>',
+  // Validation humaine / décision pédagogique
+  humain:
+    '<path d="M12 3l7 3v5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10V6l7-3z"/><polyline points="9 12.2 11.2 14.4 15.5 9.8"/>',
+  // Support / guide documentaire
+  guide:
+    '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/>',
   // Commandes d'animation et de navigation
   animations:
     '<path d="M3 12c2.5-4 5.5-4 8 0s5.5 4 8 0"/><path d="M3 7c2.5-3 5.5-3 8 0"/><path d="M11 17c2.5 3 5.5 3 8 0"/>',
@@ -80,4 +92,51 @@ export function pictogrammeSvg(nom, { taille = 20, classe = 'picto' } = {}) {
  */
 export function pictoDeLaPhase(numero) {
   return numero >= 1 && numero <= 5 ? `phase-${numero}` : 'marqueur';
+}
+
+/**
+ * Rend une barre discrète et homogène de trois commandes d'animation
+ * (pause/reprendre, rejouer, passer) avec infobulles et noms accessibles.
+ *
+ * @param {string} nomSection Libellé court pour l'accessibilité (ex. `"la frise historique"`).
+ * @param {string} [classeSupplementaire=''] Classe CSS additionnelle.
+ * @returns {string} Fragment HTML de la barre de commandes.
+ */
+export function barreCommandesAnimation(nomSection, classeSupplementaire = '') {
+  const libelle = String(nomSection).replaceAll('"', '&quot;');
+  const classe = classeSupplementaire ? ` ${classeSupplementaire}` : '';
+  return `
+    <div class="controles-animation${classe}" role="group" aria-label="Commandes de l'animation de ${libelle}" hidden>
+      <button
+        type="button"
+        class="bouton-icone bouton-icone-discret"
+        data-controle-anim="pause"
+        aria-label="Mettre en pause l'animation de ${libelle}"
+        title="Mettre en pause l'animation"
+        data-infobulle="Mettre en pause"
+      >
+        ${pictogrammeSvg('pause', { taille: 15 })}
+      </button>
+      <button
+        type="button"
+        class="bouton-icone bouton-icone-discret"
+        data-controle-anim="rejouer"
+        aria-label="Rejouer l'animation de ${libelle}"
+        title="Rejouer l'animation"
+        data-infobulle="Rejouer"
+      >
+        ${pictogrammeSvg('rejouer', { taille: 15 })}
+      </button>
+      <button
+        type="button"
+        class="bouton-icone bouton-icone-discret"
+        data-controle-anim="passer"
+        aria-label="Passer l'animation de ${libelle}"
+        title="Passer l'animation"
+        data-infobulle="Passer"
+      >
+        ${pictogrammeSvg('passer', { taille: 15 })}
+      </button>
+    </div>
+  `;
 }

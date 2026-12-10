@@ -8,14 +8,15 @@
  *    cliquables reliées à leur tronçon par un trait de rappel sans coupure,
  *    et une barre discrète de 3 icônes d'animation) ;
  *  - `'complete'` : les cinq cartes de phase posées le long d'un axe de route
- *    continu (horizontal > 1024 px, vertical ≤ 1024 px), avec numéro en grand,
- *    pictogramme, nombre d'étapes et de postes de contrôle, pastilles séparées
- *    et lien « Voir la phase → ».
+ *    continu (horizontal > 1024 px, vertical ≤ 1024 px), avec option d'afficher
+ *    les 4 étapes après la mise en exploitation (21 à 24) et surlignage
+ *    dynamique des étapes d'un rôle sélectionné.
  */
 
 import { construireModeleRoute } from '../logique/route.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=4.1';
-import { animerRouteSvg } from '../animations/route.js?v=4.1';
+import { etapesDeLaPhase, urlDeLaPhase } from '../logique/navigation.js';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=5.0';
+import { animerRouteSvg } from '../animations/route.js?v=5.0';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -75,6 +76,7 @@ function rendreSvgRouteInterne(modele) {
         return `
           <g class="route-point-etape route-point-controle" data-etape="${pt.numero}">
             <title>Étape ${pt.numero} (Poste de contrôle) : ${echapperHtml(pt.intitule)}</title>
+            <circle class="route-point-halo" cx="${pt.x}" cy="${pt.y}" r="14" fill="none" stroke="var(--couleur-encre)" stroke-width="2.5" opacity="0" />
             <polygon
               points="${pt.x},${pt.y - taille} ${pt.x + taille},${pt.y} ${pt.x},${pt.y + taille} ${pt.x - taille},${pt.y}"
               fill="var(--couleur-orange-picto)"
@@ -88,6 +90,7 @@ function rendreSvgRouteInterne(modele) {
       return `
         <g class="route-point-etape" data-etape="${pt.numero}">
           <title>Étape ${pt.numero} : ${echapperHtml(pt.intitule)}</title>
+          <circle class="route-point-halo" cx="${pt.x}" cy="${pt.y}" r="12" fill="none" stroke="var(--couleur-encre)" stroke-width="2.5" opacity="0" />
           <circle cx="${pt.x}" cy="${pt.y}" r="5.5" fill="#FFFFFF" stroke="${couleurPhase}" stroke-width="2.4" />
         </g>`;
     })
@@ -246,14 +249,58 @@ function rendreVarianteHero(conteneur, modele) {
 }
 
 /**
+ * Rend le bandeau récapitulatif des quatre étapes après la mise en exploitation
+ * (étapes 21 à 24, phase « Mettre à jour »).
+ *
+ * @returns {string} Fragment HTML du prolongement de route.
+ */
+function rendreBandeauApresExploitation() {
+  const etapesMaj = etapesDeLaPhase('mettre-a-jour');
+  const pucesHtml = etapesMaj
+    .map(
+      (etape) => `
+      <li class="route-puce-item">
+        <span
+          class="route-puce-etape route-puce-apres"
+          data-etape="${etape.numero}"
+          title="Étape ${etape.numero} : ${echapperHtml(etape.intitule)}"
+        >${etape.numero}</span>
+      </li>`
+    )
+    .join('');
+
+  return `
+    <div class="route-apres-exploitation">
+      <div class="route-apres-texte">
+        <span class="route-apres-etiquette">Après la mise en exploitation</span>
+        <p class="route-apres-desc">
+          <strong>4 étapes de mise à jour (21 à 24)</strong> pour signaler une anomalie,
+          publier une nouvelle version et vérifier la conformité.
+        </p>
+      </div>
+      <div class="route-apres-droite">
+        <ul class="route-arret-etapes" aria-label="Étapes 21 à 24 après la mise en exploitation">
+          ${pucesHtml}
+        </ul>
+        <a class="route-arret-action" href="${urlDeLaPhase('mettre-a-jour')}">
+          <span>Voir la suite</span>
+          <span class="route-arret-fleche" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  `;
+}
+
+/**
  * Rend la variante « complete » : cinq cartes de phase posées le long d'une
  * ligne de route continue (horizontale > 1024 px, verticale ≤ 1024 px), sans
  * deuxième route SVG redondante.
  *
  * @param {HTMLElement} conteneur Élément hôte.
  * @param {object} modele Modèle issu de `construireModeleRoute`.
+ * @param {boolean} afficherApresExploitation Affiche le prolongement 21 à 24.
  */
-function rendreVarianteComplete(conteneur, modele) {
+function rendreVarianteComplete(conteneur, modele, afficherApresExploitation) {
   const arretsHtml = modele.troncons
     .map((troncon) => {
       const etapesTroncon = modele.points.filter(
@@ -265,9 +312,9 @@ function rendreVarianteComplete(conteneur, modele) {
       const pastillesEtapes = etapesTroncon
         .map((pt) => {
           if (pt.estPointDeControle) {
-            return `<li class="route-puce-item"><span class="route-puce-controle" title="Étape ${pt.numero} — Poste de contrôle"><span class="route-puce-controle-num">${pt.numero}</span></span></li>`;
+            return `<li class="route-puce-item"><span class="route-puce-controle" data-etape="${pt.numero}" title="Étape ${pt.numero} — Poste de contrôle : ${echapperHtml(pt.intitule)}"><span class="route-puce-controle-num">${pt.numero}</span></span></li>`;
           }
-          return `<li class="route-puce-item"><span class="route-puce-etape" style="border-color: ${troncon.couleurs.couleur};" title="Étape ${pt.numero}">${pt.numero}</span></li>`;
+          return `<li class="route-puce-item"><span class="route-puce-etape" data-etape="${pt.numero}" style="border-color: ${troncon.couleurs.couleur};" title="Étape ${pt.numero} : ${echapperHtml(pt.intitule)}">${pt.numero}</span></li>`;
         })
         .join('');
 
@@ -280,7 +327,7 @@ function rendreVarianteComplete(conteneur, modele) {
       const ariaCourant = troncon.estActive ? ' aria-current="page"' : '';
 
       return `
-        <li class="route-arret route-arret-phase-${troncon.numero}${actif}">
+        <li class="route-arret route-arret-phase-${troncon.numero}${actif}" data-phase-id="${troncon.id}">
           <span class="route-noeud" aria-hidden="true"></span>
           <article class="route-arret-carte">
             <div class="route-arret-entete">
@@ -320,9 +367,13 @@ function rendreVarianteComplete(conteneur, modele) {
 
   conteneur.innerHTML = `
     <div class="route-composant">
+      <div class="route-bandeau-filtre" data-route-filtre hidden></div>
+
       <ol class="route-arrets" aria-label="Les cinq phases du processus de modularisation">
         ${arretsHtml}
       </ol>
+
+      ${afficherApresExploitation ? rendreBandeauApresExploitation() : ''}
 
       <div class="route-pied-legende">
         <div class="route-legende-liste">
@@ -341,6 +392,69 @@ function rendreVarianteComplete(conteneur, modele) {
 }
 
 /**
+ * Surligne sur une route montée (variante `'hero'` ou `'complete'`) les étapes
+ * portées par un rôle choisi, ou réinitialise l'affichage complet si `role`
+ * est `null` ou si `numerosEtapes` est vide.
+ *
+ * @param {HTMLElement|null} conteneur Conteneur racine où la route est montée.
+ * @param {Array<number>} [numerosEtapes=[]] Numéros d'étapes à allumer (1 à 24).
+ * @param {object|null} [role=null] Rôle sélectionné (`{ id, libelle, couleur }`).
+ */
+export function surlignerEtapesRoute(
+  conteneur,
+  numerosEtapes = [],
+  role = null
+) {
+  if (!conteneur) {
+    return;
+  }
+
+  const ensemble = new Set(numerosEtapes.map(Number));
+  const actif = Boolean(role) && ensemble.size > 0;
+  conteneur.classList.toggle('route-filtree', actif);
+
+  if (actif && role.couleur) {
+    conteneur.style.setProperty('--couleur-role-actif', role.couleur);
+  } else {
+    conteneur.style.removeProperty('--couleur-role-actif');
+  }
+
+  // Points SVG (hero) et pastilles HTML (complete + après exploitation)
+  conteneur.querySelectorAll('[data-etape]').forEach((element) => {
+    const numero = Number(element.dataset.etape);
+    const estSurlignee = actif && ensemble.has(numero);
+    element.classList.toggle('est-surlignee', estSurlignee);
+  });
+
+  // Cartes de phase concernées
+  conteneur.querySelectorAll('.route-arret').forEach((carte) => {
+    const aUneEtape = Array.from(carte.querySelectorAll('[data-etape]')).some(
+      (el) => ensemble.has(Number(el.dataset.etape))
+    );
+    carte.classList.toggle('est-concernee', actif && aUneEtape);
+  });
+
+  // Bandeau discret de rappel au-dessus des cinq cartes
+  const bandeau = conteneur.querySelector('[data-route-filtre]');
+  if (bandeau) {
+    if (actif) {
+      bandeau.hidden = false;
+      bandeau.innerHTML = `
+        <span class="badge-role" style="background-color: ${echapperHtml(role.couleur)};">
+          ${echapperHtml(role.libelle)}
+        </span>
+        <span class="route-filtre-texte">
+          Vos étapes sont allumées sur l'itinéraire ci-dessous.
+        </span>
+      `;
+    } else {
+      bandeau.hidden = true;
+      bandeau.innerHTML = '';
+    }
+  }
+}
+
+/**
  * Monte le composant route réutilisable dans un conteneur DOM.
  *
  * @param {HTMLElement|null} conteneur Conteneur cible.
@@ -348,11 +462,17 @@ function rendreVarianteComplete(conteneur, modele) {
  * @param {string|null} [options.phaseActive=null] Phase active (`cadrer`…).
  * @param {'complete'|'hero'} [options.variante='complete'] Variante de présentation.
  * @param {boolean} [options.animer=true] Active l'animation DrawSVG (variante `'hero'`).
+ * @param {boolean} [options.afficherApresExploitation=false] Affiche le prolongement 21–24.
  * @returns {{detruire: () => void}|null} Contrôleur d'animation.
  */
 export function monterRoute(
   conteneur,
-  { phaseActive = null, variante = 'complete', animer = true } = {}
+  {
+    phaseActive = null,
+    variante = 'complete',
+    animer = true,
+    afficherApresExploitation = false
+  } = {}
 ) {
   if (!conteneur) {
     return null;
@@ -368,6 +488,6 @@ export function monterRoute(
     phaseActive,
     mode: 'horizontale'
   });
-  rendreVarianteComplete(conteneur, modeleHorizontal);
+  rendreVarianteComplete(conteneur, modeleHorizontal, afficherApresExploitation);
   return null;
 }
