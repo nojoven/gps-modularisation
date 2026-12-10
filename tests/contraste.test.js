@@ -1,0 +1,86 @@
+/**
+ * Tests unitaires de `js/logique/contraste.js` et vérification WCAG AA
+ * de toutes les couleurs de texte déclarées dans `css/variables.css`.
+ */
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+import {
+  hexVersRgb,
+  luminanceRelative,
+  ratioDeContraste,
+  respecteAA,
+  extraireCouleursVariablesCss
+} from '../js/logique/contraste.js';
+
+const dossierCourant = dirname(fileURLToPath(import.meta.url));
+const cheminVariables = join(dossierCourant, '..', 'css', 'variables.css');
+
+test('hexVersRgb convertit #RGB et #RRGGBB et rejette les valeurs invalides', () => {
+  assert.deepEqual(hexVersRgb('#000'), { r: 0, g: 0, b: 0 });
+  assert.deepEqual(hexVersRgb('#FFF'), { r: 255, g: 255, b: 255 });
+  assert.deepEqual(hexVersRgb('#4F46E5'), { r: 79, g: 70, b: 229 });
+  assert.throws(() => hexVersRgb('rouge'), RangeError);
+  assert.throws(() => hexVersRgb('#12345'), RangeError);
+  assert.throws(() => hexVersRgb(null), RangeError);
+});
+
+test('luminanceRelative et ratioDeContraste correspondent aux valeurs WCAG 2.1', () => {
+  assert.equal(luminanceRelative('#000000'), 0);
+  assert.equal(luminanceRelative('#FFFFFF'), 1);
+  assert.equal(ratioDeContraste('#000000', '#FFFFFF'), 21);
+  assert.equal(ratioDeContraste('#FFFFFF', '#FFFFFF'), 1);
+  // Orange picto (#F17127) sur blanc est sous 4,5:1 (2,94:1) : jamais pour du texte
+  assert.equal(respecteAA('#F17127', '#FFFFFF'), false);
+  // Orange texte (#B4500F) sur blanc dépasse 4,5:1 (5,13:1)
+  assert.equal(respecteAA('#B4500F', '#FFFFFF'), true);
+});
+
+test('toutes les couleurs de texte de css/variables.css atteignent au moins 4,5:1 (WCAG AA)', () => {
+  const contenu = readFileSync(cheminVariables, 'utf8');
+  const vars = extraireCouleursVariablesCss(contenu);
+
+  const couplesTexteFond = [
+    ['--couleur-encre', '--couleur-fond-page'],
+    ['--couleur-encre', '--couleur-surface'],
+    ['--couleur-encre', '--couleur-indigo-survol'],
+    ['--couleur-texte-secondaire', '--couleur-fond-page'],
+    ['--couleur-texte-secondaire', '--couleur-surface'],
+    ['--couleur-indigo', '--couleur-surface'],
+    ['--couleur-indigo', '--couleur-fond-page'],
+    ['--couleur-indigo-fonce', '--couleur-indigo-survol'],
+    ['--couleur-indigo-fonce', '--couleur-surface'],
+    ['--couleur-surface', '--couleur-indigo'],
+    ['--couleur-surface', '--couleur-indigo-fonce'],
+    ['--couleur-orange-texte', '--couleur-surface'],
+    ['--couleur-orange-texte', '--couleur-orange-fond'],
+    ['--couleur-succes-texte', '--couleur-succes-fond'],
+    ['--couleur-succes-texte', '--couleur-surface'],
+    ['--couleur-erreur-texte', '--couleur-erreur-fond'],
+    ['--couleur-erreur-texte', '--couleur-surface'],
+    // Texte encre sur chacun des 9 fonds de rôles du logigramme
+    ['--couleur-encre', '--role-commanditaire'],
+    ['--couleur-encre', '--role-pilote'],
+    ['--couleur-encre', '--role-ingenieur'],
+    ['--couleur-encre', '--role-expert'],
+    ['--couleur-encre', '--role-equipe'],
+    ['--couleur-encre', '--role-controleur'],
+    ['--couleur-encre', '--role-concepteur'],
+    ['--couleur-encre', '--role-lms'],
+    ['--couleur-encre', '--role-admin']
+  ];
+
+  for (const [varTexte, varFond] of couplesTexteFond) {
+    assert.ok(vars[varTexte], `Variable CSS manquante : ${varTexte}`);
+    assert.ok(vars[varFond], `Variable CSS manquante : ${varFond}`);
+    const ratio = ratioDeContraste(vars[varTexte], vars[varFond]);
+    assert.ok(
+      ratio >= 4.5,
+      `Contraste insuffisant pour ${varTexte} (${vars[varTexte]}) sur ${varFond} (${vars[varFond]}) : ${ratio}:1 (< 4,5:1)`
+    );
+  }
+});

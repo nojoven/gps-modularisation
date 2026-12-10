@@ -1,0 +1,382 @@
+/**
+ * ============================================================================
+ *  COMPOSANTS — GPS DE LA MODULARISATION INNOP'IA
+ * ============================================================================
+ */
+
+/* --- En-tête commun --- */
+.entete {
+  background: var(--couleur-surface);
+  border-bottom: 1px solid var(--couleur-bordure);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.entete-barre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-m);
+  padding-block: var(--espace-m);
+}
+
+.entete-marque {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-s);
+  text-decoration: none;
+  color: var(--couleur-encre);
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.entete-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-s);
+  flex-wrap: wrap;
+}
+
+.marqueur-position {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.bouton-menu-mobile {
+  display: none;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure-forte);
+  border-radius: var(--rayon-s);
+  padding: 0.45rem 0.75rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--couleur-encre);
+  cursor: pointer;
+}
+
+.navigation-principale {
+  border-top: 1px solid var(--couleur-bordure);
+  padding-block: var(--espace-s);
+}
+
+.navigation-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-xs);
+}
+
+.navigation-lien {
+  display: inline-block;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--rayon-pilule);
+  text-decoration: none;
+  color: var(--couleur-encre);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color var(--duree-rapide) var(--courbe-standard),
+              color var(--duree-rapide) var(--courbe-standard);
+}
+
+.navigation-lien:hover {
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+}
+
+.navigation-lien[aria-current="page"] {
+  background: var(--couleur-indigo);
+  color: var(--couleur-surface);
+}
+
+/* --- Interrupteur Réduire les animations --- */
+.bouton-animations {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--rayon-pilule);
+  border: 1px solid var(--couleur-bordure-forte);
+  background: var(--couleur-surface);
+  color: var(--couleur-encre);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--duree-rapide) var(--courbe-standard),
+              transform var(--duree-rapide) var(--courbe-standard);
+}
+
+.bouton-animations:hover {
+  background: var(--couleur-indigo-survol);
+}
+
+.bouton-animations[aria-pressed="true"] {
+  background: var(--couleur-orange-fond);
+  border-color: var(--couleur-orange-picto);
+  color: var(--couleur-orange-texte);
+}
+
+/* --- Boutons --- */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-s);
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--rayon-s);
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--duree-rapide) var(--courbe-standard),
+              background-color var(--duree-rapide) var(--courbe-standard),
+              box-shadow var(--duree-rapide) var(--courbe-standard);
+}
+
+.bouton-principal {
+  background: var(--couleur-indigo);
+  color: var(--couleur-surface);
+}
+
+.bouton-principal:hover {
+  background: var(--couleur-indigo-fonce);
+  box-shadow: var(--ombre-survol);
+}
+
+.bouton-secondaire {
+  background: var(--couleur-surface);
+  color: var(--couleur-indigo-fonce);
+  border-color: var(--couleur-bordure-forte);
+}
+
+.bouton-secondaire:hover {
+  background: var(--couleur-indigo-survol);
+}
+
+.bouton:active,
+.bouton-animations:active {
+  transform: scale(0.98);
+}
+
+/* --- Fil d'Ariane et contenu principal --- */
+.fil-ariane {
+  padding-block: var(--espace-m) var(--espace-s);
+  font-size: 0.92rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+.fil-ariane ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-xs);
+}
+
+.fil-ariane li + li::before {
+  content: "›";
+  margin-right: var(--espace-xs);
+}
+
+.contenu-principal {
+  padding-block: var(--espace-l) var(--espace-xxl);
+}
+
+/* --- Cartes, badges de rôle et losange --- */
+.carte {
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-m);
+  padding: var(--espace-l);
+  box-shadow: var(--ombre-carte);
+  transition: transform var(--duree-normale) var(--courbe-standard),
+              box-shadow var(--duree-normale) var(--courbe-standard);
+}
+
+.carte:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ombre-survol);
+}
+
+.liste-etapes {
+  list-style: none;
+  margin: var(--espace-l) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--espace-m);
+}
+
+.etape-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-s);
+  margin-bottom: var(--espace-s);
+}
+
+.etape-numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding-inline: 0.45rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-indigo);
+  color: var(--couleur-surface);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.badge-controle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-orange-fond);
+  border: 1px solid var(--couleur-orange-picto);
+  color: var(--couleur-orange-texte);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.losange {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--couleur-orange-picto);
+  transform: rotate(45deg);
+}
+
+.badge-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--rayon-pilule);
+  color: var(--couleur-encre);
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid rgba(25, 25, 41, 0.14);
+}
+
+.pied-page {
+  border-top: 1px solid var(--couleur-bordure);
+  background: var(--couleur-surface);
+  padding-block: var(--espace-l);
+  color: var(--couleur-texte-secondaire);
+  font-size: 0.92rem;
+}
+
+/* --- En-tête de page et navigation entre phases --- */
+.entete-page {
+  margin-bottom: var(--espace-xl);
+}
+
+.entete-page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-s);
+  margin-bottom: var(--espace-s);
+}
+
+.etiquette-phase {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.duree-lecture {
+  color: var(--couleur-texte-secondaire);
+  font-size: 0.92rem;
+}
+
+.grille-phases {
+  list-style: none;
+  margin: var(--espace-l) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--espace-m);
+}
+
+.carte-lien {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.carte-lien:focus-visible .carte {
+  outline: 3px solid var(--couleur-indigo);
+  outline-offset: 2px;
+}
+
+.etape-titre {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.etape-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-s);
+  margin-top: var(--espace-s);
+}
+
+.section-apres-arrivee {
+  margin-top: var(--espace-xl);
+  padding-top: var(--espace-xl);
+  border-top: 2px dashed var(--couleur-bordure-forte);
+}
+
+.navigation-phases {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espace-m);
+  margin-top: var(--espace-xl);
+  padding-top: var(--espace-l);
+  border-top: 1px solid var(--couleur-bordure);
+}
+
+@media (max-width: 780px) {
+  .bouton-menu-mobile {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .navigation-principale {
+    display: none;
+  }
+
+  .navigation-principale.est-ouverte {
+    display: block;
+  }
+
+  .navigation-liste {
+    flex-direction: column;
+  }
+}

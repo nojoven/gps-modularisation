@@ -1,0 +1,48 @@
+/**
+ * ============================================================================
+ *  ANIMATIONS CSS — GPS DE LA MODULARISATION INNOP'IA
+ * ============================================================================
+ *  Micro-interactions uniquement sur transform et opacity.
+ *  Désactivées proprement si prefers-reduced-motion ou .animations-reduites.
+ */
+
+@keyframes apparition-douce {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.apparition {
+  animation: apparition-douce var(--duree-normale) var(--courbe-standard) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+  }
+}
+
+html.animations-reduites {
+  scroll-behavior: auto;
+}
+
+html.animations-reduites *,
+html.animations-reduites *::before,
+html.animations-reduites *::after {
+  animation-duration: 0.01ms;
+  animation-iteration-count: 1;
+  transition-duration: 0.01ms;
+}

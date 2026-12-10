@@ -1,0 +1,73 @@
+/**
+ * ============================================================================
+ *  VARIABLES CSS — GPS DE LA MODULARISATION INNOP'IA
+ * ============================================================================
+ *  Centralise toutes les valeurs de design : couleurs (contrastes WCAG AA
+ *  vérifiés par test), typographie, espacements, rayons, ombres et durées.
+ */
+
+:root {
+  /* Couleurs principales et surfaces */
+  --couleur-indigo: #4F46E5;
+  --couleur-indigo-fonce: #3730A3;
+  --couleur-indigo-survol: #EFEFFE;
+  --couleur-orange-picto: #F17127;
+  --couleur-orange-texte: #B4500F;
+  --couleur-orange-fond: #FEF8F4;
+
+  /* Encre et fonds */
+  --couleur-encre: #191929;
+  --couleur-texte-secondaire: #626274;
+  --couleur-fond-page: #F8F8FC;
+  --couleur-surface: #FFFFFF;
+  --couleur-bordure: #E2E2EE;
+  --couleur-bordure-forte: #C7C7DA;
+
+  /* États */
+  --couleur-succes-texte: #166534;
+  --couleur-succes-fond: #F0FDF4;
+  --couleur-erreur-texte: #991B1B;
+  --couleur-erreur-fond: #FEF2F2;
+
+  /* Couleurs des 9 rôles (issues du logigramme officiel) */
+  --role-commanditaire: #CED4DB;
+  --role-pilote: #CFE4FF;
+  --role-ingenieur: #B8F5ED;
+  --role-expert: #E8E2C8;
+  --role-equipe: #DEDEFF;
+  --role-controleur: #FCFCCA;
+  --role-concepteur: #FFDDA6;
+  --role-lms: #FFD6F5;
+  --role-admin: #FFD9D9;
+
+  /* Typographie */
+  --police-texte: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+  --police-titre: 'Source Serif 4', Georgia, serif;
+  --taille-texte: 1.0625rem; /* 17 px minimum */
+  --interligne-texte: 1.6;
+  --largeur-ligne-max: 68ch; /* 50 à 75 caractères */
+
+  /* Espacements */
+  --espace-xs: 0.25rem;
+  --espace-s: 0.5rem;
+  --espace-m: 1rem;
+  --espace-l: 1.5rem;
+  --espace-xl: 2.5rem;
+  --espace-xxl: 4rem;
+
+  /* Rayons et ombres */
+  --rayon-s: 0.375rem;
+  --rayon-m: 0.75rem;
+  --rayon-l: 1.25rem;
+  --rayon-pilule: 9999px;
+  --ombre-carte: 0 2px 10px rgba(25, 25, 41, 0.06);
+  --ombre-survol: 0 8px 24px rgba(79, 70, 229, 0.12);
+
+  /* Durées et courbes d'animation */
+  --duree-rapide: 140ms;
+  --duree-normale: 260ms;
+  --courbe-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Mise en page */
+  --largeur-conteneur: 72rem;
+}
