@@ -30,6 +30,7 @@
 
   <main id="contenu-principal" class="contenu-principal conteneur">
     <div id="zone-phase"></div>
+    <section id="quiz-cadrer" class="section-quiz section-longue" aria-label="Quiz de la phase Cadrer"></section>
   </main>
 
   <div id="pied-page"></div>
@@ -37,9 +38,15 @@
   <script type="module">
     import { initialiserMiseEnPage } from './js/vues/entete.js';
     import { afficherPagePhaseSocle } from './js/vues/liste-etapes.js';
+    import { monterQuiz } from './js/vues/quiz.js';
 
     initialiserMiseEnPage({ pageCourante: 'cadrer' });
     afficherPagePhaseSocle('cadrer');
+    monterQuiz(document.getElementById('quiz-cadrer'), {
+      identifiant: 'cadrer',
+      titre: 'Vérifiez vos repères — Phase 1 : Cadrer',
+      phaseNumero: 1
+    });
   </script>
 </body>
 </html>

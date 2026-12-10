@@ -62,6 +62,20 @@ test('toutes les couleurs de texte de css/variables.css atteignent au moins 4,5:
     ['--couleur-succes-texte', '--couleur-surface'],
     ['--couleur-erreur-texte', '--couleur-erreur-fond'],
     ['--couleur-erreur-texte', '--couleur-surface'],
+    // Texte des 5 teintes de phase sur leur fond clair et sur blanc
+    ['--phase-1-texte', '--phase-1-fond'],
+    ['--phase-1-texte', '--couleur-surface'],
+    ['--phase-2-texte', '--phase-2-fond'],
+    ['--phase-2-texte', '--couleur-surface'],
+    ['--phase-3-texte', '--phase-3-fond'],
+    ['--phase-3-texte', '--couleur-surface'],
+    ['--phase-4-texte', '--phase-4-fond'],
+    ['--phase-4-texte', '--couleur-surface'],
+    ['--phase-5-texte', '--phase-5-fond'],
+    ['--phase-5-texte', '--couleur-surface'],
+    // Section sombre : texte clair sur encre
+    ['--couleur-fond-page', '--couleur-encre'],
+    ['--couleur-surface', '--couleur-encre'],
     // Texte encre sur chacun des 9 fonds de rôles du logigramme
     ['--couleur-encre', '--role-commanditaire'],
     ['--couleur-encre', '--role-pilote'],

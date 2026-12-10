@@ -29,6 +29,23 @@
   --couleur-erreur-texte: #991B1B;
   --couleur-erreur-fond: #FEF2F2;
 
+  /* Couleurs des 5 phases (distinctes entre elles et des pastels de rôles) */
+  --phase-1: #4F46E5;
+  --phase-1-texte: #3730A3;
+  --phase-1-fond: #EEF0FF;
+  --phase-2: #0D9488;
+  --phase-2-texte: #0F665E;
+  --phase-2-fond: #EBFAF8;
+  --phase-3: #EA580C;
+  --phase-3-texte: #B4500F;
+  --phase-3-fond: #FEF8F4;
+  --phase-4: #9333EA;
+  --phase-4-texte: #6B21A8;
+  --phase-4-fond: #F6EEFE;
+  --phase-5: #16A34A;
+  --phase-5-texte: #166534;
+  --phase-5-fond: #EDFDF3;
+
   /* Couleurs des 9 rôles (issues du logigramme officiel) */
   --role-commanditaire: #CED4DB;
   --role-pilote: #CFE4FF;
