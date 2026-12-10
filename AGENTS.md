@@ -1,4 +1,4 @@
-# AGENTS.md — Consignes permanentes du site « GPS de la modularisation INNOP'IA »
+# AGENTS.md — Consignes permanentes du site « GPS de la modularisation INNOPIA »
 
 > Antigravity charge ce fichier automatiquement à chaque demande.
 > Il prime sur toute autre instruction, sauf si je te dis explicitement le contraire.
@@ -7,7 +7,7 @@
 
 ## 1. Le projet en une phrase
 
-Un site pédagogique statique qui fait comprendre, retenir et respecter le **processus de modularisation INNOP'IA** à **tous les responsables de filière de tous les établissements du consortium**, en déconstruisant chaque idée sous leurs yeux, au fil du défilement, comme un moteur dont on verrait les pièces s'écarter pour révéler leur fonctionnement.
+Un site pédagogique statique qui fait comprendre, retenir et respecter le **processus de modularisation INNOPIA** à **tous les responsables de filière de tous les établissements du consortium**, en déconstruisant chaque idée sous leurs yeux, au fil du défilement, comme un moteur dont on verrait les pièces s'écarter pour révéler leur fonctionnement.
 
 ### Public
 Des professionnels de la formation, d'environ quarante ans en moyenne, compétents dans leur métier mais pas forcément familiers de la gestion de projet ni du vocabulaire du processus. Ils viennent une première fois pour comprendre, puis reviennent chercher une information précise.
@@ -18,6 +18,16 @@ Des professionnels de la formation, d'environ quarante ans en moyenne, compéten
 3. Leur permettre de **se situer** : retrouver leur rôle et les étapes où ils interviennent.
 4. Leur faire mesurer l'importance de **respecter les délais**.
 
+Avant le processus, l'accueil **présente INNOPIA et rappelle tout le projet** : ce qu'est la démarche, pourquoi elle existe, d'où elle vient, ce qui change pour eux, où trouver de l'aide. Un responsable de filière qui arrive sans rien savoir doit comprendre pourquoi on lui demande de suivre ce processus avant qu'on le lui détaille.
+
+### Document de référence sur INNOPIA (prime sur tous les autres)
+`sources/INNOPIA-presentation-reference.md` décrit le projet ; ce qu'il contient d'utile au site est rassemblé dans `donnees/innopia.js`. Ce document **n'est pas destiné aux équipes** : n'en recopie rien d'autre que ce qui figure dans `donnees/innopia.js`. Applique ses règles :
+- **Les noms.** La démarche s'écrit **INNOPIA**, sans apostrophe, partout dans les textes du site (titre du site compris). **INNOP'IA 2**, avec apostrophe, désigne seulement le projet financé par la Région. Les libellés officiels des rôles et des étapes, repris de l'Excel et du logigramme, restent tels quels.
+- **La règle sur l'IA** affichée sur le site est `REGLE_IA` : « L'IA prépare, l'équipe pédagogique décide. » Ne l'écris jamais autrement, et ne présente jamais l'IA au centre du propos.
+- **Les lignes rouges** (`LIGNES_ROUGES`) ne sont jamais franchies. Vérifie-les avant chaque compte rendu.
+- **Partir de ce que vit le lecteur**, pas de ce que fait le projet : ce qui change pour lui, ce qu'on attend de lui, où trouver de l'aide. Valoriser le travail collectif sans l'exagérer. Rassurer sur la place de l'humain. Rester concret ; ne décrire comme fait que ce qui est livré.
+- N'affiche **aucun chiffre** de production, de pilotage ou d'impact, aucun calendrier de formations, aucun point encore ouvert.
+
 Ce cadre fixe la destination, pas la quantité de moyens. **Mets des animations, des visualisations, des carrousels, des quiz et des emplacements vidéo partout où ils aident à comprendre**, et nulle part où ils ne font que décorer.
 
 ---
@@ -26,7 +36,7 @@ Ce cadre fixe la destination, pas la quantité de moyens. **Mets des animations,
 
 ### Le GPS, fil conducteur unique
 - Le processus est un **itinéraire**. Les cinq phases sont des **régions** traversées par une route continue, les 20 étapes des **points de passage** numérotés, et les 6 points de contrôle (étapes 5, 8, 11, 15, 18, 20) des **postes de contrôle** en forme de **losange**, comme dans le logigramme officiel.
-- Un **marqueur de position** (« Vous êtes ici ») accompagne l'utilisateur sur chaque page.
+- Un **marqueur de position** accompagne l'utilisateur : c'est l'élément actif du menu, mis en évidence, et le marqueur GPS posé sur la route. **Pas de redondance** : pas de pastille « Vous êtes ici » en plus du menu, pas de fil d'Ariane sur l'accueil (seulement sur les pages de phase), pas de durée de lecture.
 - Le vocabulaire du GPS sert de repère : itinéraire, étape, alerte trafic (retard), recalcul (correction après un refus), arrivée (mise en exploitation). Le vrai terme métier figure **toujours** à côté de la métaphore.
 - Un recalcul d'itinéraire ne contourne **jamais** un poste de contrôle.
 
@@ -46,10 +56,21 @@ Sur l'accueil uniquement, des briques **génériques** (aucune marque, aucun log
 ### Inspirations, pas modèles
 Les sites de l'équipe (« INNOP'IA · Prise en main », première version du GPS) et le kit de lancement HTML sont des **sources d'inspiration**. Ne les recopie pas : fais mieux, en restant plus lisible, plus guidant et plus cohérent avec la route et la vue éclatée. Ce qu'on en garde : l'emplacement vidéo « bientôt disponible », la carte « le principe à retenir », les mises en situation concrètes, une palette indigo et orange. Ce qu'on améliore : des retours d'erreur qui expliquent, un sens jamais porté par la seule couleur, des colonnes assez larges pour éviter un texte haché, et une navigation libre.
 
+### Un site vivant, jamais fade (règles vérifiables)
+La première version de l'accueil était **fade** : texte à gauche et moitié droite vide, une grille de cartes blanches identiques, une seule couleur, aucun visuel, aucune trace de la route. Ces règles l'interdisent :
+1. **Une couleur par phase.** Définis dans `css/variables.css` cinq teintes de phase (`--phase-1` à `--phase-5`), franches, bien distinctes entre elles, harmonisées avec l'indigo et l'orange, et distinctes des pastels des rôles. Chacune a une version foncée pour le texte (4,5:1 au moins, vérifié par le test de contraste) et une version claire pour les fonds. Elles colorent le tronçon de route, la pastille, le bandeau d'en-tête et le quiz de la phase. Le sens n'est jamais porté par la couleur seule : numéro et nom l'accompagnent toujours.
+2. **Les phases ne sont jamais une grille de cartes.** Elles forment une **route** : horizontale sur grand écran, verticale sur mobile, avec cinq arrêts numérotés, les postes de contrôle en losange à leur vraie place, et le marqueur GPS.
+3. **Chaque section a un visuel** qui explique : schéma SVG animé, illustration, pictogrammes. Aucune section faite de texte seul.
+4. **Du rythme.** Deux sections voisines n'ont jamais le même fond : blanc, fond de page, teinte de phase claire, et **une section sombre** (encre `#191929`, texte clair) par page pour le message essentiel.
+5. **Un en-tête de page qui remplit l'écran** : le haut de l'accueil occupe au moins 80 % de la hauteur visible, texte d'un côté, visuel animé de l'autre (la route qui se dessine), et un fond discret de carte (courbes de niveau ou quadrillage, en SVG ou CSS, très faible opacité). Aucune moitié d'écran vide.
+6. **Une typographie affirmée** : une échelle nette (titre principal nettement plus grand que les titres de section, eux-mêmes nettement plus grands que le texte), titres en Source Serif 4 gras, chapeaux plus grands que le texte courant, chiffres et numéros d'étape traités comme des éléments graphiques.
+7. **De la profondeur et de la matière** : ombres en couches douces, coins arrondis cohérents, états de survol animés, un jeu de pictogrammes SVG maison au trait uniforme (un par phase et par notion clé).
+8. **Contrôle visuel** : avant chaque compte rendu, fais deux captures (1440 px et 390 px de large) et vérifie point par point ces sept règles. Dis-moi lesquelles ne sont pas encore tenues.
+
 ### Identité visuelle
 Les couleurs relevées sur les captures de l'équipe sont un point de départ, à ajuster pour respecter les contrastes :
 - **Indigo** (couleur principale, actions) : `#4F46E5` ; fond de survol et de sélection `#EFEFFE`.
-- **Orange INNOP'IA** (alertes, points d'attention, retards) : `#F17127` **uniquement** pour les pictogrammes, les fonds de badge, les bordures et les tracés, car il n'atteint que 2,94:1 sur blanc. Tout texte orange utilise `#B4500F` (5,13:1 sur blanc).
+- **Orange INNOPIA** (alertes, points d'attention, retards) : `#F17127` **uniquement** pour les pictogrammes, les fonds de badge, les bordures et les tracés, car il n'atteint que 2,94:1 sur blanc. Tout texte orange utilise `#B4500F` (5,13:1 sur blanc).
 - **Encre** `#191929`, **texte secondaire** `#626274`, **fond de page** `#F8F8FC`, **fond d'alerte** `#FEF8F4`.
 - **Couleurs des rôles** : celles du logigramme (`ROLES[].couleur` dans `donnees/processus.js`). Partout où un rôle apparaît, il porte sa couleur **et** son nom.
 - **Typographie** : « Source Sans 3 » pour le texte et « Source Serif 4 » pour les titres, les polices du kit de lancement que les utilisateurs connaissent déjà.
@@ -80,9 +101,10 @@ Les couleurs relevées sur les captures de l'équipe sont un point de départ, �
 
 ```
 LES SIX PAGES DU SITE
-index.html                       Accueil : INNOP'IA, la modularisation (LEGO), la rotation,
-                                 l'exemple concret, la carte des 5 phases, et « Où suis-je ? »
-                                 (choix du rôle, qui surligne ensuite « vos étapes » partout)
+index.html                       Accueil : INNOPIA (en bref, pourquoi, d'où il vient, ce qui change
+                                 pour vous), la modularisation (LEGO), la rotation, l'exemple concret,
+                                 la route des 5 phases, « Où suis-je ? » (choix du rôle, qui surligne
+                                 ensuite « vos étapes » partout), et « Où trouver de l'aide »
 phase-1-cadrer.html              Étapes 1 à 3, avec la section sur les délais
 phase-2-concevoir.html           Étapes 4 à 8
 phase-3-identifier.html          Étapes 9 à 12
@@ -98,6 +120,7 @@ donnees/processus.js             Étapes, rôles, phases (tiré de l'Excel — N
 donnees/kit.js                   Livrables, critères, mails, risques (tiré du kit — idem)
 donnees/quiz.js                  Banque de questions sourcées
 donnees/rotations.js             La définition de la rotation
+donnees/innopia.js               La présentation d'INNOPIA pour l'accueil (tiré du document de référence — idem)
 donnees/medias.js                Vidéos et images : adresse, légende, transcription (à créer)
 js/logique/                      Fonctions pures, sans DOM, toutes testées
 js/vues/                         Code qui touche le DOM, le plus mince possible
@@ -117,6 +140,7 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 - **N'invente aucun rôle, document, délai, chiffre ou règle.**
 - **Le site concerne toutes les formations du consortium (plusieurs dizaines), jamais une formation en particulier.** Aucune formation précise ne sert d'exemple chiffré.
 - **Aucune durée, aucun calcul d'heures, aucun simulateur de calendrier** : n'affiche jamais qu'une étape, une phase, un module ou une formation dure tant de temps, ni ne le fais calculer à l'utilisateur. On ne le sait pas pour les autres formations. Pour parler des délais, montre l'**ordre** et les **dépendances** (une étape attend la précédente, un retard se répercute sur toutes les suivantes), jamais des jours, des semaines ou des dates. Seule exception : la définition de la rotation (3 semaines, 1 à l'école, 2 en entreprise).
+- **Aucune durée de lecture** sur aucune page.
 - **Aucune rubrique « Points à clarifier », aucun badge « À confirmer » sur le site.** `POINTS_OUVERTS` est à usage interne : tant qu'un point n'est pas tranché, affiche pour l'étape concernée uniquement ce que dit l'Excel officiel (sans son point d'interrogation), ne prends pas parti, et n'affiche rien de ce qui reste incertain (par exemple, n'affirme pas qu'il existe une revue de validation à l'étape 18, ni que le parcours EVAL est saisi à l'étape 19 : écris « et, s'il est retenu, le parcours d'évaluation », comme le kit). Signale-moi ces points dans tes comptes rendus.
 - Corps des mails M1 à M9 et textes détaillés du kit : à recopier **mot pour mot** depuis `sources/Kit_lancement_modularisation_INNOPIA2_v2.html` dans `donnees/`, sans reformuler.
 - **La rotation** (définition de l'équipe, dans `donnees/rotations.js`) : une période de **3 semaines**, **1 semaine à l'école et 2 semaines en entreprise**. Dans le tableau de modularisation, onglet « 4. ORDONNANCEMENT HORAIRE », chaque rotation s'appelle un **« Stage »**. Utilise toujours les deux mots ensemble : « rotation (appelée Stage dans le tableau) ». Illustre-la avec des modules génériques, sans heures ni nombre de rotations.
@@ -128,7 +152,7 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 
 | Critère | Règle concrète sur ce site |
 |---|---|
-| **Guidage — incitation** | Le marqueur « Vous êtes ici » et un fil d'Ariane sur chaque page ; « Question 3 sur 8 » dans les quiz ; une durée de lecture indicative par page ; chaque bouton dit ce qu'il fait (« Valider ma réponse », jamais « OK »). |
+| **Guidage — incitation** | L'élément actif du menu et le marqueur sur la route ; un fil d'Ariane sur les pages de phase ; « Question 3 sur 8 » dans les quiz ; aucune durée de lecture ; chaque bouton dit ce qu'il fait (« Valider ma réponse », jamais « OK »). |
 | **Guidage — groupement et distinction** | Une couleur et un nom par rôle, un losange pour les contrôles, un orange réservé aux alertes. Les zones de lecture, d'action et de retour se distinguent visuellement. |
 | **Guidage — feedback immédiat** | Toute action produit une réponse visible en moins de 0,1 s : bouton pressé, réponse cochée, progression mise à jour. |
 | **Guidage — lisibilité** | Texte sombre sur fond clair, 17 px minimum, lignes de 50 à 75 caractères, pas de colonnes étroites qui hachent le texte, pas de paragraphe en capitales, contraste WCAG AA vérifié par un test. |
