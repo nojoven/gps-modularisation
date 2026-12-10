@@ -1,13 +1,13 @@
 /**
  * ============================================================================
- *  VUE LISTE DES ÉTAPES ET CARTES DE PHASES — GPS DE LA MODULARISATION
+ *  VUE BANDEAU ET LISTE DES ÉTAPES DES PAGES DE PHASE — INNOPIA
  * ============================================================================
- *  Affiche les étapes de chaque phase et les cartes des cinq phases sur
- *  l'accueil exclusivement à partir des données de `donnees/processus.js`.
+ *  Affiche le bandeau coloré de chaque phase en tête des cinq pages de phase
+ *  (numéro graphique, pictogramme SVG, couleur de phase, plage d'étapes) et
+ *  la liste des étapes issue exclusivement de `donnees/processus.js`.
  */
 
 import {
-  phasesPrincipales,
   phaseParId,
   etapesDeLaPhase,
   phasePrecedente,
@@ -15,6 +15,7 @@ import {
   urlDeLaPhase,
   roleParId
 } from '../logique/navigation.js';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js';
 
 /**
  * Échappe les caractères spéciaux HTML avant insertion dans le DOM.
@@ -31,10 +32,10 @@ function echapperHtml(texte) {
 }
 
 /**
- * Génère les badges de rôles (couleur du logigramme + libellé officiel)
+ * Génère les badges de rôles (couleur officielle du logigramme + libellé)
  * pour une liste d'identifiants de rôles.
  *
- * @param {Array<string>} idsRoles Liste des identifiants de rôles porteurs.
+ * @param {Array<string>} idsRoles Identifiants des rôles porteurs.
  * @returns {string} Fragment HTML des badges.
  */
 function rendreBadgesRoles(idsRoles) {
@@ -51,12 +52,18 @@ function rendreBadgesRoles(idsRoles) {
 }
 
 /**
- * Génère le HTML d'une liste d'étapes officielle.
+ * Génère le HTML d'une liste d'étapes officielle, colorée selon la phase.
  *
  * @param {Array<object>} etapes Étapes à afficher.
+ * @param {number|null} [phaseNumero=null] Numéro de phase (1 à 5) pour la pastille.
  * @returns {string} Balise `<ol class="liste-etapes">…</ol>`.
  */
-function rendreListeEtapes(etapes) {
+function rendreListeEtapes(etapes, phaseNumero = null) {
+  const couleurNum =
+    phaseNumero >= 1 && phaseNumero <= 5
+      ? ` style="background-color: var(--phase-${phaseNumero}-texte);"`
+      : '';
+
   const items = etapes
     .map((etape) => {
       const badgeControle = etape.estPointDeControle
@@ -66,7 +73,7 @@ function rendreListeEtapes(etapes) {
       return `
         <li id="etape-${etape.numero}" class="carte apparition">
           <div class="etape-entete">
-            <span class="etape-numero" aria-label="Étape ${etape.numero}">${etape.numero}</span>
+            <span class="etape-numero"${couleurNum} aria-label="Étape ${etape.numero}">${etape.numero}</span>
             <h2 class="etape-titre">${echapperHtml(etape.intitule)}</h2>
             ${badgeControle}
           </div>
@@ -83,11 +90,10 @@ function rendreListeEtapes(etapes) {
 }
 
 /**
- * Affiche le contenu socle d'une page de phase : en-tête, liste de ses étapes
- * tirée de `donnees/processus.js`, section « Après la mise en exploitation »
- * (étapes 21 à 24) sur Intégrer, et liens vers les phases adjacentes.
+ * Affiche le bandeau coloré d'en-tête d'une page de phase, sa liste d'étapes
+ * (plus les étapes 21 à 24 sur Intégrer) et les liens de navigation entre phases.
  *
- * @param {string} idPhase Identifiant de la phase (`cadrer`, `concevoir`, etc.).
+ * @param {string} idPhase Identifiant de la phase (`cadrer`, `concevoir`…).
  */
 export function afficherPagePhaseSocle(idPhase) {
   const cible = document.getElementById('zone-phase');
@@ -97,9 +103,16 @@ export function afficherPagePhaseSocle(idPhase) {
   }
 
   const etapes = etapesDeLaPhase(idPhase);
+  const nbControles = etapes.filter((e) => e.estPointDeControle).length;
   const precedente = phasePrecedente(idPhase);
   const suivante = phaseSuivante(idPhase);
   const plage = `${phase.etapes[0]} à ${phase.etapes[phase.etapes.length - 1]}`;
+  const numeroFormate = String(phase.numero).padStart(2, '0');
+
+  const badgeControlesBandeau =
+    nbControles > 0
+      ? `<span class="badge-controle"><span class="losange" aria-hidden="true"></span>${nbControles} poste${nbControles > 1 ? 's' : ''} de contrôle</span>`
+      : '';
 
   let blocApresArrivee = '';
   if (idPhase === 'integrer') {
@@ -122,22 +135,28 @@ export function afficherPagePhaseSocle(idPhase) {
 
   const lienSuivant = suivante
     ? `<a class="bouton bouton-principal" href="${urlDeLaPhase(suivante.id)}">Phase suivante : ${echapperHtml(suivante.nom)} →</a>`
-    : `<a class="bouton bouton-principal" href="index.html">Revenir à la carte de l'accueil</a>`;
+    : `<a class="bouton bouton-principal" href="index.html">Revenir à l'itinéraire de l'accueil</a>`;
 
   cible.innerHTML = `
-    <header class="entete-page apparition">
-      <div class="entete-page-meta">
-        <span class="etiquette-phase">Phase ${phase.numero} sur 5 · Étapes ${plage}</span>
-        <span class="duree-lecture">Lecture indicative : 2 min</span>
+    <header class="bandeau-phase bandeau-phase-${phase.numero} apparition">
+      <div class="bandeau-phase-deco" aria-hidden="true">${numeroFormate}</div>
+      <div class="bandeau-phase-contenu">
+        <div class="bandeau-phase-meta">
+          <span class="bandeau-phase-picto">
+            ${pictogrammeSvg(pictoDeLaPhase(phase.numero), { taille: 22 })}
+          </span>
+          <span class="bandeau-phase-etiquette">Phase ${phase.numero} sur 5 · Étapes ${plage}</span>
+          ${badgeControlesBandeau}
+        </div>
+        <h1>${echapperHtml(phase.nom)}</h1>
+        <p class="chapeau">
+          Les étapes officielles de la phase « ${echapperHtml(phase.nom)} » dans le processus commun de modularisation INNOPIA.
+        </p>
       </div>
-      <h1>${echapperHtml(phase.nom)}</h1>
-      <p class="texte-secondaire">
-        Liste officielle des étapes de la phase « ${echapperHtml(phase.nom)} » issue du référentiel du processus INNOP'IA.
-      </p>
     </header>
 
     <section aria-label="Étapes de la phase ${echapperHtml(phase.nom)}">
-      ${rendreListeEtapes(etapes)}
+      ${rendreListeEtapes(etapes, phase.numero)}
     </section>
 
     ${blocApresArrivee}
@@ -147,45 +166,4 @@ export function afficherPagePhaseSocle(idPhase) {
       ${lienSuivant}
     </nav>
   `;
-}
-
-/**
- * Affiche sur la page d'accueil la grille des cinq phases principales
- * (squelette du Prompt 2 avant l'enrichissement complet du Prompt 6).
- */
-export function afficherPhasesAccueilSocle() {
-  const cible = document.getElementById('grille-phases-accueil');
-  if (!cible) {
-    return;
-  }
-
-  const phases = phasesPrincipales();
-  cible.innerHTML = phases
-    .map((phase) => {
-      const debut = phase.etapes[0];
-      const fin = phase.etapes[phase.etapes.length - 1];
-      const nbEtapes = phase.etapes.length;
-      const nbControles = etapesDeLaPhase(phase.id).filter(
-        (etape) => etape.estPointDeControle
-      ).length;
-      const infoControles =
-        nbControles > 0
-          ? ` · ${nbControles} poste${nbControles > 1 ? 's' : ''} de contrôle`
-          : '';
-
-      return `
-        <li>
-          <a class="carte-lien" href="${urlDeLaPhase(phase.id)}">
-            <article class="carte apparition">
-              <span class="etiquette-phase">Phase ${phase.numero}</span>
-              <h3>${echapperHtml(phase.nom)}</h3>
-              <p class="texte-secondaire">
-                Étapes ${debut} à ${fin} (${nbEtapes} étapes${infoControles})
-              </p>
-            </article>
-          </a>
-        </li>
-      `;
-    })
-    .join('');
 }

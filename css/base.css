@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  STYLES DE BASE — GPS DE LA MODULARISATION INNOP'IA
+ *  STYLES DE BASE — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
  */
 
@@ -27,28 +27,37 @@ body {
 
 h1, h2, h3, h4 {
   font-family: var(--police-titre);
+  font-weight: 700;
   color: var(--couleur-encre);
-  line-height: 1.25;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
   margin-top: 0;
 }
 
 h1 {
-  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+  font-size: var(--taille-h1-page);
   margin-bottom: var(--espace-m);
 }
 
 h2 {
-  font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+  font-size: var(--taille-h2);
   margin-bottom: var(--espace-m);
 }
 
 h3 {
-  font-size: 1.25rem;
+  font-size: var(--taille-h3);
   margin-bottom: var(--espace-s);
 }
 
 p, li {
   max-width: var(--largeur-ligne-max);
+}
+
+.chapeau {
+  font-size: var(--taille-chapeau);
+  line-height: 1.58;
+  color: var(--couleur-texte-secondaire);
+  max-width: 60ch;
 }
 
 a {
@@ -67,6 +76,37 @@ select:focus-visible {
 .conteneur {
   width: min(100% - 2rem, var(--largeur-conteneur));
   margin-inline: auto;
+}
+
+.section-bande {
+  padding-block: var(--espace-xxl);
+}
+
+.section-fond-blanc {
+  background-color: var(--couleur-surface);
+}
+
+.section-fond-page {
+  background-color: var(--couleur-fond-page);
+}
+
+.section-fond-teinte {
+  background-color: var(--couleur-surface-teintee);
+}
+
+.section-sombre {
+  background-color: var(--couleur-fond-sombre);
+  color: var(--couleur-texte-sur-sombre);
+}
+
+.section-sombre h2,
+.section-sombre h3,
+.section-sombre strong {
+  color: var(--couleur-texte-sur-sombre);
+}
+
+.section-sombre p {
+  color: var(--couleur-texte-secondaire-sombre);
 }
 
 .section-longue {

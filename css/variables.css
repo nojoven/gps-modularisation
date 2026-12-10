@@ -1,25 +1,33 @@
 /**
  * ============================================================================
- *  VARIABLES CSS — GPS DE LA MODULARISATION INNOP'IA
+ *  VARIABLES CSS — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
- *  Centralise toutes les valeurs de design : couleurs (contrastes WCAG AA
- *  vérifiés par test), typographie, espacements, rayons, ombres et durées.
+ *  Centralise toutes les valeurs de design : palette WCAG AA vérifiée par
+ *  test, cinq couleurs de phases distinctes de l'orange d'alerte et des
+ *  pastels des rôles, échelle typographique affirmée, ombres en couches,
+ *  fonds de section alternés et durées d'animation.
  */
 
 :root {
-  /* Couleurs principales et surfaces */
+  /* Couleur principale (actions, navigation) */
   --couleur-indigo: #4F46E5;
   --couleur-indigo-fonce: #3730A3;
   --couleur-indigo-survol: #EFEFFE;
+
+  /* Orange INNOPIA : strictement réservé aux alertes, contrôles et retards */
   --couleur-orange-picto: #F17127;
   --couleur-orange-texte: #B4500F;
   --couleur-orange-fond: #FEF8F4;
 
-  /* Encre et fonds */
+  /* Encre, textes et fonds de sections alternés */
   --couleur-encre: #191929;
   --couleur-texte-secondaire: #626274;
   --couleur-fond-page: #F8F8FC;
   --couleur-surface: #FFFFFF;
+  --couleur-surface-teintee: #F1F1FA;
+  --couleur-fond-sombre: #191929;
+  --couleur-texte-sur-sombre: #F8F8FC;
+  --couleur-texte-secondaire-sombre: #C9C9DF;
   --couleur-bordure: #E2E2EE;
   --couleur-bordure-forte: #C7C7DA;
 
@@ -29,19 +37,23 @@
   --couleur-erreur-texte: #991B1B;
   --couleur-erreur-fond: #FEF2F2;
 
-  /* Couleurs des 5 phases (distinctes entre elles et des pastels de rôles) */
+  /* Cinq teintes de phases (franches, distinctes entre elles, des pastels et de l'orange) */
   --phase-1: #4F46E5;
   --phase-1-texte: #3730A3;
   --phase-1-fond: #EEF0FF;
+
   --phase-2: #0D9488;
   --phase-2-texte: #0F665E;
   --phase-2-fond: #EBFAF8;
-  --phase-3: #EA580C;
-  --phase-3-texte: #B4500F;
-  --phase-3-fond: #FEF8F4;
+
+  --phase-3: #0284C7;
+  --phase-3-texte: #075985;
+  --phase-3-fond: #EDF7FE;
+
   --phase-4: #9333EA;
   --phase-4-texte: #6B21A8;
   --phase-4-fond: #F6EEFE;
+
   --phase-5: #16A34A;
   --phase-5-texte: #166534;
   --phase-5-fond: #EDFDF3;
@@ -57,12 +69,18 @@
   --role-lms: #FFD6F5;
   --role-admin: #FFD9D9;
 
-  /* Typographie */
+  /* Typographie et échelle affirmée */
   --police-texte: 'Source Sans 3', system-ui, -apple-system, sans-serif;
   --police-titre: 'Source Serif 4', Georgia, serif;
+  --taille-hero: clamp(2.35rem, 4.2vw, 3.5rem);
+  --taille-h1-page: clamp(2rem, 3.4vw, 2.85rem);
+  --taille-h2: clamp(1.6rem, 2.5vw, 2.15rem);
+  --taille-h3: 1.28rem;
+  --taille-chapeau: clamp(1.125rem, 1.4vw, 1.26rem);
   --taille-texte: 1.0625rem; /* 17 px minimum */
-  --interligne-texte: 1.6;
-  --largeur-ligne-max: 68ch; /* 50 à 75 caractères */
+  --taille-petit: 0.92rem;
+  --interligne-texte: 1.62;
+  --largeur-ligne-max: 66ch; /* 50 à 75 caractères */
 
   /* Espacements */
   --espace-xs: 0.25rem;
@@ -70,21 +88,22 @@
   --espace-m: 1rem;
   --espace-l: 1.5rem;
   --espace-xl: 2.5rem;
-  --espace-xxl: 4rem;
+  --espace-xxl: 4.5rem;
 
-  /* Rayons et ombres */
-  --rayon-s: 0.375rem;
-  --rayon-m: 0.75rem;
+  /* Rayons et ombres en couches douces */
+  --rayon-s: 0.5rem;
+  --rayon-m: 0.875rem;
   --rayon-l: 1.25rem;
   --rayon-pilule: 9999px;
-  --ombre-carte: 0 2px 10px rgba(25, 25, 41, 0.06);
-  --ombre-survol: 0 8px 24px rgba(79, 70, 229, 0.12);
+  --ombre-carte: 0 1px 2px rgba(25, 25, 41, 0.05), 0 6px 18px rgba(25, 25, 41, 0.06);
+  --ombre-elevee: 0 2px 6px rgba(25, 25, 41, 0.06), 0 16px 36px rgba(25, 25, 41, 0.10);
+  --ombre-survol: 0 4px 10px rgba(79, 70, 229, 0.08), 0 14px 30px rgba(79, 70, 229, 0.14);
 
   /* Durées et courbes d'animation */
-  --duree-rapide: 140ms;
-  --duree-normale: 260ms;
+  --duree-rapide: 150ms;
+  --duree-normale: 280ms;
   --courbe-standard: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Mise en page */
-  --largeur-conteneur: 72rem;
+  --largeur-conteneur: 76rem;
 }

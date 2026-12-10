@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GPS de la modularisation INNOP'IA — Accueil</title>
+  <title>GPS de la modularisation · INNOPIA — Accueil</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -26,27 +26,62 @@
 </head>
 <body>
   <div id="entete-site"></div>
-  <div id="fil-ariane"></div>
 
-  <main id="contenu-principal" class="contenu-principal conteneur">
-    <header class="entete-page apparition">
-      <div class="entete-page-meta">
-        <span class="etiquette-phase">5 phases · 20 étapes · 6 postes de contrôle</span>
-        <span class="duree-lecture">Lecture indicative : 3 min</span>
+  <main id="contenu-principal">
+    <!-- Section 1 : Haut de page (≥ 80 % hauteur visible), texte + route animée sur fond de carte -->
+    <section class="hero-accueil" aria-labelledby="titre-accueil">
+      <div class="conteneur hero-grille">
+        <div class="apparition">
+          <p class="hero-surtitre">
+            INNOPIA · Le GPS de la modularisation
+          </p>
+          <h1 id="titre-accueil" class="hero-titre">
+            Modulariser votre formation, étape par étape
+          </h1>
+          <p class="chapeau">
+            Cinq phases, vingt étapes et six postes de contrôle : l'itinéraire commun
+            aux quatre centres de la démarche INNOPIA pour passer d'un parcours identique
+            pour tous à plusieurs combinaisons de modules possibles, en sachant à chaque
+            étape qui fait quoi.
+          </p>
+          <div class="hero-actions">
+            <a class="bouton bouton-principal" href="phase-1-cadrer.html">
+              Commencer l'itinéraire →
+            </a>
+            <a class="bouton bouton-secondaire" href="#route-des-phases">
+              Trouver mon rôle
+            </a>
+          </div>
+          <div class="hero-reperes" aria-label="Repères clés du processus">
+            <span class="hero-repere">5 phases</span>
+            <span class="hero-repere">20 étapes jusqu'à la mise en exploitation</span>
+            <span class="hero-repere">
+              <span class="losange" aria-hidden="true"></span>
+              6 postes de contrôle
+            </span>
+          </div>
+        </div>
+
+        <div id="route-hero" aria-label="Aperçu visuel de la route INNOPIA"></div>
       </div>
-      <h1>Votre destination : une formation individualisable.</h1>
-      <p class="texte-secondaire">
-        Découvrez l'itinéraire complet du processus de modularisation INNOP'IA,
-        phase par phase, jusqu'à la mise en exploitation.
-      </p>
-      <p>
-        <a class="bouton bouton-principal" href="phase-1-cadrer.html">Commencer mon itinéraire →</a>
-      </p>
-    </header>
+    </section>
 
-    <section aria-labelledby="titre-phases-accueil">
-      <h2 id="titre-phases-accueil">Les cinq phases de l'itinéraire</h2>
-      <ul id="grille-phases-accueil" class="grille-phases"></ul>
+    <!-- Section 2 : La route complète des cinq phases (remplace la grille de cartes) -->
+    <section
+      id="route-des-phases"
+      class="section-bande section-fond-blanc"
+      aria-labelledby="titre-route-phases"
+    >
+      <div class="conteneur">
+        <div class="route-entete-section">
+          <h2 id="titre-route-phases">La route des cinq phases</h2>
+          <p class="chapeau">
+            Vingt points de passage répartis en cinq régions, jalonnés par six postes de
+            contrôle en losange, puis quatre étapes de mise à jour après la mise en exploitation.
+          </p>
+        </div>
+        <div id="route-complete"></div>
+      </div>
     </section>
   </main>
 
@@ -54,10 +89,17 @@
 
   <script type="module">
     import { initialiserMiseEnPage } from './js/vues/entete.js';
-    import { afficherPhasesAccueilSocle } from './js/vues/liste-etapes.js';
+    import { monterRoute } from './js/vues/route.js';
 
     initialiserMiseEnPage({ pageCourante: 'accueil' });
-    afficherPhasesAccueilSocle();
+    monterRoute(document.getElementById('route-hero'), {
+      variante: 'hero',
+      animer: true
+    });
+    monterRoute(document.getElementById('route-complete'), {
+      variante: 'complete',
+      animer: true
+    });
   </script>
 </body>
 </html>
