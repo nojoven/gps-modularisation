@@ -16,8 +16,8 @@
 
 import { construireModeleRoute } from '../logique/route.js';
 import { etapesDeLaPhase, urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=5.3';
-import { animerRouteSvg } from '../animations/route.js?v=5.3';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=6.0';
+import { animerRouteSvg } from '../animations/route.js?v=6.0';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -409,12 +409,115 @@ export function surlignerEtapesRoute(
 }
 
 /**
+ * Rend la variante `'entree-phase'` : route horizontale compacte des 5 phases
+ * en tête d'une page de phase, où la phase courante s'allume et reçoit le
+ * marqueur GPS (animation unique < 5 s pilotée par `js/animations/phase.js`).
+ *
+ * @param {HTMLElement} conteneur Élément hôte.
+ * @param {object} modele Modèle en mode `'horizontale'`.
+ */
+function rendreVarianteEntreePhase(conteneur, modele) {
+  const tronconsHtml = modele.troncons
+    .map(
+      (troncon) => `
+      <path
+        class="route-entree-troncon${troncon.estActive ? ' est-phase-active' : ''}"
+        data-phase="${troncon.numero}"
+        d="${troncon.chemin}"
+        fill="none"
+        stroke="${troncon.couleurs.couleur}"
+        stroke-width="${troncon.estActive ? 11 : 7}"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        opacity="${troncon.estActive ? 1 : 0.45}"
+      />`
+    )
+    .join('');
+
+  const pointsHtml = modele.points
+    .map((pt) => {
+      if (pt.estPointDeControle) {
+        const taille = 8;
+        return `
+          <g class="route-point-etape route-point-controle" data-etape="${pt.numero}">
+            <title>Étape ${pt.numero} (Poste de contrôle) : ${echapperHtml(pt.intitule)}</title>
+            <circle class="route-point-halo" cx="${pt.x}" cy="${pt.y}" r="13" fill="none" stroke="var(--couleur-encre)" stroke-width="2.2" opacity="0" />
+            <polygon
+              points="${pt.x},${pt.y - taille} ${pt.x + taille},${pt.y} ${pt.x},${pt.y + taille} ${pt.x - taille},${pt.y}"
+              fill="var(--couleur-orange-picto)"
+              stroke="#FFFFFF"
+              stroke-width="2"
+            />
+          </g>`;
+      }
+      return `
+        <g class="route-point-etape" data-etape="${pt.numero}">
+          <title>Étape ${pt.numero} : ${echapperHtml(pt.intitule)}</title>
+          <circle class="route-point-halo" cx="${pt.x}" cy="${pt.y}" r="11" fill="none" stroke="var(--couleur-encre)" stroke-width="2.2" opacity="0" />
+          <circle cx="${pt.x}" cy="${pt.y}" r="4.8" fill="#FFFFFF" stroke="var(--phase-${pt.phaseNumero})" stroke-width="2.2" />
+        </g>`;
+    })
+    .join('');
+
+  const etiquettesHtml = modele.troncons
+    .map(
+      (troncon) => `
+      <a
+        href="${troncon.href}"
+        class="route-entree-etiquette${troncon.estActive ? ' est-phase-active' : ''}"
+        data-entree-etiquette="${troncon.numero}"
+        aria-label="Phase ${troncon.numero} : ${echapperHtml(troncon.nom)}"
+      >
+        <g transform="translate(${troncon.ancre.x}, 148)">
+          <rect
+            x="-58"
+            y="-14"
+            width="116"
+            height="28"
+            rx="14"
+            fill="${troncon.estActive ? troncon.couleurs.texte : '#FFFFFF'}"
+            stroke="${troncon.couleurs.couleur}"
+            stroke-width="${troncon.estActive ? 2.2 : 1.5}"
+          />
+          <text
+            x="0"
+            y="4.5"
+            text-anchor="middle"
+            font-size="12"
+            font-weight="700"
+            fill="${troncon.estActive ? '#FFFFFF' : '#191929'}"
+          >${troncon.numero}. ${echapperHtml(troncon.nom)}</text>
+        </g>
+      </a>`
+    )
+    .join('');
+
+  const mx = modele.marqueur.x;
+  const my = modele.marqueur.y;
+
+  conteneur.innerHTML = `
+    <div class="route-entree-cadre">
+      <svg class="route-entree-svg" viewBox="0 28 1160 150" role="img" aria-label="Route des cinq phases : vous êtes sur la phase sélectionnée">
+        <path class="route-entree-chemin-global" d="${modele.cheminGlobal}" fill="none" stroke="var(--couleur-bordure-forte)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+        <g>${tronconsHtml}</g>
+        <g>${pointsHtml}</g>
+        <g class="route-entree-marqueur" data-cible-x="${mx}" data-cible-y="${my}" transform="translate(${mx}, ${my})">
+          <path d="M0 -4 C-8 -13 -11 -17 -11 -22 A11 11 0 1 1 11 -22 C11 -17 8 -13 0 -4 Z" fill="var(--couleur-encre)" stroke="#FFFFFF" stroke-width="2" />
+          <circle cx="0" cy="-22" r="3.8" fill="#FFFFFF" />
+        </g>
+        <g>${etiquettesHtml}</g>
+      </svg>
+    </div>
+  `;
+}
+
+/**
  * Monte le composant route réutilisable dans un conteneur DOM.
  *
  * @param {HTMLElement|null} conteneur Conteneur cible.
  * @param {object} [options={}] Options d'affichage.
  * @param {string|null} [options.phaseActive=null] Phase active (`cadrer`…).
- * @param {'complete'|'hero'} [options.variante='complete'] Variante de présentation.
+ * @param {'complete'|'hero'|'entree-phase'} [options.variante='complete'] Variante de présentation.
  * @param {boolean} [options.animer=true] Active l'animation DrawSVG + MotionPath (variante `'hero'`).
  * @param {boolean} [options.afficherApresExploitation=false] Affiche le prolongement 21–24.
  * @returns {{detruire: () => void}|null} Contrôleur d'animation.
@@ -442,6 +545,12 @@ export function monterRoute(
     phaseActive,
     mode: 'horizontale'
   });
+
+  if (variante === 'entree-phase') {
+    rendreVarianteEntreePhase(conteneur, modeleHorizontal);
+    return null;
+  }
+
   rendreVarianteComplete(conteneur, modeleHorizontal, afficherApresExploitation);
   return null;
 }

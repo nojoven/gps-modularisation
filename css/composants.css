@@ -2487,6 +2487,1206 @@
   flex-shrink: 0;
 }
 
+/* --- Gabarit complet des pages de phase (entrée, logigramme, étapes, kit, vidéo, avant-départ) --- */
+.phase-fond-1 { background: var(--phase-1-fond); }
+.phase-fond-2 { background: var(--phase-2-fond); }
+.phase-fond-3 { background: var(--phase-3-fond); }
+.phase-fond-4 { background: var(--phase-4-fond); }
+.phase-fond-5 { background: var(--phase-5-fond); }
+
+.phase-picto-1 { background: var(--phase-1-texte); color: var(--couleur-surface); }
+.phase-picto-2 { background: var(--phase-2-texte); color: var(--couleur-surface); }
+.phase-picto-3 { background: var(--phase-3-texte); color: var(--couleur-surface); }
+.phase-picto-4 { background: var(--phase-4-texte); color: var(--couleur-surface); }
+.phase-picto-5 { background: var(--phase-5-texte); color: var(--couleur-surface); }
+
+.phase-texte-1 { color: var(--phase-1-texte); }
+.phase-texte-2 { color: var(--phase-2-texte); }
+.phase-texte-3 { color: var(--phase-3-texte); }
+.phase-texte-4 { color: var(--phase-4-texte); }
+.phase-texte-5 { color: var(--phase-5-texte); }
+
+.section-entree-phase {
+  padding-block: var(--espace-xl) var(--espace-xl);
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.entree-phase-entete {
+  max-width: 56rem;
+  margin-bottom: var(--espace-l);
+}
+
+.entree-phase-titre {
+  font-size: var(--taille-h1-page);
+  margin-bottom: var(--espace-s);
+}
+
+.entree-phase-chapeau {
+  margin-bottom: 0;
+}
+
+.route-entree-cadre {
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-l);
+  padding: var(--espace-m) var(--espace-l);
+  box-shadow: var(--ombre-carte);
+  margin-bottom: var(--espace-m);
+}
+
+.route-entree-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.route-entree-etiquette {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Bandeau de rôle actif sur les pages de phase */
+.bandeau-role-phase {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-m);
+  padding: 0.75rem var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--couleur-bordure);
+}
+
+.bandeau-role-gauche {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-s);
+}
+
+.bandeau-role-info {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--couleur-encre);
+}
+
+.selecteur-role-phase {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--couleur-encre);
+  background: var(--couleur-surface);
+  border: 1.5px solid var(--couleur-bordure-forte);
+  border-radius: var(--rayon-s);
+  padding: 0.42rem 0.85rem;
+  cursor: pointer;
+}
+
+/* Rangée du logigramme officiel en vue éclatée + sommaire collant */
+.section-logigramme {
+  padding-block: var(--espace-xl);
+}
+
+.logi-scene {
+  display: grid;
+  gap: var(--espace-l);
+}
+
+.logi-bloc-ferme {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-m);
+  padding: var(--espace-m) var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+}
+
+.logi-bloc-picto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: var(--rayon-s);
+  flex-shrink: 0;
+}
+
+.logi-bloc-surtitre {
+  margin: 0 0 0.1rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--couleur-texte-secondaire);
+}
+
+.logi-bloc-titre {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.logi-bloc-indice {
+  margin-left: auto;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure-forte);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--couleur-texte-secondaire);
+}
+
+.logi-rangee {
+  display: flex;
+  align-items: stretch;
+  gap: 0.45rem;
+}
+
+.logi-element {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+}
+
+.logi-case {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--espace-s);
+  width: 100%;
+  padding: var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-case-role, var(--couleur-fond-page));
+  border: 2px solid rgba(25, 25, 41, 0.16);
+  color: var(--couleur-encre);
+  text-decoration: none;
+  box-shadow: var(--ombre-carte);
+  transition: transform var(--duree-rapide) var(--courbe-standard),
+              box-shadow var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard);
+}
+
+.logi-case:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ombre-survol);
+  border-color: var(--couleur-encre);
+  text-decoration: none;
+}
+
+.logi-case-losange {
+  border-color: var(--couleur-orange-picto);
+  border-width: 3px;
+}
+
+.logi-case.est-courante,
+.logi-case.est-etape-du-role {
+  border-color: var(--couleur-encre);
+  box-shadow: 0 0 0 3px var(--couleur-indigo-survol), var(--ombre-elevee);
+}
+
+.logi-role-filtre .logi-case:not(.est-etape-du-role) {
+  opacity: 0.52;
+}
+
+.logi-case-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-xs);
+}
+
+.logi-case-num {
+  display: inline-block;
+  padding: 0.18rem 0.65rem;
+  border-radius: var(--rayon-pilule);
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--couleur-encre);
+}
+
+.logi-losange-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-orange-fond);
+  color: var(--couleur-orange-texte);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* Vrai texte d'au moins 17 px dans la rangée du logigramme */
+.logi-case-titre {
+  font-family: var(--police-titre);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--couleur-encre);
+}
+
+.logi-case-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--rayon-s);
+  background: rgba(255, 255, 255, 0.82);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--couleur-encre);
+}
+
+.logi-role-pastille {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: var(--rayon-pilule);
+  border: 1px solid rgba(25, 25, 41, 0.25);
+  flex-shrink: 0;
+}
+
+.logi-fleche {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  color: var(--couleur-texte-secondaire);
+  flex-shrink: 0;
+}
+
+.logi-fleche.est-relais {
+  color: var(--couleur-indigo-fonce);
+}
+
+.logi-fleche-relais {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+}
+
+/* Sommaire fixé en haut sous l'en-tête au défilement */
+.logi-sommaire-hote {
+  position: sticky;
+  top: 4.1rem;
+  z-index: 60;
+}
+
+.logi-sommaire-fixe {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--couleur-bordure);
+  border-bottom: 1px solid var(--couleur-bordure);
+  box-shadow: 0 4px 14px rgba(25, 25, 41, 0.05);
+  padding-block: 0.55rem;
+}
+
+.logi-sommaire-interne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-m);
+}
+
+.logi-sommaire-phase {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--couleur-texte-secondaire);
+  white-space: nowrap;
+}
+
+.logi-sommaire-liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.logi-sommaire-lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-fond-page);
+  border: 1.5px solid var(--couleur-bordure);
+  color: var(--couleur-encre);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard);
+}
+
+.logi-sommaire-lien:hover,
+.logi-sommaire-lien.est-courante {
+  background: var(--couleur-case-role, var(--couleur-indigo-survol));
+  border-color: var(--couleur-encre);
+  color: var(--couleur-encre);
+  text-decoration: none;
+}
+
+.logi-sommaire-lien.est-etape-du-role {
+  border-color: var(--couleur-indigo);
+  box-shadow: 0 0 0 2px var(--couleur-indigo-survol);
+}
+
+.logi-sommaire-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: var(--rayon-pilule);
+  border: 1px solid rgba(25, 25, 41, 0.25);
+  flex-shrink: 0;
+}
+
+.logi-sommaire-nom {
+  max-width: 24ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Seconde vue éclatée par étape + relais */
+.etapes-eclatees-flux {
+  display: grid;
+  gap: var(--espace-l);
+  margin-top: var(--espace-l);
+}
+
+.etape-eclatee {
+  scroll-margin-top: 8.8rem;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-left: 6px solid var(--couleur-case-role, var(--couleur-indigo));
+  border-radius: var(--rayon-l);
+  padding: var(--espace-xl);
+  box-shadow: var(--ombre-carte);
+}
+
+.etape-eclatee.est-etape-du-role {
+  border-color: var(--couleur-encre);
+  box-shadow: 0 0 0 3px var(--couleur-indigo-survol), var(--ombre-elevee);
+}
+
+.etape-eclatee-entete {
+  margin-bottom: var(--espace-l);
+}
+
+.etape-eclatee-titres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-s);
+  margin-bottom: var(--espace-xs);
+}
+
+.etape-eclatee-num {
+  display: inline-block;
+  padding: 0.22rem 0.75rem;
+  border-radius: var(--rayon-pilule);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--couleur-surface);
+  background: var(--couleur-indigo);
+}
+
+.etape-num-phase-1 { background: var(--phase-1-texte); }
+.etape-num-phase-2 { background: var(--phase-2-texte); }
+.etape-num-phase-3 { background: var(--phase-3-texte); }
+.etape-num-phase-4 { background: var(--phase-4-texte); }
+.etape-num-phase-5 { background: var(--phase-5-texte); }
+
+.etape-badge-role-actif {
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-indigo-survol);
+  border: 1px solid var(--couleur-indigo);
+  color: var(--couleur-indigo-fonce);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.etape-badge-role-actif[hidden] {
+  display: none;
+}
+
+.etape-eclatee-titre {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.etape-pieces-grille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espace-m);
+}
+
+.etape-piece {
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-m);
+  padding: var(--espace-m);
+}
+
+.etape-piece-actions {
+  grid-column: span 2;
+}
+
+.etape-piece-titre {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--couleur-indigo-fonce);
+  margin-bottom: var(--espace-s);
+}
+
+.etape-piece-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-xs);
+}
+
+.etape-liste-puces {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.etape-liste-puces li {
+  position: relative;
+  padding-left: 1rem;
+  line-height: 1.48;
+}
+
+.etape-liste-puces li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62rem;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-indigo);
+}
+
+.etape-piece-texte {
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Connecteur de relais du livrable entre deux rôles différents */
+.relais-bloc {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--espace-m);
+  padding: var(--espace-m) var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-surface);
+  border: 1px dashed var(--couleur-indigo);
+}
+
+.relais-piste {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-s);
+}
+
+.relais-ligne {
+  position: absolute;
+  left: 0;
+  right: 1.4rem;
+  top: 50%;
+  height: 2px;
+  background: var(--couleur-indigo);
+  opacity: 0.4;
+}
+
+.relais-livrable-mobile {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-indigo-survol);
+  border: 1.5px solid var(--couleur-indigo);
+  color: var(--couleur-encre);
+  font-size: 0.9rem;
+}
+
+.relais-livrable-etiquette {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--couleur-indigo-fonce);
+}
+
+.relais-livrable-nom {
+  font-weight: 600;
+}
+
+.relais-fleche-bout {
+  position: relative;
+  z-index: 1;
+  margin-left: auto;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--couleur-indigo-fonce);
+}
+
+/* Composant réutilisable : Poste de contrôle en losange */
+.etape-zone-controle {
+  margin-top: var(--espace-l);
+  padding-top: var(--espace-l);
+  border-top: 1px solid var(--couleur-bordure);
+}
+
+.controle-panneau {
+  padding: var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-orange-fond);
+  border: 1.5px solid var(--couleur-orange-picto);
+}
+
+.controle-entete {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  margin-bottom: var(--espace-m);
+}
+
+.controle-losange-grand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-orange-picto);
+  color: var(--couleur-surface);
+  flex-shrink: 0;
+}
+
+.controle-surtitre {
+  margin: 0 0 0.2rem;
+  font-weight: 700;
+  color: var(--couleur-orange-texte);
+}
+
+.controle-intro {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--couleur-encre);
+}
+
+.controle-choix-grille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espace-s);
+}
+
+.controle-choix {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.7rem var(--espace-m);
+  border-radius: var(--rayon-s);
+  background: var(--couleur-surface);
+  border: 1.5px solid var(--couleur-bordure-forte);
+  color: var(--couleur-encre);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard);
+}
+
+.controle-choix:hover {
+  transform: translateY(-1px);
+  border-color: var(--couleur-encre);
+}
+
+.controle-choix.est-actif {
+  border-color: var(--couleur-encre);
+  box-shadow: var(--ombre-carte);
+}
+
+.controle-choix-statut {
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.controle-choix-precision {
+  font-size: 0.86rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+.controle-retour {
+  margin-top: var(--espace-m);
+  padding: 0.75rem var(--espace-m);
+  border-radius: var(--rayon-s);
+  background: var(--couleur-surface);
+  border: 1.5px solid var(--couleur-bordure);
+  font-weight: 600;
+}
+
+.controle-retour[hidden],
+.controle-demi-tour[hidden] {
+  display: none;
+}
+
+.controle-retour-valide { border-color: var(--couleur-succes-texte); color: var(--couleur-succes-texte); background: var(--couleur-succes-fond); }
+.controle-retour-reserves { border-color: var(--couleur-indigo); color: var(--couleur-indigo-fonce); background: var(--couleur-indigo-survol); }
+.controle-retour-refuse { border-color: var(--couleur-orange-picto); color: var(--couleur-orange-texte); background: var(--couleur-surface); }
+
+.controle-demi-tour {
+  margin-top: var(--espace-m);
+  padding: var(--espace-m);
+  border-radius: var(--rayon-s);
+  background: var(--couleur-surface);
+  border: 1px dashed var(--couleur-orange-picto);
+}
+
+.controle-demi-tour-svg {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  height: auto;
+  margin-bottom: var(--espace-s);
+}
+
+.controle-demi-tour-texte {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+/* Carrousel Splide : Les pièces du kit pour cette phase */
+.kit-carrousel {
+  padding-bottom: 2.5rem;
+}
+
+.kit-carrousel .splide__arrow {
+  background: var(--couleur-surface);
+  border: 1.5px solid var(--couleur-bordure-forte);
+  opacity: 1;
+  box-shadow: var(--ombre-carte);
+}
+
+.kit-carrousel .splide__arrow:hover {
+  background: var(--couleur-indigo-survol);
+  border-color: var(--couleur-indigo);
+}
+
+.kit-carrousel .splide__pagination__page.is-active {
+  background: var(--couleur-indigo);
+}
+
+.kit-carte {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  box-shadow: var(--ombre-carte);
+}
+
+.kit-carte-mail {
+  background: var(--couleur-surface);
+  border-top: 4px solid var(--couleur-indigo);
+}
+
+.kit-carte-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espace-s);
+  margin-bottom: var(--espace-s);
+}
+
+.kit-badge {
+  display: inline-block;
+  padding: 0.18rem 0.65rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.kit-etapes {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--couleur-texte-secondaire);
+}
+
+.kit-mail-routage {
+  margin: 0.25rem 0 0;
+  font-size: 0.86rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+.kit-carte-titre {
+  margin: 0 0 var(--espace-s);
+  font-size: 1.18rem;
+}
+
+.kit-carte-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: auto 0 0;
+  font-size: 0.94rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+.kit-mail-corps {
+  padding: var(--espace-m);
+  border-radius: var(--rayon-s);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.kit-mail-corps p {
+  margin: 0 0 0.6rem;
+  max-width: none;
+}
+
+.kit-mail-corps p:last-child {
+  margin-bottom: 0;
+}
+
+.kit-mail-liste {
+  margin: 0 0 0.6rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.kit-bouton-copier.est-copie {
+  background: var(--couleur-succes-fond);
+  border-color: var(--couleur-succes-texte);
+  color: var(--couleur-succes-texte);
+}
+
+/* Composant Vidéo réutilisable */
+.video-bloc {
+  display: grid;
+  gap: var(--espace-m);
+}
+
+.video-attente {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--espace-s);
+  padding: var(--espace-xxl) var(--espace-xl);
+  border-radius: var(--rayon-l);
+  background: var(--couleur-fond-sombre);
+  color: var(--couleur-texte-sur-sombre);
+  box-shadow: var(--ombre-elevee);
+}
+
+.video-attente-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-indigo);
+  color: var(--couleur-surface);
+}
+
+.video-attente-badge {
+  padding: 0.25rem 0.85rem;
+  border-radius: var(--rayon-pilule);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--couleur-bordure-sombre);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--couleur-lien-sur-sombre);
+}
+
+.video-attente-desc {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--couleur-texte-secondaire-sombre);
+}
+
+.video-cadre-lecteur video,
+.video-cadre-lecteur iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--rayon-l);
+  background: var(--couleur-fond-sombre);
+}
+
+.video-transcription {
+  padding: var(--espace-m) var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+}
+
+.video-transcription summary {
+  font-weight: 700;
+  color: var(--couleur-indigo-fonce);
+  cursor: pointer;
+}
+
+.video-transcription p {
+  margin: var(--espace-s) 0 0;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Section sombre : Le principe à retenir */
+.principe-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.7fr);
+  gap: var(--espace-xl);
+  align-items: center;
+}
+
+.principe-titre {
+  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+  line-height: 1.2;
+  color: var(--couleur-texte-sur-sombre);
+  margin-bottom: var(--espace-m);
+}
+
+.principe-texte {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--couleur-texte-secondaire-sombre);
+}
+
+.principe-visuel {
+  display: flex;
+  justify-content: center;
+}
+
+.principe-medaillon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-s);
+  width: 12.5rem;
+  height: 12.5rem;
+  border-radius: var(--rayon-pilule);
+  background: rgba(79, 70, 229, 0.2);
+  border: 2px solid var(--couleur-lien-sur-sombre);
+  color: var(--couleur-texte-sur-sombre);
+}
+
+.principe-medaillon-num {
+  font-family: var(--police-titre);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--couleur-lien-sur-sombre);
+  line-height: 1;
+}
+
+.principe-medaillon-nom {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* Section « Avant de prendre la route : préparez votre voyage » */
+.avant-depart-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: var(--espace-l);
+  margin-top: var(--espace-l);
+  margin-bottom: var(--espace-l);
+}
+
+.avant-depart-carte {
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-l);
+  padding: var(--espace-l);
+  box-shadow: var(--ombre-carte);
+}
+
+.avant-depart-entete {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  margin-bottom: var(--espace-m);
+}
+
+.avant-depart-entete h3 {
+  margin: 0 0 0.25rem;
+}
+
+.avant-depart-sous-titre {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+.avant-depart-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+  flex-shrink: 0;
+}
+
+.avant-depart-icone-alerte {
+  background: var(--couleur-orange-fond);
+  color: var(--couleur-orange-picto);
+}
+
+.fiche-liste {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: var(--espace-m);
+}
+
+.fiche-ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--espace-s);
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  font-size: 0.93rem;
+}
+
+.fiche-ligne.est-critique {
+  background: var(--couleur-orange-fond);
+  border-color: var(--couleur-orange-picto);
+}
+
+.fiche-rubrique {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--couleur-encre);
+}
+
+.fiche-ligne.est-critique .fiche-rubrique {
+  color: var(--couleur-orange-texte);
+}
+
+.fiche-picto-alerte {
+  display: inline-flex;
+  color: var(--couleur-orange-picto);
+  flex-shrink: 0;
+}
+
+.fiche-contenu {
+  color: var(--couleur-texte-secondaire);
+}
+
+.phrase-temps-libere {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-s);
+  margin: 0;
+  padding: 0.85rem var(--espace-m);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-orange-fond);
+  border-left: 4px solid var(--couleur-orange-picto);
+  color: var(--couleur-orange-texte);
+  font-family: var(--police-titre);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.phrase-temps-libere p {
+  margin: 0;
+}
+
+.phrase-temps-icone {
+  display: inline-flex;
+  color: var(--couleur-orange-picto);
+  flex-shrink: 0;
+}
+
+/* Barrière de démarrage */
+.barriere-scene {
+  padding: var(--espace-m);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  margin-bottom: var(--espace-m);
+}
+
+.barriere-svg {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  margin-inline: auto;
+}
+
+.barriere-bras {
+  transform-origin: 53px 52px;
+  transform: rotate(0deg);
+  transition: transform 0.5s var(--courbe-standard);
+}
+
+.barriere-scene.est-levee .barriere-bras {
+  transform: rotate(-58deg);
+}
+
+.barriere-statut {
+  margin: var(--espace-s) 0 0;
+  text-align: center;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--couleur-orange-texte);
+}
+
+.barriere-scene.est-levee {
+  background: var(--couleur-succes-fond);
+  border-color: var(--couleur-succes-texte);
+}
+
+.barriere-scene.est-levee .barriere-statut {
+  color: var(--couleur-succes-texte);
+}
+
+.barriere-conditions {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.barriere-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  cursor: pointer;
+}
+
+.barriere-case {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.2rem;
+  accent-color: var(--couleur-indigo);
+  flex-shrink: 0;
+}
+
+/* Alerte trafic : dominos 1 à 20 */
+.alerte-trafic-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espace-m);
+}
+
+.dominos-grille {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-bottom: var(--espace-m);
+}
+
+.domino-etape {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  height: 3rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-fond-page);
+  border: 2px solid var(--couleur-bordure-forte);
+  color: var(--couleur-encre);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--duree-rapide) var(--courbe-standard),
+              background-color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard),
+              color var(--duree-rapide) var(--courbe-standard);
+}
+
+.domino-etape:hover {
+  transform: translateY(-2px);
+  border-color: var(--couleur-indigo);
+}
+
+.domino-etape.est-en-retard {
+  background: var(--couleur-orange-picto);
+  border-color: var(--couleur-encre);
+  color: var(--couleur-surface);
+  transform: scale(1.06);
+}
+
+.domino-etape.est-en-retard .losange {
+  background: var(--couleur-surface);
+}
+
+.domino-etape.est-impactee {
+  background: var(--couleur-orange-fond);
+  border-color: var(--couleur-orange-picto);
+  color: var(--couleur-orange-texte);
+  transform: translateY(2px);
+}
+
+.dominos-resume {
+  margin: 0;
+  padding: 0.75rem var(--espace-m);
+  border-radius: var(--rayon-s);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  font-weight: 600;
+  color: var(--couleur-texte-secondaire);
+}
+
+.dominos-resume.est-alerte {
+  background: var(--couleur-orange-fond);
+  border-color: var(--couleur-orange-picto);
+  color: var(--couleur-orange-texte);
+}
+
+.nav-phase-bas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espace-m);
+}
+
 /* --- Pied de page sombre (#191929) en trois colonnes --- */
 .pied-page {
   width: 100%;
@@ -2663,8 +3863,35 @@
   .hero-grille,
   .centres-ensemble,
   .pourquoi-haut-grille,
-  .roles-haut-grille {
+  .roles-haut-grille,
+  .principe-grille,
+  .avant-depart-grille {
     grid-template-columns: 1fr;
+  }
+
+  .logi-rangee {
+    flex-direction: column;
+  }
+
+  .logi-fleche-svg {
+    transform: rotate(90deg);
+  }
+
+  .etape-pieces-grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .relais-bloc {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .relais-extremite {
+    justify-self: center;
+  }
+
+  .dominos-grille {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .route-hero-pause {
@@ -2775,8 +4002,28 @@
   }
 
   .roles-grille,
-  .hero-chiffres {
+  .hero-chiffres,
+  .etape-pieces-grille,
+  .controle-choix-grille,
+  .fiche-ligne {
     grid-template-columns: 1fr;
+  }
+
+  .etape-piece-actions {
+    grid-column: span 1;
+  }
+
+  .etape-eclatee {
+    padding: var(--espace-m);
+  }
+
+  .logi-sommaire-phase,
+  .logi-sommaire-nom {
+    display: none;
+  }
+
+  .dominos-grille {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .role-etape-lien {
