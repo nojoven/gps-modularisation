@@ -15,7 +15,6 @@
 
 import { ROTATION } from '../../donnees/rotations.js';
 import { NOMS } from '../../donnees/innopia.js';
-import { barreCommandesAnimation } from './pictogrammes.js?v=5.1';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -100,13 +99,8 @@ function rendreSectionBriques() {
       data-anim-section="lego"
     >
       <div class="conteneur">
-        <div class="section-entete-avec-controles">
-          <div>
-            <p class="section-surtitre">Ce que l'on construit</p>
-            <h2 id="titre-briques">D'une formation monobloc à des briques assemblables</h2>
-          </div>
-          ${barreCommandesAnimation('la vue éclatée en briques modulaires')}
-        </div>
+        <p class="section-surtitre">Ce que l'on construit</p>
+        <h2 id="titre-briques">D'une formation monobloc à des briques assemblables</h2>
 
         <p class="chapeau section-chapeau">
           Une formation conçue d'un seul tenant se décompose en briques autonomes :
@@ -227,13 +221,8 @@ function rendreSectionRotation() {
       data-anim-section="rotation"
     >
       <div class="conteneur">
-        <div class="section-entete-avec-controles">
-          <div>
-            <p class="section-surtitre">Onglet « ${echapperHtml(ROTATION.onglet)} »</p>
-            <h2 id="titre-rotation">La rotation (appelée « ${echapperHtml(ROTATION.nomDansLeTableau)} » dans le tableau)</h2>
-          </div>
-          ${barreCommandesAnimation('la vue éclatée de la rotation')}
-        </div>
+        <p class="section-surtitre">Onglet « ${echapperHtml(ROTATION.onglet)} »</p>
+        <h2 id="titre-rotation">La rotation (appelée « ${echapperHtml(ROTATION.nomDansLeTableau)} » dans le tableau)</h2>
 
         <p class="chapeau section-chapeau">${echapperHtml(ROTATION.definition)}</p>
 
@@ -366,13 +355,8 @@ function rendreSectionExempleConcret() {
       data-anim-section="exemple-concret"
     >
       <div class="conteneur">
-        <div class="section-entete-avec-controles">
-          <div>
-            <p class="section-surtitre">Exemple fictif · sans chiffres</p>
-            <h2 id="titre-exemple-concret">Ce qui se passe une fois la formation importée</h2>
-          </div>
-          ${barreCommandesAnimation("l'exemple fictif de parcours")}
-        </div>
+        <p class="section-surtitre">Exemple fictif · sans chiffres</p>
+        <h2 id="titre-exemple-concret">Ce qui se passe une fois la formation importée</h2>
 
         <p class="chapeau section-chapeau">
           Une fois la modularisation importée dans l'<strong>${echapperHtml(NOMS.applicationApprenants)}</strong>,
