@@ -7,10 +7,10 @@
  */
 
 /** Seuil de contraste WCAG AA pour un texte courant. */
-export const SEUIL_AA_TEXTE_NORMAL = 4.5;
+const SEUIL_AA_TEXTE_NORMAL = 4.5;
 
 /** Seuil de contraste WCAG AA pour un grand texte (≥ 24 px ou ≥ 19 px gras). */
-export const SEUIL_AA_GRAND_TEXTE = 3.0;
+const SEUIL_AA_GRAND_TEXTE = 3.0;
 
 /**
  * Convertit une couleur hexadécimale (`#RGB` ou `#RRGGBB`) en composantes RGB

@@ -8,7 +8,7 @@
  *  sélecteur de rôle et les animations uniques au défilement.
  */
 
-import { initialiserMiseEnPage } from '../vues/entete.js?v=8.4';
+import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=8.4';
 import { monterRoute, surlignerEtapesRoute } from '../vues/route.js?v=8.4';
 import {
   monterSectionsInnopia,

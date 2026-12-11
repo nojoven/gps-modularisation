@@ -1,23 +1,11 @@
 /**
  * ============================================================================
- *  VUE EN-TÊTE, PIED DE PAGE ET NAVIGATION COMMUNE — GPS INNOPIA
+ *  VUE EN-TÊTE FIXE ET FIL D'ARIANE — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
- *  Injecte sur les six pages :
- *  - l'en-tête fixe sur une ligne (sans augmenter sa hauteur) : logo
- *    vectoriel `innopia-horizontal.svg` (sans slogan) à toutes les largeurs,
- *    six onglets colorés (≥ 16 px), logos institutionnels `region-normandie.png`
- *    et `cci-normandie.png` (dans l'en-tête quand la ligne le permet sans
- *    rétrécir les onglets, sinon en bas du menu mobile déplié), interrupteur
- *    d'animations (≥ 16 px) ;
- *  - le fil d'Ariane sur les pages de phase uniquement ;
- *  - le pied de page sombre (#191929) : « Où trouver de l'aide », colonne
- *    marque avec `innopia-horizontal-slogan.svg` sur plaque blanche, texte,
- *    `REGLE_IA`, puis `region-normandie.png` (sur plaque blanche) et
- *    `cci-normandie.png` alignés, colonne « Les six pages » avec pastilles
- *    numérotées, pictogrammes et `aria-current`, colonne « Stockage local »,
- *    et dernière ligne discrète centrée avec `label-ia.png` à droite du texte ;
- *  - les boutons fixes « Haut / Bas de page » et le sommaire (ancré sur grand
- *    écran dès que la marge gauche le permet, ou tiroir flottant sinon).
+ *  Injecte sur les six pages l'en-tête fixe sur une ligne (`innopia-horizontal.svg`,
+ *  six onglets colorés ≥ 16 px, logos partenaires Région & CCI, interrupteur
+ *  d'animations ≥ 16 px et menu mobile) ainsi que le fil d'Ariane sur les cinq
+ *  pages de phase (jamais sur l'accueil).
  */
 
 import {
@@ -27,13 +15,9 @@ import {
 } from '../logique/navigation.js';
 import {
   lireAnimationsReduites,
-  ecrireAnimationsReduites,
-  effacerProgression
+  ecrireAnimationsReduites
 } from '../logique/stockage.js';
-import { EN_BREF, REGLE_IA, ACCOMPAGNEMENT } from '../../donnees/innopia.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.4';
-import { monterNavigationDefilement } from './defilement.js?v=8.4';
-import { monterSommairePage } from './sommaire.js?v=8.4';
+import { pictogrammeSvg } from './pictogrammes.js?v=8.4';
 
 /**
  * Détermine l'état initial de la préférence « Réduire les animations » :
@@ -54,8 +38,7 @@ function etatInitialAnimations() {
 
 /**
  * Applique l'état « animations réduites » sur la racine HTML, met à jour
- * l'interrupteur à curseur glissant (libellé, `aria-pressed`, classe visuelle)
- * et notifie la page via `gps:animations-changees`.
+ * l'interrupteur à curseur glissant et notifie la page via `gps:animations-changees`.
  *
  * @param {boolean} reduites `true` pour réduire les animations, `false` pour les activer.
  * @param {HTMLButtonElement|null} bouton Interrupteur de l'en-tête.
@@ -84,30 +67,15 @@ function appliquerPreferenceAnimations(reduites, bouton) {
 }
 
 /**
- * Raccourcit `EN_BREF` (issu de `donnees/innopia.js`) en une phrase unique
- * fidèle pour le pied de page.
- *
- * @returns {string} Présentation d'INNOPIA en une phrase.
- */
-function presentationUnePhrase() {
-  return EN_BREF.replace('. Elle vise', ' visant');
-}
-
-/**
- * Initialise l'en-tête commun fixe, le fil d'Ariane (pages de phase seulement),
- * le pied de page institutionnel et les commandes flottantes (sommaire et
- * haut/bas de page).
+ * Monte l'en-tête fixe commun dans `#entete-site` et le fil d'Ariane dans
+ * `#fil-ariane` (pages de phase uniquement).
  *
  * @param {{pageCourante: string}} options `'accueil'` ou id de phase (`cadrer`…).
  */
-export function initialiserMiseEnPage({ pageCourante }) {
+export function monterEnteteEtAriane({ pageCourante }) {
   const conteneurEntete = document.getElementById('entete-site');
   const conteneurAriane = document.getElementById('fil-ariane');
-  const conteneurPied = document.getElementById('pied-page');
   const phases = phasesPrincipales();
-
-  // Indique aux styles si un sommaire collant de phase coexiste avec l'en-tête
-  document.body.classList.toggle('page-phase', pageCourante !== 'accueil');
 
   if (conteneurEntete) {
     const accueilActif = pageCourante === 'accueil' ? ' aria-current="page"' : '';
@@ -262,243 +230,4 @@ export function initialiserMiseEnPage({ pageCourante }) {
       `;
     }
   }
-
-  // Pied de page sombre (#191929) commun aux six pages
-  if (conteneurPied) {
-    const accueilActifPied = pageCourante === 'accueil' ? ' aria-current="page"' : '';
-    const liensPhasesPied = phases
-      .map((phase) => {
-        const courant = phase.id === pageCourante ? ' aria-current="page"' : '';
-        return `
-        <li>
-          <a class="pied-lien pied-lien-phase-${phase.numero}" href="${urlDeLaPhase(phase.id)}"${courant}>
-            <span class="pied-num-pastille" style="background-color: var(--phase-${phase.numero}-texte);" aria-hidden="true">${phase.numero}</span>
-            <span class="pied-lien-picto" aria-hidden="true">${pictogrammeSvg(pictoDeLaPhase(phase.numero), { taille: 16 })}</span>
-            <span class="pied-lien-libelle">${phase.numero}. ${phase.nom}</span>
-          </a>
-        </li>`;
-      })
-      .join('');
-
-    const supportsAideHtml = ACCOMPAGNEMENT.supports
-      .map(
-        (support) => `
-        <li class="pied-support-item">
-          <span>${support}</span>
-          <span class="pied-badge-bientot">bientôt disponible</span>
-        </li>`
-      )
-      .join('');
-
-    conteneurPied.innerHTML = `
-      <footer class="pied-page section-sombre">
-        <div class="conteneur">
-          <div id="ou-trouver-aide" class="pied-aide-bandeau" aria-labelledby="titre-pied-aide">
-            <div class="pied-aide-pilotes">
-              <h2 id="titre-pied-aide" class="pied-titre pied-titre-aide">
-                <span aria-hidden="true">${pictogrammeSvg('aide', { taille: 17 })}</span>
-                <span>Où trouver de l'aide</span>
-              </h2>
-              <p class="pied-texte">${ACCOMPAGNEMENT.pilotes}</p>
-              <p class="pied-aide-message">${ACCOMPAGNEMENT.message}</p>
-            </div>
-
-            <div class="pied-aide-supports">
-              <h3 class="pied-titre">Supports d'appropriation</h3>
-              <ul class="pied-supports-liste">
-                ${supportsAideHtml}
-              </ul>
-            </div>
-          </div>
-
-          <div class="pied-grille">
-            <div class="pied-colonne pied-colonne-marque">
-              <div class="pied-plaque-marque">
-                <img
-                  class="pied-logo-innopia"
-                  src="images/logos/innopia-horizontal-slogan.svg"
-                  width="862"
-                  height="151"
-                  loading="lazy"
-                  alt="INNOPIA"
-                >
-              </div>
-              <p class="pied-texte">${presentationUnePhrase()}</p>
-              <p class="pied-regle-ia">« ${REGLE_IA} »</p>
-              <div class="pied-partenaires-ligne" aria-label="Partenaires institutionnels">
-                <span class="pied-plaque-partenaire">
-                  <img
-                    class="pied-logo-region"
-                    src="images/logos/region-normandie.png"
-                    width="370"
-                    height="311"
-                    loading="lazy"
-                    alt="Région Normandie"
-                  >
-                </span>
-                <img
-                  class="pied-logo-cci"
-                  src="images/logos/cci-normandie.png"
-                  width="132"
-                  height="30"
-                  loading="lazy"
-                  alt="CCI Normandie"
-                >
-              </div>
-            </div>
-
-            <nav class="pied-colonne" aria-label="Navigation de pied de page">
-              <h2 class="pied-titre">Les six pages</h2>
-              <ul class="pied-liens">
-                <li>
-                  <a class="pied-lien pied-lien-accueil" href="index.html"${accueilActifPied}>
-                    <span class="pied-num-pastille pied-num-accueil" aria-hidden="true">•</span>
-                    <span class="pied-lien-picto" aria-hidden="true">${pictogrammeSvg('marqueur', { taille: 16 })}</span>
-                    <span class="pied-lien-libelle">Accueil</span>
-                  </a>
-                </li>
-                ${liensPhasesPied}
-              </ul>
-            </nav>
-
-            <div class="pied-colonne">
-              <h2 class="pied-titre">Stockage local</h2>
-              <p class="pied-texte">
-                Votre progression, vos scores aux quiz et vos préférences d'affichage sont
-                enregistrés uniquement dans ce navigateur : rien n'est synchronisé entre
-                appareils et aucune donnée personnelle n'est collectée.
-              </p>
-              <div class="pied-effacer-zone">
-                <button
-                  type="button"
-                  id="bouton-effacer-progression"
-                  class="bouton-pied-effacer"
-                  aria-haspopup="dialog"
-                >
-                  Effacer ma progression
-                </button>
-                <p
-                  id="retour-effacer-progression"
-                  class="pied-retour-effacement"
-                  role="status"
-                  aria-live="polite"
-                  hidden
-                ></p>
-              </div>
-            </div>
-          </div>
-
-          <div class="pied-mention-ia">
-            <p class="pied-mention-ia-texte">
-              Site réalisé avec l'aide de l'intelligence artificielle ; contenus issus des documents officiels du processus.
-            </p>
-            <img
-              class="pied-logo-ia"
-              src="images/logos/label-ia.png"
-              width="456"
-              height="98"
-              loading="lazy"
-              alt="GIA : généré par l'intelligence artificielle"
-            >
-          </div>
-        </div>
-      </footer>
-
-      <div id="voile-effacer-progression" class="dialogue-voile" hidden></div>
-      <div
-        id="dialogue-effacer-progression"
-        class="dialogue-confirmation"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="dialogue-effacer-titre"
-        aria-describedby="dialogue-effacer-desc"
-        hidden
-      >
-        <h2 id="dialogue-effacer-titre" class="dialogue-confirmation-titre">
-          Effacer votre progression ?
-        </h2>
-        <p id="dialogue-effacer-desc" class="dialogue-confirmation-texte">
-          Vos meilleurs scores aux quiz et le rôle choisi seront effacés de ce
-          navigateur. Votre réglage d'animations est conservé.
-        </p>
-        <div class="dialogue-confirmation-actions">
-          <button
-            type="button"
-            id="dialogue-effacer-annuler"
-            class="bouton bouton-secondaire"
-          >
-            Annuler
-          </button>
-          <button
-            type="button"
-            id="dialogue-effacer-confirmer"
-            class="bouton bouton-alerte"
-          >
-            Effacer ma progression
-          </button>
-        </div>
-      </div>
-    `;
-
-    const boutonEffacer = document.getElementById('bouton-effacer-progression');
-    const retourEffacer = document.getElementById('retour-effacer-progression');
-    const voileDialogue = document.getElementById('voile-effacer-progression');
-    const dialogue = document.getElementById('dialogue-effacer-progression');
-    const boutonAnnuler = document.getElementById('dialogue-effacer-annuler');
-    const boutonConfirmer = document.getElementById('dialogue-effacer-confirmer');
-
-    const fermerDialogue = () => {
-      if (!dialogue || !voileDialogue || dialogue.hidden) return;
-      dialogue.hidden = true;
-      voileDialogue.hidden = true;
-      boutonEffacer?.focus();
-    };
-
-    const ouvrirDialogue = () => {
-      if (!dialogue || !voileDialogue) return;
-      voileDialogue.hidden = false;
-      dialogue.hidden = false;
-      // Focus initial sur « Annuler » pour éviter une suppression accidentelle
-      boutonAnnuler?.focus();
-    };
-
-    boutonEffacer?.addEventListener('click', ouvrirDialogue);
-    boutonAnnuler?.addEventListener('click', fermerDialogue);
-    voileDialogue?.addEventListener('click', fermerDialogue);
-
-    boutonConfirmer?.addEventListener('click', () => {
-      effacerProgression();
-      fermerDialogue();
-      if (retourEffacer) {
-        retourEffacer.textContent =
-          'Votre progression, vos scores et votre rôle choisi ont été effacés de ce navigateur.';
-        retourEffacer.hidden = false;
-      }
-      window.dispatchEvent(new CustomEvent('gps:progression-effacee'));
-    });
-
-    document.addEventListener('keydown', (evenement) => {
-      if (!dialogue || dialogue.hidden) return;
-      if (evenement.key === 'Escape') {
-        evenement.preventDefault();
-        fermerDialogue();
-        return;
-      }
-      if (evenement.key === 'Tab') {
-        const focusables = [boutonAnnuler, boutonConfirmer].filter(Boolean);
-        if (focusables.length < 2) return;
-        if (evenement.shiftKey && document.activeElement === focusables[0]) {
-          evenement.preventDefault();
-          focusables[1].focus();
-        } else if (!evenement.shiftKey && document.activeElement === focusables[1]) {
-          evenement.preventDefault();
-          focusables[0].focus();
-        }
-      }
-    });
-  }
-
-  // Navigation flottante transversale (identique sur les six pages)
-  monterNavigationDefilement();
-  monterSommairePage({ pageCourante });
 }

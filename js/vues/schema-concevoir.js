@@ -1,14 +1,11 @@
 /**
  * ============================================================================
- *  VUES ÉCLATÉES PROPRES AUX PHASES 2 (CONCEVOIR) ET 3 (IDENTIFIER)
+ *  VUE ÉCLATÉE PROPRE À LA PHASE 2 (CONCEVOIR) — GPS INNOPIA
  * ============================================================================
- *  - Concevoir : découpage « Référentiel → Blocs de compétences → Modules →
- *    Objectifs » et ouverture du tableau de modularisation en ses feuilles
- *    (exclusivement les libellés de `donnees/processus.js` et `donnees/kit.js`,
- *    sans volume horaire ni nombre de rotations).
- *  - Identifier : construction du dossier RESSOURCES (BC / Modules / OP,
- *    PRESENTIEL et DISTANCIEL CAPSULES / NON CAPSULES) puis tri entre
- *    l'existant validé (étape 11) et la commande à produire (étape 12).
+ *  Découpage « Référentiel → Blocs de compétences → Modules → Objectifs »
+ *  et ouverture du tableau de modularisation en ses feuilles (exclusivement
+ *  les libellés de `donnees/processus.js` et `donnees/kit.js`, sans volume
+ *  horaire ni nombre de rotations).
  */
 
 import { ROLES } from '../../donnees/processus.js';
@@ -220,126 +217,6 @@ export function monterSchemaConcevoir(conteneur) {
         <ol class="tableau-feuilles-liste" aria-label="Feuilles du tableau de modularisation et étapes qui les remplissent">
           ${feuillesHtml}
         </ol>
-      </div>
-    </div>
-  `;
-}
-
-/**
- * Monte la vue éclatée propre à la phase 3 (Identifier) :
- * 1. Construction du dossier RESSOURCES dans Teams (BC / Modules / OP, PRESENTIEL,
- *    DISTANCIEL CAPSULES et NON CAPSULES, sous-dossiers par discipline) ;
- * 2. Tri à l'étape 11 entre l'existant validé et ce qui est commandé à l'étape 12.
- *
- * @param {HTMLElement|null} conteneur Élément hôte.
- */
-export function monterSchemaIdentifier(conteneur) {
-  if (!conteneur) {
-    return;
-  }
-
-  conteneur.innerHTML = `
-    <div class="schema-phase-pile" data-anim-schema="identifier">
-      <div class="schema-bloc-carte">
-        <div class="schema-bloc-entete">
-          <span class="schema-bloc-picto phase-picto-3" aria-hidden="true">
-            ${pictogrammeSvg('phase-3', { taille: 22 })}
-          </span>
-          <div>
-            <h3>Le dossier RESSOURCES dans Teams (étapes 9 et 10)</h3>
-            <p>Le pilote crée l'arborescence et interroge le catalogue régional ; l'équipe pédagogique y dépose les contenus existants au bon endroit.</p>
-          </div>
-        </div>
-
-        <div class="arbo-ressources" aria-label="Arborescence du dossier RESSOURCES">
-          <div class="arbo-noeud arbo-racine" data-schema-element>
-            <span class="arbo-etiquette">Étape 9</span>
-            <strong>Dossier RESSOURCES (Teams)</strong>
-          </div>
-
-          <div class="arbo-connecteur" aria-hidden="true">
-            <svg width="24" height="32" viewBox="0 0 24 32" fill="none">
-              <line x1="12" y1="0" x2="12" y2="28" stroke="currentColor" stroke-width="2.4" />
-              <polyline points="6 22 12 29 18 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </div>
-
-          <div class="arbo-noeud arbo-tronc" data-schema-element>
-            <span class="arbo-etiquette">Rangement imposé</span>
-            <strong>BC / Modules / OP</strong>
-            <span class="arbo-sous">Un dossier par bloc de compétences, module puis objectif pédagogique.</span>
-          </div>
-
-          <div class="arbo-branches">
-            <div class="arbo-branche" data-schema-element>
-              <span class="arbo-etiquette">Modalité présentielle</span>
-              <strong>PRESENTIEL</strong>
-              <p>Pour mise à disposition, si besoin.</p>
-            </div>
-
-            <div class="arbo-branche arbo-branche-distanciel" data-schema-element>
-              <span class="arbo-etiquette">Modalité distancielle</span>
-              <strong>DISTANCIEL</strong>
-              <div class="arbo-sous-dossiers">
-                <div class="arbo-feuille">
-                  <strong>CAPSULES</strong>
-                  <span>Sous-dossiers par discipline</span>
-                </div>
-                <div class="arbo-feuille">
-                  <strong>NON CAPSULES</strong>
-                  <span>Sous-dossiers par discipline</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="schema-bloc-carte">
-        <div class="schema-bloc-entete">
-          <span class="schema-bloc-picto phase-picto-3" aria-hidden="true">
-            ${pictogrammeSvg('controle', { taille: 22 })}
-          </span>
-          <div>
-            <h3>Le tri : existant validé ou ressource à commander (étapes 11 et 12)</h3>
-            <p>Le contrôleur qualité vérifie chaque ressource transmise avec la grille de conformité avant toute commande de production.</p>
-          </div>
-        </div>
-
-        <div class="tri-ressources-grille">
-          <div class="tri-entree" data-schema-element>
-            <span class="badge-controle"><span class="losange" aria-hidden="true"></span>Étape 11 · Poste de contrôle</span>
-            <h4>Grille de conformité de ressource pédagogique</h4>
-            <p>
-              Portée par le
-              <span class="badge-role" style="background-color: ${echapperHtml(couleurRole('controleur'))};">
-                ${echapperHtml(libelleRole('controleur'))}
-              </span>
-              : chaque ressource est conforme, ou rejetée avec motif.
-            </p>
-          </div>
-
-          <div class="tri-sorties">
-            <div class="tri-issue tri-issue-valide" data-schema-element>
-              <span class="tri-issue-etiquette">Existant validé</span>
-              <h4>Ressource conforme conservée</h4>
-              <p>Réutilisée telle quelle dans le parcours : elle ne part pas en commande de production.</p>
-            </div>
-
-            <div class="tri-issue tri-issue-commande" data-schema-element>
-              <span class="tri-issue-etiquette">À produire · Étape 12</span>
-              <h4>Commande de production (mail M6)</h4>
-              <p>
-                Le
-                <span class="badge-role" style="background-color: ${echapperHtml(couleurRole('pilote'))};">
-                  ${echapperHtml(libelleRole('pilote'))}
-                </span>
-                envoie la liste des <strong>CAPSULES</strong> et <strong>NON CAPSULES</strong> à produire au
-                <span class="badge-role" style="background-color: ${echapperHtml(couleurRole('concepteur'))};">${echapperHtml(libelleRole('concepteur'))}</span>.
-              </p>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   `;

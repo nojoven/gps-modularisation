@@ -15,7 +15,7 @@ import { phasesPrincipales, urlDeLaPhase } from './navigation.js';
 export const SEUIL_HORIZONTAL_PX = 1024;
 
 /** Variables CSS associées à chacune des cinq phases principales. */
-export const COULEURS_PAR_PHASE = Object.freeze({
+const COULEURS_PAR_PHASE = Object.freeze({
   1: { couleur: 'var(--phase-1)', texte: 'var(--phase-1-texte)', fond: 'var(--phase-1-fond)' },
   2: { couleur: 'var(--phase-2)', texte: 'var(--phase-2-texte)', fond: 'var(--phase-2-fond)' },
   3: { couleur: 'var(--phase-3)', texte: 'var(--phase-3-texte)', fond: 'var(--phase-3-fond)' },

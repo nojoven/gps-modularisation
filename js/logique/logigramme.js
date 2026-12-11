@@ -21,7 +21,7 @@ import { QUI_FAIT_QUOI, STATUTS_DE_VALIDATION } from '../../donnees/kit.js';
 import { phaseParId, etapesDeLaPhase, roleParId } from './navigation.js';
 
 /** Postes de contrôle explicitement cités par la revue de validation du kit (§ 6). */
-export const POSTES_AVEC_REVUE_KIT = Object.freeze([5, 8, 11, 15, 20]);
+const POSTES_AVEC_REVUE_KIT = Object.freeze([5, 8, 11, 15, 20]);
 
 /**
  * Surcharge de couleur de case issue du logigramme PDF officiel lorsque

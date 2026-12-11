@@ -4,13 +4,9 @@
  * ============================================================================
  *  Section dédiée aux délais et à la préparation dans `phase-1-cadrer.html`,
  *  sans aucune durée, aucun chiffre d'heures ni date :
- *  1. Fiche de cadrage (`FICHE_DE_CADRAGE`) remplie rubrique par rubrique au
- *     défilement, avec Certification, Disponibilités et Date limite de mise
- *     en exploitation allumées en orange ;
- *  2. Barrière des trois `CONDITIONS_DE_DEMARRAGE` qui ne se lève que lorsque
- *     les trois cases sont cochées (cases non enregistrées) ;
- *  3. Alerte trafic interactive : un clic met une étape (1 à 20) en retard et
- *     toutes les suivantes basculent une à une en orange comme des dominos ;
+ *  1. Fiche de cadrage (`FICHE_DE_CADRAGE`) remplie rubrique par rubrique ;
+ *  2. Barrière des trois `CONDITIONS_DE_DEMARRAGE` (cases non enregistrées) ;
+ *  3. Alerte trafic interactive déléguée à `js/vues/alerte-trafic.js` ;
  *  4. Phrase du kit : « Un calendrier sans temps libéré n'engage personne. »
  */
 
@@ -20,8 +16,11 @@ import {
   evaluerBarriereDemarrage,
   PHRASE_TEMPS_LIBERE
 } from '../logique/fiches.js';
-import { propagerRetard } from '../logique/retard.js';
 import { pictogrammeSvg } from './pictogrammes.js?v=8.4';
+import {
+  rendreAlerteTraficHtml,
+  brancherAlerteTrafic
+} from './alerte-trafic.js?v=8.4';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -35,21 +34,6 @@ function echapperHtml(texte) {
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
-}
-
-/**
- * Indique si les animations sont réduites (préférence système ou en-tête).
- *
- * @returns {boolean} `true` si les animations doivent être réduites.
- */
-function estAnimationReduite() {
-  return (
-    document.documentElement.classList.contains('animations-reduites') ||
-    Boolean(
-      window.matchMedia &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    )
-  );
 }
 
 /**
@@ -85,26 +69,6 @@ export function monterAvantDePrendreLaRoute(conteneur) {
         </label>
       </li>`
   ).join('');
-
-  const etatInitialDomino = propagerRetard(1);
-  const dominosHtml = etatInitialDomino.toutesEtapes
-    .map((etape) => {
-      const classeForme = etape.estPointDeControle
-        ? 'domino-etape domino-controle'
-        : 'domino-etape';
-      return `
-        <button
-          type="button"
-          class="${classeForme}"
-          data-domino-etape="${etape.numero}"
-          aria-pressed="false"
-          title="Étape ${etape.numero} (${echapperHtml(etape.phaseNom)}) : ${echapperHtml(etape.intitule)}"
-        >
-          ${etape.estPointDeControle ? '<span class="losange" aria-hidden="true"></span>' : ''}
-          <span class="domino-num">${etape.numero}</span>
-        </button>`;
-    })
-    .join('');
 
   conteneur.innerHTML = `
     <div class="avant-depart-grille">
@@ -178,32 +142,7 @@ export function monterAvantDePrendreLaRoute(conteneur) {
     </div>
 
     <!-- 3. Alerte trafic : effet domino d'un retard -->
-    <article class="avant-depart-carte alerte-trafic-carte">
-      <div class="alerte-trafic-entete">
-        <div class="avant-depart-entete">
-          <span class="avant-depart-icone avant-depart-icone-alerte" aria-hidden="true">
-            ${pictogrammeSvg('alerte', { taille: 22 })}
-          </span>
-          <div>
-            <h3>3. Alerte trafic : un retard décale toute la route</h3>
-            <p class="avant-depart-sous-titre">
-              Cliquez sur une étape pour la mettre « en retard » et observer l'effet domino sur toutes les étapes qui en dépendent, jusqu'à la mise en exploitation.
-            </p>
-          </div>
-        </div>
-        <button type="button" class="bouton bouton-secondaire bouton-petit" data-domino-reset hidden>
-          Réinitialiser la route
-        </button>
-      </div>
-
-      <div class="dominos-grille" role="group" aria-label="Les vingt étapes de la route — cliquer pour simuler un retard">
-        ${dominosHtml}
-      </div>
-
-      <p class="dominos-resume" data-domino-resume aria-live="polite">
-        Sélectionnez n'importe quelle étape (1 à 20) pour visualiser la propagation d'un retard sans contourner aucun poste de contrôle.
-      </p>
-    </article>
+    ${rendreAlerteTraficHtml()}
   `;
 
   // --- Interaction 2 : barrière des 3 conditions de démarrage ---
@@ -223,79 +162,5 @@ export function monterAvantDePrendreLaRoute(conteneur) {
   cases.forEach((c) => c.addEventListener('change', actualiserBarriere));
 
   // --- Interaction 3 : alerte trafic (dominos en cascade) ---
-  const boutonsDominos = Array.from(
-    conteneur.querySelectorAll('[data-domino-etape]')
-  );
-  const resumeDomino = conteneur.querySelector('[data-domino-resume]');
-  const boutonReset = conteneur.querySelector('[data-domino-reset]');
-  let timersDomino = [];
-
-  const nettoyerTimers = () => {
-    timersDomino.forEach((id) => window.clearTimeout(id));
-    timersDomino = [];
-  };
-
-  const reinitialiserDominos = () => {
-    nettoyerTimers();
-    boutonsDominos.forEach((btn) => {
-      btn.classList.remove('est-en-retard', 'est-impactee');
-      btn.setAttribute('aria-pressed', 'false');
-    });
-    if (boutonReset) boutonReset.hidden = true;
-    if (resumeDomino) {
-      resumeDomino.textContent =
-        "Sélectionnez n'importe quelle étape (1 à 20) pour visualiser la propagation d'un retard sans contourner aucun poste de contrôle.";
-      resumeDomino.classList.remove('est-alerte');
-    }
-  };
-
-  const declencherRetard = (numero) => {
-    nettoyerTimers();
-    const propagation = propagerRetard(numero);
-    if (!propagation) {
-      return;
-    }
-
-    const reduit = estAnimationReduite();
-    const etatsParNum = new Map(
-      propagation.toutesEtapes.map((e) => [e.numero, e])
-    );
-
-    boutonsDominos.forEach((btn) => {
-      const num = Number(btn.dataset.dominoEtape);
-      const info = etatsParNum.get(num);
-      btn.classList.remove('est-en-retard', 'est-impactee');
-      btn.setAttribute('aria-pressed', String(num === numero));
-
-      if (!info || info.etat === 'normale') {
-        return;
-      }
-      if (info.etat === 'en-retard') {
-        btn.classList.add('est-en-retard');
-        return;
-      }
-      if (reduit) {
-        btn.classList.add('est-impactee');
-      } else {
-        const delai = info.rangDomino * 55;
-        const timerId = window.setTimeout(() => {
-          btn.classList.add('est-impactee');
-        }, delai);
-        timersDomino.push(timerId);
-      }
-    });
-
-    if (boutonReset) boutonReset.hidden = false;
-    if (resumeDomino) {
-      resumeDomino.textContent = propagation.resume;
-      resumeDomino.classList.add('est-alerte');
-    }
-  };
-
-  boutonsDominos.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      declencherRetard(Number(btn.dataset.dominoEtape));
-    });
-  });
-  boutonReset?.addEventListener('click', reinitialiserDominos);
+  brancherAlerteTrafic(conteneur);
 }

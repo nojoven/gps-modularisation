@@ -1,16 +1,16 @@
 /**
  * ============================================================================
- *  VUE DES ÉTAPES EN VUE ÉCLATÉE ET RELAIS DE LIVRABLE — GPS INNOPIA
+ *  VUE DES ÉTAPES EN VUE ÉCLATÉE — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
  *  Rend, pour chaque étape de la phase, une vue éclatée structurée en six
  *  pièces : porteur (couleur et nom), actions, moyens, livrable, critère de
- *  sortie et relais. Insère entre deux étapes un connecteur animé de relais
- *  dès que le rôle porteur change, et monte le poste de contrôle en losange
- *  sur les étapes concernées.
+ *  sortie et relais. Intercale le connecteur de relais (`phase-relais.js`) et
+ *  monte le poste de contrôle en losange sur les étapes concernées.
  */
 
 import { monterPosteDeControle } from './controle.js?v=8.4';
 import { pictogrammeSvg } from './pictogrammes.js?v=8.4';
+import { rendreRelaisEntreEtapes } from './phase-relais.js?v=8.4';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -24,46 +24,6 @@ function echapperHtml(texte) {
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
-}
-
-/**
- * Rend le connecteur de relais animé entre deux étapes lorsque la couleur
- * de rôle change d'une case à la suivante.
- *
- * @param {object} transition Transition issue de `construireRangeeLogigramme`.
- * @returns {string} HTML du connecteur de relais (ou chaîne vide si même rôle).
- */
-function rendreRelaisEntreEtapes(transition) {
-  if (!transition || !transition.changementDeRole) {
-    return '';
-  }
-  const source = transition.roleSource;
-  const cible = transition.roleCible;
-
-  return `
-    <div class="relais-bloc" data-relais-transition="${transition.de}-${transition.vers}">
-      <div class="relais-extremite">
-        <span class="badge-role" style="background-color: ${echapperHtml(source?.couleur ?? '#EFEFFE')};">
-          ${echapperHtml(source?.libelle ?? '')}
-        </span>
-      </div>
-
-      <div class="relais-piste">
-        <div class="relais-ligne" aria-hidden="true"></div>
-        <div class="relais-livrable-mobile" data-relais-livrable>
-          <span class="relais-livrable-etiquette">Relais du livrable</span>
-          <span class="relais-livrable-nom">${echapperHtml(transition.livrableTransmis)}</span>
-        </div>
-        <span class="relais-fleche-bout" aria-hidden="true">→</span>
-      </div>
-
-      <div class="relais-extremite">
-        <span class="badge-role" style="background-color: ${echapperHtml(cible?.couleur ?? '#EFEFFE')};">
-          ${echapperHtml(cible?.libelle ?? '')}
-        </span>
-      </div>
-    </div>
-  `;
 }
 
 /**
