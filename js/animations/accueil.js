@@ -1,19 +1,18 @@
 /**
  * ============================================================================
- *  ANIMATIONS DE L'ACCUEIL (VUES ÉCLATÉES & FRISE) — INNOPIA
+ *  ANIMATIONS DE L'ACCUEIL (VUES ÉCLATÉES, FRISE ET ONGLETS) — INNOPIA
  * ============================================================================
- *  Anime une seule fois au défilement (GSAP + ScrollTrigger + DrawSVG) les
- *  six sections explicatives de l'accueil :
- *  - `trois-temps` : ouverture successive des 3 panneaux en vue éclatée ;
- *  - `frise-historique` : tracé de la frise 2022–2029 et apparition des jalons ;
- *  - `geste-pro` : bascule des verbes d'avant vers les verbes d'après ;
- *  - `lego` : éclatement de la formation monobloc en briques puis 3 parcours ;
- *  - `rotation` : éclatement en 1 + 2 semaines puis pose des modules A à D ;
- *  - `exemple-concret` : hiérarchie Bloc › Module › Objectif › Activité,
- *    extinction du bloc acquis et tracé du contournement.
+ *  Anime une seule fois (GSAP + ScrollTrigger + DrawSVG), sans aucune boucle :
+ *  - Sections au défilement (`[data-anim-section]`) :
+ *    - `trois-temps` : points de la carte de Normandie + 3 panneaux éclatés ;
+ *    - `frise-historique` : tracé de la frise 2022–2029 et jalons ;
+ *    - `geste-pro` : bascule des verbes d'avant vers les verbes d'après.
+ *  - Onglets « Comprendre la modularisation » (`[data-anim-onglet]`) :
+ *    - `lego`, `rotation`, `exemple-concret` : chaque animation se joue
+ *      UNE SEULE FOIS à l'ouverture de son onglet (et au premier défilement
+ *      pour l'onglet initialement ouvert).
  *
- *  Ces animations se jouent une fois au défilement et obéissent à
- *  `prefers-reduced-motion` ainsi qu'à l'interrupteur de l'en-tête.
+ *  Obéit à `prefers-reduced-motion` et à l'interrupteur global de l'en-tête.
  */
 
 import { gsap } from 'gsap';
@@ -38,26 +37,28 @@ function estAnimationReduite() {
 }
 
 /**
- * Fabrique les états statiques et timelines GSAP pour chaque identifiant
- * de section animée de l'accueil.
+ * Fabrique l'état statique et la timeline GSAP pour une zone animée donnée.
  *
- * @param {string} type Identifiant (`data-anim-section`).
- * @param {HTMLElement} section Section DOM correspondante.
- * @returns {{statique: () => void, construire: () => gsap.core.Timeline}} Descripteur d'animation.
+ * @param {string} type Identifiant (`trois-temps`, `frise-historique`, `geste-pro`, `lego`, `rotation`, `exemple-concret`).
+ * @param {HTMLElement} conteneur Élément DOM contenant les pièces à animer.
+ * @param {boolean} [avecScrollTrigger=true] Lie la timeline au défilement si vrai, sinon joue immédiatement.
+ * @returns {{statique: () => void, construire: () => gsap.core.Timeline}} Recette d'animation.
  */
-function obtenirRecetteAnimation(type, section) {
-  const optionScroll = {
-    scrollTrigger: {
-      trigger: section,
-      start: 'top 78%',
-      once: true
-    }
-  };
+function obtenirRecetteAnimation(type, conteneur, avecScrollTrigger = true) {
+  const optionsTimeline = avecScrollTrigger
+    ? {
+        scrollTrigger: {
+          trigger: conteneur,
+          start: 'top 80%',
+          once: true
+        }
+      }
+    : {};
 
   if (type === 'trois-temps') {
-    const centres = section.querySelectorAll('.carte-normandie__centre');
-    const trait = section.querySelector('.trois-temps-trait');
-    const panneaux = section.querySelectorAll('.panneau-eclate');
+    const centres = conteneur.querySelectorAll('.carte-normandie__centre');
+    const trait = conteneur.querySelector('.trois-temps-trait');
+    const panneaux = conteneur.querySelectorAll('.panneau-eclate');
     return {
       statique() {
         if (centres.length > 0) gsap.set(centres, { opacity: 1, scale: 1 });
@@ -70,7 +71,7 @@ function obtenirRecetteAnimation(type, section) {
         }
         if (trait) gsap.set(trait, { drawSVG: '0% 0%', opacity: 1 });
         gsap.set(panneaux, { opacity: 0, y: 22, scale: 0.96 });
-        const tl = gsap.timeline(optionScroll);
+        const tl = gsap.timeline(optionsTimeline);
         if (centres.length > 0) {
           tl.to(centres, {
             opacity: 1,
@@ -94,8 +95,8 @@ function obtenirRecetteAnimation(type, section) {
   }
 
   if (type === 'frise-historique') {
-    const rail = section.querySelector('.frise-rail-trace');
-    const jalons = section.querySelectorAll('.frise-jalon');
+    const rail = conteneur.querySelector('.frise-rail-trace');
+    const jalons = conteneur.querySelectorAll('.frise-jalon');
     return {
       statique() {
         if (rail) gsap.set(rail, { drawSVG: '0% 100%', opacity: 1 });
@@ -104,7 +105,7 @@ function obtenirRecetteAnimation(type, section) {
       construire() {
         if (rail) gsap.set(rail, { drawSVG: '0% 0%', opacity: 1 });
         gsap.set(jalons, { opacity: 0, y: 18 });
-        const tl = gsap.timeline(optionScroll);
+        const tl = gsap.timeline(optionsTimeline);
         if (rail) {
           tl.to(rail, { drawSVG: '0% 100%', duration: 0.95, ease: 'power2.out' });
         }
@@ -119,9 +120,9 @@ function obtenirRecetteAnimation(type, section) {
   }
 
   if (type === 'geste-pro') {
-    const avant = section.querySelectorAll('.geste-puce-avant');
-    const fleche = section.querySelector('.geste-fleche');
-    const apres = section.querySelectorAll('.geste-puce-apres');
+    const avant = conteneur.querySelectorAll('.geste-puce-avant');
+    const fleche = conteneur.querySelector('.geste-fleche');
+    const apres = conteneur.querySelectorAll('.geste-puce-apres');
     return {
       statique() {
         gsap.set(avant, { opacity: 1, x: 0 });
@@ -132,7 +133,7 @@ function obtenirRecetteAnimation(type, section) {
         gsap.set(avant, { opacity: 0, x: -16 });
         if (fleche) gsap.set(fleche, { opacity: 0, scale: 0.7 });
         gsap.set(apres, { opacity: 0, x: 18, scale: 0.94 });
-        const tl = gsap.timeline(optionScroll);
+        const tl = gsap.timeline(optionsTimeline);
         tl.to(avant, { opacity: 1, x: 0, duration: 0.32, stagger: 0.1, ease: 'power2.out' });
         if (fleche) {
           tl.to(fleche, { opacity: 1, scale: 1, duration: 0.25, ease: 'back.out(1.6)' });
@@ -151,9 +152,9 @@ function obtenirRecetteAnimation(type, section) {
   }
 
   if (type === 'lego') {
-    const briques = section.querySelectorAll('.lego-brique');
-    const parcours = section.querySelectorAll('.lego-parcours');
-    const cert = section.querySelector('.lego-certification');
+    const briques = conteneur.querySelectorAll('.lego-brique');
+    const parcours = conteneur.querySelectorAll('.lego-parcours');
+    const cert = conteneur.querySelector('.lego-certification');
     return {
       statique() {
         gsap.set(briques, { opacity: 1, x: 0, y: 0, scale: 1 });
@@ -164,7 +165,7 @@ function obtenirRecetteAnimation(type, section) {
         gsap.set(briques, { opacity: 0, x: -34, scale: 0.88, transformOrigin: 'center center' });
         gsap.set(parcours, { opacity: 0, x: -16 });
         if (cert) gsap.set(cert, { opacity: 0, scale: 0.9, transformOrigin: 'center center' });
-        const tl = gsap.timeline(optionScroll);
+        const tl = gsap.timeline(optionsTimeline);
         tl.to(briques, {
           opacity: 1,
           x: 0,
@@ -189,10 +190,10 @@ function obtenirRecetteAnimation(type, section) {
   }
 
   if (type === 'rotation') {
-    const pieces = section.querySelectorAll('.rotation-piece');
-    const trace = section.querySelector('.rotation-route-trace');
-    const stages = section.querySelectorAll('.rotation-stage');
-    const modules = section.querySelectorAll('.rotation-module');
+    const pieces = conteneur.querySelectorAll('.rotation-piece');
+    const trace = conteneur.querySelector('.rotation-route-trace');
+    const stages = conteneur.querySelectorAll('.rotation-stage');
+    const modules = conteneur.querySelectorAll('.rotation-module');
     return {
       statique() {
         gsap.set(pieces, { opacity: 1, x: 0 });
@@ -205,7 +206,7 @@ function obtenirRecetteAnimation(type, section) {
         if (trace) gsap.set(trace, { drawSVG: '0% 0%', opacity: 1 });
         gsap.set(stages, { opacity: 0, y: 12 });
         gsap.set(modules, { opacity: 0, y: -18 });
-        const tl = gsap.timeline(optionScroll);
+        const tl = gsap.timeline(optionsTimeline);
         tl.to(pieces, { opacity: 1, x: 0, duration: 0.4, stagger: 0.16, ease: 'power2.out' });
         if (trace) {
           tl.to(trace, { drawSVG: '0% 100%', duration: 0.65, ease: 'power2.out' }, '-=0.1');
@@ -218,9 +219,9 @@ function obtenirRecetteAnimation(type, section) {
   }
 
   // `exemple-concret`
-  const niveaux = section.querySelectorAll('.exemple-niveau');
-  const blocAcquis = section.querySelector('.exemple-bloc-acquis');
-  const contour = section.querySelector('.exemple-route-contour');
+  const niveaux = conteneur.querySelectorAll('.exemple-niveau');
+  const blocAcquis = conteneur.querySelector('.exemple-bloc-acquis');
+  const contour = conteneur.querySelector('.exemple-route-contour');
   return {
     statique() {
       gsap.set(niveaux, { opacity: 1, y: 0 });
@@ -231,7 +232,7 @@ function obtenirRecetteAnimation(type, section) {
       gsap.set(niveaux, { opacity: 0, y: -14 });
       if (blocAcquis) gsap.set(blocAcquis, { opacity: 1 });
       if (contour) gsap.set(contour, { drawSVG: '0% 0%', opacity: 1 });
-      const tl = gsap.timeline(optionScroll);
+      const tl = gsap.timeline(optionsTimeline);
       tl.to(niveaux, { opacity: 1, y: 0, duration: 0.36, stagger: 0.14, ease: 'power2.out' });
       if (blocAcquis) {
         tl.to(blocAcquis, { opacity: 0.55, duration: 0.45, ease: 'power2.out' });
@@ -245,19 +246,25 @@ function obtenirRecetteAnimation(type, section) {
 }
 
 /**
- * Initialise les animations uniques au défilement des sections de l'accueil,
- * en respectant `prefers-reduced-motion` et l'interrupteur de l'en-tête.
+ * Initialise les animations uniques de l'accueil :
+ * - au défilement pour les sections classiques (`[data-anim-section]`) et
+ *   pour le premier onglet visible ;
+ * - à la première ouverture pour les autres onglets (`[data-anim-onglet]`),
+ *   une seule fois chacun.
  *
  * @param {ParentNode} [racine=document] Racine DOM contenant les sections.
  * @returns {{detruire: () => void}} Contrôleur de nettoyage global.
  */
 export function initialiserAnimationsAccueil(racine = document) {
   const sections = Array.from(racine.querySelectorAll('[data-anim-section]'));
+  const panneauxOnglets = Array.from(racine.querySelectorAll('[data-anim-onglet]'));
   const controleurs = [];
+  const ongletsDejaJoues = new Set();
+  const timelinesOnglets = new Map();
 
   for (const section of sections) {
     const type = section.dataset.animSection;
-    const recette = obtenirRecetteAnimation(type, section);
+    const recette = obtenirRecetteAnimation(type, section, true);
     let timeline = null;
 
     const appliquerStatique = () => {
@@ -279,14 +286,78 @@ export function initialiserAnimationsAccueil(racine = document) {
     controleurs.push({ appliquerStatique, lancer });
   }
 
+  // Onglet visible par défaut (les briques) : s'anime une seule fois au défilement
+  const ongletInitial = panneauxOnglets.find((p) => !p.hidden) ?? null;
+  if (ongletInitial) {
+    const typeInitial = ongletInitial.dataset.animOnglet;
+    const recetteInit = obtenirRecetteAnimation(typeInitial, ongletInitial, true);
+    let tlInit = null;
+
+    controleurs.push({
+      appliquerStatique() {
+        if (tlInit) {
+          tlInit.kill();
+          tlInit = null;
+        }
+        recetteInit.statique();
+        ongletsDejaJoues.add(typeInitial);
+      },
+      lancer() {
+        if (tlInit) {
+          tlInit.kill();
+          tlInit = null;
+        }
+        tlInit = recetteInit.construire();
+        ongletsDejaJoues.add(typeInitial);
+      }
+    });
+  }
+
+  // Onglets initialement masqués : joués une seule fois à leur première ouverture
+  const appliquerStatiqueOnglets = () => {
+    for (const tl of timelinesOnglets.values()) {
+      tl.kill();
+    }
+    timelinesOnglets.clear();
+    for (const panneau of panneauxOnglets) {
+      const recette = obtenirRecetteAnimation(panneau.dataset.animOnglet, panneau, false);
+      recette.statique();
+    }
+  };
+
+  const surOuvertureOnglet = (evenement) => {
+    const type = evenement.detail?.type;
+    const panneau = evenement.detail?.panneau;
+    if (!type || !panneau) {
+      return;
+    }
+
+    const recette = obtenirRecetteAnimation(type, panneau, false);
+    if (estAnimationReduite() || ongletsDejaJoues.has(type)) {
+      recette.statique();
+      ongletsDejaJoues.add(type);
+      return;
+    }
+
+    ongletsDejaJoues.add(type);
+    const precedente = timelinesOnglets.get(type);
+    if (precedente) {
+      precedente.kill();
+    }
+    timelinesOnglets.set(type, recette.construire());
+  };
+  window.addEventListener('gps:onglet-concept-ouvert', surOuvertureOnglet);
+
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: reduce)', () => {
     controleurs.forEach((c) => c.appliquerStatique());
+    appliquerStatiqueOnglets();
   });
 
   const surChangement = (evenement) => {
     if (evenement.detail?.reduites) {
       controleurs.forEach((c) => c.appliquerStatique());
+      appliquerStatiqueOnglets();
     } else {
       controleurs.forEach((c) => c.lancer());
     }
@@ -295,6 +366,7 @@ export function initialiserAnimationsAccueil(racine = document) {
 
   if (estAnimationReduite()) {
     controleurs.forEach((c) => c.appliquerStatique());
+    appliquerStatiqueOnglets();
   } else {
     controleurs.forEach((c) => c.lancer());
   }
@@ -302,8 +374,10 @@ export function initialiserAnimationsAccueil(racine = document) {
   return {
     detruire() {
       controleurs.forEach((c) => c.appliquerStatique());
+      appliquerStatiqueOnglets();
       mm.revert();
       window.removeEventListener('gps:animations-changees', surChangement);
+      window.removeEventListener('gps:onglet-concept-ouvert', surOuvertureOnglet);
     }
   };
 }

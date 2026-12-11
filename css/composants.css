@@ -4677,3 +4677,240 @@
     margin-left: 0;
   }
 }
+
+/* ============================================================================
+ *  RESTRUCTURATION DE L'ACCUEIL EN 6 SECTIONS & AIDE DANS LE PIED DE PAGE (v7.1)
+ * ============================================================================ */
+
+/* Section 2 : Bandeau sombre intégré pour REGLE_IA */
+.bandeau-regle-ia {
+  margin-top: var(--espace-xl);
+  padding: var(--espace-xl);
+  border-radius: var(--rayon-l);
+  box-shadow: var(--ombre-elevee);
+}
+
+.bandeau-regle-ia .regle-ia-citation {
+  font-size: clamp(1.65rem, 2.7vw, 2.3rem);
+  margin: var(--espace-xs) 0 var(--espace-s);
+}
+
+/* Section 3 : Rangée compacte « Ce qu'INNOPIA n'est pas » sous la frise */
+.mythes-rangee-bloc {
+  margin-top: var(--espace-xl);
+  padding-top: var(--espace-l);
+  border-top: 1px solid var(--couleur-bordure);
+}
+
+.mythes-rangee-titre {
+  margin: 0 0 var(--espace-m);
+  font-size: 1.3rem;
+}
+
+.mythes-rangee-compacte {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espace-m);
+  margin: 0;
+  padding: 0;
+}
+
+.mythe-compact-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+  padding: var(--espace-m);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  box-shadow: var(--ombre-carte);
+}
+
+.mythe-compact-titre {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--couleur-encre);
+}
+
+.mythe-compact-texte {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.45;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Section 4 : Onglets accessibles « Comprendre la modularisation » */
+.onglets-concepts {
+  margin-top: var(--espace-l);
+}
+
+.onglets-liste {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espace-s);
+  margin-bottom: var(--espace-m);
+}
+
+.onglet-bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem var(--espace-m);
+  border-radius: var(--rayon-m);
+  border: 1.5px solid var(--couleur-bordure-forte);
+  background: var(--couleur-fond-page);
+  color: var(--couleur-encre);
+  font: inherit;
+  font-size: 1.02rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard),
+              color var(--duree-rapide) var(--courbe-standard),
+              box-shadow var(--duree-rapide) var(--courbe-standard);
+}
+
+.onglet-bouton:hover {
+  background: var(--couleur-indigo-survol);
+  border-color: var(--couleur-indigo);
+}
+
+.onglet-bouton:focus-visible {
+  outline: 3px solid var(--couleur-indigo);
+  outline-offset: 2px;
+}
+
+.onglet-bouton.est-actif {
+  background: var(--couleur-indigo);
+  border-color: var(--couleur-indigo);
+  color: var(--couleur-surface);
+  box-shadow: var(--ombre-carte);
+}
+
+.onglet-picto {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.onglets-panneau {
+  padding: var(--espace-l);
+  border-radius: var(--rayon-l);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+}
+
+.onglets-panneau[hidden] {
+  display: none;
+}
+
+.onglet-panneau-titre {
+  margin: 0 0 var(--espace-xs);
+  font-size: 1.35rem;
+}
+
+.onglet-panneau-intro {
+  margin: 0 0 var(--espace-m);
+  color: var(--couleur-texte-secondaire);
+  max-width: 68ch;
+}
+
+.onglets-panneau .schema-cadre {
+  margin-top: 0;
+}
+
+/* Section 5 : Route et rôle fusionnés */
+.roles-grille-compacte {
+  margin-top: var(--espace-m);
+  margin-bottom: var(--espace-l);
+}
+
+.route-fusionnee-bloc {
+  margin-bottom: var(--espace-l);
+}
+
+/* Section 6 : Bloc « Commencer l'itinéraire » intégré */
+.depart-carte-integree {
+  margin-top: var(--espace-xl);
+}
+
+/* Pied de page commun : bandeau « Où trouver de l'aide » sur fond sombre */
+.pied-aide-bandeau {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--espace-xl);
+  padding-bottom: var(--espace-xl);
+  margin-bottom: var(--espace-xl);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.pied-titre-aide {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pied-aide-message {
+  margin: var(--espace-s) 0 0;
+  font-weight: 700;
+  color: #C7D2FE;
+}
+
+.pied-supports-liste {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+}
+
+.pied-support-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--rayon-s);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.94rem;
+  color: #F1F1FA;
+}
+
+.pied-badge-bientot {
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--rayon-pilule);
+  background: rgba(199, 210, 254, 0.16);
+  color: #E0E7FF;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .mythes-rangee-compacte {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pied-aide-bandeau {
+    grid-template-columns: 1fr;
+    gap: var(--espace-l);
+  }
+}
+
+@media (max-width: 640px) {
+  .bandeau-regle-ia,
+  .onglets-panneau {
+    padding: var(--espace-m);
+  }
+
+  .mythes-rangee-compacte,
+  .onglets-liste {
+    grid-template-columns: 1fr;
+  }
+
+  .onglet-bouton {
+    justify-content: flex-start;
+  }
+}

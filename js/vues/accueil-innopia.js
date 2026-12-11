@@ -1,16 +1,16 @@
 /**
  * ============================================================================
- *  VUES ACCUEIL — SECTIONS 1 À 5 : PRÉSENTATION D'INNOPIA
+ *  VUES ACCUEIL — PRÉSENTATION D'INNOPIA (SECTIONS 2, 3 ET 6)
  * ============================================================================
- *  Rend les cinq premières sections sous le haut de page à partir de
- *  `donnees/innopia.js` uniquement :
- *  1. INNOPIA en bref (EN_BREF, carte stylisée de la Normandie avec les
- *     4 centres CENTRES, TROIS_TEMPS en 3 panneaux éclatés) ;
- *  2. Section sombre (REGLE_IA en grand + TROIS_TEMPS[1]) ;
- *  3. Pourquoi INNOPIA (CONSTAT, RAISON_D_ETRE, AMBITION, frise HISTORIQUE,
- *     LECON_INNOPIA_1) ;
- *  4. Ce qu'INNOPIA n'est pas (CE_QUE_CE_N_EST_PAS, 4 pictogrammes distincts) ;
- *  5. Ce qui change pour vous (GESTE_PROFESSIONNEL + MODULARISATION).
+ *  Rend les sections éditoriales de `index.html` depuis `donnees/innopia.js` :
+ *  - Section 2 (`#innopia-en-bref`) : `EN_BREF`, carte officielle de la
+ *    Normandie + 4 centres (`CENTRES`), `TROIS_TEMPS` en 3 panneaux éclatés,
+ *    et bandeau sombre intégré portant `REGLE_IA` et `TROIS_TEMPS[1]` ;
+ *  - Section 3 (`#pourquoi-innopia`) : `CONSTAT`, citations `RAISON_D_ETRE`
+ *    et `AMBITION`, frise `HISTORIQUE`, `LECON_INNOPIA_1`, puis rangée
+ *    compacte de 4 pictogrammes `CE_QUE_CE_N_EST_PAS` sous la frise ;
+ *  - Section 6 (`#ce-qui-change`) : `GESTE_PROFESSIONNEL`, `MODULARISATION`
+ *    et bloc final « Commencer l'itinéraire → » vers la phase Cadrer.
  */
 
 import {
@@ -27,8 +27,9 @@ import {
   GESTE_PROFESSIONNEL,
   MODULARISATION
 } from '../../donnees/innopia.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=7.0';
-import { CARTE_NORMANDIE_SVG } from './carte-normandie.js?v=7.0';
+import { urlDeLaPhase } from '../logique/navigation.js';
+import { pictogrammeSvg } from './pictogrammes.js?v=7.1';
+import { CARTE_NORMANDIE_SVG } from './carte-normandie.js?v=7.1';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -68,11 +69,14 @@ const PICTOS_MYTHES = Object.freeze([
 ]);
 
 /**
- * Construit la section 1 : « INNOPIA en bref ».
+ * Construit la section 2 : « INNOPIA en bref », incluant la carte des centres,
+ * les trois temps et le bandeau sombre dédié à `REGLE_IA`.
  *
- * @returns {string} Fragment HTML de la section 1.
+ * @returns {string} Fragment HTML de la section 2.
  */
 function rendreSectionEnBref() {
+  const tempsHumain = TROIS_TEMPS[1];
+
   const centresListeHtml = CENTRES.map(
     (centre) => `
       <li class="centre-item">
@@ -135,64 +139,52 @@ function rendreSectionEnBref() {
             ${tempsHtml}
           </div>
         </div>
-      </div>
-    </section>
-  `;
-}
 
-/**
- * Construit la section 2 (sombre #191929) : `REGLE_IA` et `TROIS_TEMPS[1]`.
- *
- * @returns {string} Fragment HTML de la section 2.
- */
-function rendreSectionRegleIa() {
-  const tempsHumain = TROIS_TEMPS[1];
+        <!-- Bandeau sombre intégré pour la règle sur l'IA -->
+        <div id="regle-ia" class="bandeau-regle-ia section-sombre" role="region" aria-labelledby="titre-regle-ia">
+          <div class="regle-ia-grille">
+            <div class="regle-ia-propos">
+              <p class="section-surtitre section-surtitre-sombre">
+                La place de l'humain et de l'outil
+              </p>
+              <h3 id="titre-regle-ia" class="regle-ia-citation">
+                « ${echapperHtml(REGLE_IA)} »
+              </h3>
+              <p class="regle-ia-detail">
+                <strong>${echapperHtml(tempsHumain.titre)} :</strong>
+                ${echapperHtml(tempsHumain.texte)}
+              </p>
+            </div>
 
-  return `
-    <section
-      id="regle-ia"
-      class="section-bande section-sombre"
-      aria-labelledby="titre-regle-ia"
-    >
-      <div class="conteneur regle-ia-grille">
-        <div class="regle-ia-propos">
-          <p class="section-surtitre section-surtitre-sombre">
-            La place de l'humain et de l'outil
-          </p>
-          <h2 id="titre-regle-ia" class="regle-ia-citation">
-            « ${echapperHtml(REGLE_IA)} »
-          </h2>
-          <p class="regle-ia-detail">
-            <strong>${echapperHtml(tempsHumain.titre)} :</strong>
-            ${echapperHtml(tempsHumain.texte)}
-          </p>
+            <figure class="regle-ia-visuel">
+              <svg viewBox="0 0 380 210" role="img" aria-label="Schéma : l'outil prépare une proposition, l'équipe pédagogique valide, modifie ou refuse" class="schema-svg">
+                <rect x="14" y="42" width="136" height="124" rx="14" fill="rgba(255,255,255,0.05)" stroke="#818CF8" stroke-width="1.6" stroke-dasharray="5 4" />
+                <text x="82" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C7D2FE" letter-spacing="0.06em">OUTIL IA</text>
+                <text x="82" y="106" text-anchor="middle" font-size="14" font-weight="600" fill="#F8F8FC">Prépare une</text>
+                <text x="82" y="126" text-anchor="middle" font-size="14" font-weight="600" fill="#F8F8FC">proposition</text>
+
+                <line x1="154" y1="104" x2="200" y2="104" stroke="#C7D2FE" stroke-width="2.4" stroke-linecap="round" />
+                <polyline points="192 96 202 104 192 112" fill="none" stroke="#C7D2FE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+                <rect x="208" y="24" width="158" height="160" rx="16" fill="rgba(79,70,229,0.28)" stroke="#C7D2FE" stroke-width="2.2" />
+                <circle cx="287" cy="56" r="16" fill="#4F46E5" stroke="#C7D2FE" stroke-width="1.6" />
+                <polyline points="280 56 285 61 295 51" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="287" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#C7D2FE" letter-spacing="0.05em">ÉQUIPE PÉDAGOGIQUE</text>
+                <text x="287" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">Décide</text>
+                <text x="287" y="148" text-anchor="middle" font-size="12" fill="#C9C9DF">Valide · Modifie · Refuse</text>
+              </svg>
+            </figure>
+          </div>
         </div>
-
-        <figure class="regle-ia-visuel">
-          <svg viewBox="0 0 380 210" role="img" aria-label="Schéma : l'outil prépare une proposition, l'équipe pédagogique valide, modifie ou refuse" class="schema-svg">
-            <rect x="14" y="42" width="136" height="124" rx="14" fill="rgba(255,255,255,0.05)" stroke="#818CF8" stroke-width="1.6" stroke-dasharray="5 4" />
-            <text x="82" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C7D2FE" letter-spacing="0.06em">OUTIL IA</text>
-            <text x="82" y="106" text-anchor="middle" font-size="14" font-weight="600" fill="#F8F8FC">Prépare une</text>
-            <text x="82" y="126" text-anchor="middle" font-size="14" font-weight="600" fill="#F8F8FC">proposition</text>
-
-            <line x1="154" y1="104" x2="200" y2="104" stroke="#C7D2FE" stroke-width="2.4" stroke-linecap="round" />
-            <polyline points="192 96 202 104 192 112" fill="none" stroke="#C7D2FE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-
-            <rect x="208" y="24" width="158" height="160" rx="16" fill="rgba(79,70,229,0.28)" stroke="#C7D2FE" stroke-width="2.2" />
-            <circle cx="287" cy="56" r="16" fill="#4F46E5" stroke="#C7D2FE" stroke-width="1.6" />
-            <polyline points="280 56 285 61 295 51" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
-            <text x="287" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#C7D2FE" letter-spacing="0.05em">ÉQUIPE PÉDAGOGIQUE</text>
-            <text x="287" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">Décide</text>
-            <text x="287" y="148" text-anchor="middle" font-size="12" fill="#C9C9DF">Valide · Modifie · Refuse</text>
-          </svg>
-        </figure>
       </div>
     </section>
   `;
 }
 
 /**
- * Construit la section 3 : « Pourquoi INNOPIA » et la frise `HISTORIQUE`.
+ * Construit la section 3 : « Pourquoi INNOPIA », la frise `HISTORIQUE`,
+ * `LECON_INNOPIA_1` et la rangée compacte de quatre pictogrammes
+ * « Ce qu'INNOPIA n'est pas ».
  *
  * @returns {string} Fragment HTML de la section 3.
  */
@@ -207,6 +199,23 @@ function rendreSectionPourquoi() {
         </div>
       </li>`
   ).join('');
+
+  const mythesHtml = CE_QUE_CE_N_EST_PAS.map((phrase, index) => {
+    const separateur = phrase.indexOf(':');
+    const entete =
+      separateur !== -1 ? phrase.slice(0, separateur).trim() : phrase;
+    const suite = separateur !== -1 ? phrase.slice(separateur + 1).trim() : '';
+    const picto = PICTOS_MYTHES[index] ?? 'mythe-label';
+
+    return `
+      <li class="mythe-compact-item">
+        <span class="carte-mythe-icone carte-mythe-icone-${index + 1}" aria-hidden="true">
+          ${pictogrammeSvg(picto, { taille: 20 })}
+        </span>
+        <h4 class="mythe-compact-titre">${echapperHtml(entete)}</h4>
+        ${suite ? `<p class="mythe-compact-texte">${echapperHtml(suite)}</p>` : ''}
+      </li>`;
+  }).join('');
 
   return `
     <section
@@ -257,58 +266,24 @@ function rendreSectionPourquoi() {
             <p class="lecon-texte">${echapperHtml(LECON_INNOPIA_1)}</p>
           </div>
         </aside>
-      </div>
-    </section>
-  `;
-}
 
-/**
- * Construit la section 4 : « Ce qu'INNOPIA n'est pas » avec un pictogramme
- * distinct par carte.
- *
- * @returns {string} Fragment HTML de la section 4.
- */
-function rendreSectionCeQueCeNestPas() {
-  const cartesHtml = CE_QUE_CE_N_EST_PAS.map((phrase, index) => {
-    const separateur = phrase.indexOf(':');
-    const entete =
-      separateur !== -1 ? phrase.slice(0, separateur).trim() : phrase;
-    const suite = separateur !== -1 ? phrase.slice(separateur + 1).trim() : '';
-    const picto = PICTOS_MYTHES[index] ?? 'mythe-label';
-
-    return `
-      <li class="carte-mythe">
-        <span class="carte-mythe-icone carte-mythe-icone-${index + 1}" aria-hidden="true">
-          ${pictogrammeSvg(picto, { taille: 21 })}
-        </span>
-        <div>
-          <h3 class="carte-mythe-titre">${echapperHtml(entete)}</h3>
-          ${suite ? `<p class="carte-mythe-texte">${echapperHtml(suite)}</p>` : ''}
+        <!-- Rangée compacte « Ce qu'INNOPIA n'est pas » intégrée sous la frise -->
+        <div id="ce-que-ce-nest-pas" class="mythes-rangee-bloc">
+          <h3 class="mythes-rangee-titre">Ce qu'INNOPIA n'est pas</h3>
+          <ul class="mythes-rangee-compacte">
+            ${mythesHtml}
+          </ul>
         </div>
-      </li>`;
-  }).join('');
-
-  return `
-    <section
-      id="ce-que-ce-nest-pas"
-      class="section-bande section-fond-blanc"
-      aria-labelledby="titre-ce-que-ce-nest-pas"
-    >
-      <div class="conteneur">
-        <p class="section-surtitre">Repères sans ambiguïté</p>
-        <h2 id="titre-ce-que-ce-nest-pas">Ce qu'INNOPIA n'est pas</h2>
-        <ul class="mythes-grille">
-          ${cartesHtml}
-        </ul>
       </div>
     </section>
   `;
 }
 
 /**
- * Construit la section 5 : « Ce qui change pour vous ».
+ * Construit la section 6 : « Ce qui change pour vous » (`GESTE_PROFESSIONNEL`
+ * et `MODULARISATION`), terminée par le bloc « Commencer l'itinéraire → ».
  *
- * @returns {string} Fragment HTML de la section 5.
+ * @returns {string} Fragment HTML de la section 6.
  */
 function rendreSectionCeQuiChange() {
   const verbesAvant = decouperVerbes(GESTE_PROFESSIONNEL.avant)
@@ -328,7 +303,7 @@ function rendreSectionCeQuiChange() {
   return `
     <section
       id="ce-qui-change"
-      class="section-bande section-fond-teinte"
+      class="section-bande section-fond-blanc"
       aria-labelledby="titre-ce-qui-change"
       data-anim-section="geste-pro"
     >
@@ -374,13 +349,33 @@ function rendreSectionCeQuiChange() {
             </div>
           </div>
         </div>
+
+        <div id="commencer-itineraire" class="depart-carte depart-carte-integree">
+          <div class="depart-visuel" aria-hidden="true">
+            <span class="depart-picto">
+              ${pictogrammeSvg('phase-1', { taille: 26 })}
+            </span>
+            <span class="depart-badge-phase">Phase 1 · Étapes 1 à 3</span>
+          </div>
+          <div class="depart-contenu">
+            <h3>Prêt à suivre l'itinéraire ?</h3>
+            <p class="depart-texte">
+              Entrez dans la première région de la route : <strong>Cadrer</strong>
+              (décision d'ouverture, préparation du dossier et réunion de lancement).
+            </p>
+          </div>
+          <a class="bouton bouton-principal depart-bouton" href="${urlDeLaPhase('cadrer')}">
+            Commencer l'itinéraire →
+          </a>
+        </div>
       </div>
     </section>
   `;
 }
 
 /**
- * Monte les cinq premières sections INNOPIA dans le conteneur cible de l'accueil.
+ * Monte les sections 2 (« INNOPIA en bref » + bandeau sombre `REGLE_IA`) et 3
+ * (« Pourquoi INNOPIA » + rangée « Ce qu'INNOPIA n'est pas »).
  *
  * @param {HTMLElement|null} conteneur Conteneur hôte sur `index.html`.
  */
@@ -391,9 +386,19 @@ export function monterSectionsInnopia(conteneur) {
 
   conteneur.innerHTML = [
     rendreSectionEnBref(),
-    rendreSectionRegleIa(),
-    rendreSectionPourquoi(),
-    rendreSectionCeQueCeNestPas(),
-    rendreSectionCeQuiChange()
+    rendreSectionPourquoi()
   ].join('');
+}
+
+/**
+ * Monte la section 6 (« Ce qui change pour vous » + bouton « Commencer l'itinéraire »).
+ *
+ * @param {HTMLElement|null} conteneur Conteneur hôte en bas de `index.html`.
+ */
+export function monterSectionCeQuiChange(conteneur) {
+  if (!conteneur) {
+    return;
+  }
+
+  conteneur.innerHTML = rendreSectionCeQuiChange();
 }

@@ -21,8 +21,8 @@ import {
   lireAnimationsReduites,
   ecrireAnimationsReduites
 } from '../logique/stockage.js';
-import { EN_BREF, REGLE_IA } from '../../donnees/innopia.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=7.0';
+import { EN_BREF, REGLE_IA, ACCOMPAGNEMENT } from '../../donnees/innopia.js';
+import { pictogrammeSvg } from './pictogrammes.js?v=7.1';
 
 /**
  * Détermine l'état initial de la préférence « Réduire les animations » :
@@ -211,7 +211,7 @@ export function initialiserMiseEnPage({ pageCourante }) {
     }
   }
 
-  // Pied de page sombre (#191929) en trois colonnes sur toutes les pages
+  // Pied de page sombre (#191929) commun aux six pages : INNOPIA + aide + 6 pages + stockage
   if (conteneurPied) {
     const liensPhasesPied = phases
       .map(
@@ -225,40 +225,70 @@ export function initialiserMiseEnPage({ pageCourante }) {
       )
       .join('');
 
+    const supportsAideHtml = ACCOMPAGNEMENT.supports
+      .map(
+        (support) => `
+        <li class="pied-support-item">
+          <span>${support}</span>
+          <span class="pied-badge-bientot">bientôt disponible</span>
+        </li>`
+      )
+      .join('');
+
     conteneurPied.innerHTML = `
       <footer class="pied-page section-sombre">
-        <div class="conteneur pied-grille">
-          <div class="pied-colonne">
-            <p class="pied-marque">
-              <span class="pied-icone" aria-hidden="true">
-                ${pictogrammeSvg('marqueur', { taille: 16 })}
-              </span>
-              <strong>GPS de la modularisation · INNOPIA</strong>
-            </p>
-            <p class="pied-texte">${presentationUnePhrase()}</p>
-            <p class="pied-regle-ia">« ${REGLE_IA} »</p>
+        <div class="conteneur">
+          <div id="ou-trouver-aide" class="pied-aide-bandeau" aria-labelledby="titre-pied-aide">
+            <div class="pied-aide-pilotes">
+              <h2 id="titre-pied-aide" class="pied-titre pied-titre-aide">
+                <span aria-hidden="true">${pictogrammeSvg('aide', { taille: 17 })}</span>
+                <span>Où trouver de l'aide</span>
+              </h2>
+              <p class="pied-texte">${ACCOMPAGNEMENT.pilotes}</p>
+              <p class="pied-aide-message">${ACCOMPAGNEMENT.message}</p>
+            </div>
+
+            <div class="pied-aide-supports">
+              <h3 class="pied-titre">Supports d'appropriation</h3>
+              <ul class="pied-supports-liste">
+                ${supportsAideHtml}
+              </ul>
+            </div>
           </div>
 
-          <nav class="pied-colonne" aria-label="Navigation de pied de page">
-            <h2 class="pied-titre">Les six pages</h2>
-            <ul class="pied-liens">
-              <li>
-                <a class="pied-lien" href="index.html">
-                  <span class="pied-pastille pied-pastille-accueil" aria-hidden="true"></span>
-                  <span>Accueil</span>
-                </a>
-              </li>
-              ${liensPhasesPied}
-            </ul>
-          </nav>
+          <div class="pied-grille">
+            <div class="pied-colonne">
+              <p class="pied-marque">
+                <span class="pied-icone" aria-hidden="true">
+                  ${pictogrammeSvg('marqueur', { taille: 16 })}
+                </span>
+                <strong>GPS de la modularisation · INNOPIA</strong>
+              </p>
+              <p class="pied-texte">${presentationUnePhrase()}</p>
+              <p class="pied-regle-ia">« ${REGLE_IA} »</p>
+            </div>
 
-          <div class="pied-colonne">
-            <h2 class="pied-titre">Stockage local</h2>
-            <p class="pied-texte">
-              Votre progression, vos scores aux quiz et vos préférences d'affichage sont
-              enregistrés uniquement dans ce navigateur : rien n'est synchronisé entre
-              appareils et aucune donnée personnelle n'est collectée.
-            </p>
+            <nav class="pied-colonne" aria-label="Navigation de pied de page">
+              <h2 class="pied-titre">Les six pages</h2>
+              <ul class="pied-liens">
+                <li>
+                  <a class="pied-lien" href="index.html">
+                    <span class="pied-pastille pied-pastille-accueil" aria-hidden="true"></span>
+                    <span>Accueil</span>
+                  </a>
+                </li>
+                ${liensPhasesPied}
+              </ul>
+            </nav>
+
+            <div class="pied-colonne">
+              <h2 class="pied-titre">Stockage local</h2>
+              <p class="pied-texte">
+                Votre progression, vos scores aux quiz et vos préférences d'affichage sont
+                enregistrés uniquement dans ce navigateur : rien n'est synchronisé entre
+                appareils et aucune donnée personnelle n'est collectée.
+              </p>
+            </div>
           </div>
         </div>
       </footer>

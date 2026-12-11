@@ -7,10 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/variables.css?v=7.0">
-  <link rel="stylesheet" href="css/base.css?v=7.0">
-  <link rel="stylesheet" href="css/composants.css?v=7.0">
-  <link rel="stylesheet" href="css/animations.css?v=7.0">
+  <link rel="stylesheet" href="css/variables.css?v=7.1">
+  <link rel="stylesheet" href="css/base.css?v=7.1">
+  <link rel="stylesheet" href="css/composants.css?v=7.1">
+  <link rel="stylesheet" href="css/animations.css?v=7.1">
   <script type="importmap">
     {
       "imports": {
@@ -74,7 +74,7 @@
               <a class="bouton bouton-principal" href="phase-1-cadrer.html">
                 Commencer l'itinéraire →
               </a>
-              <a class="bouton bouton-secondaire" href="#ou-suis-je">
+              <a class="bouton bouton-secondaire" href="#route-et-role">
                 Trouver mon rôle
               </a>
             </div>
@@ -121,68 +121,46 @@
       </div>
     </section>
 
-    <!-- Sections 1 à 5 : INNOPIA en bref, règle IA (sombre), Pourquoi + frise, Ce que ce n'est pas, Ce qui change -->
+    <!-- Sections 2 et 3 : INNOPIA en bref (+ bandeau sombre REGLE_IA) et Pourquoi INNOPIA (+ rangée Ce qu'INNOPIA n'est pas) -->
     <div id="accueil-innopia"></div>
 
-    <!-- Sections 6 à 8 : Briques génériques, Rotation (Stage), Exemple concret fictif -->
+    <!-- Section 4 : Comprendre la modularisation (3 onglets accessibles : briques, rotation, exemple concret) -->
     <div id="accueil-concepts"></div>
 
-    <!-- Section 9 : Le rappel de la route (5 phases, 20 étapes, 6 postes de contrôle + 4 étapes après exploitation) -->
-    <section
-      id="route-des-phases"
-      class="section-bande section-fond-teinte"
-      aria-labelledby="titre-route-phases"
-    >
-      <div class="conteneur">
-        <div class="route-entete-section">
-          <p class="section-surtitre">L'itinéraire complet</p>
-          <h2 id="titre-route-phases">La route des cinq phases</h2>
-          <p class="chapeau">
-            Cinq phases, vingt étapes jusqu'à la mise en exploitation, six postes de
-            contrôle en losange, puis quatre étapes de mise à jour après l'arrivée.
-          </p>
-        </div>
-        <div id="route-complete"></div>
-      </div>
-    </section>
+    <!-- Section 5 : La route des cinq phases fusionnée avec « Où suis-je ? » -->
+    <div id="accueil-route-role"></div>
 
-    <!-- Sections 10 à 12 : « Où suis-je ? » (9 rôles), « Où trouver de l'aide », Bouton « Commencer l'itinéraire » -->
-    <div id="accueil-roles-aide"></div>
+    <!-- Section 6 : Ce qui change pour vous + bouton « Commencer l'itinéraire » -->
+    <div id="accueil-ce-qui-change"></div>
   </main>
 
   <div id="pied-page"></div>
 
   <script type="module">
-    import { initialiserMiseEnPage } from './js/vues/entete.js?v=7.0';
-    import { monterRoute, surlignerEtapesRoute } from './js/vues/route.js?v=7.0';
-    import { monterSectionsInnopia } from './js/vues/accueil-innopia.js?v=7.0';
-    import { monterSectionsConcepts } from './js/vues/accueil-concepts.js?v=7.0';
-    import { monterSectionsRolesEtAide } from './js/vues/accueil-roles.js?v=7.0';
-    import { initialiserAnimationsAccueil } from './js/animations/accueil.js?v=7.0';
+    import { initialiserMiseEnPage } from './js/vues/entete.js?v=7.1';
+    import { monterRoute, surlignerEtapesRoute } from './js/vues/route.js?v=7.1';
+    import {
+      monterSectionsInnopia,
+      monterSectionCeQuiChange
+    } from './js/vues/accueil-innopia.js?v=7.1';
+    import { monterSectionsConcepts } from './js/vues/accueil-concepts.js?v=7.1';
+    import { monterSectionRouteEtRole } from './js/vues/accueil-roles.js?v=7.1';
+    import { initialiserAnimationsAccueil } from './js/animations/accueil.js?v=7.1';
 
     const routeHero = document.getElementById('route-hero');
-    const routeComplete = document.getElementById('route-complete');
 
     initialiserMiseEnPage({ pageCourante: 'accueil' });
     monterRoute(routeHero, { variante: 'hero', animer: true });
     monterSectionsInnopia(document.getElementById('accueil-innopia'));
     monterSectionsConcepts(document.getElementById('accueil-concepts'));
-    monterRoute(routeComplete, {
-      variante: 'complete',
-      animer: false,
-      afficherApresExploitation: true
-    });
-    monterSectionsRolesEtAide(document.getElementById('accueil-roles-aide'), {
+    monterSectionRouteEtRole(document.getElementById('accueil-route-role'), {
       surChangementRole(resume) {
         const numerosPrincipaux = resume ? resume.numerosPrincipaux : [];
-        const tousNumeros = resume
-          ? [...resume.numerosPrincipaux, ...resume.numerosApresExploitation]
-          : [];
         const role = resume ? resume.role : null;
         surlignerEtapesRoute(routeHero, numerosPrincipaux, role);
-        surlignerEtapesRoute(routeComplete, tousNumeros, role);
       }
     });
+    monterSectionCeQuiChange(document.getElementById('accueil-ce-qui-change'));
     initialiserAnimationsAccueil(document.getElementById('contenu-principal'));
   </script>
 </body>
