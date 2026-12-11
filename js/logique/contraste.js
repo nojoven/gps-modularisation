@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  LOGIQUE DE CONTRASTE WCAG 2.1 — GPS DE LA MODULARISATION INNOP'IA
+ *  LOGIQUE DE CONTRASTE WCAG 2.1 — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
  *  Fonctions pures pour calculer les ratios de contraste entre deux couleurs
  *  hexadécimales et extraire les variables CSS de `css/variables.css`.

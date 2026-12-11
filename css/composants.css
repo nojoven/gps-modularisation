@@ -4830,6 +4830,12 @@
   margin-bottom: var(--espace-l);
 }
 
+.route-apres-droite .route-arret-action {
+  width: auto;
+  justify-content: flex-start;
+  gap: 0.45rem;
+}
+
 /* Section 6 : Bloc « Commencer l'itinéraire » intégré */
 .depart-carte-integree {
   margin-top: var(--espace-xl);

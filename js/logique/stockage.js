@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  LOGIQUE DE STOCKAGE LOCAL — GPS DE LA MODULARISATION INNOP'IA
+ *  LOGIQUE DE STOCKAGE LOCAL — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
  *  Encapsule tout accès à `localStorage` dans un `try/catch` et permet
  *  d'injecter un stockage en mémoire dans les tests unitaires sans navigateur.

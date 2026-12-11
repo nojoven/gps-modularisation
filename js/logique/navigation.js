@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  LOGIQUE DE NAVIGATION — GPS DE LA MODULARISATION INNOP'IA
+ *  LOGIQUE DE NAVIGATION — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
  *  Fonctions pures (sans DOM) pour parcourir les phases, leurs étapes,
  *  les rôles et les adresses des six pages du site.

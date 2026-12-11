@@ -12,7 +12,7 @@
  */
 
 import { ROLES } from '../../donnees/processus.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=7.1';
+import { pictogrammeSvg } from './pictogrammes.js?v=8.0';
 
 /**
  * Retourne la couleur officielle d'un rôle depuis `donnees/processus.js`.
@@ -108,7 +108,7 @@ const FEUILLES_TABLEAU = Object.freeze([
     roleId: 'admin',
     controle: false,
     nom: "Feuille 6 : tableau d'import Formation",
-    detail: "Complétée et importée dans l'appli INNOPIA lors de la phase Intégrer."
+    detail: "Complétée et importée dans l'application INNOPIA lors de la phase Intégrer."
   }
 ]);
 
