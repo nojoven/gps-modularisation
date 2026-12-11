@@ -17,8 +17,8 @@ import {
   lireRoleChoisi,
   enregistrerRoleChoisi
 } from '../logique/roles.js';
-import { monterRoute, surlignerEtapesRoute } from './route.js?v=8.3';
-import { pictogrammeSvg } from './pictogrammes.js?v=8.3';
+import { monterRoute, surlignerEtapesRoute } from './route.js?v=8.4';
+import { pictogrammeSvg } from './pictogrammes.js?v=8.4';
 
 /**
  * Échappe les caractères spéciaux HTML.

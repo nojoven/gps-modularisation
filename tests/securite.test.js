@@ -183,6 +183,19 @@ test('les six pages HTML déclarent referrer, CSP stricte, zéro script en ligne
 
   for (const page of pagesHtml) {
     const html = fs.readFileSync(path.join(RACINE, page), 'utf8');
+    assert.equal(
+      html.includes('favicon.svg'),
+      false,
+      `Aucun favicon.svg ne doit être déclaré dans ${page}`
+    );
+    for (const declaration of [
+      '<link rel="icon" href="images/logos/favicon.ico" sizes="any">',
+      '<link rel="icon" type="image/png" sizes="32x32" href="images/logos/favicon-32.png">',
+      '<link rel="icon" type="image/png" sizes="192x192" href="images/logos/favicon-192.png">',
+      '<link rel="apple-touch-icon" sizes="180x180" href="images/logos/apple-touch-icon.png">'
+    ]) {
+      assert.ok(html.includes(declaration), `Déclaration de favicon manquante dans ${page} : ${declaration}`);
+    }
     assert.match(
       html,
       /<meta\s+name="referrer"\s+content="strict-origin-when-cross-origin">/i,
@@ -222,15 +235,29 @@ test('les bibliothèques vendor/ et polices fonts/ sont hébergées localement a
     'fonts/source-serif-4-latin.woff2',
     'fonts/OFL.txt',
     'css/fonts.css',
+    'images/logos/favicon.ico',
+    'images/logos/favicon-32.png',
+    'images/logos/favicon-192.png',
+    'images/logos/apple-touch-icon.png',
+    'images/logos/innopia-horizontal-slogan.svg',
+    'images/logos/innopia-horizontal.svg',
+    'images/logos/innopia-vertical.svg',
     'images/logos/gia-icone.png'
   ]) {
     assert.ok(fs.existsSync(path.join(RACINE, chemin)), `Fichier local manquant : ${chemin}`);
   }
-  assert.equal(
-    fs.existsSync(path.join(RACINE, 'images/logos/label-ia.png')),
-    false,
-    'images/logos/label-ia.png doit être supprimé du dépôt'
-  );
+  for (const obsolete of [
+    'images/logos/label-ia.png',
+    'images/logos/favicon.svg',
+    'images/logos/innopia-horizontal.png',
+    'images/logos/innopia-vertical.png'
+  ]) {
+    assert.equal(
+      fs.existsSync(path.join(RACINE, obsolete)),
+      false,
+      `${obsolete} doit être supprimé du dépôt`
+    );
+  }
 });
 
 test('outils/serveur.mjs écoute uniquement sur 127.0.0.1, bloque la traversée de chemin et les dossiers internes', () => {

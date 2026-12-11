@@ -89,7 +89,7 @@ ul, ol {
   font-size: var(--taille-chapeau);
   line-height: 1.58;
   color: var(--couleur-texte-secondaire);
-  max-width: 62ch;
+  max-width: var(--largeur-ligne-max);
 }
 
 /* Liens cohérents sur tout le site : jamais de bleu souligné par défaut */

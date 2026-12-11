@@ -8,15 +8,15 @@
  *  sélecteur de rôle et les animations uniques au défilement.
  */
 
-import { initialiserMiseEnPage } from '../vues/entete.js?v=8.3';
-import { monterRoute, surlignerEtapesRoute } from '../vues/route.js?v=8.3';
+import { initialiserMiseEnPage } from '../vues/entete.js?v=8.4';
+import { monterRoute, surlignerEtapesRoute } from '../vues/route.js?v=8.4';
 import {
   monterSectionsInnopia,
   monterSectionCeQuiChange
-} from '../vues/accueil-innopia.js?v=8.3';
-import { monterSectionsConcepts } from '../vues/accueil-concepts.js?v=8.3';
-import { monterSectionRouteEtRole } from '../vues/accueil-roles.js?v=8.3';
-import { initialiserAnimationsAccueil } from '../animations/accueil.js?v=8.3';
+} from '../vues/accueil-innopia.js?v=8.4';
+import { monterSectionsConcepts } from '../vues/accueil-concepts.js?v=8.4';
+import { monterSectionRouteEtRole } from '../vues/accueil-roles.js?v=8.4';
+import { initialiserAnimationsAccueil } from '../animations/accueil.js?v=8.4';
 
 const routeHero = document.getElementById('route-hero');
 

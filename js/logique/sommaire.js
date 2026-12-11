@@ -8,7 +8,9 @@
  *  - déterminer l'entrée active en fonction de la position de défilement et
  *    du décalage occupé par l'en-tête fixe (et, sur les pages de phase, le
  *    sommaire collant du logigramme) ;
- *  - résoudre un accès direct par numéro d'étape (1 à 20).
+ *  - résoudre un accès direct par numéro d'étape (1 à 20) ;
+ *  - décider du mode d'affichage du sommaire (`ancre` dans la marge gauche
+ *    sans chevauchement, ou `tiroir` flottant).
  */
 
 import {
@@ -16,6 +18,15 @@ import {
   phaseDeLEtape,
   urlDeLaPhase
 } from './navigation.js';
+
+/** Largeur du sommaire ancré en marge gauche (en px). */
+export const LARGEUR_SOMMAIRE_ANCRE = 232;
+
+/** Marge extérieure entre le bord gauche de la fenêtre et le sommaire ancré (en px). */
+export const MARGE_BORD_SOMMAIRE_ANCRE = 12;
+
+/** Écart minimal exigé entre le sommaire ancré et le bord gauche du contenu (en px). */
+export const ECART_MIN_SOMMAIRE_ANCRE = 24;
 
 /**
  * Transforme un titre français en identifiant d'ancre propre (minuscules,
@@ -199,5 +210,49 @@ export function resoudreAccesEtape(saisie, pageCourante = null) {
     phaseNom: phase.nom,
     surPageCourante,
     message: ''
+  };
+}
+
+/**
+ * Détermine si le sommaire peut s'ancrer dans la marge gauche sans aucun
+ * chevauchement avec le contenu principal (largeur du panneau + marge bord +
+ * au moins 24 px d'écart libre).
+ *
+ * @param {object} params Dimensions mesurées ou théoriques en pixels.
+ * @param {number} [params.largeurFenetre=0] Largeur intérieure disponible (`clientWidth`).
+ * @param {number} [params.largeurConteneur=1200] Largeur du conteneur principal centré.
+ * @param {number} [params.margeGauche] Marge gauche réelle mesurée (`rect.left`), prioritaire si fournie.
+ * @param {number} [params.largeurPanneau=LARGEUR_SOMMAIRE_ANCRE] Largeur du panneau ancré.
+ * @param {number} [params.margeBord=MARGE_BORD_SOMMAIRE_ANCRE] Marge gauche depuis le bord de fenêtre.
+ * @param {number} [params.ecartMin=ECART_MIN_SOMMAIRE_ANCRE] Écart minimal avant le contenu.
+ * @returns {{
+ *   mode: 'ancre'|'tiroir',
+ *   margeGauche: number,
+ *   seuil: number,
+ *   ecartDisponible: number
+ * }} Décision exacte de placement.
+ */
+export function calculerModeSommaire({
+  largeurFenetre = 0,
+  largeurConteneur = 1200,
+  margeGauche,
+  largeurPanneau = LARGEUR_SOMMAIRE_ANCRE,
+  margeBord = MARGE_BORD_SOMMAIRE_ANCRE,
+  ecartMin = ECART_MIN_SOMMAIRE_ANCRE
+} = {}) {
+  const margeCalculee = Number.isFinite(margeGauche)
+    ? Math.floor(margeGauche)
+    : Math.floor((Number(largeurFenetre) - Number(largeurConteneur)) / 2);
+
+  const margeSafe = Number.isFinite(margeCalculee) ? Math.max(0, margeCalculee) : 0;
+  const seuil = Number(margeBord) + Number(largeurPanneau) + Number(ecartMin);
+  const ecartDisponible = margeSafe - Number(margeBord) - Number(largeurPanneau);
+  const mode = margeSafe >= seuil ? 'ancre' : 'tiroir';
+
+  return {
+    mode,
+    margeGauche: margeSafe,
+    seuil,
+    ecartDisponible
   };
 }

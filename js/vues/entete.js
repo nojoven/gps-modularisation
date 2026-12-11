@@ -4,17 +4,20 @@
  * ============================================================================
  *  Injecte sur les six pages :
  *  - l'en-tête fixe sur une ligne (sans augmenter sa hauteur) : logo
- *    `innopia-horizontal.png` (+ « GPS de la modularisation » si place),
- *    six onglets colorés, logos institutionnels `region-normandie.png` et
- *    `cci-normandie.png` (dans l'en-tête au-dessus du seuil de largeur, puis
- *    en bas du menu mobile déplié en dessous), interrupteur d'animations ;
+ *    vectoriel INNOPIA (`innopia-horizontal-slogan.svg` dès 1440 px,
+ *    `innopia-horizontal.svg` en dessous), six onglets colorés (≥ 16 px),
+ *    logos institutionnels `region-normandie.png` et `cci-normandie.png`
+ *    (dans l'en-tête quand la ligne le permet sans rétrécir les onglets,
+ *    sinon en bas du menu mobile déplié), interrupteur d'animations (≥ 16 px) ;
  *  - le fil d'Ariane sur les pages de phase uniquement ;
  *  - le pied de page sombre (#191929) : « Où trouver de l'aide », colonne
- *    marque avec les trois logos alignés sur une ligne compacte + texte +
- *    `REGLE_IA`, colonne « Les six pages » avec pastilles numérotées,
- *    pictogrammes et `aria-current`, colonne « Stockage local », et dernière
- *    ligne discrète centrée avec `gia-icone.png` à droite du texte ;
- *  - les boutons fixes « Haut / Bas de page » et le panneau latéral « Sommaire ».
+ *    marque avec `innopia-horizontal-slogan.svg` sur plaque blanche, texte,
+ *    `REGLE_IA`, puis `region-normandie.png` (sur plaque blanche) et
+ *    `cci-normandie.png` alignés, colonne « Les six pages » avec pastilles
+ *    numérotées, pictogrammes et `aria-current`, colonne « Stockage local »,
+ *    et dernière ligne discrète centrée avec `gia-icone.png` à droite du texte ;
+ *  - les boutons fixes « Haut / Bas de page » et le sommaire (ancré sur grand
+ *    écran dès que la marge gauche le permet, ou tiroir flottant sinon).
  */
 
 import {
@@ -28,9 +31,9 @@ import {
   effacerProgression
 } from '../logique/stockage.js';
 import { EN_BREF, REGLE_IA, ACCOMPAGNEMENT } from '../../donnees/innopia.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.3';
-import { monterNavigationDefilement } from './defilement.js?v=8.3';
-import { monterSommairePage } from './sommaire.js?v=8.3';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.4';
+import { monterNavigationDefilement } from './defilement.js?v=8.4';
+import { monterSommairePage } from './sommaire.js?v=8.4';
 
 /**
  * Détermine l'état initial de la préférence « Réduire les animations » :
@@ -130,14 +133,21 @@ export function initialiserMiseEnPage({ pageCourante }) {
       <header class="entete" id="entete-barre-fixe">
         <div class="conteneur entete-barre">
           <a class="entete-marque" href="index.html" aria-label="INNOPIA — GPS de la modularisation, retour à l'accueil">
-            <img
-              class="entete-logo-innopia"
-              src="images/logos/innopia-horizontal.png"
-              width="268"
-              height="55"
-              alt="INNOPIA"
-            >
-            <span class="entete-sous-titre">GPS de la modularisation</span>
+            <picture class="entete-logo-picture">
+              <source
+                media="(min-width: 1440px)"
+                srcset="images/logos/innopia-horizontal-slogan.svg"
+                width="866"
+                height="135"
+              >
+              <img
+                class="entete-logo-innopia"
+                src="images/logos/innopia-horizontal.svg"
+                width="1249"
+                height="135"
+                alt="INNOPIA"
+              >
+            </picture>
           </a>
 
           <button
@@ -311,17 +321,19 @@ export function initialiserMiseEnPage({ pageCourante }) {
 
           <div class="pied-grille">
             <div class="pied-colonne pied-colonne-marque">
-              <div class="pied-logos-ligne" aria-label="Identité INNOPIA et partenaires institutionnels">
-                <span class="pied-plaque-marque">
-                  <img
-                    class="pied-logo-innopia"
-                    src="images/logos/innopia-vertical.png"
-                    width="372"
-                    height="248"
-                    loading="lazy"
-                    alt="INNOPIA"
-                  >
-                </span>
+              <div class="pied-plaque-marque">
+                <img
+                  class="pied-logo-innopia"
+                  src="images/logos/innopia-horizontal-slogan.svg"
+                  width="866"
+                  height="135"
+                  loading="lazy"
+                  alt="INNOPIA"
+                >
+              </div>
+              <p class="pied-texte">${presentationUnePhrase()}</p>
+              <p class="pied-regle-ia">« ${REGLE_IA} »</p>
+              <div class="pied-partenaires-ligne" aria-label="Partenaires institutionnels">
                 <span class="pied-plaque-partenaire">
                   <img
                     class="pied-logo-region"
@@ -341,8 +353,6 @@ export function initialiserMiseEnPage({ pageCourante }) {
                   alt="CCI Normandie"
                 >
               </div>
-              <p class="pied-texte">${presentationUnePhrase()}</p>
-              <p class="pied-regle-ia">« ${REGLE_IA} »</p>
             </div>
 
             <nav class="pied-colonne" aria-label="Navigation de pied de page">

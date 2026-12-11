@@ -12,7 +12,8 @@ export const CLES_STOCKAGE = Object.freeze({
   animationsReduites: 'gps-innopia:animations-reduites',
   roleChoisi: 'gps-innopia:role-choisi',
   progression: 'gps-innopia:progression',
-  meilleursScores: 'gps-innopia:meilleurs-scores'
+  meilleursScores: 'gps-innopia:meilleurs-scores',
+  sommaireAncreOuvert: 'gps-innopia:sommaire-ancre-ouvert'
 });
 
 /**
@@ -140,6 +141,30 @@ export function lireAnimationsReduites(support = supportParDefaut()) {
  */
 export function ecrireAnimationsReduites(actif, support = supportParDefaut()) {
   return ecrireJSON(CLES_STOCKAGE.animationsReduites, Boolean(actif), support);
+}
+
+/**
+ * Lit l'état mémorisé du sommaire ancré sur grand écran (`true` = ouvert,
+ * `false` = replié en onglet vertical, `null` = aucun choix encore mémorisé,
+ * donc ouvert par défaut).
+ *
+ * @param {object|null} [support=supportParDefaut()] Stockage cible.
+ * @returns {boolean|null} `true`, `false`, ou `null` si non défini.
+ */
+export function lireSommaireAncreOuvert(support = supportParDefaut()) {
+  const valeur = lireJSON(CLES_STOCKAGE.sommaireAncreOuvert, null, support);
+  return typeof valeur === 'boolean' ? valeur : null;
+}
+
+/**
+ * Enregistre l'état ouvert ou replié du sommaire ancré sur grand écran.
+ *
+ * @param {boolean} ouvert `true` pour ouvert, `false` pour replié.
+ * @param {object|null} [support=supportParDefaut()] Stockage cible.
+ * @returns {boolean} `true` si l'enregistrement a réussi.
+ */
+export function ecrireSommaireAncreOuvert(ouvert, support = supportParDefaut()) {
+  return ecrireJSON(CLES_STOCKAGE.sommaireAncreOuvert, Boolean(ouvert), support);
 }
 
 /**

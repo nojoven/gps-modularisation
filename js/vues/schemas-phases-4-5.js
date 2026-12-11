@@ -17,9 +17,9 @@
 
 import { ROLES } from '../../donnees/processus.js';
 import { DEPLOIEMENT } from '../../donnees/innopia.js';
-import { monterLogigrammeComplet } from './logigramme.js?v=8.3';
-import { monterQuiz } from './quiz.js?v=8.3';
-import { pictogrammeSvg } from './pictogrammes.js?v=8.3';
+import { monterLogigrammeComplet } from './logigramme.js?v=8.4';
+import { monterQuiz } from './quiz.js?v=8.4';
+import { pictogrammeSvg } from './pictogrammes.js?v=8.4';
 
 /**
  * Retourne la couleur officielle d'un rôle.

@@ -2,24 +2,32 @@
  * ============================================================================
  *  SOMMAIRE LATÉRAL ACCESSIBLE — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
- *  Monte sur les six pages :
- *  - un bouton fixe en bas à gauche (« Sommaire » avec pictogramme), fermé par
- *    défaut, en miroir des boutons haut/bas de page ;
- *  - un panneau latéral gauche glissant par-dessus la page contenant le titre
- *    de la page (`h1`) et la liste des titres de section (`h2`), générée
- *    dynamiquement depuis `js/logique/sommaire.js`, avec mise en évidence de
- *    la section en cours au défilement ;
- *  - piège de focus clavier tant que le panneau est ouvert, fermeture par le
- *    bouton, Échap ou clic extérieur, focus placé sur le titre choisi au clic
- *    ou rendu au bouton « Sommaire » à la fermeture.
+ *  Monte sur les six pages un seul composant « Sommaire » qui bascule
+ *  automatiquement selon la place disponible dans la marge gauche :
+ *  - Mode ancré (grand écran, dès que la marge gauche laisse la largeur du
+ *    panneau + au moins 24 px d'écart libre) : panneau fixé dans la marge
+ *    gauche sous l'en-tête, ouvert par défaut, repliable en un onglet vertical
+ *    « Sommaire » (zone cliquable ≥ 44 px, état mémorisé dans localStorage) ;
+ *  - Mode tiroir (quand la marge est trop étroite) : bouton flottant en bas à
+ *    gauche ouvrant le tiroir latéral avec piège de focus clavier et voile.
+ *  Même contenu dans les deux modes (titre, accès direct « Aller à l'étape »,
+ *  liste des `h2` avec section active), jamais les deux à la fois.
  */
 
 import {
   extraireEntreesSommaire,
   determinerSectionActive,
-  resoudreAccesEtape
+  resoudreAccesEtape,
+  calculerModeSommaire,
+  LARGEUR_SOMMAIRE_ANCRE,
+  MARGE_BORD_SOMMAIRE_ANCRE,
+  ECART_MIN_SOMMAIRE_ANCRE
 } from '../logique/sommaire.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=8.3';
+import {
+  lireSommaireAncreOuvert,
+  ecrireSommaireAncreOuvert
+} from '../logique/stockage.js';
+import { pictogrammeSvg } from './pictogrammes.js?v=8.4';
 
 /** Sélecteur des éléments focusables utilisés pour le piège de focus clavier. */
 const SELECTEUR_FOCUSABLES =
@@ -78,6 +86,18 @@ export function monterSommairePage({ pageCourante = null } = {}) {
     >
       ${pictogrammeSvg('sommaire', { taille: 19 })}
       <span>Sommaire</span>
+    </button>
+
+    <button
+      type="button"
+      id="onglet-sommaire-ancre"
+      class="onglet-sommaire-ancre"
+      aria-expanded="false"
+      aria-controls="panneau-sommaire"
+      hidden
+    >
+      ${pictogrammeSvg('sommaire', { taille: 18 })}
+      <span class="onglet-sommaire-ancre-libelle">Sommaire</span>
     </button>
 
     <div id="voile-sommaire" class="sommaire-voile" hidden></div>
@@ -146,6 +166,7 @@ export function monterSommairePage({ pageCourante = null } = {}) {
   document.body.appendChild(racine);
 
   const boutonOuvrir = racine.querySelector('#bouton-ouvrir-sommaire');
+  const ongletAncre = racine.querySelector('#onglet-sommaire-ancre');
   const boutonFermer = racine.querySelector('#bouton-fermer-sommaire');
   const voile = racine.querySelector('#voile-sommaire');
   const panneau = racine.querySelector('#panneau-sommaire');
@@ -155,20 +176,121 @@ export function monterSommairePage({ pageCourante = null } = {}) {
   const boutonAllerEtape = racine.querySelector('#sommaire-aller-etape');
   const messageEtape = racine.querySelector('#sommaire-acces-message');
 
+  let modeCourant = 'tiroir';
   let estOuvert = false;
+  // En mode ancré : ouvert par défaut sauf préférence explicite `false` mémorisée
+  let ancreOuvert = lireSommaireAncreOuvert() !== false;
   let entreesCourantes = [];
   let elementsCibles = new Map();
   let frameRafraichir = 0;
 
-  /** Calcule le décalage vertical supérieur (en-tête + sommaire collant éventuel) et synchronise `scroll-margin-top`. */
-  const calculerDecalageHaut = () => {
+  /** Calcule la hauteur cumulée des barres fixées en haut (en-tête + sommaire collant de phase). */
+  const calculerHauteursFixes = () => {
     const entete = document.getElementById('entete-barre-fixe');
     const sommairePhase = document.querySelector('.logi-sommaire-fixe');
-    const hEntete = entete ? entete.getBoundingClientRect().height : 68;
+    const hEntete = entete ? entete.getBoundingClientRect().height : 66;
     const hPhase = sommairePhase ? sommairePhase.getBoundingClientRect().height : 0;
+    return { hEntete, hPhase };
+  };
+
+  /** Calcule le décalage vertical supérieur (en-tête + sommaire collant éventuel) et synchronise `scroll-margin-top`. */
+  const calculerDecalageHaut = () => {
+    const { hEntete, hPhase } = calculerHauteursFixes();
     const marge = Math.ceil(hEntete + hPhase + 24);
     document.body.style.setProperty('--marge-defilement-section', `${marge}px`);
     return marge + 8;
+  };
+
+  /** Positionne verticalement le sommaire ancré (et son onglet replié) sous l'en-tête et le bandeau collant. */
+  const actualiserPositionAncree = () => {
+    const { hEntete, hPhase } = calculerHauteursFixes();
+    const topPx = Math.ceil(hEntete + hPhase + 12);
+    document.documentElement.style.setProperty('--sommaire-ancre-top', `${topPx}px`);
+  };
+
+  /** Mesure la marge gauche réelle du contenu principal afin d'éviter tout chevauchement. */
+  const mesurerMargeGaucheContenu = () => {
+    const conteneur = document.querySelector('main .conteneur');
+    if (conteneur) {
+      const rect = conteneur.getBoundingClientRect();
+      if (rect.width > 0) {
+        return rect.left;
+      }
+    }
+    const largeurFenetre = document.documentElement.clientWidth || window.innerWidth;
+    const largeurConteneur = largeurFenetre >= 1600 ? 1360 : 1200;
+    return (largeurFenetre - largeurConteneur) / 2;
+  };
+
+  /** Applique l'état visuel et ARIA cohérent avec `modeCourant` et l'ouverture courante. */
+  const synchroniserModeAffichage = () => {
+    if (!panneau || !voile || !boutonOuvrir || !ongletAncre) {
+      return;
+    }
+
+    const margeGauche = mesurerMargeGaucheContenu();
+    const decision = calculerModeSommaire({
+      margeGauche,
+      largeurPanneau: LARGEUR_SOMMAIRE_ANCRE,
+      margeBord: MARGE_BORD_SOMMAIRE_ANCRE,
+      ecartMin: ECART_MIN_SOMMAIRE_ANCRE
+    });
+    const modePrecedent = modeCourant;
+    modeCourant = decision.mode;
+
+    actualiserPositionAncree();
+
+    if (modeCourant === 'ancre') {
+      // Mode ancré : jamais de bouton flottant bas-gauche ni de voile modal
+      boutonOuvrir.hidden = true;
+      boutonOuvrir.setAttribute('aria-expanded', 'false');
+      voile.hidden = true;
+      voile.classList.remove('est-visible');
+
+      panneau.classList.add('est-ancre');
+      panneau.removeAttribute('role');
+      panneau.removeAttribute('aria-modal');
+      panneau.setAttribute('aria-label', 'Sommaire de la page');
+      boutonFermer?.setAttribute('aria-label', 'Replier le sommaire');
+      boutonFermer?.setAttribute('title', 'Replier le sommaire');
+
+      estOuvert = ancreOuvert;
+      if (ancreOuvert) {
+        panneau.hidden = false;
+        panneau.classList.add('est-ouvert');
+        panneau.classList.remove('est-replie');
+        ongletAncre.hidden = true;
+        ongletAncre.setAttribute('aria-expanded', 'true');
+      } else {
+        panneau.hidden = true;
+        panneau.classList.remove('est-ouvert');
+        panneau.classList.add('est-replie');
+        ongletAncre.hidden = false;
+        ongletAncre.setAttribute('aria-expanded', 'false');
+      }
+      return;
+    }
+
+    // Mode tiroir : jamais d'onglet vertical ancré
+    ongletAncre.hidden = true;
+    ongletAncre.setAttribute('aria-expanded', 'false');
+    boutonOuvrir.hidden = false;
+    panneau.classList.remove('est-ancre', 'est-replie');
+    panneau.setAttribute('role', 'dialog');
+    panneau.setAttribute('aria-modal', 'true');
+    panneau.removeAttribute('aria-label');
+    boutonFermer?.setAttribute('aria-label', 'Fermer le sommaire');
+    boutonFermer?.removeAttribute('title');
+
+    if (modePrecedent === 'ancre') {
+      // En repassant en mode tiroir, ferme proprement le tiroir par défaut
+      estOuvert = false;
+      panneau.classList.remove('est-ouvert');
+      panneau.hidden = true;
+      voile.hidden = true;
+      voile.classList.remove('est-visible');
+      boutonOuvrir.setAttribute('aria-expanded', 'false');
+    }
   };
 
   /** Met en évidence la section en cours de lecture dans le sommaire. */
@@ -264,12 +386,24 @@ export function monterSommairePage({ pageCourante = null } = {}) {
       )
       .join('');
 
+    synchroniserModeAffichage();
     actualiserSectionActive();
   };
 
-  /** Ouvre le panneau latéral et place le focus sur son bouton de fermeture. */
+  /** Ouvre le sommaire (tiroir modal ou panneau ancré). */
   const ouvrir = () => {
-    if (estOuvert || !panneau || !voile || !boutonOuvrir) {
+    if (!panneau || !voile || !boutonOuvrir || !ongletAncre) {
+      return;
+    }
+    if (modeCourant === 'ancre') {
+      ancreOuvert = true;
+      ecrireSommaireAncreOuvert(true);
+      synchroniserModeAffichage();
+      rafraichir();
+      boutonFermer?.focus();
+      return;
+    }
+    if (estOuvert) {
       return;
     }
     rafraichir();
@@ -286,12 +420,24 @@ export function monterSommairePage({ pageCourante = null } = {}) {
   };
 
   /**
-   * Ferme le panneau latéral.
+   * Ferme le tiroir (en mode tiroir) ou replie le panneau en onglet vertical (en mode ancré).
    *
-   * @param {{rendreFocus?: boolean}} [options={}] Rend le focus au bouton « Sommaire » sauf saut vers un titre.
+   * @param {{rendreFocus?: boolean}} [options={}] Rend le focus au déclencheur sauf saut vers un titre.
    */
   const fermer = ({ rendreFocus = true } = {}) => {
-    if (!estOuvert || !panneau || !voile || !boutonOuvrir) {
+    if (!panneau || !voile || !boutonOuvrir || !ongletAncre) {
+      return;
+    }
+    if (modeCourant === 'ancre') {
+      ancreOuvert = false;
+      ecrireSommaireAncreOuvert(false);
+      synchroniserModeAffichage();
+      if (rendreFocus) {
+        ongletAncre.focus();
+      }
+      return;
+    }
+    if (!estOuvert) {
       return;
     }
     estOuvert = false;
@@ -313,6 +459,7 @@ export function monterSommairePage({ pageCourante = null } = {}) {
     }
   });
 
+  ongletAncre?.addEventListener('click', () => ouvrir());
   boutonFermer?.addEventListener('click', () => fermer({ rendreFocus: true }));
   voile?.addEventListener('click', () => fermer({ rendreFocus: true }));
 
@@ -334,7 +481,9 @@ export function monterSommairePage({ pageCourante = null } = {}) {
     champEtape.value = '';
 
     if (res.surPageCourante) {
-      fermer({ rendreFocus: false });
+      if (modeCourant === 'tiroir') {
+        fermer({ rendreFocus: false });
+      }
       window.dispatchEvent(
         new CustomEvent('gps:ouvrir-etape', { detail: { numero: res.numero } })
       );
@@ -369,7 +518,7 @@ export function monterSommairePage({ pageCourante = null } = {}) {
     }
   });
 
-  // Clic sur un titre du sommaire : défilement + focus sur le titre + fermeture
+  // Clic sur un titre du sommaire : défilement + focus sur le titre (+ fermeture en mode tiroir uniquement)
   listeEl?.addEventListener('click', (evenement) => {
     const lien = evenement.target.closest('[data-sommaire-cible]');
     if (!lien) {
@@ -378,7 +527,9 @@ export function monterSommairePage({ pageCourante = null } = {}) {
     evenement.preventDefault();
     const id = lien.dataset.sommaireCible;
     const cible = elementsCibles.get(id) ?? document.getElementById(id);
-    fermer({ rendreFocus: false });
+    if (modeCourant === 'tiroir') {
+      fermer({ rendreFocus: false });
+    }
 
     if (cible) {
       cible.scrollIntoView({
@@ -392,9 +543,9 @@ export function monterSommairePage({ pageCourante = null } = {}) {
     }
   });
 
-  // Piège de focus clavier + fermeture par Échap
+  // Piège de focus clavier + fermeture par Échap (en mode tiroir modal uniquement)
   const surTouche = (evenement) => {
-    if (!estOuvert || !panneau) {
+    if (modeCourant !== 'tiroir' || !estOuvert || !panneau) {
       return;
     }
     if (evenement.key === 'Escape') {
@@ -432,8 +583,14 @@ export function monterSommairePage({ pageCourante = null } = {}) {
       : null;
   observateur?.observe(main, { childList: true, subtree: true });
 
+  const surRedimensionnement = () => {
+    synchroniserModeAffichage();
+    actualiserSectionActive();
+  };
+
   window.addEventListener('scroll', actualiserSectionActive, { passive: true });
-  window.addEventListener('resize', actualiserSectionActive, { passive: true });
+  window.addEventListener('resize', surRedimensionnement, { passive: true });
+  synchroniserModeAffichage();
   rafraichir();
 
   return {
@@ -443,7 +600,7 @@ export function monterSommairePage({ pageCourante = null } = {}) {
       observateur?.disconnect();
       document.removeEventListener('keydown', surTouche);
       window.removeEventListener('scroll', actualiserSectionActive);
-      window.removeEventListener('resize', actualiserSectionActive);
+      window.removeEventListener('resize', surRedimensionnement);
       racine.remove();
     }
   };

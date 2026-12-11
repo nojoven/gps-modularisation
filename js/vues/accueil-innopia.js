@@ -28,8 +28,8 @@ import {
   MODULARISATION
 } from '../../donnees/innopia.js';
 import { urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=8.3';
-import { CARTE_NORMANDIE_SVG } from './carte-normandie.js?v=8.3';
+import { pictogrammeSvg } from './pictogrammes.js?v=8.4';
+import { CARTE_NORMANDIE_SVG } from './carte-normandie.js?v=8.4';
 
 /**
  * Échappe les caractères spéciaux HTML.

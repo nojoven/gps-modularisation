@@ -10,7 +10,7 @@
 
 import { gsap } from '../../vendor/gsap/index.js';
 import { ROLES } from '../../donnees/processus.js';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=8.3';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=8.4';
 
 /** Les cinq couleurs de phase utilisées pour illuminer la route à l'arrivée. */
 const COULEURS_PHASES = [

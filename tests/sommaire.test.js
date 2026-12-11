@@ -11,7 +11,11 @@ import {
   genererSlugTitre,
   extraireEntreesSommaire,
   determinerSectionActive,
-  resoudreAccesEtape
+  resoudreAccesEtape,
+  calculerModeSommaire,
+  LARGEUR_SOMMAIRE_ANCRE,
+  MARGE_BORD_SOMMAIRE_ANCRE,
+  ECART_MIN_SOMMAIRE_ANCRE
 } from '../js/logique/sommaire.js';
 
 test('genererSlugTitre normalise accents, apostrophes, espaces et cas vides', () => {
@@ -101,4 +105,37 @@ test('resoudreAccesEtape résout les étapes 1 à 20 et renvoie un message neutr
     assert.equal(res.url, null);
     assert.ok(res.message.length > 0);
   }
+});
+
+test('calculerModeSommaire bascule en mode ancre uniquement quand la marge gauche laisse panneau + 24 px sans chevauchement', () => {
+  const seuilAttendu =
+    MARGE_BORD_SOMMAIRE_ANCRE + LARGEUR_SOMMAIRE_ANCRE + ECART_MIN_SOMMAIRE_ANCRE;
+  assert.equal(seuilAttendu, 268);
+
+  // Largeurs ≤ 1600 px : marge insuffisante -> mode tiroir
+  for (const [fenetre, conteneur] of [
+    [390, 358],
+    [1024, 992],
+    [1280, 1200],
+    [1440, 1200],
+    [1600, 1360]
+  ]) {
+    const res = calculerModeSommaire({ largeurFenetre: fenetre, largeurConteneur: conteneur });
+    assert.equal(res.mode, 'tiroir', `À ${fenetre} px le sommaire doit rester en mode tiroir`);
+  }
+
+  // À 1920 px (même avec barre de défilement Windows de 15 px -> 1905 px) et 2560 px : mode ancre garanti sans chevauchement
+  for (const fenetre of [1905, 1920, 2545, 2560]) {
+    const res = calculerModeSommaire({ largeurFenetre: fenetre, largeurConteneur: 1360 });
+    assert.equal(res.mode, 'ancre', `À ${fenetre} px le sommaire doit s'ancrer dans la marge gauche`);
+    assert.ok(
+      res.ecartDisponible >= 24,
+      `Écart disponible insuffisant à ${fenetre} px : ${res.ecartDisponible} px`
+    );
+  }
+
+  // Frontière exacte avec margeGauche mesurée (`rect.left`)
+  assert.equal(calculerModeSommaire({ margeGauche: seuilAttendu - 1 }).mode, 'tiroir');
+  assert.equal(calculerModeSommaire({ margeGauche: seuilAttendu }).mode, 'ancre');
+  assert.equal(calculerModeSommaire({ margeGauche: seuilAttendu }).ecartDisponible, 24);
 });

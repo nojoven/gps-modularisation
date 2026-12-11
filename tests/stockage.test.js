@@ -13,6 +13,8 @@ import {
   supprimerCle,
   lireAnimationsReduites,
   ecrireAnimationsReduites,
+  lireSommaireAncreOuvert,
+  ecrireSommaireAncreOuvert,
   effacerProgression
 } from '../js/logique/stockage.js';
 
@@ -73,4 +75,17 @@ test('effacerProgression supprime progression, scores et rôle mais préserve an
   assert.equal(lireJSON(CLES_STOCKAGE.meilleursScores, null, mem), null);
   assert.equal(lireJSON(CLES_STOCKAGE.roleChoisi, null, mem), null);
   assert.equal(lireAnimationsReduites(mem), true);
+});
+
+test('lireSommaireAncreOuvert / ecrireSommaireAncreOuvert mémorisent l état replié et survivent à effacerProgression', () => {
+  const mem = creerStockageMemoire();
+  assert.equal(lireSommaireAncreOuvert(mem), null);
+  assert.equal(ecrireSommaireAncreOuvert(false, mem), true);
+  assert.equal(lireSommaireAncreOuvert(mem), false);
+  assert.equal(ecrireSommaireAncreOuvert(true, mem), true);
+  assert.equal(lireSommaireAncreOuvert(mem), true);
+
+  ecrireSommaireAncreOuvert(false, mem);
+  effacerProgression(mem);
+  assert.equal(lireSommaireAncreOuvert(mem), false);
 });

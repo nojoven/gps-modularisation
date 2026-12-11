@@ -21,7 +21,7 @@ import {
   PHRASE_TEMPS_LIBERE
 } from '../logique/fiches.js';
 import { propagerRetard } from '../logique/retard.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=8.3';
+import { pictogrammeSvg } from './pictogrammes.js?v=8.4';
 
 /**
  * Échappe les caractères spéciaux HTML.

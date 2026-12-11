@@ -112,3 +112,31 @@ test('toutes les couleurs de texte de css/variables.css atteignent au moins 4,5:
     );
   }
 });
+
+test('le texte courant et le texte secondaire (#4E4E60) atteignent 7:1 (WCAG AAA) sur les fonds clairs', () => {
+  const contenu = readFileSync(cheminVariables, 'utf8');
+  const vars = extraireCouleursVariablesCss(contenu);
+
+  assert.equal(vars['--couleur-texte-secondaire']?.toUpperCase(), '#4E4E60');
+
+  const couplesAAA = [
+    ['--couleur-encre', '--couleur-surface'],
+    ['--couleur-encre', '--couleur-fond-page'],
+    ['--couleur-encre', '--couleur-surface-teintee'],
+    ['--couleur-texte-secondaire', '--couleur-surface'],
+    ['--couleur-texte-secondaire', '--couleur-fond-page'],
+    ['--couleur-texte-secondaire', '--couleur-surface-teintee'],
+    ['--couleur-texte-sur-sombre', '--couleur-fond-sombre'],
+    ['--couleur-texte-secondaire-sombre', '--couleur-fond-sombre'],
+    ['--couleur-lien-sur-sombre', '--couleur-fond-sombre'],
+    ['--couleur-indigo-fonce', '--couleur-surface']
+  ];
+
+  for (const [varTexte, varFond] of couplesAAA) {
+    const ratio = ratioDeContraste(vars[varTexte], vars[varFond]);
+    assert.ok(
+      ratio >= 7,
+      `Contraste texte courant insuffisant pour ${varTexte} (${vars[varTexte]}) sur ${varFond} (${vars[varFond]}) : ${ratio}:1 (< 7:1)`
+    );
+  }
+});

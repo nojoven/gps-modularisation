@@ -21,7 +21,7 @@
 
   /* Encre, textes et fonds de sections alternés */
   --couleur-encre: #191929;
-  --couleur-texte-secondaire: #626274;
+  --couleur-texte-secondaire: #4E4E60;
   --couleur-fond-page: #F8F8FC;
   --couleur-surface: #FFFFFF;
   --couleur-surface-teintee: #F1F1FA;
@@ -78,11 +78,12 @@
   --taille-h1-page: clamp(2rem, 3.4vw, 2.85rem);
   --taille-h2: clamp(1.6rem, 2.5vw, 2.15rem);
   --taille-h3: 1.28rem;
-  --taille-chapeau: clamp(1.125rem, 1.4vw, 1.26rem);
-  --taille-texte: 1.0625rem; /* 17 px minimum */
-  --taille-petit: 0.92rem;
+  --taille-chapeau: clamp(1.125rem, 1.05rem + 0.35vw, 1.32rem);
+  --taille-texte: clamp(1.0625rem, 0.95rem + 0.3vw, 1.1875rem); /* 17 px sur petit écran, ~19 px à 1920 px */
+  --taille-petit: 1.0625rem; /* 17 px minimum pour tout texte courant ou secondaire */
+  --taille-badge: 0.9rem; /* 14,4 px : réservé uniquement aux badges et sur-titres en majuscules */
   --interligne-texte: 1.62;
-  --largeur-ligne-max: 66ch; /* 50 à 75 caractères */
+  --largeur-ligne-max: 70ch; /* 50 à 75 caractères */
 
   /* Espacements */
   --espace-xs: 0.25rem;
@@ -107,5 +108,12 @@
   --courbe-standard: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Mise en page */
-  --largeur-conteneur: 75rem; /* 1200 px */
+  --largeur-conteneur: 75rem; /* 1200 px sous 1600 px */
+}
+
+/* Grands écrans (≥ 1600 px) : conteneur élargi à 1360 px au profit des visuels */
+@media (min-width: 1600px) {
+  :root {
+    --largeur-conteneur: 85rem; /* 1360 px */
+  }
 }

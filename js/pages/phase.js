@@ -7,18 +7,18 @@
  *  que la vue éclatée et les sections spécifiques correspondantes.
  */
 
-import { initialiserMiseEnPage } from '../vues/entete.js?v=8.3';
-import { monterPagePhase } from '../vues/phase-gabarit.js?v=8.3';
-import { monterAvantDePrendreLaRoute } from '../vues/avant-depart.js?v=8.3';
+import { initialiserMiseEnPage } from '../vues/entete.js?v=8.4';
+import { monterPagePhase } from '../vues/phase-gabarit.js?v=8.4';
+import { monterAvantDePrendreLaRoute } from '../vues/avant-depart.js?v=8.4';
 import {
   monterSchemaConcevoir,
   monterSchemaIdentifier
-} from '../vues/schemas-phases-2-3.js?v=8.3';
+} from '../vues/schemas-phases-2-3.js?v=8.4';
 import {
   monterSchemaProduire,
   monterSchemaIntegrer,
   monterSuiteIntegrer
-} from '../vues/schemas-phases-4-5.js?v=8.3';
+} from '../vues/schemas-phases-4-5.js?v=8.4';
 
 /** Configurations éditoriales des cinq pages de phase. */
 const CONFIGS_PHASES = Object.freeze({

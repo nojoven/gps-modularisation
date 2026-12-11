@@ -71,19 +71,22 @@ La première version de l'accueil était **fade** : texte à gauche et moitié d
 Les couleurs relevées sur les captures de l'équipe sont un point de départ, à ajuster pour respecter les contrastes :
 - **Indigo** (couleur principale, actions) : `#4F46E5` ; fond de survol et de sélection `#EFEFFE`.
 - **Orange INNOPIA** (alertes, points d'attention, retards) : `#F17127` **uniquement** pour les pictogrammes, les fonds de badge, les bordures et les tracés, car il n'atteint que 2,94:1 sur blanc. Tout texte orange utilise `#B4500F` (5,13:1 sur blanc).
-- **Encre** `#191929`, **texte secondaire** `#626274`, **fond de page** `#F8F8FC`, **fond d'alerte** `#FEF8F4`.
+- **Encre** `#191929`, **texte secondaire** `#4E4E60` (au moins 7:1 sur les fonds clairs, vérifié par le test de contraste), **fond de page** `#F8F8FC`, **fond d'alerte** `#FEF8F4`.
 - **Couleurs des rôles** : celles du logigramme (`ROLES[].couleur` dans `donnees/processus.js`). Partout où un rôle apparaît, il porte sa couleur **et** son nom.
 - **Typographie** : « Source Sans 3 » pour le texte et « Source Serif 4 » pour les titres, les polices du kit de lancement que les utilisateurs connaissent déjà.
+- **Échelle de texte** (`css/variables.css`) : texte courant `--taille-texte: clamp(1.0625rem, 0.95rem + 0.3vw, 1.1875rem)`, soit 17 px sur petit écran et environ 19 px à 1920 px ; texte secondaire `--taille-petit` jamais sous 17 px ; seuls les badges et sur-titres en majuscules (`--taille-badge`) restent entre 14 et 16 px ; onglets de l'en-tête et libellé de l'interrupteur d'animations à 16 px au moins ; paragraphes limités à environ 70 caractères (`--largeur-ligne-max`).
+- **Largeur** : conteneur principal de 1 200 px, élargi à 1 360 px à partir de 1 600 px de large (sections, en-tête et pied alignés), la place gagnée allant aux visuels.
 
 ---
 
 ## 3. Pile technique (non négociable)
 
 - **HTML, CSS et JavaScript vanille** en modules ES (`<script type="module">`). Aucun framework, aucune compilation, aucun TypeScript, aucun `npm install` pour faire tourner le site.
-- Bibliothèques, chargées par une **importmap** commune depuis `cdn.jsdelivr.net`, avec un **numéro de version exact** (jamais `latest`) :
-  - **GSAP**, avec ScrollTrigger, MotionPathPlugin, Flip et DrawSVGPlugin si utile : vues éclatées au défilement, route qui se dessine, marqueur qui avance, relais d'un livrable.
-  - **Three.js** : **en bonus seulement, une fois le site terminé et en ligne**. Deux scènes au plus : la route en survol (accueil) et le tableau de modularisation en couches qui s'écartent (Concevoir). D'ici là, ces deux scènes sont des animations SVG et GSAP de même intention. Chargement différé (`import()` dynamique) quand la scène approche de l'écran, rendu suspendu hors de l'écran, repli SVG si WebGL manque.
-  - **Splide** : carrousels accessibles.
+- Bibliothèques **hébergées localement**, avec un **numéro de version exact** (jamais `latest`), importées par chemin relatif (aucune importmap, aucun CDN, aucun serveur tiers) :
+  - **GSAP** `3.15.1` dans `vendor/gsap/`, avec ScrollTrigger, MotionPathPlugin et DrawSVGPlugin (Flip si utile, copié de la même version) : vues éclatées au défilement, route qui se dessine, marqueur qui avance, relais d'un livrable.
+  - **Three.js** : **en bonus seulement, une fois le site terminé et en ligne**, copié lui aussi dans `vendor/`. Deux scènes au plus : la route en survol (accueil) et le tableau de modularisation en couches qui s'écartent (Concevoir). D'ici là, ces deux scènes sont des animations SVG et GSAP de même intention. Chargement différé (`import()` dynamique) quand la scène approche de l'écran, rendu suspendu hors de l'écran, repli SVG si WebGL manque.
+  - **Splide** `4.1.4` dans `vendor/splide/` : carrousels accessibles.
+  - **Polices** Source Sans 3 et Source Serif 4 en `.woff2` dans `fonts/` (avec leur licence `OFL.txt`), déclarées par `@font-face` locaux dans `css/fonts.css` (`font-display: swap`).
 - **Pas de htmx, pas de jQuery, pas d'autre bibliothèque** sans mon accord écrit. Pour charger un fichier : `fetch()` natif.
 - **CSS optimisé et animé** :
   - toutes les valeurs (couleurs, espacements, rayons, ombres, durées, courbes d'accélération) sont des **variables CSS** dans `css/variables.css` ;
