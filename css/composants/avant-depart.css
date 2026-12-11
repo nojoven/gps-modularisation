@@ -1,0 +1,269 @@
+/** Phase Cadrer : fiche de cadrage, barrière de démarrage et alerte trafic. */
+
+/* Section « Avant de prendre la route : préparez votre voyage » */
+.avant-depart-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: var(--espace-l);
+  margin-top: var(--espace-l);
+  margin-bottom: var(--espace-l);
+}
+
+.avant-depart-carte {
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-l);
+  padding: var(--espace-l);
+  box-shadow: var(--ombre-carte);
+}
+
+.avant-depart-entete {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  margin-bottom: var(--espace-m);
+}
+
+.avant-depart-entete h3 {
+  margin: 0 0 0.25rem;
+}
+
+.avant-depart-sous-titre {
+  margin: 0;
+  font-size: var(--taille-petit);
+  color: var(--couleur-texte-secondaire);
+}
+
+.avant-depart-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+  flex-shrink: 0;
+}
+
+.avant-depart-icone-alerte {
+  background: var(--couleur-orange-fond);
+  color: var(--couleur-orange-picto);
+}
+
+.fiche-liste {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: var(--espace-m);
+}
+
+.fiche-ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--espace-s);
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  font-size: var(--taille-petit);
+}
+
+.fiche-ligne.est-critique {
+  background: var(--couleur-orange-fond);
+  border-color: var(--couleur-orange-picto);
+}
+
+.fiche-rubrique {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--couleur-encre);
+}
+
+.fiche-ligne.est-critique .fiche-rubrique {
+  color: var(--couleur-orange-texte);
+}
+
+.fiche-picto-alerte {
+  display: inline-flex;
+  color: var(--couleur-orange-picto);
+  flex-shrink: 0;
+}
+
+.fiche-contenu {
+  color: var(--couleur-texte-secondaire);
+}
+
+.phrase-temps-libere {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-s);
+  margin: 0;
+  padding: 0.85rem var(--espace-m);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-orange-fond);
+  border-left: 4px solid var(--couleur-orange-picto);
+  color: var(--couleur-orange-texte);
+  font-family: var(--police-titre);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.phrase-temps-libere p {
+  margin: 0;
+}
+
+.phrase-temps-icone {
+  display: inline-flex;
+  color: var(--couleur-orange-picto);
+  flex-shrink: 0;
+}
+
+/* Barrière de démarrage */
+.barriere-scene {
+  padding: var(--espace-m);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  margin-bottom: var(--espace-m);
+}
+
+.barriere-svg {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  margin-inline: auto;
+}
+
+.barriere-bras {
+  transform-origin: 53px 52px;
+  transform: rotate(0deg);
+  transition: transform 0.5s var(--courbe-standard);
+}
+
+.barriere-scene.est-levee .barriere-bras {
+  transform: rotate(-58deg);
+}
+
+.barriere-statut {
+  margin: var(--espace-s) 0 0;
+  text-align: center;
+  font-size: var(--taille-petit);
+  font-weight: 700;
+  color: var(--couleur-orange-texte);
+}
+
+.barriere-scene.est-levee {
+  background: var(--couleur-succes-fond);
+  border-color: var(--couleur-succes-texte);
+}
+
+.barriere-scene.est-levee .barriere-statut {
+  color: var(--couleur-succes-texte);
+}
+
+.barriere-conditions {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.barriere-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  cursor: pointer;
+}
+
+.barriere-case {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.2rem;
+  accent-color: var(--couleur-indigo);
+  flex-shrink: 0;
+}
+
+/* Alerte trafic : dominos 1 à 20 */
+.alerte-trafic-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espace-m);
+}
+
+.dominos-grille {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-bottom: var(--espace-m);
+}
+
+.domino-etape {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  height: 3rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-fond-page);
+  border: 2px solid var(--couleur-bordure-forte);
+  color: var(--couleur-encre);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--duree-rapide) var(--courbe-standard),
+              background-color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard),
+              color var(--duree-rapide) var(--courbe-standard);
+}
+
+.domino-etape:hover {
+  transform: translateY(-2px);
+  border-color: var(--couleur-indigo);
+}
+
+.domino-etape.est-en-retard {
+  background: var(--couleur-orange-picto);
+  border-color: var(--couleur-encre);
+  color: var(--couleur-surface);
+  transform: scale(1.06);
+}
+
+.domino-etape.est-en-retard .losange {
+  background: var(--couleur-surface);
+}
+
+.domino-etape.est-impactee {
+  background: var(--couleur-orange-fond);
+  border-color: var(--couleur-orange-picto);
+  color: var(--couleur-orange-texte);
+  transform: translateY(2px);
+}
+
+.dominos-resume {
+  margin: 0;
+  padding: 0.75rem var(--espace-m);
+  border-radius: var(--rayon-s);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  font-weight: 600;
+  color: var(--couleur-texte-secondaire);
+}
+
+.dominos-resume.est-alerte {
+  background: var(--couleur-orange-fond);
+  border-color: var(--couleur-orange-picto);
+  color: var(--couleur-orange-texte);
+}
+
+.nav-phase-bas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espace-m);
+}

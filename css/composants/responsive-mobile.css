@@ -1,0 +1,159 @@
+/** Adaptations mobiles (≤ 640 px) communes. */
+
+@media (max-width: 640px) {
+  .bandeau-phase,
+  .quiz-cadre,
+  .schema-cadre,
+  .depart-carte {
+    padding: var(--espace-m);
+  }
+
+  /* À 640 px et moins : masque toutes les étiquettes de la carte, la liste porte les noms */
+  .carte-normandie__noms-departements,
+  .carte-normandie__centre text {
+    display: none;
+  }
+
+  .roles-grille,
+  .hero-chiffres,
+  .etape-pieces-grille,
+  .controle-choix-grille,
+  .fiche-ligne {
+    grid-template-columns: 1fr;
+  }
+
+  .etape-piece-actions {
+    grid-column: span 1;
+  }
+
+  .etape-eclatee {
+    padding: var(--espace-m);
+  }
+
+  .logi-sommaire-phase,
+  .logi-sommaire-nom {
+    display: none;
+  }
+
+  .dominos-grille {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .role-etape-lien {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .role-etape-phase {
+    justify-self: start;
+  }
+
+  .bandeau-phase-deco {
+    display: none;
+  }
+
+  .entete-marque {
+    white-space: normal;
+    line-height: 1.18;
+    font-size: 0.88rem;
+  }
+  .bouton-icone {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .bouton-menu-mobile {
+    padding: 0.4rem 0.7rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .bandeau-regle-ia,
+  .onglets-panneau {
+    padding: var(--espace-m);
+  }
+
+  .mythes-rangee-compacte,
+  .onglets-liste {
+    grid-template-columns: 1fr;
+  }
+
+  .onglet-bouton {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .entete-logo-innopia {
+    width: min(288px, calc(100vw - 9rem));
+    height: auto;
+    max-height: 34px;
+    aspect-ratio: 1280.2 / 151.2;
+  }
+
+  .pied-page {
+    padding-block: 1.15rem 4.8rem;
+  }
+
+  .pied-aide-bandeau {
+    gap: 0.75rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .pied-grille {
+    gap: 0.85rem;
+  }
+
+  .pied-support-item {
+    padding: 0.25rem 0.55rem;
+  }
+
+  .pied-colonne-marque {
+    align-items: center;
+    text-align: center;
+  }
+
+  .pied-partenaires-ligne {
+    justify-content: center;
+  }
+
+  .pied-liens {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .pied-lien {
+    min-height: 44px;
+    padding: 0.35rem 0.5rem;
+    font-size: var(--taille-petit);
+  }
+
+  .pied-mention-ia {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+  }
+
+  .nav-defilement-flottante {
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+
+  .bouton-sommaire-flottant {
+    left: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.5rem 0.82rem;
+    font-size: 1rem;
+  }
+
+  .section-bande {
+    padding-block: 1.65rem;
+  }
+
+  .section-chapeau {
+    margin-bottom: 1rem;
+  }
+}

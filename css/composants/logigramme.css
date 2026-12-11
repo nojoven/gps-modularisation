@@ -1,0 +1,320 @@
+/** Pages de phase : rangée du logigramme officiel, sommaire collant et vue complète. */
+
+/* Rangée du logigramme officiel en vue éclatée + sommaire collant */
+.section-logigramme {
+  padding-block: var(--espace-xl);
+}
+
+.logi-scene {
+  display: grid;
+  gap: var(--espace-l);
+}
+
+.logi-bloc-ferme {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-m);
+  padding: var(--espace-m) var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+}
+
+.logi-bloc-picto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: var(--rayon-s);
+  flex-shrink: 0;
+}
+
+.logi-bloc-surtitre {
+  margin: 0 0 0.1rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--couleur-texte-secondaire);
+}
+
+.logi-bloc-titre {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.logi-bloc-indice {
+  margin-left: auto;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure-forte);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--couleur-texte-secondaire);
+}
+
+.logi-rangee {
+  display: flex;
+  align-items: stretch;
+  gap: 0.45rem;
+}
+
+.logi-element {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+}
+
+.logi-case {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--espace-s);
+  width: 100%;
+  padding: var(--espace-m);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-case-role, var(--couleur-fond-page));
+  border: 2px solid rgba(25, 25, 41, 0.16);
+  color: var(--couleur-encre);
+  text-decoration: none;
+  box-shadow: var(--ombre-carte);
+  overflow-wrap: break-word;
+  transition: transform var(--duree-rapide) var(--courbe-standard),
+              box-shadow var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard);
+}
+
+.logi-case:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ombre-survol);
+  border-color: var(--couleur-encre);
+  text-decoration: none;
+}
+
+.logi-case-losange {
+  border-color: var(--couleur-orange-picto);
+  border-width: 3px;
+}
+
+.logi-case.est-courante,
+.logi-case.est-etape-du-role {
+  border-color: var(--couleur-encre);
+  box-shadow: 0 0 0 3px var(--couleur-indigo-survol), var(--ombre-elevee);
+}
+
+.logi-role-filtre .logi-case:not(.est-etape-du-role) {
+  opacity: 0.52;
+}
+
+.logi-case-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-xs);
+}
+
+.logi-case-num {
+  display: inline-block;
+  padding: 0.18rem 0.65rem;
+  border-radius: var(--rayon-pilule);
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--couleur-encre);
+}
+
+.logi-losange-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-orange-fond);
+  color: var(--couleur-orange-texte);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* Vrai texte d'au moins 17 px dans la rangée du logigramme */
+.logi-case-titre {
+  font-family: var(--police-titre);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--couleur-encre);
+}
+
+.logi-case-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--rayon-s);
+  background: rgba(255, 255, 255, 0.82);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--couleur-encre);
+}
+
+.logi-role-pastille {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: var(--rayon-pilule);
+  border: 1px solid rgba(25, 25, 41, 0.25);
+  flex-shrink: 0;
+}
+
+.logi-fleche {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  color: var(--couleur-texte-secondaire);
+  flex-shrink: 0;
+}
+
+.logi-fleche.est-relais {
+  color: var(--couleur-indigo-fonce);
+}
+
+.logi-fleche-relais {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+}
+
+/* Sommaire fixé en haut sous l'en-tête au défilement */
+.logi-sommaire-hote {
+  position: sticky;
+  top: 4.1rem;
+  z-index: 60;
+}
+
+.logi-sommaire-fixe {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--couleur-bordure);
+  border-bottom: 1px solid var(--couleur-bordure);
+  box-shadow: 0 4px 14px rgba(25, 25, 41, 0.05);
+  padding-block: 0.55rem;
+}
+
+.logi-sommaire-interne {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--espace-s);
+  overflow-x: auto;
+}
+
+.logi-sommaire-phase {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--couleur-texte-secondaire);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.logi-sommaire-liste {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.logi-sommaire-lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-fond-page);
+  border: 1.5px solid var(--couleur-bordure);
+  color: var(--couleur-encre);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard);
+}
+
+.logi-sommaire-lien:hover,
+.logi-sommaire-lien.est-courante {
+  background: var(--couleur-case-role, var(--couleur-indigo-survol));
+  border-color: var(--couleur-encre);
+  color: var(--couleur-encre);
+  text-decoration: none;
+}
+
+.logi-sommaire-lien.est-etape-du-role {
+  border-color: var(--couleur-indigo);
+  box-shadow: 0 0 0 2px var(--couleur-indigo-survol);
+}
+
+.logi-sommaire-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: var(--rayon-pilule);
+  border: 1px solid rgba(25, 25, 41, 0.25);
+  flex-shrink: 0;
+}
+
+.logi-sommaire-nom {
+  max-width: 15ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Logigramme complet (5 rangées rassemblées sur la page Intégrer) */
+.logi-complet-empilement {
+  display: grid;
+  gap: var(--espace-xl);
+  margin-top: var(--espace-l);
+}
+
+.logi-complet-ligne {
+  display: grid;
+  gap: var(--espace-m);
+  padding: var(--espace-l);
+  border-radius: var(--rayon-l);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+}
+
+.logi-complet-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-m);
+  padding: var(--espace-s) var(--espace-m);
+  border-radius: var(--rayon-m);
+}
+
+.logi-complet-lien-phase {
+  font-family: var(--police-titre);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logi-complet-lien-phase:hover {
+  text-decoration: underline;
+}
+
+.logi-complet-plage {
+  margin-left: auto;
+  font-size: var(--taille-texte);
+  font-weight: 600;
+  color: var(--couleur-texte-secondaire);
+}

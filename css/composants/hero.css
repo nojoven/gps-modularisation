@@ -1,0 +1,155 @@
+/** Haut de page d'accueil : paysage topographique et chiffres clés. */
+
+/* --- Haut de page d'accueil : paysage topographique, grands chiffres, route directe --- */
+.hero-accueil {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 0;
+  padding-block: 2.35rem 1.4rem;
+  background-color: #F4F5FB;
+  background-image:
+    radial-gradient(ellipse 52% 58% at 10% 82%, rgba(79, 70, 229, 0.14), transparent 72%),
+    radial-gradient(ellipse 46% 52% at 48% 68%, rgba(13, 148, 136, 0.12), transparent 70%),
+    radial-gradient(ellipse 44% 48% at 72% 45%, rgba(2, 132, 199, 0.12), transparent 68%),
+    radial-gradient(ellipse 42% 46% at 88% 22%, rgba(147, 51, 234, 0.10), transparent 68%),
+    radial-gradient(ellipse 38% 42% at 94% 12%, rgba(22, 163, 74, 0.12), transparent 66%);
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.hero-paysage-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-contenu {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.12fr);
+  gap: var(--espace-xl);
+  align-items: center;
+}
+
+.hero-surtitre {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--rayon-pilule);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(79, 70, 229, 0.22);
+  color: var(--couleur-indigo-fonce);
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-bottom: var(--espace-m);
+}
+
+.hero-titre {
+  font-size: var(--taille-hero);
+  line-height: 1.08;
+  margin-bottom: var(--espace-m);
+}
+
+.hero-chapeau {
+  margin-bottom: 0;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-m);
+  margin-top: var(--espace-l);
+}
+
+/* Trois chiffres clés graphiques sous les boutons */
+.hero-chiffres {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espace-m);
+  margin: var(--espace-l) 0 0;
+  padding-top: var(--espace-l);
+  border-top: 1px solid rgba(25, 25, 41, 0.1);
+}
+
+.hero-chiffre {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.65rem;
+  row-gap: 0.1rem;
+  align-items: center;
+}
+
+.hero-chiffre-picto {
+  grid-row: 1 / span 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.55rem;
+  height: 2.55rem;
+  border-radius: var(--rayon-s);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--couleur-bordure);
+}
+
+.hero-chiffre-picto-phases { color: var(--phase-1-texte); border-color: rgba(79, 70, 229, 0.25); }
+.hero-chiffre-picto-etapes { color: var(--phase-2-texte); border-color: rgba(13, 148, 136, 0.25); }
+.hero-chiffre-picto-controles { color: var(--couleur-orange-picto); background: var(--couleur-orange-fond); border-color: rgba(241, 113, 39, 0.35); }
+
+.hero-chiffre-valeur {
+  font-family: var(--police-titre);
+  font-size: clamp(1.85rem, 2.8vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.hero-chiffre-valeur-phases { color: var(--phase-1-texte); }
+.hero-chiffre-valeur-etapes { color: var(--phase-2-texte); }
+.hero-chiffre-valeur-controles { color: var(--couleur-orange-texte); }
+
+.hero-chiffre-libelle {
+  margin: 0;
+  font-size: var(--taille-petit);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Indicateur « Défiler » discret en bas du haut de page */
+.hero-defiler-zone {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.35rem;
+}
+
+.hero-defiler {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--rayon-pilule);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--couleur-bordure);
+  color: var(--couleur-texte-secondaire);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard),
+              background-color var(--duree-rapide) var(--courbe-standard);
+}
+
+.hero-defiler:hover {
+  color: var(--couleur-indigo-fonce);
+  border-color: var(--couleur-indigo);
+  background: var(--couleur-surface);
+  text-decoration: none;
+}

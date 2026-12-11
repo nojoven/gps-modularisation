@@ -1,0 +1,131 @@
+/** Adaptations mobiles (≤ 640 px) propres aux pages de phase. */
+
+@media (max-width: 640px) {
+  .schema-bloc-carte,
+  .logi-complet-ligne {
+    padding: var(--espace-m);
+  }
+
+  .arbo-sous-dossiers {
+    grid-template-columns: 1fr;
+  }
+
+  .logi-complet-plage {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Pages de phase : étapes repliées par défaut, ouvrables d'un geste */
+  .section-entree-phase {
+    padding-block: 1.2rem;
+  }
+
+  .etapes-eclatees-flux {
+    gap: 0.65rem;
+  }
+
+  .etape-eclatee {
+    padding: 0.8rem 0.9rem;
+  }
+
+  .etape-eclatee-entete {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .etape-eclatee-titre {
+    margin-bottom: 0;
+  }
+
+  .etape-mobile-barre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem;
+    margin-top: 0.6rem;
+  }
+
+  .etape-mobile-porteur {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .etape-eclatee-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--rayon-s);
+    border: 1px solid var(--couleur-bordure-forte);
+    background: var(--couleur-fond-page);
+    color: var(--couleur-indigo-fonce);
+    font-family: var(--police-texte);
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .etape-eclatee-toggle:focus-visible {
+    outline: 3px solid var(--couleur-indigo);
+    outline-offset: 2px;
+  }
+
+  .etape-toggle-chevron {
+    display: inline-block;
+    transition: transform var(--duree-rapide) var(--courbe-standard);
+  }
+
+  .etape-eclatee[data-mobile-ouvert="true"] .etape-toggle-chevron {
+    transform: rotate(180deg);
+  }
+
+  .etape-eclatee[data-mobile-ouvert="false"] .etape-eclatee-corps {
+    display: none;
+  }
+
+  .etape-eclatee[data-mobile-ouvert="true"] .etape-eclatee-corps {
+    display: block;
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--couleur-bordure);
+  }
+
+  .relais-bloc {
+    padding: 0.55rem 0.75rem;
+    gap: 0.35rem;
+    margin-block: 0.25rem;
+  }
+
+  .logi-rangee {
+    gap: 0.3rem;
+  }
+
+  .logi-case {
+    padding: 0.65rem 0.8rem;
+  }
+
+  .logi-fleche {
+    padding: 0.05rem 0;
+  }
+
+  .logi-complet-empilement {
+    gap: 0.85rem;
+  }
+
+  .logi-complet-ligne {
+    padding: 0.75rem;
+  }
+
+  .logi-complet-ligne .logi-case {
+    padding: 0.5rem 0.7rem;
+  }
+
+  .logi-complet-ligne .logi-fleche {
+    display: none;
+  }
+}

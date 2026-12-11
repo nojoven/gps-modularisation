@@ -1,0 +1,242 @@
+/** Adaptations responsives 1439 px, 1239 px, 1024 px et 780 px. */
+
+/* --- Responsive : partenaires dans l'en-tête dès 1440 px, menu mobile ≤ 1239 px --- */
+
+@media (max-width: 1439px) {
+  .entete-partenaires {
+    display: none;
+  }
+}
+
+@media (max-width: 1239px) {
+  .entete-barre {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    height: auto;
+    min-height: 4.1rem;
+    padding-block: 0.45rem;
+    row-gap: var(--espace-s);
+  }
+
+  .entete-marque {
+    min-width: 0;
+  }
+
+  .entete-partenaires {
+    display: none;
+  }
+
+  .menu-mobile-partenaires {
+    display: flex;
+  }
+
+  .bouton-menu-mobile {
+    display: inline-flex;
+  }
+
+  .navigation-principale {
+    display: none;
+    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--espace-s);
+    padding-top: var(--espace-s);
+    border-top: 1px solid var(--couleur-bordure);
+  }
+
+  .navigation-principale.est-ouverte {
+    display: flex;
+  }
+
+  .navigation-liste {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    margin-inline: 0;
+    padding: var(--espace-xs);
+  }
+
+  .interrupteur-animations {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0.6rem 0.85rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-accueil {
+    padding-block: var(--espace-xl) var(--espace-l);
+  }
+
+  .hero-grille,
+  .centres-ensemble,
+  .pourquoi-haut-grille,
+  .roles-haut-grille,
+  .principe-grille,
+  .avant-depart-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .carte-normandie-cadre {
+    aspect-ratio: 600 / 473;
+    min-height: 260px;
+  }
+
+  .logi-rangee {
+    flex-direction: column;
+  }
+
+  .logi-fleche-svg {
+    transform: rotate(90deg);
+  }
+
+  .etape-pieces-grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .relais-bloc {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .relais-extremite {
+    justify-self: center;
+  }
+
+  .dominos-grille {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .route-hero-pause {
+    opacity: 1;
+  }
+
+  /* Route verticale continue avec rail coloré à gauche */
+  .route-arrets {
+    grid-template-columns: 1fr;
+    padding-top: 0;
+    padding-left: 1.9rem;
+    gap: var(--espace-m);
+  }
+
+  .route-arrets::before {
+    left: 0.55rem;
+    right: auto;
+    top: 1.2rem;
+    bottom: 1.2rem;
+    width: 4px;
+    height: auto;
+    background: linear-gradient(
+      to bottom,
+      var(--phase-1) 0%,
+      var(--phase-2) 25%,
+      var(--phase-3) 50%,
+      var(--phase-4) 75%,
+      var(--phase-5) 100%
+    );
+  }
+
+  .route-noeud {
+    top: 1.55rem;
+    left: -1.85rem;
+    transform: none;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .route-noeud::after {
+    display: none;
+  }
+
+  .pied-grille {
+    grid-template-columns: 1.2fr 0.9fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .centres-liste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trois-temps-connecteur,
+  .frise-rail-svg-wrap {
+    display: none;
+  }
+
+  .trois-temps-grille,
+  .regle-ia-grille,
+  .modularisation-schema {
+    grid-template-columns: 1fr;
+  }
+
+  .frise-liste {
+    grid-template-columns: 1fr;
+    padding-left: 1.4rem;
+    border-left: 3px solid var(--couleur-indigo);
+  }
+
+  .frise-jalon {
+    position: relative;
+  }
+
+  .frise-point {
+    position: absolute;
+    left: -1.92rem;
+    top: 1.15rem;
+  }
+
+  .geste-bloc {
+    grid-template-columns: 1fr;
+  }
+
+  .geste-fleche {
+    transform: rotate(90deg);
+  }
+
+  .roles-grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Responsive pour les vues éclatées phases 2 à 5 */
+@media (max-width: 1024px) {
+  .schema-niveaux-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .schema-fleche-flux svg {
+    transform: rotate(90deg);
+  }
+
+  .tableau-feuille-item,
+  .arbo-branches,
+  .tri-sorties,
+  .boucle-produire-grille,
+  .alignement-rail {
+    grid-template-columns: 1fr;
+  }
+
+  .boucle-produire-svg {
+    height: 3.4rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .mythes-rangee-compacte {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pied-aide-bandeau {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.15rem;
+  }
+}
+
+@media (max-width: 780px) {
+  .pied-aide-bandeau,
+  .pied-grille {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}

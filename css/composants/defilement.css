@@ -1,0 +1,82 @@
+/** Boutons flottants Haut de page / Bas de page. */
+
+/* Boutons flottants bas droite : Haut de page / Bas de page (44 × 44 px) */
+.nav-defilement-flottante {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 85;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.bouton-flottant-rond {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--rayon-pilule);
+  border: 1px solid var(--couleur-bordure-forte);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  color: var(--couleur-encre);
+  box-shadow: var(--ombre-carte);
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity var(--duree-rapide) var(--courbe-standard),
+              transform var(--duree-rapide) var(--courbe-standard),
+              background-color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard),
+              color var(--duree-rapide) var(--courbe-standard);
+}
+
+.bouton-flottant-rond:hover {
+  background: var(--couleur-indigo-survol);
+  border-color: var(--couleur-indigo);
+  color: var(--couleur-indigo-fonce);
+  transform: translateY(-2px);
+}
+
+.bouton-flottant-rond:active {
+  transform: scale(0.95);
+}
+
+.bouton-flottant-rond.est-masque {
+  opacity: 0;
+  transform: translateY(8px) scale(0.9);
+  pointer-events: none;
+}
+
+.bouton-flottant-rond[data-infobulle]::after {
+  content: attr(data-infobulle);
+  position: absolute;
+  right: calc(100% + 0.55rem);
+  top: 50%;
+  transform: translateY(-50%) translateX(4px);
+  padding: 0.28rem 0.6rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-encre);
+  color: var(--couleur-texte-sur-sombre);
+  font-family: var(--police-texte);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duree-rapide) var(--courbe-standard),
+              transform var(--duree-rapide) var(--courbe-standard);
+}
+
+.bouton-flottant-rond[data-infobulle]:hover::after,
+.bouton-flottant-rond[data-infobulle]:focus-visible::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}

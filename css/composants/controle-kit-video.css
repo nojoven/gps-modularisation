@@ -1,0 +1,368 @@
+/** Pages de phase : poste de contrôle, carrousel kit Splide, vidéo et principe. */
+
+/* Composant réutilisable : Poste de contrôle en losange */
+.etape-zone-controle {
+  margin-top: var(--espace-l);
+  padding-top: var(--espace-l);
+  border-top: 1px solid var(--couleur-bordure);
+}
+
+.controle-panneau {
+  padding: var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-orange-fond);
+  border: 1.5px solid var(--couleur-orange-picto);
+}
+
+.controle-entete {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  margin-bottom: var(--espace-m);
+}
+
+.controle-losange-grand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-orange-picto);
+  color: var(--couleur-surface);
+  flex-shrink: 0;
+}
+
+.controle-surtitre {
+  margin: 0 0 0.2rem;
+  font-weight: 700;
+  color: var(--couleur-orange-texte);
+}
+
+.controle-intro {
+  margin: 0;
+  font-size: var(--taille-petit);
+  color: var(--couleur-encre);
+}
+
+.controle-choix-grille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espace-s);
+}
+
+.controle-choix {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.7rem var(--espace-m);
+  border-radius: var(--rayon-s);
+  background: var(--couleur-surface);
+  border: 1.5px solid var(--couleur-bordure-forte);
+  color: var(--couleur-encre);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard);
+}
+
+.controle-choix:hover {
+  transform: translateY(-1px);
+  border-color: var(--couleur-encre);
+}
+
+.controle-choix.est-actif {
+  border-color: var(--couleur-encre);
+  box-shadow: var(--ombre-carte);
+}
+
+.controle-choix-statut {
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.controle-choix-precision {
+  font-size: var(--taille-petit);
+  color: var(--couleur-texte-secondaire);
+}
+
+.controle-retour {
+  margin-top: var(--espace-m);
+  padding: 0.75rem var(--espace-m);
+  border-radius: var(--rayon-s);
+  background: var(--couleur-surface);
+  border: 1.5px solid var(--couleur-bordure);
+  font-weight: 600;
+}
+
+.controle-retour[hidden],
+.controle-demi-tour[hidden] {
+  display: none;
+}
+
+.controle-retour-valide { border-color: var(--couleur-succes-texte); color: var(--couleur-succes-texte); background: var(--couleur-succes-fond); }
+.controle-retour-reserves { border-color: var(--couleur-indigo); color: var(--couleur-indigo-fonce); background: var(--couleur-indigo-survol); }
+.controle-retour-refuse { border-color: var(--couleur-orange-picto); color: var(--couleur-orange-texte); background: var(--couleur-surface); }
+
+.controle-demi-tour {
+  margin-top: var(--espace-m);
+  padding: var(--espace-m);
+  border-radius: var(--rayon-s);
+  background: var(--couleur-surface);
+  border: 1px dashed var(--couleur-orange-picto);
+}
+
+.controle-demi-tour-svg {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  height: auto;
+  margin-bottom: var(--espace-s);
+}
+
+.controle-demi-tour-texte {
+  margin: 0;
+  font-size: var(--taille-petit);
+}
+
+/* Carrousel Splide : Les pièces du kit pour cette phase */
+.kit-carrousel {
+  padding-bottom: 2.5rem;
+}
+
+.kit-carrousel .splide__arrow {
+  background: var(--couleur-surface);
+  border: 1.5px solid var(--couleur-bordure-forte);
+  opacity: 1;
+  box-shadow: var(--ombre-carte);
+}
+
+.kit-carrousel .splide__arrow:hover {
+  background: var(--couleur-indigo-survol);
+  border-color: var(--couleur-indigo);
+}
+
+.kit-carrousel .splide__pagination__page.is-active {
+  background: var(--couleur-indigo);
+}
+
+.kit-carte {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  box-shadow: var(--ombre-carte);
+}
+
+.kit-carte-mail {
+  background: var(--couleur-surface);
+  border-top: 4px solid var(--couleur-indigo);
+}
+
+.kit-carte-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espace-s);
+  margin-bottom: var(--espace-s);
+}
+
+.kit-badge {
+  display: inline-block;
+  padding: 0.18rem 0.65rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.kit-etapes {
+  font-size: var(--taille-petit);
+  font-weight: 600;
+  color: var(--couleur-texte-secondaire);
+}
+
+.kit-mail-routage {
+  margin: 0.25rem 0 0;
+  font-size: var(--taille-petit);
+  color: var(--couleur-texte-secondaire);
+}
+
+.kit-carte-titre {
+  margin: 0 0 var(--espace-s);
+  font-size: 1.18rem;
+}
+
+.kit-carte-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: auto 0 0;
+  font-size: var(--taille-petit);
+  color: var(--couleur-texte-secondaire);
+}
+
+.kit-mail-corps {
+  padding: var(--espace-m);
+  border-radius: var(--rayon-s);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  font-size: var(--taille-petit);
+  line-height: 1.5;
+}
+
+.kit-mail-corps p {
+  margin: 0 0 0.6rem;
+  max-width: none;
+}
+
+.kit-mail-corps p:last-child {
+  margin-bottom: 0;
+}
+
+.kit-mail-liste {
+  margin: 0 0 0.6rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.kit-bouton-copier.est-copie {
+  background: var(--couleur-succes-fond);
+  border-color: var(--couleur-succes-texte);
+  color: var(--couleur-succes-texte);
+}
+
+/* Composant Vidéo réutilisable */
+.video-bloc {
+  display: grid;
+  gap: var(--espace-m);
+}
+
+.video-attente {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--espace-s);
+  padding: var(--espace-xxl) var(--espace-xl);
+  border-radius: var(--rayon-l);
+  background: var(--couleur-fond-sombre);
+  color: var(--couleur-texte-sur-sombre);
+  box-shadow: var(--ombre-elevee);
+}
+
+.video-attente-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-indigo);
+  color: var(--couleur-surface);
+}
+
+.video-attente-badge {
+  padding: 0.25rem 0.85rem;
+  border-radius: var(--rayon-pilule);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--couleur-bordure-sombre);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--couleur-lien-sur-sombre);
+}
+
+.video-attente-desc {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--couleur-texte-secondaire-sombre);
+}
+
+.video-cadre-lecteur video,
+.video-cadre-lecteur iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--rayon-l);
+  background: var(--couleur-fond-sombre);
+}
+
+.video-transcription {
+  padding: var(--espace-m) var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+}
+
+.video-transcription summary {
+  font-weight: 700;
+  color: var(--couleur-indigo-fonce);
+  cursor: pointer;
+}
+
+.video-transcription p {
+  margin: var(--espace-s) 0 0;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Section sombre : Le principe à retenir */
+.principe-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.7fr);
+  gap: var(--espace-xl);
+  align-items: center;
+}
+
+.principe-titre {
+  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+  line-height: 1.2;
+  color: var(--couleur-texte-sur-sombre);
+  margin-bottom: var(--espace-m);
+}
+
+.principe-texte {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--couleur-texte-secondaire-sombre);
+}
+
+.principe-visuel {
+  display: flex;
+  justify-content: center;
+}
+
+.principe-medaillon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-s);
+  width: 12.5rem;
+  height: 12.5rem;
+  border-radius: var(--rayon-pilule);
+  background: rgba(79, 70, 229, 0.2);
+  border: 2px solid var(--couleur-lien-sur-sombre);
+  color: var(--couleur-texte-sur-sombre);
+}
+
+.principe-medaillon-num {
+  font-family: var(--police-titre);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--couleur-lien-sur-sombre);
+  line-height: 1;
+}
+
+.principe-medaillon-nom {
+  font-weight: 700;
+  font-size: 1.05rem;
+}

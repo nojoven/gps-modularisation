@@ -1,0 +1,257 @@
+/** En-tête fixe, navigation par onglets et interrupteur d'animations. */
+
+/* --- En-tête fixe sur une ligne : marque | onglets | interrupteur animations --- */
+#entete-site {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--couleur-bordure);
+  transition: box-shadow var(--duree-normale) var(--courbe-standard),
+              background-color var(--duree-normale) var(--courbe-standard);
+}
+
+.entete.est-defilee {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 20px rgba(25, 25, 41, 0.08);
+}
+
+.entete-barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  width: min(100% - 2rem, 84rem);
+  min-height: 4.1rem;
+  height: 4.1rem;
+  padding-block: 0;
+}
+
+@media (min-width: 1600px) {
+  .entete-barre {
+    width: min(100% - 2rem, var(--largeur-conteneur));
+  }
+}
+
+.entete-marque {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--couleur-encre);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.entete-marque:hover {
+  color: var(--couleur-indigo-fonce);
+  text-decoration: none;
+}
+
+.entete-logo-innopia {
+  display: block;
+  height: 40px;
+  width: auto;
+  aspect-ratio: 1280.2 / 151.2;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1441px) {
+  .entete-logo-innopia {
+    height: 44px;
+  }
+}
+
+.entete-partenaires {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding-left: 0.45rem;
+  border-left: 1px solid var(--couleur-bordure-forte);
+  flex-shrink: 0;
+}
+
+.entete-logo-region {
+  display: block;
+  height: 36px;
+  width: auto;
+}
+
+.entete-logo-cci {
+  display: block;
+  height: 29px;
+  width: auto;
+}
+
+.menu-mobile-partenaires {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-m);
+  padding-top: var(--espace-s);
+  border-top: 1px solid var(--couleur-bordure);
+}
+
+.navigation-principale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.navigation-liste {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  margin-inline: auto;
+  padding: 0.16rem;
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+}
+
+/* Interrupteur d'animations avec curseur glissant et libellé explicite (≥ 16 px) */
+.interrupteur-animations {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.48rem 0.32rem 0.58rem;
+  border-radius: var(--rayon-pilule);
+  border: 1px solid var(--couleur-bordure-forte);
+  background: var(--couleur-surface);
+  color: var(--couleur-encre);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard),
+              box-shadow var(--duree-rapide) var(--courbe-standard);
+}
+
+.interrupteur-animations:hover {
+  background: var(--couleur-indigo-survol);
+  border-color: var(--couleur-indigo);
+}
+
+.interrupteur-animations:active {
+  transform: scale(0.98);
+}
+
+.interrupteur-libelle {
+  line-height: 1.2;
+}
+
+.interrupteur-piste {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 2.35rem;
+  height: 1.32rem;
+  padding: 2px;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-bordure-forte);
+  transition: background-color var(--duree-rapide) var(--courbe-standard);
+  flex-shrink: 0;
+}
+
+.interrupteur-curseur {
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-surface);
+  box-shadow: 0 1px 3px rgba(25, 25, 41, 0.25);
+  transform: translateX(0);
+  transition: transform var(--duree-rapide) var(--courbe-standard);
+}
+
+.interrupteur-animations.est-active .interrupteur-piste {
+  background: var(--couleur-indigo);
+}
+
+.interrupteur-animations.est-active .interrupteur-curseur {
+  transform: translateX(1.02rem);
+}
+
+.navigation-onglet {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  padding: 0.36rem 0.42rem;
+  border-radius: calc(var(--rayon-m) - 4px);
+  text-decoration: none;
+  color: var(--couleur-texte-secondaire);
+  font-weight: 600;
+  font-size: 1rem;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: background-color var(--duree-rapide) var(--courbe-standard),
+              color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard);
+}
+
+.navigation-onglet:hover {
+  background: var(--couleur-surface);
+  color: var(--couleur-encre);
+  text-decoration: none;
+}
+
+.navigation-pastille {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: var(--rayon-pilule);
+  flex-shrink: 0;
+}
+
+.navigation-numero {
+  font-variant-numeric: tabular-nums;
+}
+
+.navigation-onglet[aria-current="page"] {
+  background: var(--couleur-surface);
+  color: var(--couleur-indigo-fonce);
+  border-bottom-color: var(--couleur-indigo);
+  box-shadow: 0 1px 3px rgba(25, 25, 41, 0.08);
+}
+
+.navigation-phase-1[aria-current="page"] {
+  background: var(--phase-1-fond);
+  color: var(--phase-1-texte);
+  border-bottom-color: var(--phase-1);
+}
+
+.navigation-phase-2[aria-current="page"] {
+  background: var(--phase-2-fond);
+  color: var(--phase-2-texte);
+  border-bottom-color: var(--phase-2);
+}
+
+.navigation-phase-3[aria-current="page"] {
+  background: var(--phase-3-fond);
+  color: var(--phase-3-texte);
+  border-bottom-color: var(--phase-3);
+}
+
+.navigation-phase-4[aria-current="page"] {
+  background: var(--phase-4-fond);
+  color: var(--phase-4-texte);
+  border-bottom-color: var(--phase-4);
+}
+
+.navigation-phase-5[aria-current="page"] {
+  background: var(--phase-5-fond);
+  color: var(--phase-5-texte);
+  border-bottom-color: var(--phase-5);
+}

@@ -1,0 +1,358 @@
+/** Pied de page sombre, bandeau d'aide, logos, mention IA et dialogue d'effacement. */
+
+/* --- Pied de page sombre (#191929) en trois colonnes --- */
+.pied-page {
+  width: 100%;
+  padding-block: 1.75rem 3.4rem;
+  border-top: 1px solid var(--couleur-bordure-sombre);
+  font-size: var(--taille-petit);
+}
+
+.pied-grille {
+  display: grid;
+  grid-template-columns: 1.5fr 0.9fr 0.95fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.pied-colonne {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pied-titre {
+  font-family: var(--police-texte);
+  font-size: var(--taille-badge);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--couleur-texte-sur-sombre);
+  margin: 0 0 0.25rem;
+}
+
+.pied-texte {
+  margin: 0;
+  color: var(--couleur-texte-secondaire-sombre);
+  line-height: 1.55;
+}
+
+.pied-regle-ia {
+  margin: var(--espace-xs) 0 0;
+  padding: 0.5rem 0.85rem;
+  border-left: 3px solid var(--couleur-lien-sur-sombre);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0 var(--rayon-s) var(--rayon-s) 0;
+  color: var(--couleur-texte-sur-sombre);
+  font-weight: 600;
+}
+
+/* Pied de page commun : bandeau « Où trouver de l'aide » sur fond sombre */
+#ou-trouver-aide {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 420px;
+}
+
+.pied-aide-bandeau {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.35rem;
+  padding-bottom: 1.2rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.pied-titre-aide {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pied-aide-message {
+  margin: 0.45rem 0 0;
+  font-weight: 700;
+  color: var(--couleur-lien-sur-sombre);
+}
+
+.pied-supports-liste {
+  display: grid;
+  gap: 0.32rem;
+  margin: 0;
+  padding: 0;
+}
+
+.pied-support-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: var(--rayon-s);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: var(--taille-petit);
+  color: var(--couleur-surface-teintee);
+}
+
+.pied-badge-bientot {
+  padding: 0.12rem 0.55rem;
+  border-radius: var(--rayon-pilule);
+  background: rgba(199, 210, 254, 0.16);
+  color: #E0E7FF;
+  font-size: var(--taille-badge);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ============================================================================
+ *  IDENTITÉ INSTITUTIONNELLE (PIED DE PAGE) & NAVIGATION FLOTTANTE (v8.1)
+ * ============================================================================ */
+
+/* Pied de page : logos institutionnels compacts, colonne « Les six pages » et mention IA */
+.pied-colonne-marque {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pied-plaque-marque {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(507px, 100%);
+  padding: 12px 14px;
+  margin-bottom: 0.35rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+.pied-logo-innopia {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 861.7 / 151.2;
+}
+
+.pied-partenaires-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.4rem;
+}
+
+.pied-plaque-partenaire {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.28rem 0.48rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-surface);
+}
+
+.pied-logo-region {
+  display: block;
+  height: 44px;
+  width: auto;
+}
+
+.pied-logo-cci {
+  display: block;
+  height: 36px;
+  width: auto;
+}
+
+.pied-liens {
+  display: grid;
+  gap: 0.24rem;
+}
+
+.pied-lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.3rem 0.55rem;
+  border-radius: var(--rayon-s);
+  border: 1px solid transparent;
+  color: var(--couleur-texte-sur-sombre);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard),
+              transform var(--duree-rapide) var(--courbe-standard);
+}
+
+.pied-lien:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--couleur-surface);
+  text-decoration: none;
+  transform: translateX(2px);
+}
+
+.pied-lien:focus-visible {
+  outline: 3px solid var(--couleur-lien-sur-sombre);
+  outline-offset: 2px;
+}
+
+.pied-lien[aria-current="page"] {
+  background: rgba(199, 210, 254, 0.16);
+  border-color: var(--couleur-lien-sur-sombre);
+  color: var(--couleur-surface);
+}
+
+.pied-num-pastille {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--rayon-pilule);
+  color: var(--couleur-surface);
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.pied-num-accueil {
+  background: var(--couleur-indigo);
+}
+
+.pied-lien-picto {
+  display: inline-flex;
+  align-items: center;
+  color: var(--couleur-lien-sur-sombre);
+  flex-shrink: 0;
+}
+
+.pied-mention-ia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: center;
+}
+
+.pied-logo-ia {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 100%;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+}
+
+.pied-mention-ia-texte {
+  margin: 0;
+  max-width: none;
+  font-size: var(--taille-petit);
+  color: var(--couleur-texte-secondaire-sombre);
+}
+
+/* Bouton « Effacer ma progression » dans le pied de page + dialogue accessible */
+.pied-effacer-zone {
+  margin-top: 0.35rem;
+}
+
+.bouton-pied-effacer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--rayon-s);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--couleur-texte-sur-sombre);
+  font-family: var(--police-texte);
+  font-size: var(--taille-petit);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard);
+}
+
+.bouton-pied-effacer:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--couleur-lien-sur-sombre);
+}
+
+.bouton-pied-effacer:focus-visible {
+  outline: 3px solid var(--couleur-lien-sur-sombre);
+  outline-offset: 2px;
+}
+
+.pied-retour-effacement {
+  margin: 0.45rem 0 0;
+  font-size: var(--taille-petit);
+  font-weight: 600;
+  color: var(--couleur-lien-sur-sombre);
+}
+
+.dialogue-voile {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(25, 25, 41, 0.56);
+  backdrop-filter: blur(2px);
+}
+
+.dialogue-voile[hidden],
+.dialogue-confirmation[hidden] {
+  display: none;
+}
+
+.dialogue-confirmation {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 125;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 440px);
+  padding: var(--espace-l);
+  border-radius: var(--rayon-l);
+  background: var(--couleur-surface);
+  color: var(--couleur-encre);
+  border: 1px solid var(--couleur-bordure-forte);
+  box-shadow: 0 20px 50px rgba(25, 25, 41, 0.28);
+}
+
+.dialogue-confirmation-titre {
+  margin: 0 0 0.65rem;
+  font-size: 1.3rem;
+  color: var(--couleur-encre);
+}
+
+.dialogue-confirmation-texte {
+  margin: 0 0 var(--espace-l);
+  color: var(--couleur-texte-secondaire);
+  font-size: var(--taille-texte);
+}
+
+.dialogue-confirmation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+.bouton-alerte {
+  background: var(--couleur-orange-texte);
+  color: var(--couleur-surface);
+  border-color: var(--couleur-orange-texte);
+}
+
+.bouton-alerte:hover {
+  background: #923F0A;
+  border-color: #923F0A;
+  color: var(--couleur-surface);
+}

@@ -1,0 +1,326 @@
+/** Boutons, boutons icônes, infobulles, fil d'Ariane, cartes et badges. */
+
+/* --- Boutons icônes discrets et infobulles accessibles --- */
+.bouton-icone {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  padding: 0;
+  border-radius: var(--rayon-s);
+  border: 1px solid var(--couleur-bordure-forte);
+  background: var(--couleur-surface);
+  color: var(--couleur-encre);
+  cursor: pointer;
+  transition: transform var(--duree-rapide) var(--courbe-standard),
+              background-color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard),
+              color var(--duree-rapide) var(--courbe-standard);
+}
+
+.bouton-icone:hover {
+  background: var(--couleur-indigo-survol);
+  border-color: var(--couleur-indigo);
+  color: var(--couleur-indigo-fonce);
+}
+
+.bouton-icone:active {
+  transform: scale(0.95);
+}
+
+.bouton-animations[aria-pressed="true"] {
+  background: var(--couleur-indigo-survol);
+  border-color: var(--couleur-indigo);
+  color: var(--couleur-indigo-fonce);
+}
+
+.bouton-icone-discret {
+  width: 2rem;
+  height: 2rem;
+  border-color: var(--couleur-bordure);
+  background: var(--couleur-fond-page);
+  color: var(--couleur-texte-secondaire);
+}
+
+.bouton-icone-discret:hover {
+  background: var(--couleur-indigo-survol);
+  border-color: var(--couleur-indigo);
+  color: var(--couleur-indigo-fonce);
+}
+
+/* Infobulle visuelle légère au survol / focus clavier */
+.bouton-icone[data-infobulle]::after {
+  content: attr(data-infobulle);
+  position: absolute;
+  bottom: calc(100% + 0.45rem);
+  right: 0;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-encre);
+  color: var(--couleur-texte-sur-sombre);
+  font-family: var(--police-texte);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--duree-rapide) var(--courbe-standard),
+              transform var(--duree-rapide) var(--courbe-standard);
+  z-index: 120;
+}
+
+.entete .bouton-icone[data-infobulle]::after {
+  bottom: auto;
+  top: calc(100% + 0.45rem);
+  transform: translateY(-4px);
+}
+
+.bouton-icone[data-infobulle]:hover::after,
+.bouton-icone[data-infobulle]:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.controles-animation {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bouton-menu-mobile {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure-forte);
+  border-radius: var(--rayon-s);
+  padding: 0.4rem 0.75rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--couleur-encre);
+  cursor: pointer;
+}
+
+/* --- Boutons standards --- */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-s);
+  padding: 0.78rem 1.35rem;
+  border-radius: var(--rayon-s);
+  border: 1.5px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--duree-rapide) var(--courbe-standard),
+              background-color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard),
+              box-shadow var(--duree-rapide) var(--courbe-standard);
+}
+
+.bouton:hover {
+  text-decoration: none;
+}
+
+.bouton-principal {
+  background: var(--couleur-indigo);
+  color: var(--couleur-surface);
+  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.24);
+}
+
+.bouton-principal:hover {
+  background: var(--couleur-indigo-fonce);
+  color: var(--couleur-surface);
+  transform: translateY(-1px);
+  box-shadow: var(--ombre-survol);
+}
+
+.bouton-secondaire {
+  background: var(--couleur-surface);
+  color: var(--couleur-indigo-fonce);
+  border-color: var(--couleur-bordure-forte);
+}
+
+.bouton-secondaire:hover {
+  background: var(--couleur-indigo-survol);
+  border-color: var(--couleur-indigo);
+  color: var(--couleur-indigo-fonce);
+  transform: translateY(-1px);
+}
+
+.bouton:active {
+  transform: scale(0.98);
+}
+
+.bouton[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.bouton-petit {
+  padding: 0.42rem 0.85rem;
+  font-size: var(--taille-petit);
+}
+
+.picto {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* --- Fil d'Ariane (pages de phase uniquement) et bandeaux colorés de phase --- */
+.fil-ariane {
+  padding-block: var(--espace-m) var(--espace-xs);
+  font-size: var(--taille-petit);
+  color: var(--couleur-texte-secondaire);
+}
+
+.fil-ariane ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-xs);
+}
+
+.fil-ariane li + li::before {
+  content: "›";
+  margin-right: var(--espace-xs);
+}
+
+.contenu-principal {
+  padding-block: var(--espace-l) var(--espace-xxl);
+}
+
+.bandeau-phase {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--rayon-l);
+  padding: var(--espace-xl);
+  margin-bottom: var(--espace-xl);
+  border: 1px solid var(--couleur-bordure);
+  border-left-width: 7px;
+  box-shadow: var(--ombre-carte);
+}
+
+.bandeau-phase-1 { background: var(--phase-1-fond); border-left-color: var(--phase-1); }
+.bandeau-phase-2 { background: var(--phase-2-fond); border-left-color: var(--phase-2); }
+.bandeau-phase-3 { background: var(--phase-3-fond); border-left-color: var(--phase-3); }
+.bandeau-phase-4 { background: var(--phase-4-fond); border-left-color: var(--phase-4); }
+.bandeau-phase-5 { background: var(--phase-5-fond); border-left-color: var(--phase-5); }
+.bandeau-phase-1 .bandeau-phase-etiquette { color: var(--phase-1-texte); }.bandeau-phase-2 .bandeau-phase-etiquette { color: var(--phase-2-texte); }.bandeau-phase-3 .bandeau-phase-etiquette { color: var(--phase-3-texte); }.bandeau-phase-4 .bandeau-phase-etiquette { color: var(--phase-4-texte); }.bandeau-phase-5 .bandeau-phase-etiquette { color: var(--phase-5-texte); }
+
+.bandeau-phase-1 .bandeau-phase-picto { background: var(--phase-1-texte); }
+.bandeau-phase-2 .bandeau-phase-picto { background: var(--phase-2-texte); }
+.bandeau-phase-3 .bandeau-phase-picto { background: var(--phase-3-texte); }
+.bandeau-phase-4 .bandeau-phase-picto { background: var(--phase-4-texte); }
+.bandeau-phase-5 .bandeau-phase-picto { background: var(--phase-5-texte); }
+
+.bandeau-phase-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-s);
+  margin-bottom: var(--espace-m);
+}
+
+.bandeau-phase-picto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: var(--rayon-s);
+  color: var(--couleur-surface);
+}
+
+.bandeau-phase-etiquette {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* --- Cartes, étapes, badges de rôle et losange --- */
+.carte {
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-m);
+  padding: var(--espace-l);
+  box-shadow: var(--ombre-carte);
+  transition: transform var(--duree-normale) var(--courbe-standard),
+              box-shadow var(--duree-normale) var(--courbe-standard);
+}
+
+.carte:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ombre-survol);
+}
+
+.badge-controle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.22rem 0.7rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-orange-fond);
+  border: 1px solid var(--couleur-orange-picto);
+  color: var(--couleur-orange-texte);
+  font-size: var(--taille-badge);
+  font-weight: 700;
+}
+
+.losange {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  background: var(--couleur-orange-picto);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.badge-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.72rem;
+  border-radius: var(--rayon-pilule);
+  color: var(--couleur-encre);
+  font-size: var(--taille-badge);
+  font-weight: 600;
+  border: 1px solid rgba(25, 25, 41, 0.14);
+}
+
+.navigation-phases {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espace-m);
+  margin-top: var(--espace-xl);
+  padding-top: var(--espace-l);
+  border-top: 1px solid var(--couleur-bordure);
+}
+
+/* Sur-titres et chapeaux de section communs aux six pages */
+.section-surtitre {
+  margin: 0 0 var(--espace-xs);
+  font-size: var(--taille-badge);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--couleur-indigo-fonce);
+}
+
+.section-surtitre-sombre {
+  color: var(--couleur-lien-sur-sombre);
+}
+
+.section-chapeau {
+  max-width: var(--largeur-ligne-max);
+  margin-bottom: var(--espace-l);
+}

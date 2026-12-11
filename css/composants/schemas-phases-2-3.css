@@ -1,0 +1,308 @@
+/** Phases Concevoir et Identifier : vues éclatées propres. */
+
+/* ============================================================================
+ *  VUES ÉCLATÉES PROPRES AUX PHASES 2 À 5 ET LOGIGRAMME COMPLET
+ * ============================================================================ */
+.schema-phase-pile {
+  display: grid;
+  gap: var(--espace-xl);
+  margin-top: var(--espace-l);
+}
+
+.schema-bloc-carte {
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-l);
+  padding: var(--espace-xl);
+  box-shadow: var(--ombre-carte);
+}
+
+.schema-bloc-entete {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  margin-bottom: var(--espace-l);
+}
+
+.schema-bloc-entete h3 {
+  margin: 0 0 var(--espace-xs);
+}
+
+.schema-bloc-entete p {
+  margin: 0;
+  color: var(--couleur-texte-secondaire);
+}
+
+.schema-bloc-picto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--rayon-s);
+  flex-shrink: 0;
+}
+
+/* Phase 2 — Concevoir : 4 niveaux + tableau de modularisation feuille par feuille */
+.schema-niveaux-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--espace-s);
+}
+
+.schema-niveau {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+  padding: var(--espace-m);
+  border-radius: var(--rayon-m);
+  background: var(--phase-2-fond);
+  border: 1.5px solid rgba(13, 148, 136, 0.25);
+}
+
+.schema-niveau-rang {
+  font-family: var(--police-titre);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--phase-2-texte);
+}
+
+.schema-niveau-titre {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--couleur-encre);
+}
+
+.schema-niveau-texte {
+  margin: 0;
+  font-size: var(--taille-texte);
+  line-height: 1.48;
+  color: var(--couleur-encre);
+}
+
+.schema-fleche-flux {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--phase-2-texte);
+}
+
+.tableau-feuilles-liste {
+  display: grid;
+  gap: var(--espace-s);
+  margin: 0;
+  padding: 0;
+}
+
+.tableau-feuille-item {
+  display: grid;
+  grid-template-columns: minmax(14rem, 19rem) minmax(0, 1fr);
+  gap: var(--espace-m);
+  align-items: center;
+  padding: var(--espace-m) var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  border-left: 5px solid var(--phase-2);
+}
+
+.tableau-feuille-item.est-controle {
+  background: var(--couleur-orange-fond);
+  border-color: rgba(241, 113, 39, 0.4);
+  border-left-color: var(--couleur-orange-picto);
+}
+
+.tableau-feuille-item.est-hors-phase {
+  border-left-color: var(--couleur-bordure-forte);
+  background: var(--couleur-surface);
+}
+
+.tableau-feuille-onglet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-xs);
+}
+
+.tableau-feuille-etape {
+  font-size: var(--taille-texte);
+  font-weight: 700;
+  color: var(--couleur-encre);
+}
+
+.tableau-feuille-nom {
+  margin: 0 0 0.2rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--couleur-encre);
+}
+
+.tableau-feuille-detail {
+  margin: 0;
+  font-size: var(--taille-texte);
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Phase 3 — Identifier : arborescence RESSOURCES + tri */
+.arbo-ressources {
+  display: grid;
+  justify-items: center;
+  gap: var(--espace-m);
+}
+
+.arbo-noeud {
+  width: min(100%, 38rem);
+  padding: var(--espace-m) var(--espace-l);
+  border-radius: var(--rayon-m);
+  text-align: center;
+  background: var(--phase-3-fond);
+  border: 1.5px solid rgba(2, 132, 199, 0.3);
+}
+
+.arbo-racine {
+  background: var(--couleur-indigo-survol);
+  border-color: var(--couleur-indigo);
+}
+
+.arbo-etiquette {
+  display: inline-block;
+  margin-bottom: 0.25rem;
+  padding: 0.14rem 0.6rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-surface);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--phase-3-texte);
+}
+
+.arbo-noeud strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--couleur-encre);
+}
+
+.arbo-sous {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: var(--taille-texte);
+  color: var(--couleur-texte-secondaire);
+}
+
+.arbo-connecteur {
+  color: var(--phase-3-texte);
+}
+
+.arbo-branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-l);
+  width: 100%;
+}
+
+.arbo-branche {
+  padding: var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-page);
+  border: 1.5px solid var(--couleur-bordure);
+}
+
+.arbo-branche-distanciel {
+  border-color: rgba(2, 132, 199, 0.4);
+  background: var(--phase-3-fond);
+}
+
+.arbo-branche strong {
+  display: block;
+  font-size: 1.15rem;
+  margin-bottom: var(--espace-xs);
+}
+
+.arbo-branche p {
+  margin: 0;
+  font-size: var(--taille-texte);
+  color: var(--couleur-texte-secondaire);
+}
+
+.arbo-sous-dossiers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-s);
+  margin-top: var(--espace-m);
+}
+
+.arbo-feuille {
+  padding: var(--espace-s) var(--espace-m);
+  border-radius: var(--rayon-s);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure-forte);
+}
+
+.arbo-feuille strong {
+  font-size: var(--taille-texte);
+  margin-bottom: 0.15rem;
+}
+
+.arbo-feuille span {
+  display: block;
+  font-size: var(--taille-texte);
+  color: var(--couleur-texte-secondaire);
+}
+
+.tri-ressources-grille {
+  display: grid;
+  gap: var(--espace-l);
+}
+
+.tri-entree {
+  padding: var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-orange-fond);
+  border: 1.5px solid var(--couleur-orange-picto);
+}
+
+.tri-entree h4,
+.tri-issue h4 {
+  margin: var(--espace-xs) 0;
+  font-size: 1.18rem;
+}
+
+.tri-entree p,
+.tri-issue p {
+  margin: 0;
+  font-size: var(--taille-texte);
+  line-height: 1.52;
+}
+
+.tri-sorties {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-l);
+}
+
+.tri-issue {
+  padding: var(--espace-l);
+  border-radius: var(--rayon-m);
+  border: 1.5px solid var(--couleur-bordure);
+}
+
+.tri-issue-valide {
+  background: var(--phase-5-fond);
+  border-color: rgba(22, 163, 74, 0.35);
+}
+
+.tri-issue-commande {
+  background: var(--phase-3-fond);
+  border-color: rgba(2, 132, 199, 0.35);
+}
+
+.tri-issue-etiquette {
+  display: inline-block;
+  padding: 0.16rem 0.65rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-surface);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--couleur-encre);
+}

@@ -1,0 +1,350 @@
+/** Route SVG du haut de page et rail des cinq phases. */
+
+/* --- Route unique du haut de page (posée directement sur le paysage, sans boîte) --- */
+.hero-route-colonne {
+  min-width: 0;
+}
+
+.route-hero-zone {
+  position: relative;
+}
+
+.route-svg-hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 20px rgba(25, 25, 41, 0.08));
+}
+
+.route-hero-pause {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  width: 2.15rem;
+  height: 2.15rem;
+  background: rgba(255, 255, 255, 0.92);
+  border-color: var(--couleur-bordure-forte);
+  box-shadow: var(--ombre-carte);
+  opacity: 0;
+  transition: opacity var(--duree-rapide) var(--courbe-standard),
+              transform var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard);
+}
+
+.route-hero-pause[hidden] {
+  display: none;
+}
+
+.route-hero-zone:hover .route-hero-pause,
+.route-hero-zone:focus-within .route-hero-pause,
+.route-hero-pause:focus-visible,
+.route-hero-pause[aria-pressed="true"] {
+  opacity: 1;
+}
+
+.route-etiquette-lien {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.route-etiquette-lien:hover rect,
+.route-etiquette-lien:focus-visible rect {
+  fill: var(--couleur-indigo-survol);
+}
+
+/* --- Cinq cartes de phase posées le long de la route --- */
+.route-composant {
+  display: grid;
+  gap: var(--espace-l);
+}
+
+.route-arrets {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--espace-m);
+  padding-top: 2.35rem;
+}
+
+/* Ligne de route horizontale continue qui relie les 5 cartes (> 1024 px) */
+.route-arrets::before {
+  content: "";
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 0.65rem;
+  height: 5px;
+  border-radius: var(--rayon-pilule);
+  background: linear-gradient(
+    to right,
+    var(--phase-1) 0%,
+    var(--phase-1) 20%,
+    var(--phase-2) 20%,
+    var(--phase-2) 40%,
+    var(--phase-3) 40%,
+    var(--phase-3) 60%,
+    var(--phase-4) 60%,
+    var(--phase-4) 80%,
+    var(--phase-5) 80%,
+    var(--phase-5) 100%
+  );
+}
+
+.route-arret {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Nœud d'accroche sur la ligne de route + tige verticale vers la carte */
+.route-noeud {
+  position: absolute;
+  top: -2.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-surface);
+  border: 3.5px solid var(--couleur-indigo);
+  box-shadow: 0 0 0 3px var(--couleur-surface);
+  z-index: 2;
+}
+
+.route-noeud::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 1.35rem;
+  background: var(--couleur-bordure-forte);
+}
+
+.route-arret-phase-1 .route-noeud { border-color: var(--phase-1); }
+.route-arret-phase-2 .route-noeud { border-color: var(--phase-2); }
+.route-arret-phase-3 .route-noeud { border-color: var(--phase-3); }
+.route-arret-phase-4 .route-noeud { border-color: var(--phase-4); }
+.route-arret-phase-5 .route-noeud { border-color: var(--phase-5); }
+
+.route-arret-carte {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--espace-l) var(--espace-m);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-surface);
+  border: 1.5px solid var(--couleur-bordure);
+  border-top-width: 5px;
+  box-shadow: var(--ombre-carte);
+  transition: transform var(--duree-normale) var(--courbe-standard),
+              box-shadow var(--duree-normale) var(--courbe-standard);
+}
+
+.route-arret-carte:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ombre-elevee);
+}
+
+.route-arret-phase-1 .route-arret-carte { border-top-color: var(--phase-1); }
+.route-arret-phase-2 .route-arret-carte { border-top-color: var(--phase-2); }
+.route-arret-phase-3 .route-arret-carte { border-top-color: var(--phase-3); }
+.route-arret-phase-4 .route-arret-carte { border-top-color: var(--phase-4); }
+.route-arret-phase-5 .route-arret-carte { border-top-color: var(--phase-5); }
+
+.route-arret-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-s);
+  margin-bottom: var(--espace-s);
+}
+
+.route-arret-picto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--rayon-s);
+  flex-shrink: 0;
+}
+
+.route-arret-numero-grand {
+  font-family: var(--police-titre);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  opacity: 0.9;
+}
+
+.route-arret-nom {
+  font-size: 1.32rem;
+  margin-bottom: 0.35rem;
+}
+
+.route-arret-resume {
+  margin-bottom: 0.45rem;
+  font-size: var(--taille-petit);
+  color: var(--couleur-texte-secondaire);
+}
+
+.route-arret-resume strong {
+  color: var(--couleur-encre);
+}
+
+.route-arret-badge-ligne {
+  min-height: 1.55rem;
+  margin-bottom: var(--espace-m);
+  font-size: var(--taille-badge);
+}
+
+.route-arret-controles {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  color: var(--couleur-orange-texte);
+  font-weight: 700;
+}
+
+.route-arret-meta {
+  color: var(--couleur-texte-secondaire);
+  font-weight: 600;
+}
+
+/* Pastilles d'étapes bien séparées (jamais collées) */
+.route-arret-etapes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: var(--espace-l);
+}
+
+.route-puce-item {
+  display: inline-flex;
+}
+
+.route-puce-etape {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--rayon-pilule);
+  border: 2px solid var(--couleur-bordure-forte);
+  background: var(--couleur-surface);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--couleur-encre);
+}
+
+.route-puce-controle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  margin-inline: 0.18rem;
+  background: var(--couleur-orange-picto);
+  border-radius: 3px;
+  transform: rotate(45deg);
+}
+
+.route-puce-controle-num {
+  transform: rotate(-45deg);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--couleur-surface);
+}
+
+.route-arret-pied {
+  margin-top: auto;
+  padding-top: var(--espace-s);
+  border-top: 1px solid var(--couleur-bordure);
+}
+
+.route-arret-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--rayon-s);
+  font-weight: 700;
+  font-size: var(--taille-petit);
+  color: var(--couleur-indigo-fonce);
+  text-decoration: none;
+  transition: background-color var(--duree-rapide) var(--courbe-standard),
+              color var(--duree-rapide) var(--courbe-standard);
+}
+
+.route-arret-phase-1 .route-arret-action { color: var(--phase-1-texte); }
+.route-arret-phase-2 .route-arret-action { color: var(--phase-2-texte); }
+.route-arret-phase-3 .route-arret-action { color: var(--phase-3-texte); }
+.route-arret-phase-4 .route-arret-action { color: var(--phase-4-texte); }
+.route-arret-phase-5 .route-arret-action { color: var(--phase-5-texte); }
+
+.route-arret-phase-1 .route-arret-action:hover { background: var(--phase-1-fond); text-decoration: none; }
+.route-arret-phase-2 .route-arret-action:hover { background: var(--phase-2-fond); text-decoration: none; }
+.route-arret-phase-3 .route-arret-action:hover { background: var(--phase-3-fond); text-decoration: none; }
+.route-arret-phase-4 .route-arret-action:hover { background: var(--phase-4-fond); text-decoration: none; }
+.route-arret-phase-5 .route-arret-action:hover { background: var(--phase-5-fond); text-decoration: none; }
+
+.route-arret-fleche {
+  display: inline-block;
+  transition: transform var(--duree-rapide) var(--courbe-standard);
+}
+
+.route-arret-action:hover .route-arret-fleche {
+  transform: translateX(4px);
+}
+
+.route-pied-legende {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-m);
+  padding-top: var(--espace-s);
+  font-size: var(--taille-petit);
+  color: var(--couleur-texte-secondaire);
+}
+
+.route-legende-liste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-l);
+}
+
+.route-legende-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.route-legende-point {
+  display: inline-block;
+  width: 0.78rem;
+  height: 0.78rem;
+  border-radius: var(--rayon-pilule);
+  border: 2px solid var(--couleur-indigo);
+  background: var(--couleur-surface);
+}
+
+/* Bureau (> 640 px) : boutons de repli mobile masqués, flux strictement inchangé */
+.route-arret-toggle,
+.etape-mobile-barre {
+  display: none;
+}
+
+.route-arret-corps {
+  display: contents;
+}
+
+.route-arret-titre-barre {
+  display: block;
+}

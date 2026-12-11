@@ -1,0 +1,328 @@
+/** Sommaire latéral (tiroir, accès direct étape et panneau ancré). */
+
+/* Bouton flottant bas gauche : Sommaire (en miroir des flèches) */
+.bouton-sommaire-flottant {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 85;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--rayon-pilule);
+  border: 1px solid var(--couleur-bordure-forte);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  color: var(--couleur-encre);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: var(--ombre-carte);
+  cursor: pointer;
+  transition: transform var(--duree-rapide) var(--courbe-standard),
+              background-color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard),
+              color var(--duree-rapide) var(--courbe-standard);
+}
+
+.bouton-sommaire-flottant[hidden] {
+  display: none;
+}
+
+.bouton-sommaire-flottant:hover {
+  background: var(--couleur-indigo-survol);
+  border-color: var(--couleur-indigo);
+  color: var(--couleur-indigo-fonce);
+  transform: translateY(-2px);
+}
+
+.bouton-sommaire-flottant:active {
+  transform: scale(0.97);
+}
+
+/* Voile et panneau latéral gauche « Sommaire » */
+.sommaire-voile {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: rgba(25, 25, 41, 0.45);
+  opacity: 0;
+  transition: opacity var(--duree-normale) var(--courbe-standard);
+}
+
+.sommaire-voile.est-visible {
+  opacity: 1;
+}
+
+.sommaire-voile[hidden],
+.sommaire-tiroir[hidden] {
+  display: none;
+}
+
+.sommaire-tiroir {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 150;
+  width: min(22rem, 88vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--couleur-surface);
+  border-right: 1px solid var(--couleur-bordure);
+  box-shadow: var(--ombre-elevee);
+  transform: translateX(-100%);
+  transition: transform var(--duree-normale) var(--courbe-standard);
+}
+
+.sommaire-tiroir.est-ouvert {
+  transform: translateX(0);
+}
+
+.sommaire-tiroir-entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espace-s);
+  padding: var(--espace-l);
+  border-bottom: 1px solid var(--couleur-bordure);
+  background: var(--couleur-fond-page);
+}
+
+.sommaire-tiroir-entete .bouton-icone {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+
+.sommaire-tiroir-surtitre {
+  margin: 0 0 0.2rem;
+  font-size: var(--taille-badge);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--couleur-indigo-fonce);
+}
+
+.sommaire-tiroir-titre {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--couleur-encre);
+}
+
+.sommaire-tiroir-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--espace-m);
+}
+
+.sommaire-tiroir-liste {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.sommaire-tiroir-lien {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--rayon-s);
+  border-left: 3px solid transparent;
+  color: var(--couleur-encre);
+  font-size: var(--taille-petit);
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background-color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard),
+              color var(--duree-rapide) var(--courbe-standard);
+}
+
+.sommaire-tiroir-lien:hover {
+  background: var(--couleur-fond-page);
+  color: var(--couleur-indigo-fonce);
+  text-decoration: none;
+}
+
+.sommaire-tiroir-lien.est-active {
+  background: var(--couleur-indigo-survol);
+  border-left-color: var(--couleur-indigo);
+  color: var(--couleur-indigo-fonce);
+}
+
+.sommaire-tiroir-num {
+  font-family: var(--police-titre);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--couleur-texte-secondaire);
+  flex-shrink: 0;
+  margin-top: 0.08rem;
+}
+
+.sommaire-tiroir-lien.est-active .sommaire-tiroir-num {
+  color: var(--couleur-indigo-fonce);
+}
+
+/* Accès direct par numéro d'étape (1 à 20) dans le panneau Sommaire */
+.sommaire-acces-etape {
+  padding: 0.85rem var(--espace-m);
+  border-bottom: 1px solid var(--couleur-bordure);
+  background: var(--couleur-fond-page);
+}
+
+.sommaire-acces-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: var(--taille-petit);
+  font-weight: 700;
+  color: var(--couleur-encre);
+}
+
+.sommaire-acces-ligne {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.sommaire-acces-champ {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--couleur-bordure-forte);
+  border-radius: var(--rayon-s);
+  background: var(--couleur-surface);
+  color: var(--couleur-encre);
+  font-family: var(--police-texte);
+  font-size: var(--taille-texte);
+}
+
+.sommaire-acces-champ:focus-visible {
+  outline: 3px solid var(--couleur-indigo);
+  outline-offset: 2px;
+}
+
+.sommaire-acces-champ[aria-invalid="true"] {
+  border-color: var(--couleur-orange-picto);
+  background: var(--couleur-orange-fond);
+}
+
+.sommaire-acces-bouton {
+  min-height: 44px;
+  padding: 0.45rem 0.95rem;
+  flex-shrink: 0;
+}
+
+.sommaire-acces-message {
+  margin: 0.45rem 0 0;
+  font-size: var(--taille-petit);
+  font-weight: 600;
+  color: var(--couleur-orange-texte);
+}
+
+/* ============================================================================
+ *  LOT C (v8.4) : SOMMAIRE ANCRÉ EN MARGE GAUCHE SUR GRAND ÉCRAN
+ * ============================================================================ */
+
+.sommaire-tiroir.est-ancre {
+  top: var(--sommaire-ancre-top, 78px);
+  left: 12px;
+  bottom: auto;
+  z-index: 75;
+  width: 232px;
+  max-height: calc(100vh - var(--sommaire-ancre-top, 78px) - 16px);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-m);
+  box-shadow: var(--ombre-carte);
+  transform: none;
+  transition: opacity var(--duree-rapide) var(--courbe-standard);
+}
+
+.sommaire-tiroir.est-ancre .sommaire-tiroir-entete {
+  padding: 0.75rem 0.75rem 0.65rem;
+}
+
+.sommaire-tiroir.est-ancre .sommaire-tiroir-titre {
+  font-size: 1.0625rem;
+}
+
+.sommaire-tiroir.est-ancre .sommaire-acces-etape {
+  padding: 0.65rem 0.75rem;
+}
+
+.sommaire-tiroir.est-ancre .sommaire-acces-ligne {
+  gap: 0.35rem;
+}
+
+.sommaire-tiroir.est-ancre .sommaire-acces-champ {
+  padding: 0.4rem 0.5rem;
+}
+
+.sommaire-tiroir.est-ancre .sommaire-acces-bouton {
+  padding: 0.4rem 0.65rem;
+}
+
+.sommaire-tiroir.est-ancre .sommaire-tiroir-nav {
+  padding: 0.5rem 0.55rem 0.65rem;
+}
+
+.sommaire-tiroir.est-ancre .sommaire-tiroir-lien {
+  padding: 0.42rem 0.55rem;
+  gap: 0.45rem;
+  line-height: 1.3;
+}
+
+/* Onglet vertical replié en marge gauche (zone cliquable ≥ 44 px, contraste ≥ 10:1) */
+.onglet-sommaire-ancre {
+  position: fixed;
+  top: var(--sommaire-ancre-top, 78px);
+  left: 0;
+  z-index: 75;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-width: 44px;
+  min-height: 132px;
+  padding: 0.85rem 0.5rem;
+  border: 1px solid var(--couleur-indigo);
+  border-left: 0;
+  border-radius: 0 var(--rayon-m) var(--rayon-m) 0;
+  background: var(--couleur-surface);
+  color: var(--couleur-indigo-fonce);
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: var(--ombre-carte);
+  cursor: pointer;
+  transition: background-color var(--duree-rapide) var(--courbe-standard),
+              color var(--duree-rapide) var(--courbe-standard),
+              transform var(--duree-rapide) var(--courbe-standard);
+}
+
+.onglet-sommaire-ancre[hidden] {
+  display: none;
+}
+
+.onglet-sommaire-ancre:hover {
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-encre);
+}
+
+.onglet-sommaire-ancre:focus-visible {
+  outline: 3px solid var(--couleur-indigo);
+  outline-offset: 2px;
+}
+
+.onglet-sommaire-ancre-libelle {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: 0.03em;
+  line-height: 1;
+}

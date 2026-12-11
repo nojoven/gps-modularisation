@@ -1,0 +1,224 @@
+/** Accueil : INNOPIA en bref, carte de Normandie, trois temps et règle IA. */
+
+/* Optimisation de rendu sur les longues sections statiques de l'accueil */
+#ce-que-ce-nest-pas,
+#ou-suis-je,
+#commencer-itineraire {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 420px;
+}
+
+/* Section 1 : Carte officielle des quatre centres normands + liste identique */
+.centres-ensemble {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: var(--espace-xl);
+  align-items: stretch;
+  margin-bottom: var(--espace-xl);
+}
+
+.carte-normandie-cadre {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  min-height: 360px;
+  border-radius: var(--rayon-l);
+  overflow: hidden;
+  background: #DCEBF5;
+  border: 1px solid var(--couleur-bordure);
+  box-shadow: var(--ombre-carte);
+}
+
+.carte-normandie-svg-wrap {
+  width: 100%;
+  height: 100%;
+}
+
+.carte-normandie-svg-wrap svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.carte-normandie-legende {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  text-align: center;
+  font-size: var(--taille-badge);
+  color: var(--couleur-encre);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(4px);
+}
+
+/* Liste texte des quatre centres présentés strictement à l'identique */
+.centres-liste-texte {
+  display: grid;
+  gap: var(--espace-s);
+  margin: 0;
+}
+
+.centre-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem var(--espace-m);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+}
+
+.centre-point {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-indigo);
+  flex-shrink: 0;
+}
+
+.centre-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.centre-nom {
+  font-size: var(--taille-texte);
+  font-weight: 700;
+  color: var(--couleur-encre);
+  line-height: 1.3;
+}
+
+.centre-ville {
+  font-size: var(--taille-petit);
+  color: var(--couleur-texte-secondaire);
+  line-height: 1.35;
+}
+
+.trois-temps-bloc {
+  position: relative;
+}
+
+.trois-temps-connecteur {
+  margin-bottom: var(--espace-s);
+}
+
+.trois-temps-ligne-svg {
+  display: block;
+  width: 100%;
+  height: 24px;
+}
+
+.trois-temps-grille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espace-l);
+}
+
+.panneau-eclate {
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  border-top: 4px solid var(--couleur-indigo);
+  border-radius: var(--rayon-m);
+  padding: var(--espace-l);
+  box-shadow: var(--ombre-carte);
+  transition: transform var(--duree-normale) var(--courbe-standard),
+              box-shadow var(--duree-normale) var(--courbe-standard);
+}
+
+.panneau-eclate[data-panneau-eclate="2"] {
+  border-top-color: var(--phase-2);
+}
+
+.panneau-eclate[data-panneau-eclate="3"] {
+  border-top-color: var(--phase-5);
+}
+
+.panneau-eclate:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ombre-survol);
+}
+
+.panneau-eclate-entete {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-bottom: var(--espace-s);
+}
+
+.panneau-eclate-num {
+  font-family: var(--police-titre);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--couleur-indigo-fonce);
+  opacity: 0.85;
+}
+
+.panneau-eclate[data-panneau-eclate="2"] .panneau-eclate-num {
+  color: var(--phase-2-texte);
+}
+
+.panneau-eclate[data-panneau-eclate="3"] .panneau-eclate-num {
+  color: var(--phase-5-texte);
+}
+
+.panneau-eclate-titre {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.panneau-eclate-texte {
+  margin: 0;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Section 2 : Section sombre REGLE_IA */
+.regle-ia-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: var(--espace-xl);
+  align-items: center;
+}
+
+.regle-ia-citation {
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  line-height: 1.18;
+  color: var(--couleur-texte-sur-sombre);
+  margin-bottom: var(--espace-m);
+}
+
+.regle-ia-detail {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--couleur-texte-secondaire-sombre);
+  max-width: 58ch;
+}
+
+.regle-ia-detail strong {
+  color: var(--couleur-texte-sur-sombre);
+}
+
+.regle-ia-visuel {
+  margin: 0;
+  padding: var(--espace-m);
+  border-radius: var(--rayon-l);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--couleur-bordure-sombre);
+}
+
+/* Section 2 : Bandeau sombre intégré pour REGLE_IA */
+.bandeau-regle-ia {
+  margin-top: var(--espace-xl);
+  padding: var(--espace-xl);
+  border-radius: var(--rayon-l);
+  box-shadow: var(--ombre-elevee);
+}
+
+.bandeau-regle-ia .regle-ia-citation {
+  font-size: clamp(1.65rem, 2.7vw, 2.3rem);
+  margin: var(--espace-xs) 0 var(--espace-s);
+}

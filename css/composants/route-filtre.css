@@ -1,0 +1,67 @@
+/** Surlignage dynamique des étapes d'un rôle sur les routes (commun aux six pages). */
+
+.route-bandeau-filtre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-s);
+  margin-bottom: var(--espace-l);
+  padding: 0.7rem var(--espace-m);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-indigo);
+  box-shadow: var(--ombre-carte);
+}
+
+.route-bandeau-filtre[hidden] {
+  display: none;
+}
+
+.route-filtre-texte {
+  font-weight: 600;
+  color: var(--couleur-encre);
+}
+
+/* Surlignage dynamique des étapes d'un rôle sur les deux routes */
+.route-filtree .route-arret {
+  opacity: 0.45;
+  transition: opacity var(--duree-normale) var(--courbe-standard);
+}
+
+.route-filtree .route-arret.est-concernee {
+  opacity: 1;
+}
+
+.route-filtree .route-arret.est-concernee .route-arret-carte {
+  box-shadow: var(--ombre-elevee);
+  border-right-color: var(--couleur-encre);
+  border-bottom-color: var(--couleur-encre);
+  border-left-color: var(--couleur-encre);
+}
+
+.route-filtree .route-puce-etape:not(.est-surlignee),
+.route-filtree .route-puce-controle:not(.est-surlignee) {
+  opacity: 0.3;
+}
+
+.route-filtree .route-puce-etape.est-surlignee {
+  background: var(--couleur-role-actif, var(--couleur-indigo-survol));
+  border-color: var(--couleur-encre);
+  color: var(--couleur-encre);
+  transform: scale(1.16);
+  box-shadow: 0 0 0 2px rgba(25, 25, 41, 0.25);
+}
+
+.route-filtree .route-puce-controle.est-surlignee {
+  transform: rotate(45deg) scale(1.18);
+  box-shadow: 0 0 0 3px var(--couleur-encre);
+}
+
+.route-filtree .route-point-etape:not(.est-surlignee) {
+  opacity: 0.28;
+}
+
+.route-filtree .route-point-etape.est-surlignee .route-point-halo {
+  opacity: 1;
+  fill: var(--couleur-role-actif, var(--couleur-indigo-survol));
+}

@@ -1,0 +1,228 @@
+/** Accueil : Pourquoi INNOPIA, citations, frise et idées reçues. */
+
+/* Section 3 : Pourquoi INNOPIA, constat + citations côte à côte et frise 2022-2029 */
+.pourquoi-haut-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: var(--espace-xl);
+  align-items: start;
+  margin-bottom: var(--espace-xl);
+}
+
+.pourquoi-constat {
+  margin: 0;
+  max-width: var(--largeur-ligne-max);
+}
+
+.citations-colonne {
+  display: grid;
+  gap: var(--espace-m);
+}
+
+.citation-carte {
+  margin: 0;
+  padding: var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-left: 5px solid var(--couleur-indigo);
+  box-shadow: var(--ombre-carte);
+}
+
+.citation-carte-ambition {
+  border-left-color: var(--phase-2);
+}
+
+.citation-etiquette {
+  display: inline-block;
+  font-size: var(--taille-badge);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--couleur-indigo-fonce);
+  margin-bottom: var(--espace-s);
+}
+
+.citation-carte-ambition .citation-etiquette {
+  color: var(--phase-2-texte);
+}
+
+.citation-texte {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: 1.2rem;
+  line-height: 1.45;
+  color: var(--couleur-encre);
+}
+
+.frise-enveloppe {
+  margin-bottom: var(--espace-xl);
+}
+
+.frise-titre {
+  margin-bottom: var(--espace-m);
+}
+
+.frise-rail-svg-wrap {
+  margin-bottom: var(--espace-s);
+}
+
+.frise-rail-svg {
+  display: block;
+  width: 100%;
+  height: 16px;
+}
+
+.frise-liste {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--espace-m);
+}
+
+.frise-jalon {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-s);
+}
+
+.frise-point {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-indigo);
+  border: 3px solid var(--couleur-surface);
+  box-shadow: 0 0 0 2px var(--couleur-indigo);
+}
+
+.frise-carte {
+  flex: 1;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-m);
+  padding: var(--espace-m);
+  box-shadow: var(--ombre-carte);
+}
+
+.frise-periode {
+  margin: 0 0 0.35rem;
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--couleur-indigo-fonce);
+}
+
+.frise-etape {
+  margin: 0;
+  font-size: var(--taille-petit);
+  color: var(--couleur-texte-secondaire);
+  line-height: 1.48;
+}
+
+.lecon-encart {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  padding: var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure-forte);
+  border-left: 5px solid var(--phase-3);
+  box-shadow: var(--ombre-carte);
+}
+
+.lecon-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--rayon-s);
+  background: var(--phase-3-fond);
+  color: var(--phase-3-texte);
+  flex-shrink: 0;
+}
+
+.lecon-titre {
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+  color: var(--phase-3-texte);
+}
+
+.lecon-texte {
+  margin: 0;
+  max-width: var(--largeur-ligne-max);
+}
+
+/* Section 4 : Ce qu'INNOPIA n'est pas */
+.carte-mythe {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  padding: var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  box-shadow: var(--ombre-carte);
+}
+
+.carte-mythe-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: var(--rayon-m);
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+  flex-shrink: 0;
+}
+
+.carte-mythe-icone-1 { background: var(--phase-1-fond); color: var(--phase-1-texte); }
+.carte-mythe-icone-2 { background: var(--phase-2-fond); color: var(--phase-2-texte); }
+.carte-mythe-icone-3 { background: var(--phase-3-fond); color: var(--phase-3-texte); }
+.carte-mythe-icone-4 { background: var(--phase-4-fond); color: var(--phase-4-texte); }
+
+/* Section 3 : Rangée compacte « Ce qu'INNOPIA n'est pas » sous la frise */
+.mythes-rangee-bloc {
+  margin-top: var(--espace-xl);
+  padding-top: var(--espace-l);
+  border-top: 1px solid var(--couleur-bordure);
+}
+
+.mythes-rangee-titre {
+  margin: 0 0 var(--espace-m);
+  font-size: 1.3rem;
+}
+
+.mythes-rangee-compacte {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espace-m);
+  margin: 0;
+  padding: 0;
+}
+
+.mythe-compact-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+  padding: var(--espace-m);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  box-shadow: var(--ombre-carte);
+}
+
+.mythe-compact-titre {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--couleur-encre);
+}
+
+.mythe-compact-texte {
+  margin: 0;
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--couleur-texte-secondaire);
+}
