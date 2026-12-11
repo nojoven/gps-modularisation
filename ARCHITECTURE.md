@@ -1,0 +1,57 @@
+# Architecture — GPS de la modularisation INNOPIA
+
+Site pédagogique statique en HTML, CSS et JavaScript ES natifs (sans framework ni compilation), autonome hors ligne (bibliothèques et polices locales, politique CSP stricte).
+
+## Où se trouve quoi
+
+| Emplacement | Rôle |
+|---|---|
+| `index.html`, `phase-1-cadrer.html` … `phase-5-integrer.html` | Les **six pages** du site (coquilles HTML légères, zéro script en ligne). |
+| `donnees/` | **Source de vérité unique** : `processus.js` (phases, 20 étapes, 9 rôles), `kit.js` (livrables, mails M1–M9, fiches), `innopia.js` (présentation, centres, `DEPLOIEMENT`), `rotations.js`, `quiz.js`, `medias.js`. |
+| `js/pages/` | Points d'entrée des pages : `accueil.js` et `phase.js`. |
+| `js/logique/` | Fonctions **pures**, sans DOM, toutes couvertes par `node --test` (`navigation.js`, `roles.js`, `logigramme.js`, `quiz.js`, `route.js`, `retard.js`, `fiches.js`, `sommaire.js`, `stockage.js`, `contraste.js`). |
+| `js/vues/` | Rendu DOM mince (≤ 300 lignes par fichier) : en-tête (`entete.js`), pied (`pied-page.js`), orchestrateur (`mise-en-page.js`), sommaire (`sommaire*.js`), route (`route*.js`), accueil (`accueil-*.js`), gabarit et étapes de phase (`phase-*.js`), schémas propres (`schema-*.js`), carrousel kit (`carrousel-kit.js`), postes de contrôle (`controle.js`), quiz (`quiz*.js`), vidéo (`video.js`), carte de Normandie (`carte-normandie.js`), pictogrammes (`pictogrammes.js`). |
+| `js/animations/` | Animations GSAP uniques au défilement ou à l'action (`accueil*.js`, `route.js`, `phase*.js`, `reussite*.js`), respectant `prefers-reduced-motion` et l'interrupteur d'en-tête. |
+| `css/` | `variables.css` (palette, phases 1–5, échelle de texte, espacements), `fonts.css`, `base.css`, `animations.css` et 24 modules dans `css/composants/` (≤ 400 lignes chacun), chargés dans un ordre explicite. |
+| `vendor/` et `fonts/` | Dépendances locales exactes (`gsap` 3.15.1, `splide` 4.1.4) et polices `.woff2` (Source Sans 3, Source Serif 4) avec leurs licences. |
+| `images/logos/` | Favicons PNG/ICO, logos SVG INNOPIA, logos institutionnels Région / CCI et badge `label-ia.png`. |
+| `outils/` | `serveur.mjs` (serveur de prévisualisation local sur `127.0.0.1`) et `version.mjs` (source unique des `?v=`). |
+| `tests/` | Suite `node:test` (données, logique pure, contrastes WCAG, sécurité/CSP, version unique, qualité/tailles). |
+
+## Comment faire évoluer le site
+
+### Ajouter ou modifier une étape
+1. Mettre à jour `ETAPES` dans `donnees/processus.js` et la fiche correspondante dans `donnees/kit.js` (uniquement sur décision validée du consortium).
+2. Vérifier les plages dans `PHASES` (`donnees/processus.js`) ; les vues (`logigramme.js`, `phase-etapes.js`, `route.js`, `roles.js`, `sommaire.js`) s'adaptent automatiquement.
+3. Lancer `node --test` pour vérifier la cohérence complète.
+
+### Ajouter une question de quiz
+1. Ajouter un objet dans `QUESTIONS` de `donnees/quiz.js` (`id`, `phase`, `question`, `choix`, `bonne`, `explication`, `source`, `etape`).
+2. Lancer `node --test` : `tests/donnees.test.js` et `tests/quiz.test.js` vérifient le format, les liens d'étapes et le mélange des propositions.
+
+### Ajouter une vidéo
+1. Déposer le fichier local (ou renseigner l'adresse validée) et la transcription complète dans `donnees/medias.js` pour la phase concernée.
+2. Si la vidéo est hébergée sur un domaine externe, ouvrir explicitement `frame-src` dans la meta CSP des six pages HTML et documenter l'exception.
+
+### Ajouter une section
+1. Créer un module de vue dédié dans `js/vues/` (≤ 300 lignes) et, si nécessaire, un module CSS dans `css/composants/` (≤ 400 lignes) référencé dans les pages HTML concernées avec `?v=`.
+2. Brancher le module dans `js/pages/accueil.js` ou `js/pages/phase.js`, et son animation éventuelle dans `js/animations/`.
+3. Mettre à jour le numéro de version anti-cache en une commande : `node outils/version.mjs <version>`.
+
+## Fichiers à ne jamais toucher sans accord explicite
+
+- `donnees/processus.js`, `donnees/kit.js`, `donnees/innopia.js`, `donnees/rotations.js` : données officielles issues des documents de référence.
+- `js/vues/carte-normandie.js` : tracé géographique exact des départements normands et des quatre centres.
+- `vendor/` et `fonts/` : bibliothèques et polices verrouillées à version exacte.
+- `images/logos/` : logos vectoriels et institutionnels utilisés tels quels (ne pas redessiner ni convertir).
+
+## Fichiers et données conservés volontairement
+
+- **`images/logos/innopia-vertical.svg`** : conservé en réserve dans `images/logos/` pour d'éventuels besoins futurs d'affichage vertical.
+- **Exports de `donnees/` gardés pour référence ou évolutions** : `LIGNES_ROUGES`, `REGLES`, `RITUELS`, `RISQUES`, `INDICATEURS`, `POINTS_RESOLUS`, `POINTS_OUVERTS`, `CADRE_GENERAL`.
+
+## Commandes de contrôle
+
+- Vérifier tous les tests : `node --test`
+- Vérifier ou incrémenter la version `?v=` : `node outils/version.mjs` ou `node outils/version.mjs <version>`
+- Prévisualiser localement : `node outils/serveur.mjs` (arrêter le serveur après vérification)
