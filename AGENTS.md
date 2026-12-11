@@ -109,9 +109,9 @@ phase-1-cadrer.html              Étapes 1 à 3, avec la section sur les délais
 phase-2-concevoir.html           Étapes 4 à 8
 phase-3-identifier.html          Étapes 9 à 12
 phase-4-produire.html            Étapes 13 à 17
-phase-5-integrer.html            Étapes 18 à 20, puis « Après l'arrivée » (étapes 21 à 24),
-                                 puis le quiz de toute la route
-Il n'y a PAS de page séparée pour les rôles, le quiz final, la boîte à outils ou les étapes 21 à 24 :
+phase-5-integrer.html            Étapes 18 à 20, mention sur le déploiement commercial hors
+                                 modularisation (`DEPLOIEMENT`), puis le quiz de toute la route
+Il n'y a PAS de page séparée pour les rôles, le quiz final ou la boîte à outils :
 ces contenus sont des sections des six pages. Les pièces du kit, les mails et les documents utiles
 apparaissent dans la page de la phase où ils servent (carrousel « Les pièces du kit pour cette phase »).
 
@@ -144,7 +144,7 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 - **Aucune rubrique « Points à clarifier », aucun badge « À confirmer » sur le site.** `POINTS_OUVERTS` est à usage interne : tant qu'un point n'est pas tranché, affiche pour l'étape concernée uniquement ce que dit l'Excel officiel (sans son point d'interrogation), ne prends pas parti, et n'affiche rien de ce qui reste incertain (par exemple, n'affirme pas qu'il existe une revue de validation à l'étape 18, ni que le parcours EVAL est saisi à l'étape 19 : écris « et, s'il est retenu, le parcours d'évaluation », comme le kit). Signale-moi ces points dans tes comptes rendus.
 - Corps des mails M1 à M9 et textes détaillés du kit : à recopier **mot pour mot** depuis `sources/Kit_lancement_modularisation_INNOPIA2_v2.html` dans `donnees/`, sans reformuler.
 - **La rotation** (définition de l'équipe, dans `donnees/rotations.js`) : une période de **3 semaines**, **1 semaine à l'école et 2 semaines en entreprise**. Dans le tableau de modularisation, onglet « 4. ORDONNANCEMENT HORAIRE », chaque rotation s'appelle un **« Stage »**. Utilise toujours les deux mots ensemble : « rotation (appelée Stage dans le tableau) ». Illustre-la avec des modules génériques, sans heures ni nombre de rotations.
-- Plages : Cadrer 1-3, Concevoir 4-8, **Identifier 9-12**, **Produire 13-17**, Intégrer 18-20, puis 21-24 après la mise en exploitation.
+- Plages : Cadrer 1-3, Concevoir 4-8, **Identifier 9-12**, **Produire 13-17**, Intégrer 18-20 (le processus de modularisation s'arrête à l'étape 20 ; le déploiement commercial qui suit est conduit par d'autres équipes).
 
 ---
 

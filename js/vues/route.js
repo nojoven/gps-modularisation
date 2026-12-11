@@ -9,15 +9,13 @@
  *    5 étiquettes reliées à leur tronçon sans coupure, et un unique bouton
  *    pause discret visible au survol et au focus clavier ;
  *  - `'complete'` : les cinq cartes de phase posées le long d'un axe de route
- *    continu (horizontal > 1024 px, vertical ≤ 1024 px), avec option d'afficher
- *    les 4 étapes après la mise en exploitation (21 à 24) et surlignage
+ *    continu (horizontal > 1024 px, vertical ≤ 1024 px), avec surlignage
  *    dynamique des étapes d'un rôle sélectionné.
  */
 
 import { construireModeleRoute } from '../logique/route.js';
-import { etapesDeLaPhase, urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.1';
-import { animerRouteSvg } from '../animations/route.js?v=8.1';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.2';
+import { animerRouteSvg } from '../animations/route.js?v=8.2';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -203,58 +201,14 @@ function rendreVarianteHero(conteneur, modele) {
 }
 
 /**
- * Rend le bandeau récapitulatif des quatre étapes après la mise en exploitation
- * (étapes 21 à 24, phase « Mettre à jour »).
- *
- * @returns {string} Fragment HTML du prolongement de route.
- */
-function rendreBandeauApresExploitation() {
-  const etapesMaj = etapesDeLaPhase('mettre-a-jour');
-  const pucesHtml = etapesMaj
-    .map(
-      (etape) => `
-      <li class="route-puce-item">
-        <span
-          class="route-puce-etape route-puce-apres"
-          data-etape="${etape.numero}"
-          title="Étape ${etape.numero} : ${echapperHtml(etape.intitule)}"
-        >${etape.numero}</span>
-      </li>`
-    )
-    .join('');
-
-  return `
-    <div class="route-apres-exploitation">
-      <div class="route-apres-texte">
-        <span class="route-apres-etiquette">Après la mise en exploitation</span>
-        <p class="route-apres-desc">
-          <strong>4 étapes de mise à jour (21 à 24)</strong> pour signaler une anomalie,
-          publier une nouvelle version et vérifier la conformité.
-        </p>
-      </div>
-      <div class="route-apres-droite">
-        <ul class="route-arret-etapes" aria-label="Étapes 21 à 24 après la mise en exploitation">
-          ${pucesHtml}
-        </ul>
-        <a class="route-arret-action" href="${urlDeLaPhase('mettre-a-jour')}">
-          <span>Voir la suite</span>
-          <span class="route-arret-fleche" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </div>
-  `;
-}
-
-/**
  * Rend la variante « complete » : cinq cartes de phase posées le long d'une
  * ligne de route continue (horizontale > 1024 px, verticale ≤ 1024 px), sans
  * deuxième route SVG redondante.
  *
  * @param {HTMLElement} conteneur Élément hôte.
  * @param {object} modele Modèle issu de `construireModeleRoute`.
- * @param {boolean} afficherApresExploitation Affiche le prolongement 21 à 24.
  */
-function rendreVarianteComplete(conteneur, modele, afficherApresExploitation) {
+function rendreVarianteComplete(conteneur, modele) {
   const arretsHtml = modele.troncons
     .map((troncon) => {
       const etapesTroncon = modele.points.filter(
@@ -326,8 +280,6 @@ function rendreVarianteComplete(conteneur, modele, afficherApresExploitation) {
       <ol class="route-arrets" aria-label="Les cinq phases du processus de modularisation">
         ${arretsHtml}
       </ol>
-
-      ${afficherApresExploitation ? rendreBandeauApresExploitation() : ''}
 
       <div class="route-pied-legende">
         <div class="route-legende-liste">
@@ -519,7 +471,6 @@ function rendreVarianteEntreePhase(conteneur, modele) {
  * @param {string|null} [options.phaseActive=null] Phase active (`cadrer`…).
  * @param {'complete'|'hero'|'entree-phase'} [options.variante='complete'] Variante de présentation.
  * @param {boolean} [options.animer=true] Active l'animation DrawSVG + MotionPath (variante `'hero'`).
- * @param {boolean} [options.afficherApresExploitation=false] Affiche le prolongement 21–24.
  * @returns {{detruire: () => void}|null} Contrôleur d'animation.
  */
 export function monterRoute(
@@ -527,8 +478,7 @@ export function monterRoute(
   {
     phaseActive = null,
     variante = 'complete',
-    animer = true,
-    afficherApresExploitation = false
+    animer = true
   } = {}
 ) {
   if (!conteneur) {
@@ -551,6 +501,6 @@ export function monterRoute(
     return null;
   }
 
-  rendreVarianteComplete(conteneur, modeleHorizontal, afficherApresExploitation);
+  rendreVarianteComplete(conteneur, modeleHorizontal);
   return null;
 }

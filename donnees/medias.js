@@ -63,12 +63,12 @@ export const VIDEOS = Object.freeze({
     id: 'video-integrer',
     titre: 'Vidéo explicative — Phase 5 : Intégrer',
     description:
-      "Cette vidéo montrera la clôture de l'ingénierie, l'import dans l'application, la vérification de la codification unique et la mise en exploitation, puis le cycle de mise à jour.",
+      "Cette vidéo montrera la clôture de l'ingénierie, l'import dans l'application, la vérification de la codification unique et la mise en exploitation.",
     src: null,
     type: 'mp4',
     sousTitres: null,
     affiche: null,
     transcription:
-      'Transcription disponible dès la mise en ligne de la vidéo explicative de la phase Intégrer (étapes 18 à 20 et mise à jour 21 à 24).'
+      'Transcription disponible dès la mise en ligne de la vidéo explicative de la phase Intégrer (étapes 18 à 20).'
   }
 });

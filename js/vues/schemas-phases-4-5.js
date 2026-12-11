@@ -9,17 +9,17 @@
  *    (tableau de modularisation, tableau d'import, LMS) puis arrivée à
  *    destination (étape 20).
  *  - Suite de fin sur Intégrer :
- *      1. « Après l'arrivée » (étapes 21 à 24, Mettre à jour) en cycle fermé
- *         joué une seule fois ;
+ *      1. Mention statique `DEPLOIEMENT` (fin du processus de modularisation,
+ *         déploiement commercial conduit par d'autres équipes) ;
  *      2. Le logigramme complet rassemblant les cinq rangées officielles ;
  *      3. Le quiz de toute la route (`toute-la-route`).
  */
 
 import { ROLES } from '../../donnees/processus.js';
-import { etapesDeLaPhase, roleParId } from '../logique/navigation.js';
-import { monterLogigrammeComplet } from './logigramme.js?v=8.1';
-import { monterQuiz } from './quiz.js?v=8.1';
-import { pictogrammeSvg } from './pictogrammes.js?v=8.1';
+import { DEPLOIEMENT } from '../../donnees/innopia.js';
+import { monterLogigrammeComplet } from './logigramme.js?v=8.2';
+import { monterQuiz } from './quiz.js?v=8.2';
+import { pictogrammeSvg } from './pictogrammes.js?v=8.2';
 
 /**
  * Retourne la couleur officielle d'un rôle.
@@ -234,7 +234,7 @@ export function monterSchemaIntegrer(conteneur) {
 
 /**
  * Monte les trois sections de fin spécifiques à la page Intégrer :
- * 1. « Après l'arrivée » (étapes 21 à 24 : Mettre à jour, cycle fermé joué une fois) ;
+ * 1. Mention statique `DEPLOIEMENT` (sans schéma ni animation) ;
  * 2. « Le logigramme complet des cinq phases » (5 rangées rassemblées) ;
  * 3. « Quiz de toute la route » (`toute-la-route`).
  *
@@ -246,78 +246,17 @@ export function monterSuiteIntegrer(conteneur) {
     return { conteneurLogigrammeComplet: null };
   }
 
-  const etapesMaj = etapesDeLaPhase('mettre-a-jour');
-  const cartesMajHtml = etapesMaj
-    .map((etape) => {
-      const porteurs = (etape.porteurs ?? [])
-        .map((id) => roleParId(id))
-        .filter(Boolean);
-      const badges = porteurs
-        .map(
-          (r) =>
-            `<span class="badge-role" style="background-color: ${echapperHtml(r.couleur)};">${echapperHtml(r.libelle)}</span>`
-        )
-        .join('');
-      const actions = (etape.actions ?? [])
-        .map((a) => `<li>${echapperHtml(a)}</li>`)
-        .join('');
-      const moyens = (etape.moyens ?? []).join(' · ');
-
-      return `
-        <article class="cycle-maj-carte" data-schema-element>
-          <div class="cycle-maj-entete">
-            <span class="cycle-maj-num">Étape ${etape.numero}</span>
-            <div class="cycle-maj-badges">${badges}</div>
-          </div>
-          <h4>${echapperHtml(etape.intitule)}</h4>
-          <ul class="etape-liste-puces">${actions}</ul>
-          <p class="cycle-maj-moyen"><strong>Moyen :</strong> ${echapperHtml(moyens)}</p>
-        </article>
-      `;
-    })
-    .join('');
-
   conteneur.innerHTML = `
-    <!-- Section A : Après l'arrivée (étapes 21 à 24) -->
+    <!-- Section A : Suite hors modularisation (mention unique DEPLOIEMENT, statique) -->
     <section
-      id="apres-arrivee"
+      id="deploiement-commercial"
       class="section-bande section-fond-teinte"
-      aria-labelledby="titre-apres-arrivee"
+      aria-labelledby="titre-deploiement-commercial"
     >
-      <div class="conteneur" data-anim-schema="apres-arrivee">
-        <p class="section-surtitre">Après la mise en exploitation · Étapes 21 à 24</p>
-        <h2 id="titre-apres-arrivee">Après l'arrivée : maintenir la formation à jour</h2>
-        <p class="chapeau section-chapeau">
-          Une fois la formation en exploitation, un cycle continu de quatre étapes permet de corriger toute anomalie ou obsolescence et de vérifier la conformité catalogue / application tous les trimestres.
-        </p>
-
-        <div class="cycle-maj-visuel" aria-hidden="true">
-          <svg viewBox="0 0 840 96" class="cycle-maj-svg">
-            <rect
-              class="schema-trace-svg"
-              x="28"
-              y="18"
-              width="784"
-              height="60"
-              rx="30"
-              fill="none"
-              stroke="#4F46E5"
-              stroke-width="3"
-              stroke-dasharray="10 6"
-            />
-            <polygon points="220,10 234,18 220,26" fill="#4F46E5" />
-            <polygon points="440,10 454,18 440,26" fill="#4F46E5" />
-            <polygon points="660,10 674,18 660,26" fill="#4F46E5" />
-            <polygon points="420,70 406,78 420,86" fill="#4F46E5" />
-          </svg>
-          <p class="cycle-maj-legende">
-            Cycle fermé : 21 Signalement → 22 Nouvelle version → 23 Validation et retrait de l'ancienne → 24 Revue trimestrielle → retour en 21 si besoin.
-          </p>
-        </div>
-
-        <div class="cycle-maj-grille">
-          ${cartesMajHtml}
-        </div>
+      <div class="conteneur">
+        <p class="section-surtitre">Fin du processus de modularisation</p>
+        <h2 id="titre-deploiement-commercial">Et ensuite ?</h2>
+        <p class="chapeau deploiement-mention">${echapperHtml(DEPLOIEMENT)}</p>
       </div>
     </section>
 

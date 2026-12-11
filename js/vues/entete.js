@@ -27,9 +27,9 @@ import {
   ecrireAnimationsReduites
 } from '../logique/stockage.js';
 import { EN_BREF, REGLE_IA, ACCOMPAGNEMENT } from '../../donnees/innopia.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.1';
-import { monterNavigationDefilement } from './defilement.js?v=8.1';
-import { monterSommairePage } from './sommaire.js?v=8.1';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.2';
+import { monterNavigationDefilement } from './defilement.js?v=8.2';
+import { monterSommairePage } from './sommaire.js?v=8.2';
 
 /**
  * Détermine l'état initial de la préférence « Réduire les animations » :

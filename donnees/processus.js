@@ -60,14 +60,11 @@ export const PHASES = [
   { id: "concevoir",   numero: 2, nom: "Concevoir",   cleExcel: "CONCEVOIR",   etapes: [4, 5, 6, 7, 8],        perimetrePrincipal: true,  resume: null },
   { id: "identifier",  numero: 3, nom: "Identifier",  cleExcel: "IDENTIFIER",  etapes: [9, 10, 11, 12],        perimetrePrincipal: true,  resume: null },
   { id: "produire",    numero: 4, nom: "Produire",    cleExcel: "PRODUIRE",    etapes: [13, 14, 15, 16, 17],   perimetrePrincipal: true,  resume: null },
-  { id: "integrer",    numero: 5, nom: "Intégrer",    cleExcel: "INTEGRER",    etapes: [18, 19, 20],           perimetrePrincipal: true,  resume: null },
-  // Hors périmètre principal : l'Excel les place sous le bandeau
-  // « APRÈS LA MISE EN EXPLOITATION ».
-  { id: "mettre-a-jour", numero: 6, nom: "Mettre à jour", cleExcel: "METTRE À JOUR", etapes: [21, 22, 23, 24], perimetrePrincipal: false, resume: null }
+  { id: "integrer",    numero: 5, nom: "Intégrer",    cleExcel: "INTEGRER",    etapes: [18, 19, 20],           perimetrePrincipal: true,  resume: null }
 ];
 
 /**
- * Les 24 étapes, reproduites depuis la feuille PROCESS.
+ * Les 20 étapes, reproduites depuis la feuille PROCESS.
  * - porteurs / destinataires : identifiants de ROLES (ou de
  *   DESTINATAIRES_COLLECTIFS) ; les champs *Texte gardent la cellule brute.
  * - actions, moyens, profils : une entrée par ligne de la cellule Excel.
@@ -613,106 +610,6 @@ export const ETAPES = [
     ],
     "destinataireTexte": "COMMANDITAIRE",
     "estPointDeControle": true
-  },
-  // --- Étape 21 (ligne 25 de la feuille PROCESS) ---
-  {
-    "numero": 21,
-    "phase": "METTRE À JOUR",
-    "intitule": "Signalement d'une anomalie ou obsolescence",
-    "porteurs": [
-      "equipe"
-    ],
-    "porteurTexte": "EQUIPE PEDAGOGIQUE",
-    "profils": [
-      "1 formateur par discipline"
-    ],
-    "actions": [
-      "Signale une anomalie ou une obsolescence"
-    ],
-    "moyens": [
-      "Mail au concepteur"
-    ],
-    "destinataires": [
-      "concepteur"
-    ],
-    "destinataireTexte": "CONCEPTEUR NUMERIQUE",
-    "estPointDeControle": false
-  },
-  // --- Étape 22 (ligne 26 de la feuille PROCESS) ---
-  {
-    "numero": 22,
-    "phase": "METTRE À JOUR",
-    "intitule": "Création d'une nouvelle version",
-    "porteurs": [
-      "concepteur"
-    ],
-    "porteurTexte": "CONCEPTEUR NUMERIQUE",
-    "profils": [
-      "Concepteur pédagogique"
-    ],
-    "actions": [
-      "Le concepteur conçoit la nouvelle version"
-    ],
-    "moyens": [
-      "Outil de conception"
-    ],
-    "destinataires": [
-      "controleur"
-    ],
-    "destinataireTexte": "CONTROLEUR QUALITE PEDAGOGIQUE",
-    "estPointDeControle": false
-  },
-  // --- Étape 23 (ligne 27 de la feuille PROCESS) ---
-  {
-    "numero": 23,
-    "phase": "METTRE À JOUR",
-    "intitule": "Validation et publication de la nouvelle version",
-    "porteurs": [
-      "admin",
-      "controleur"
-    ],
-    "porteurTexte": "CONTROLEUR QUALITE PEDAGOGIQUE\n& ADMINISTRATEUR PEDAGOGIQUE INNOPIA",
-    "profils": [
-      "Resp pédagogique",
-      "Ingénieur pédagogique",
-      "Asssitant technico-pédagogique"
-    ],
-    "actions": [
-      "Valide la nouvelle version (contrôleur pédagogique)",
-      "Déprécie, archive et retire l'ancienne version du LMS (contrôleur pédagogique) et de l'application (administrateur pédagogique INNOPIA)"
-    ],
-    "moyens": [
-      "LMS",
-      "Application"
-    ],
-    "destinataires": [
-      "admin"
-    ],
-    "destinataireTexte": "ADMINISTRATEUR PEDAGOGIQUE INNOPIA",
-    "estPointDeControle": false
-  },
-  // --- Étape 24 (ligne 28 de la feuille PROCESS) ---
-  {
-    "numero": 24,
-    "phase": "METTRE À JOUR",
-    "intitule": "Revue de conformité",
-    "porteurs": [
-      "admin"
-    ],
-    "porteurTexte": "ADMINISTRATEUR PEDAGOGIQUE INNOPIA",
-    "profils": [
-      "Asssitant technico-pédagogique"
-    ],
-    "actions": [
-      "Vérifie la conformité catalogue / application tous les trimestres"
-    ],
-    "moyens": [
-      "LMS",
-      "Application"
-    ],
-    "destinataires": [],
-    "destinataireTexte": "",
-    "estPointDeControle": false
   }
 ];
 
@@ -750,7 +647,7 @@ export const POINTS_OUVERTS = [
   {
     etape: null,
     sujet: "Combien de jours dure le processus ?",
-    constat: "L'Excel et le kit ne donnent aucune durée. « Argumentaire MOD OPTIMISE.pdf » cite une autre version du processus (23 étapes, J0 à J90, durées par étape), qui ne correspond pas à l'Excel en vigueur (24 étapes). Le site n'affiche aucune durée officielle tant que le pilotage n'a pas fourni la version de référence."
+    constat: "L'Excel et le kit ne donnent aucune durée. « Argumentaire MOD OPTIMISE.pdf » cite une autre version du processus (23 étapes, J0 à J90, durées par étape), qui ne correspond pas à l'Excel en vigueur (20 étapes). Le site n'affiche aucune durée officielle tant que le pilotage n'a pas fourni la version de référence."
   }
 ];
 
@@ -767,6 +664,11 @@ export const POINTS_RESOLUS = [
     etape: 20,
     sujet: "À qui s'adresse le mail de mise en exploitation ?",
     resolution: "L'Excel hésitait entre « l'ensemble du consortium » et « Mail au commanditaire ». Le kit (modèle M9) tranche : pilote → consortium, copie commanditaire."
+  },
+  {
+    etape: null,
+    sujet: "Suppression des étapes 21 à 24 (« Mettre à jour »)",
+    resolution: "L'équipe a confirmé que les étapes 21 à 24 provenaient d'une modification faite à tort dans l'Excel. Le processus de modularisation s'arrête à l'étape 20 ; le déploiement commercial qui suit est conduit par d'autres équipes et ne fait pas partie de la modularisation."
   }
 ];
 

@@ -17,8 +17,8 @@ import {
   lireRoleChoisi,
   enregistrerRoleChoisi
 } from '../logique/roles.js';
-import { monterRoute, surlignerEtapesRoute } from './route.js?v=8.1';
-import { pictogrammeSvg } from './pictogrammes.js?v=8.1';
+import { monterRoute, surlignerEtapesRoute } from './route.js?v=8.2';
+import { pictogrammeSvg } from './pictogrammes.js?v=8.2';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -74,20 +74,6 @@ function rendreResumeRoleHtml(resume) {
     )
     .join('');
 
-  const suiteApresHtml =
-    resume.etapesApresExploitation.length > 0
-      ? `
-        <p class="role-synthese-apres">
-          <strong>Après la mise en exploitation :</strong>
-          ${resume.etapesApresExploitation
-            .map(
-              (e) =>
-                `<a href="${echapperHtml(e.url)}">Étape ${e.numero} — ${echapperHtml(e.intitule)}</a>`
-            )
-            .join(' · ')}
-        </p>`
-      : '';
-
   const detailControles =
     resume.nombreControles > 0
       ? ` · dont <strong>${resume.nombreControles} poste${resume.nombreControles > 1 ? 's' : ''} de contrôle</strong>`
@@ -102,7 +88,7 @@ function rendreResumeRoleHtml(resume) {
           </span>
           <h3 class="role-synthese-compteur">${echapperHtml(resume.phraseResume)}</h3>
           <p class="role-synthese-meta">
-            Sur l'itinéraire principal (étapes 1 à 20)${detailControles}.
+            Sur l'itinéraire complet (étapes 1 à 20)${detailControles}.
           </p>
         </div>
         <div class="role-synthese-actions">
@@ -115,8 +101,6 @@ function rendreResumeRoleHtml(resume) {
       <ul class="role-etapes-liste">
         ${listeEtapesHtml}
       </ul>
-
-      ${suiteApresHtml}
 
       <p class="role-synthese-note">
         Votre choix est mémorisé uniquement sur cet appareil pour surligner vos étapes.
@@ -179,9 +163,9 @@ export function monterSectionRouteEtRole(
             <p class="section-surtitre">L'itinéraire complet · Où suis-je ?</p>
             <h2 id="titre-route-et-role">La route des cinq phases et votre rôle</h2>
             <p class="chapeau roles-chapeau">
-              Cinq phases, vingt étapes jusqu'à la mise en exploitation, six postes de
-              contrôle en losange, puis quatre étapes après l'arrivée. Choisissez votre
-              rôle ci-dessous pour allumer directement vos étapes sur la route.
+              Cinq phases, vingt étapes et six postes de contrôle en losange jusqu'à la
+              mise en exploitation. Choisissez votre rôle ci-dessous pour allumer
+              directement vos étapes sur la route.
             </p>
           </div>
 
@@ -215,8 +199,7 @@ export function monterSectionRouteEtRole(
   const hoteRouteComplete = conteneur.querySelector('#route-complete');
   monterRoute(hoteRouteComplete, {
     variante: 'complete',
-    animer: false,
-    afficherApresExploitation: true
+    animer: false
   });
 
   const boutons = conteneur.querySelectorAll('[data-role-id]');
@@ -240,9 +223,7 @@ export function monterSectionRouteEtRole(
       bouton.classList.toggle('est-selectionne', estSelectionne);
     });
 
-    const tousNumeros = resume
-      ? [...resume.numerosPrincipaux, ...resume.numerosApresExploitation]
-      : [];
+    const tousNumeros = resume ? resume.numerosPrincipaux : [];
     const role = resume ? resume.role : null;
     surlignerEtapesRoute(hoteRouteComplete, tousNumeros, role);
 

@@ -15,7 +15,7 @@ import {
   urlDeLaPhase,
   roleParId
 } from '../logique/navigation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.1';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.2';
 
 /**
  * Échappe les caractères spéciaux HTML avant insertion dans le DOM.
@@ -91,7 +91,7 @@ function rendreListeEtapes(etapes, phaseNumero = null) {
 
 /**
  * Affiche le bandeau coloré d'en-tête d'une page de phase, sa liste d'étapes
- * (plus les étapes 21 à 24 sur Intégrer) et les liens de navigation entre phases.
+ * et les liens de navigation entre phases.
  *
  * @param {string} idPhase Identifiant de la phase (`cadrer`, `concevoir`…).
  */
@@ -113,21 +113,6 @@ export function afficherPagePhaseSocle(idPhase) {
     nbControles > 0
       ? `<span class="badge-controle"><span class="losange" aria-hidden="true"></span>${nbControles} poste${nbControles > 1 ? 's' : ''} de contrôle</span>`
       : '';
-
-  let blocApresArrivee = '';
-  if (idPhase === 'integrer') {
-    const phaseMaj = phaseParId('mettre-a-jour');
-    const etapesMaj = etapesDeLaPhase('mettre-a-jour');
-    blocApresArrivee = `
-      <section id="apres-arrivee" class="section-apres-arrivee section-longue" aria-labelledby="titre-apres-arrivee">
-        <h2 id="titre-apres-arrivee">Après la mise en exploitation — ${echapperHtml(phaseMaj.nom)}</h2>
-        <p class="texte-secondaire">
-          Étapes ${phaseMaj.etapes[0]} à ${phaseMaj.etapes[phaseMaj.etapes.length - 1]} : maintenance et conformité continue une fois la formation en exploitation.
-        </p>
-        ${rendreListeEtapes(etapesMaj)}
-      </section>
-    `;
-  }
 
   const lienPrecedent = precedente
     ? `<a class="bouton bouton-secondaire" href="${urlDeLaPhase(precedente.id)}">← Phase précédente : ${echapperHtml(precedente.nom)}</a>`
@@ -158,8 +143,6 @@ export function afficherPagePhaseSocle(idPhase) {
     <section aria-label="Étapes de la phase ${echapperHtml(phase.nom)}">
       ${rendreListeEtapes(etapes, phase.numero)}
     </section>
-
-    ${blocApresArrivee}
 
     <nav class="navigation-phases" aria-label="Navigation entre phases">
       ${lienPrecedent}

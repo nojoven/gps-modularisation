@@ -285,7 +285,7 @@ export function initialiserAnimationsPhase(racine, { phaseActiveNumero = 1 } = {
         });
       }
 
-      // 5. Vues éclatées propres aux phases 2 à 5 et cycle 21-24 (une seule fois, sans boucle)
+      // 5. Vues éclatées propres aux phases 2 à 5 (une seule fois, sans boucle)
       racine.querySelectorAll('[data-anim-schema]').forEach((blocSchema) => {
         const type = blocSchema.dataset.animSchema;
 

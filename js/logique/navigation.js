@@ -15,16 +15,14 @@ import {
 
 /**
  * Adresses relatives des pages associées à chaque identifiant de phase.
- * Le site ne comporte que six pages HTML : accueil + 5 phases principales.
- * Les étapes 21 à 24 (« Mettre à jour ») vivent en section de fin sur Intégrer.
+ * Le site ne comporte que six pages HTML : accueil + 5 phases (étapes 1 à 20).
  */
 export const URLS_PHASES = Object.freeze({
   cadrer: 'phase-1-cadrer.html',
   concevoir: 'phase-2-concevoir.html',
   identifier: 'phase-3-identifier.html',
   produire: 'phase-4-produire.html',
-  integrer: 'phase-5-integrer.html',
-  'mettre-a-jour': 'phase-5-integrer.html#apres-arrivee'
+  integrer: 'phase-5-integrer.html'
 });
 
 /**
@@ -121,7 +119,7 @@ export function phaseSuivante(idPhase, phases = PHASES) {
 /**
  * Recherche une étape par son numéro (entier ou chaîne numérique).
  *
- * @param {number|string} numero Numéro d'étape (1 à 24).
+ * @param {number|string} numero Numéro d'étape (1 à 20).
  * @param {Array<object>} [etapes=ETAPES] Liste complète des étapes.
  * @returns {object|null} L'étape correspondante ou `null` si introuvable.
  */
@@ -136,7 +134,7 @@ export function etapeParNumero(numero, etapes = ETAPES) {
 /**
  * Retrouve la phase à laquelle appartient un numéro d'étape donné.
  *
- * @param {number|string} numero Numéro d'étape (1 à 24).
+ * @param {number|string} numero Numéro d'étape (1 à 20).
  * @param {Array<object>} [phases=PHASES] Liste complète des phases.
  * @returns {object|null} La phase correspondante ou `null` si introuvable.
  */

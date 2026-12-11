@@ -46,18 +46,17 @@ export function roleOfficielParId(idRole, roles = ROLES) {
 /**
  * Renvoie les étapes où le rôle intervient comme porteur, dans l'ordre
  * croissant des numéros. Gère les rôles partagés (ex. étape 17 portée par
- * Contrôleur qualité pédagogique et Gestionnaire LMS, étape 23 partagée).
+ * Contrôleur qualité pédagogique et Gestionnaire LMS).
  *
  * @param {string} idRole Identifiant du rôle officiel.
  * @param {object} [options={}] Options de filtrage.
- * @param {boolean} [options.inclureApresExploitation=false] Inclut les étapes 21 à 24.
  * @param {Array<object>} [options.etapes=ETAPES] Liste des étapes.
  * @param {Array<object>} [options.roles=ROLES] Liste des rôles officiels.
  * @returns {Array<object>} Étapes correspondantes (tableau vide si rôle inconnu).
  */
 export function etapesDuRole(
   idRole,
-  { inclureApresExploitation = false, etapes = ETAPES, roles = ROLES } = {}
+  { etapes = ETAPES, roles = ROLES } = {}
 ) {
   const role = roleOfficielParId(idRole, roles);
   if (!role) {
@@ -65,12 +64,10 @@ export function etapesDuRole(
   }
 
   return etapes
-    .filter((etape) => {
-      if (!inclureApresExploitation && etape.numero > 20) {
-        return false;
-      }
-      return Array.isArray(etape.porteurs) && etape.porteurs.includes(role.id);
-    })
+    .filter(
+      (etape) =>
+        Array.isArray(etape.porteurs) && etape.porteurs.includes(role.id)
+    )
     .sort((a, b) => a.numero - b.numero);
 }
 
@@ -112,8 +109,8 @@ export function formaterResumeInterventions(nombre) {
 
 /**
  * Construit le résumé complet des interventions d'un rôle officiel :
- * étapes de l'itinéraire principal (1 à 20), étapes après mise en exploitation
- * (21 à 24), postes de contrôle, phases concernées et phrase de synthèse.
+ * étapes du processus (1 à 20), postes de contrôle, phases concernées et
+ * phrase de synthèse.
  *
  * @param {string} idRole Identifiant du rôle officiel.
  * @param {object} [options={}] Données injectables pour les tests.
@@ -131,14 +128,11 @@ export function resumerRole(
     return null;
   }
 
-  const toutes = etapesDuRole(role.id, {
-    inclureApresExploitation: true,
+  const etapesPrincipales = etapesDuRole(role.id, {
     etapes,
     roles
   }).map((etape) => enrichirEtape(etape, phases));
 
-  const etapesPrincipales = toutes.filter((e) => e.numero <= 20);
-  const etapesApresExploitation = toutes.filter((e) => e.numero > 20);
   const idsPhases = new Set(etapesPrincipales.map((e) => e.phaseId));
   const phasesConcernees = phases
     .filter((phase) => phase.perimetrePrincipal && idsPhases.has(phase.id))
@@ -152,12 +146,10 @@ export function resumerRole(
   return {
     role: { ...role },
     etapesPrincipales,
-    etapesApresExploitation,
-    toutesEtapes: toutes,
+    toutesEtapes: etapesPrincipales,
     numerosPrincipaux: etapesPrincipales.map((e) => e.numero),
-    numerosApresExploitation: etapesApresExploitation.map((e) => e.numero),
     nombreEtapes: etapesPrincipales.length,
-    nombreTotalEtapes: toutes.length,
+    nombreTotalEtapes: etapesPrincipales.length,
     nombreControles: etapesPrincipales.filter((e) => e.estPointDeControle).length,
     phasesConcernees,
     phraseResume: formaterResumeInterventions(etapesPrincipales.length)

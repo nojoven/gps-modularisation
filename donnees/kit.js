@@ -12,8 +12,8 @@
  *  recopié ici : il se lit dans sources/Kit_lancement_modularisation_INNOPIA2_v2.html
  *  et doit être repris tel quel, sans reformulation.
  *
- *  Le kit précise que les étapes 21 à 24 sortent de son périmètre : elles
- *  n'ont donc pas d'entrée dans QUI_FAIT_QUOI.
+ *  Le processus de modularisation s'arrête à l'étape 20 : les 20 étapes ont
+ *  chacune leur entrée dans QUI_FAIT_QUOI.
  * ============================================================================
  */
 

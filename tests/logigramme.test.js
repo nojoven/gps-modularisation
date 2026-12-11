@@ -111,9 +111,9 @@ describe('Logigramme — reconstruction des cinq phases', () => {
     assert.equal(nettoyerTexteEtape('Texte test ?', 17), 'Texte test');
   });
 
-  it('renvoie null pour une phase inconnue ou hors périmètre principal', () => {
+  it('renvoie null pour une phase inconnue', () => {
     assert.equal(construireRangeeLogigramme('inconnue'), null);
-    assert.equal(construireRangeeLogigramme('mettre-a-jour'), null);
+    assert.equal(construireRangeeLogigramme(''), null);
   });
 });
 

@@ -55,7 +55,7 @@ export function extraireLienEtape(question) {
     .filter(Boolean)
     .join(' ');
 
-  // Repère la première mention d'une étape officielle (ex. « étape 5 », « étapes 21 à 24 »)
+  // Repère la première mention d'une étape officielle (ex. « étape 5 », « étapes 9 à 12 »)
   const correspondance = textes.match(/étapes?\s+(\d{1,2})/i);
   if (correspondance) {
     const numero = Number(correspondance[1]);

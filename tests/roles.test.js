@@ -69,16 +69,12 @@ describe('Logique des rôles — étapes, rôles partagés et rôle inconnu', ()
     assert.deepEqual(etape17.porteurs, ['controleur', 'lms']);
   });
 
-  it('gère le rôle partagé à l’étape 23 après mise en exploitation', () => {
-    const controleurTout = etapesDuRole('controleur', {
-      inclureApresExploitation: true
-    }).map((e) => e.numero);
-    const adminTout = etapesDuRole('admin', {
-      inclureApresExploitation: true
-    }).map((e) => e.numero);
-
-    assert.deepEqual(controleurTout, [11, 17, 23]);
-    assert.deepEqual(adminTout, [19, 23, 24]);
+  it('ne compte que les étapes 1 à 20 pour chaque rôle (ex. Administrateur pédagogique INNOP’IA)', () => {
+    const etapesAdmin = etapesDuRole('admin').map((e) => e.numero);
+    assert.deepEqual(etapesAdmin, [19]);
+    const resumeAdmin = resumerRole('admin');
+    assert.equal(resumeAdmin.nombreEtapes, 1);
+    assert.equal(resumeAdmin.phraseResume, 'Vous intervenez à 1 étape');
   });
 
   it('calcule correctement le résumé du Pilote de programme (7 étapes, 3 contrôles)', () => {

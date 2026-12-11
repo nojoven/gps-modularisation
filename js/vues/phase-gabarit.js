@@ -27,21 +27,21 @@ import {
   lireRoleChoisi,
   enregistrerRoleChoisi
 } from '../logique/roles.js';
-import { monterRoute, surlignerEtapesRoute } from './route.js?v=8.1';
+import { monterRoute, surlignerEtapesRoute } from './route.js?v=8.2';
 import {
   monterLogigramme,
   marquerEtapeCouranteLogigramme,
   surlignerRoleLogigramme
-} from './logigramme.js?v=8.1';
+} from './logigramme.js?v=8.2';
 import {
   monterEtapesEclatees,
   surlignerRoleEtapesEclatees
-} from './phase-etapes.js?v=8.1';
-import { monterCarrouselKit } from './carrousel-kit.js?v=8.1';
-import { monterVideo } from './video.js?v=8.1';
-import { monterQuiz } from './quiz.js?v=8.1';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.1';
-import { initialiserAnimationsPhase } from '../animations/phase.js?v=8.1';
+} from './phase-etapes.js?v=8.2';
+import { monterCarrouselKit } from './carrousel-kit.js?v=8.2';
+import { monterVideo } from './video.js?v=8.2';
+import { monterQuiz } from './quiz.js?v=8.2';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.2';
+import { initialiserAnimationsPhase } from '../animations/phase.js?v=8.2';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -307,7 +307,7 @@ export function monterPagePhase({
       </div>
     </section>
 
-    <!-- 8b. Sections complémentaires de fin (ex. Après l'arrivée, logigramme complet et quiz global sur Intégrer) -->
+    <!-- 8b. Sections complémentaires de fin (ex. mention DEPLOIEMENT, logigramme complet et quiz global sur Intégrer) -->
     ${monterSuiteFin ? '<div id="hote-suite-fin"></div>' : ''}
 
     <!-- 9. Navigation vers la phase suivante -->

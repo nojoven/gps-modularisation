@@ -42,7 +42,7 @@ Ton clair, posé, sans jargon non expliqué. Durée courte.
 
 **V0 — La modularisation en trois minutes (accueil)**
 ```
-Explique ce qu'est la modularisation d'une formation : la découper en briques (blocs de compétences, modules, objectifs) que des parcours différents assemblent vers la même certification. Explique la rotation : trois semaines, dont une à l'école et deux en entreprise, appelées « Stage » dans l'onglet « 4. ORDONNANCEMENT HORAIRE » du tableau de modularisation ; l'ordonnancement répartit les modules de la formation sur ces rotations. Ne cite aucune formation particulière, aucun nombre d'heures, aucune durée. Puis présente la route : cinq phases, vingt étapes, six postes de contrôle, et quatre étapes de mise à jour après la mise en exploitation.
+Explique ce qu'est la modularisation d'une formation : la découper en briques (blocs de compétences, modules, objectifs) que des parcours différents assemblent vers la même certification. Explique la rotation : trois semaines, dont une à l'école et deux en entreprise, appelées « Stage » dans l'onglet « 4. ORDONNANCEMENT HORAIRE » du tableau de modularisation ; l'ordonnancement répartit les modules de la formation sur ces rotations. Ne cite aucune formation particulière, aucun nombre d'heures, aucune durée. Puis présente la route : cinq phases, vingt étapes et six postes de contrôle jusqu'à la mise en exploitation.
 ```
 
 **V1 — Cadrer (étapes 1 à 3)**

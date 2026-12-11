@@ -50,7 +50,7 @@ export const CENTRES = [
   { nom: "IFA Campus Marcel Sauvage", ville: "Mont-Saint-Aignan", precision: "" },
   { nom: "ICEP", ville: "Caen", precision: "" },
   { nom: "ESCCI", ville: "Évreux", precision: "" },
-  { nom: "FIM", ville: "Saint-Lô", precision: "" }
+  { nom: "FIM", ville: "Quatre sites : Cherbourg, Saint-Lô (deux sites), Granville", precision: "" }
 ];
 
 /** Le principe en trois temps (§ 1). */
@@ -134,6 +134,10 @@ export const ACCOMPAGNEMENT = {
   ],
   message: "Personne ne porte seul le changement."
 };
+
+/** Mention affichée à la fin de l'étape 20 sur la suite hors modularisation. */
+export const DEPLOIEMENT =
+  "Une fois la formation intégrée, son déploiement commercial est conduit par d'autres équipes : il ne fait pas partie du processus de modularisation.";
 
 /**
  * Lignes rouges (§ 12) qui concernent ce site. L'agent les vérifie avant

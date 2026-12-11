@@ -45,17 +45,17 @@ export const QUESTIONS = [
     source: "Excel (lignes ombrées) ; logigramme (losanges) ; kit §5"
   },
   {
-    id: "g-apres-exploitation", phase: "general",
-    question: "À quoi servent les étapes 21 à 24 ?",
+    id: "g-fin-processus", phase: "general",
+    question: "À qui le pilote de programme adresse-t-il le mail de mise en exploitation (étape 20), qui clôt le processus de modularisation ?",
     choix: [
-      "À mettre à jour les ressources après la mise en exploitation",
-      "À préparer la réunion de lancement",
-      "À recenser les ressources existantes",
-      "À former les apprenants"
+      "Au consortium, avec le commanditaire en copie",
+      "Uniquement au gestionnaire LMS",
+      "Aux apprenants inscrits",
+      "Au certificateur RNCP"
     ],
     bonne: 0,
-    explication: "Elles se déroulent après la mise en exploitation : signalement d'une anomalie, nouvelle version, validation et publication, revue de conformité trimestrielle.",
-    source: "Excel, bandeau « APRÈS LA MISE EN EXPLOITATION », étapes 21 à 24"
+    explication: "À l'étape 20, après avoir vérifié le rendu et la codification unique, le pilote annonce la mise en exploitation au consortium (copie au commanditaire) via le modèle M9. Le processus de modularisation s'achève alors.",
+    source: "Excel, étape 20 ; kit §8, modèle M9"
   },
 
   {

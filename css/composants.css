@@ -1139,12 +1139,6 @@
   border: 1px solid rgba(25, 25, 41, 0.14);
 }
 
-.section-apres-arrivee {
-  margin-top: var(--espace-xl);
-  padding-top: var(--espace-xl);
-  border-top: 2px dashed var(--couleur-bordure-forte);
-}
-
 .navigation-phases {
   display: flex;
   flex-wrap: wrap;
@@ -1480,30 +1474,45 @@
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
   gap: var(--espace-xl);
-  align-items: center;
+  align-items: stretch;
   margin-bottom: var(--espace-xl);
 }
 
 .carte-normandie-cadre {
+  position: relative;
   margin: 0;
-  padding: var(--espace-m);
+  padding: 0;
+  min-height: 360px;
   border-radius: var(--rayon-l);
-  background: var(--couleur-fond-page);
+  overflow: hidden;
+  background: #DCEBF5;
   border: 1px solid var(--couleur-bordure);
   box-shadow: var(--ombre-carte);
+}
+
+.carte-normandie-svg-wrap {
+  width: 100%;
+  height: 100%;
 }
 
 .carte-normandie-svg-wrap svg {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
 }
 
 .carte-normandie-legende {
-  margin-top: var(--espace-xs);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 0.4rem 0.75rem;
   text-align: center;
   font-size: 0.82rem;
-  color: var(--couleur-texte-secondaire);
+  color: var(--couleur-encre);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(4px);
 }
 
 /* Liste texte des quatre centres présentés strictement à l'identique */
@@ -2036,7 +2045,7 @@
   max-width: 74ch;
 }
 
-/* Section 9 : Extensions de la route (filtre de rôle + étapes 21 à 24) */
+/* Section 9 : Extensions de la route (filtre de rôle) */
 .route-bandeau-filtre {
   display: flex;
   flex-wrap: wrap;
@@ -2057,46 +2066,6 @@
 .route-filtre-texte {
   font-weight: 600;
   color: var(--couleur-encre);
-}
-
-.route-apres-exploitation {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espace-m);
-  margin-top: var(--espace-l);
-  padding: var(--espace-m) var(--espace-l);
-  border-radius: var(--rayon-m);
-  background: var(--couleur-surface);
-  border: 1px dashed var(--couleur-bordure-forte);
-}
-
-.route-apres-etiquette {
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--couleur-indigo-fonce);
-  margin-bottom: 0.2rem;
-}
-
-.route-apres-desc {
-  margin: 0;
-  font-size: 0.96rem;
-  color: var(--couleur-texte-secondaire);
-}
-
-.route-apres-droite {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--espace-m);
-}
-
-.route-puce-apres {
-  border-color: var(--couleur-bordure-forte);
 }
 
 /* Surlignage dynamique des étapes d'un rôle sur les deux routes */
@@ -2370,11 +2339,6 @@
 .phase-etiquette-3 { background: var(--phase-3-fond); color: var(--phase-3-texte); }
 .phase-etiquette-4 { background: var(--phase-4-fond); color: var(--phase-4-texte); }
 .phase-etiquette-5 { background: var(--phase-5-fond); color: var(--phase-5-texte); }
-
-.role-synthese-apres {
-  margin: 0 0 var(--espace-s);
-  font-size: 0.95rem;
-}
 
 .role-synthese-note {
   margin: 0;
@@ -3869,6 +3833,11 @@
     grid-template-columns: 1fr;
   }
 
+  .carte-normandie-cadre {
+    aspect-ratio: 600 / 473;
+    min-height: 260px;
+  }
+
   .logi-rangee {
     flex-direction: column;
   }
@@ -3995,7 +3964,7 @@
     padding: var(--espace-m);
   }
 
-  /* À 390 px : masque toutes les étiquettes de la carte, la liste porte les noms */
+  /* À 640 px et moins : masque toutes les étiquettes de la carte, la liste porte les noms */
   .carte-normandie__noms-departements,
   .carte-normandie__centre text {
     display: none;
@@ -4061,7 +4030,7 @@
 }
 
 /* ============================================================================
- *  VUES ÉCLATÉES PROPRES AUX PHASES 2 À 5, CYCLE 21-24 ET LOGIGRAMME COMPLET
+ *  VUES ÉCLATÉES PROPRES AUX PHASES 2 À 5 ET LOGIGRAMME COMPLET
  * ============================================================================ */
 .schema-phase-pile {
   display: grid;
@@ -4521,77 +4490,11 @@
   font-size: var(--taille-texte);
 }
 
-/* Après l'arrivée (étapes 21 à 24 : cycle fermé) */
-.cycle-maj-visuel {
-  margin: var(--espace-l) 0;
-  padding: var(--espace-m) var(--espace-l);
-  border-radius: var(--rayon-m);
-  background: var(--couleur-surface);
-  border: 1px solid var(--couleur-bordure);
-}
-
-.cycle-maj-svg {
-  display: block;
-  width: 100%;
-  height: 4.5rem;
-}
-
-.cycle-maj-legende {
-  margin: var(--espace-xs) 0 0;
-  text-align: center;
-  font-size: var(--taille-texte);
-  font-weight: 600;
-  color: var(--couleur-indigo-fonce);
-}
-
-.cycle-maj-grille {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--espace-l);
-}
-
-.cycle-maj-carte {
-  background: var(--couleur-surface);
-  border: 1px solid var(--couleur-bordure);
-  border-radius: var(--rayon-m);
-  padding: var(--espace-l);
-  box-shadow: var(--ombre-carte);
-}
-
-.cycle-maj-entete {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espace-xs);
-  margin-bottom: var(--espace-s);
-}
-
-.cycle-maj-num {
-  display: inline-block;
-  padding: 0.18rem 0.65rem;
-  border-radius: var(--rayon-pilule);
-  background: var(--couleur-indigo-survol);
-  color: var(--couleur-indigo-fonce);
-  font-size: 0.92rem;
-  font-weight: 700;
-}
-
-.cycle-maj-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.cycle-maj-carte h4 {
-  margin: 0 0 var(--espace-s);
-  font-size: 1.18rem;
-}
-
-.cycle-maj-moyen {
-  margin: var(--espace-m) 0 0;
-  font-size: var(--taille-texte);
-  color: var(--couleur-texte-secondaire);
+/* Mention statique de fin de processus (déploiement commercial hors modularisation) */
+.deploiement-mention {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--couleur-encre);
 }
 
 /* Logigramme complet (5 rangées rassemblées sur la page Intégrer) */
@@ -4651,13 +4554,11 @@
   .arbo-branches,
   .tri-sorties,
   .boucle-produire-grille,
-  .alignement-rail,
-  .cycle-maj-grille {
+  .alignement-rail {
     grid-template-columns: 1fr;
   }
 
-  .boucle-produire-svg,
-  .cycle-maj-svg {
+  .boucle-produire-svg {
     height: 3.4rem;
   }
 }
@@ -4827,12 +4728,6 @@
 
 .route-fusionnee-bloc {
   margin-bottom: var(--espace-l);
-}
-
-.route-apres-droite .route-arret-action {
-  width: auto;
-  justify-content: flex-start;
-  gap: 0.45rem;
 }
 
 /* Section 6 : Bloc « Commencer l'itinéraire » intégré */
