@@ -35,7 +35,8 @@ import {
 } from './logigramme.js?v=8.3';
 import {
   monterEtapesEclatees,
-  surlignerRoleEtapesEclatees
+  surlignerRoleEtapesEclatees,
+  ouvrirEtapeMobile
 } from './phase-etapes.js?v=8.3';
 import { monterCarrouselKit } from './carrousel-kit.js?v=8.3';
 import { monterVideo } from './video.js?v=8.3';
@@ -129,6 +130,10 @@ function monterBandeauRolePhase(conteneur, idPhase, surChangement) {
   };
 
   rendre(lireRoleChoisi());
+
+  window.addEventListener('gps:progression-effacee', () => {
+    rendre(null);
+  });
 }
 
 /**
@@ -350,6 +355,18 @@ export function monterPagePhase({
   });
   const modeleLogi = monterLogigramme(hoteLogi, phase.id, hoteSommaire);
   monterEtapesEclatees(hoteEtapes, modeleLogi);
+
+  // Sur mobile : un clic sur une case du logigramme ou du sommaire collant ouvre l'étape ciblée
+  const surClicCaseEtape = (evenement) => {
+    const lien = evenement.target.closest('[data-logi-etape], [data-sommaire-etape]');
+    if (!lien) return;
+    const num = Number(lien.dataset.logiEtape ?? lien.dataset.sommaireEtape);
+    if (Number.isInteger(num)) {
+      ouvrirEtapeMobile(hoteEtapes, num);
+    }
+  };
+  hoteLogi?.addEventListener('click', surClicCaseEtape);
+  hoteSommaire?.addEventListener('click', surClicCaseEtape);
   monterCarrouselKit(hoteKit, phase.id);
   monterVideo(hoteVideo, phase.id);
 

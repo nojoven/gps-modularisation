@@ -5216,7 +5216,21 @@
   }
 
   .pied-page {
-    padding-block: 1.35rem 3.6rem;
+    padding-block: 1.15rem 3.4rem;
+  }
+
+  .pied-aide-bandeau {
+    gap: 0.75rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .pied-grille {
+    gap: 0.85rem;
+  }
+
+  .pied-support-item {
+    padding: 0.25rem 0.55rem;
   }
 
   .pied-colonne-marque {
@@ -5254,5 +5268,559 @@
     bottom: 0.75rem;
     padding: 0.5rem 0.82rem;
     font-size: 0.88rem;
+  }
+}
+
+/* ============================================================================
+ *  LOT B (v8.3) : ACCÈS DIRECT ÉTAPE, EFFACEMENT PROGRESSION & RÉDUCTION MOBILE
+ * ============================================================================ */
+
+/* Accès direct par numéro d'étape (1 à 20) dans le panneau Sommaire */
+.sommaire-acces-etape {
+  padding: 0.85rem var(--espace-m);
+  border-bottom: 1px solid var(--couleur-bordure);
+  background: var(--couleur-fond-page);
+}
+
+.sommaire-acces-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--couleur-encre);
+}
+
+.sommaire-acces-ligne {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.sommaire-acces-champ {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--couleur-bordure-forte);
+  border-radius: var(--rayon-s);
+  background: var(--couleur-surface);
+  color: var(--couleur-encre);
+  font-family: var(--police-texte);
+  font-size: var(--taille-texte);
+}
+
+.sommaire-acces-champ:focus-visible {
+  outline: 3px solid var(--couleur-indigo);
+  outline-offset: 2px;
+}
+
+.sommaire-acces-champ[aria-invalid="true"] {
+  border-color: var(--couleur-orange-picto);
+  background: var(--couleur-orange-fond);
+}
+
+.sommaire-acces-bouton {
+  min-height: 44px;
+  padding: 0.45rem 0.95rem;
+  flex-shrink: 0;
+}
+
+.sommaire-acces-message {
+  margin: 0.45rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--couleur-orange-texte);
+}
+
+/* Bouton « Effacer ma progression » dans le pied de page + dialogue accessible */
+.pied-effacer-zone {
+  margin-top: 0.35rem;
+}
+
+.bouton-pied-effacer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--rayon-s);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--couleur-texte-sur-sombre);
+  font-family: var(--police-texte);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard);
+}
+
+.bouton-pied-effacer:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--couleur-lien-sur-sombre);
+}
+
+.bouton-pied-effacer:focus-visible {
+  outline: 3px solid var(--couleur-lien-sur-sombre);
+  outline-offset: 2px;
+}
+
+.pied-retour-effacement {
+  margin: 0.45rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #C7D2FE;
+}
+
+.dialogue-voile {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(25, 25, 41, 0.56);
+  backdrop-filter: blur(2px);
+}
+
+.dialogue-voile[hidden],
+.dialogue-confirmation[hidden] {
+  display: none;
+}
+
+.dialogue-confirmation {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 125;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 440px);
+  padding: var(--espace-l);
+  border-radius: var(--rayon-l);
+  background: var(--couleur-surface);
+  color: var(--couleur-encre);
+  border: 1px solid var(--couleur-bordure-forte);
+  box-shadow: 0 20px 50px rgba(25, 25, 41, 0.28);
+}
+
+.dialogue-confirmation-titre {
+  margin: 0 0 0.65rem;
+  font-size: 1.3rem;
+  color: var(--couleur-encre);
+}
+
+.dialogue-confirmation-texte {
+  margin: 0 0 var(--espace-l);
+  color: var(--couleur-texte-secondaire);
+  font-size: var(--taille-texte);
+}
+
+.dialogue-confirmation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+.bouton-alerte {
+  background: var(--couleur-orange-texte);
+  color: var(--couleur-surface);
+  border-color: var(--couleur-orange-texte);
+}
+
+.bouton-alerte:hover {
+  background: #923F0A;
+  border-color: #923F0A;
+  color: var(--couleur-surface);
+}
+
+/* Bureau (> 640 px) : boutons de repli mobile masqués, flux strictement inchangé */
+.route-arret-toggle,
+.etape-mobile-barre {
+  display: none;
+}
+
+.route-arret-corps {
+  display: contents;
+}
+
+.route-arret-titre-barre {
+  display: block;
+}
+
+/* Réduction mobile (≤ 640 px uniquement — bureau inchangé, texte ≥ 17 px, cibles ≥ 44 px) */
+@media (max-width: 640px) {
+  .section-bande {
+    padding-block: 1.65rem;
+  }
+
+  .section-chapeau {
+    margin-bottom: 1rem;
+  }
+
+  .hero-accueil {
+    padding-block: 1.35rem 1rem;
+  }
+
+  .hero-actions {
+    margin-top: 1rem;
+    gap: 0.65rem;
+  }
+
+  .hero-chiffres {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+  }
+
+  .hero-chiffre {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    row-gap: 0.2rem;
+  }
+
+  .hero-chiffre-picto {
+    grid-row: auto;
+    width: 2rem;
+    height: 2rem;
+  }
+
+  /* #innopia-en-bref compact */
+  .centres-ensemble {
+    gap: 0.85rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .centres-liste-texte {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .centre-item {
+    padding: 0.6rem 0.65rem;
+    gap: 0.45rem;
+    align-items: flex-start;
+  }
+
+  .centre-point {
+    margin-top: 0.4rem;
+  }
+
+  .trois-temps-grille {
+    gap: 0.65rem;
+  }
+
+  .panneau-eclate {
+    padding: 0.85rem 0.95rem;
+  }
+
+  .bandeau-regle-ia {
+    padding: 1rem;
+    margin-top: 1.1rem;
+  }
+
+  .regle-ia-grille {
+    gap: 0.85rem;
+  }
+
+  .regle-ia-visuel svg {
+    max-height: 150px;
+  }
+
+  /* #pourquoi-innopia compact + « Ce qu'INNOPIA n'est pas » en grille 2 × 2 */
+  .pourquoi-haut-grille {
+    gap: 0.9rem;
+  }
+
+  .citations-colonne {
+    gap: 0.6rem;
+  }
+
+  .citation-carte {
+    padding: 0.75rem 0.9rem;
+  }
+
+  .frise-enveloppe {
+    margin-top: 1.1rem;
+  }
+
+  .frise-liste {
+    gap: 0.55rem;
+  }
+
+  .frise-carte {
+    padding: 0.65rem 0.8rem;
+  }
+
+  .lecon-encart {
+    padding: 0.8rem 0.9rem;
+    margin-top: 1rem;
+  }
+
+  .mythes-rangee-bloc {
+    margin-top: 1.15rem;
+  }
+
+  .mythes-rangee-compacte {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .mythe-compact-item {
+    padding: 0.7rem 0.75rem;
+  }
+
+  .mythe-compact-texte {
+    font-size: var(--taille-texte);
+  }
+
+  /* #route-et-role : une seule version verticale compacte avec cartes ouvrables */
+  .roles-haut-grille {
+    gap: 0.85rem;
+  }
+
+  .role-rappel-filiere {
+    padding: 0.75rem 0.9rem;
+  }
+
+  .roles-grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .role-carte {
+    min-height: 48px;
+  }
+
+  .role-carte-bandeau {
+    padding: 0.35rem 0.55rem;
+  }
+
+  .role-carte-nom {
+    padding: 0.45rem 0.55rem;
+    font-size: var(--taille-texte);
+    line-height: 1.25;
+  }
+
+  .route-fusionnee-bloc {
+    margin-bottom: 1rem;
+  }
+
+  .route-arrets {
+    gap: 0.55rem;
+    padding-left: 1.55rem;
+  }
+
+  .route-noeud {
+    top: 1.15rem;
+    left: -1.55rem;
+  }
+
+  .route-arret-carte {
+    padding: 0.6rem 0.8rem;
+  }
+
+  .route-arret-entete {
+    display: none;
+  }
+
+  .route-arret-titre-barre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .route-arret-nom {
+    margin: 0;
+    font-size: 1.12rem;
+  }
+
+  .role-synthese-vide {
+    padding: 0.7rem 0.85rem;
+  }
+
+  /* Section 4 (onglets) & Section 6 accueil compactes */
+  .onglets-liste {
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .onglet-bouton {
+    padding: 0.5rem 0.75rem;
+    min-height: 44px;
+  }
+
+  .onglets-panneau {
+    padding: 0.85rem;
+  }
+
+  .geste-bloc,
+  .modularisation-schema {
+    gap: 0.6rem;
+  }
+
+  .geste-colonne,
+  .modularisation-etape {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .depart-carte-integree {
+    margin-top: 0.9rem;
+    padding: 0.9rem;
+  }
+
+  .route-arret-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--rayon-s);
+    border: 1px solid var(--couleur-bordure-forte);
+    background: var(--couleur-fond-page);
+    color: var(--couleur-indigo-fonce);
+    font-family: var(--police-texte);
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .route-arret-toggle:focus-visible {
+    outline: 3px solid var(--couleur-indigo);
+    outline-offset: 2px;
+  }
+
+  .route-arret-toggle-chevron {
+    display: inline-block;
+    transition: transform var(--duree-rapide) var(--courbe-standard);
+  }
+
+  .route-arret[data-mobile-ouvert="true"] .route-arret-toggle-chevron {
+    transform: rotate(180deg);
+  }
+
+  .route-arret[data-mobile-ouvert="false"] .route-arret-corps {
+    display: none;
+  }
+
+  .route-arret[data-mobile-ouvert="true"] .route-arret-corps {
+    display: block;
+    margin-top: 0.65rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--couleur-bordure);
+  }
+
+  /* Pages de phase : étapes repliées par défaut, ouvrables d'un geste */
+  .section-entree-phase {
+    padding-block: 1.2rem;
+  }
+
+  .etapes-eclatees-flux {
+    gap: 0.65rem;
+  }
+
+  .etape-eclatee {
+    padding: 0.8rem 0.9rem;
+  }
+
+  .etape-eclatee-entete {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .etape-eclatee-titre {
+    margin-bottom: 0;
+  }
+
+  .etape-mobile-barre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem;
+    margin-top: 0.6rem;
+  }
+
+  .etape-mobile-porteur {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .etape-eclatee-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--rayon-s);
+    border: 1px solid var(--couleur-bordure-forte);
+    background: var(--couleur-fond-page);
+    color: var(--couleur-indigo-fonce);
+    font-family: var(--police-texte);
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .etape-eclatee-toggle:focus-visible {
+    outline: 3px solid var(--couleur-indigo);
+    outline-offset: 2px;
+  }
+
+  .etape-toggle-chevron {
+    display: inline-block;
+    transition: transform var(--duree-rapide) var(--courbe-standard);
+  }
+
+  .etape-eclatee[data-mobile-ouvert="true"] .etape-toggle-chevron {
+    transform: rotate(180deg);
+  }
+
+  .etape-eclatee[data-mobile-ouvert="false"] .etape-eclatee-corps {
+    display: none;
+  }
+
+  .etape-eclatee[data-mobile-ouvert="true"] .etape-eclatee-corps {
+    display: block;
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--couleur-bordure);
+  }
+
+  .relais-bloc {
+    padding: 0.55rem 0.75rem;
+    gap: 0.35rem;
+    margin-block: 0.25rem;
+  }
+
+  .logi-rangee {
+    gap: 0.3rem;
+  }
+
+  .logi-case {
+    padding: 0.65rem 0.8rem;
+  }
+
+  .logi-fleche {
+    padding: 0.05rem 0;
+  }
+
+  .logi-complet-empilement {
+    gap: 0.85rem;
+  }
+
+  .logi-complet-ligne {
+    padding: 0.75rem;
+  }
+
+  .logi-complet-ligne .logi-case {
+    padding: 0.5rem 0.7rem;
+  }
+
+  .logi-complet-ligne .logi-fleche {
+    display: none;
   }
 }

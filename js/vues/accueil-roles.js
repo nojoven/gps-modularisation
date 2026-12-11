@@ -255,4 +255,8 @@ export function monterSectionRouteEtRole(
   if (roleMemorise) {
     appliquerRole(roleMemorise, false);
   }
+
+  window.addEventListener('gps:progression-effacee', () => {
+    appliquerRole(null, false);
+  });
 }

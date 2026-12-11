@@ -24,7 +24,8 @@ import {
 } from '../logique/navigation.js';
 import {
   lireAnimationsReduites,
-  ecrireAnimationsReduites
+  ecrireAnimationsReduites,
+  effacerProgression
 } from '../logique/stockage.js';
 import { EN_BREF, REGLE_IA, ACCOMPAGNEMENT } from '../../donnees/innopia.js';
 import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.3';
@@ -365,6 +366,23 @@ export function initialiserMiseEnPage({ pageCourante }) {
                 enregistrés uniquement dans ce navigateur : rien n'est synchronisé entre
                 appareils et aucune donnée personnelle n'est collectée.
               </p>
+              <div class="pied-effacer-zone">
+                <button
+                  type="button"
+                  id="bouton-effacer-progression"
+                  class="bouton-pied-effacer"
+                  aria-haspopup="dialog"
+                >
+                  Effacer ma progression
+                </button>
+                <p
+                  id="retour-effacer-progression"
+                  class="pied-retour-effacement"
+                  role="status"
+                  aria-live="polite"
+                  hidden
+                ></p>
+              </div>
             </div>
           </div>
 
@@ -383,10 +401,102 @@ export function initialiserMiseEnPage({ pageCourante }) {
           </div>
         </div>
       </footer>
+
+      <div id="voile-effacer-progression" class="dialogue-voile" hidden></div>
+      <div
+        id="dialogue-effacer-progression"
+        class="dialogue-confirmation"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dialogue-effacer-titre"
+        aria-describedby="dialogue-effacer-desc"
+        hidden
+      >
+        <h2 id="dialogue-effacer-titre" class="dialogue-confirmation-titre">
+          Effacer votre progression ?
+        </h2>
+        <p id="dialogue-effacer-desc" class="dialogue-confirmation-texte">
+          Vos meilleurs scores aux quiz et le rôle choisi seront effacés de ce
+          navigateur. Votre réglage d'animations est conservé.
+        </p>
+        <div class="dialogue-confirmation-actions">
+          <button
+            type="button"
+            id="dialogue-effacer-annuler"
+            class="bouton bouton-secondaire"
+          >
+            Annuler
+          </button>
+          <button
+            type="button"
+            id="dialogue-effacer-confirmer"
+            class="bouton bouton-alerte"
+          >
+            Effacer ma progression
+          </button>
+        </div>
+      </div>
     `;
+
+    const boutonEffacer = document.getElementById('bouton-effacer-progression');
+    const retourEffacer = document.getElementById('retour-effacer-progression');
+    const voileDialogue = document.getElementById('voile-effacer-progression');
+    const dialogue = document.getElementById('dialogue-effacer-progression');
+    const boutonAnnuler = document.getElementById('dialogue-effacer-annuler');
+    const boutonConfirmer = document.getElementById('dialogue-effacer-confirmer');
+
+    const fermerDialogue = () => {
+      if (!dialogue || !voileDialogue || dialogue.hidden) return;
+      dialogue.hidden = true;
+      voileDialogue.hidden = true;
+      boutonEffacer?.focus();
+    };
+
+    const ouvrirDialogue = () => {
+      if (!dialogue || !voileDialogue) return;
+      voileDialogue.hidden = false;
+      dialogue.hidden = false;
+      // Focus initial sur « Annuler » pour éviter une suppression accidentelle
+      boutonAnnuler?.focus();
+    };
+
+    boutonEffacer?.addEventListener('click', ouvrirDialogue);
+    boutonAnnuler?.addEventListener('click', fermerDialogue);
+    voileDialogue?.addEventListener('click', fermerDialogue);
+
+    boutonConfirmer?.addEventListener('click', () => {
+      effacerProgression();
+      fermerDialogue();
+      if (retourEffacer) {
+        retourEffacer.textContent =
+          'Votre progression, vos scores et votre rôle choisi ont été effacés de ce navigateur.';
+        retourEffacer.hidden = false;
+      }
+      window.dispatchEvent(new CustomEvent('gps:progression-effacee'));
+    });
+
+    document.addEventListener('keydown', (evenement) => {
+      if (!dialogue || dialogue.hidden) return;
+      if (evenement.key === 'Escape') {
+        evenement.preventDefault();
+        fermerDialogue();
+        return;
+      }
+      if (evenement.key === 'Tab') {
+        const focusables = [boutonAnnuler, boutonConfirmer].filter(Boolean);
+        if (focusables.length < 2) return;
+        if (evenement.shiftKey && document.activeElement === focusables[0]) {
+          evenement.preventDefault();
+          focusables[1].focus();
+        } else if (!evenement.shiftKey && document.activeElement === focusables[1]) {
+          evenement.preventDefault();
+          focusables[0].focus();
+        }
+      }
+    });
   }
 
   // Navigation flottante transversale (identique sur les six pages)
   monterNavigationDefilement();
-  monterSommairePage();
+  monterSommairePage({ pageCourante });
 }

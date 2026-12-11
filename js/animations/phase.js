@@ -229,10 +229,17 @@ export function initialiserAnimationsPhase(racine, { phaseActiveNumero = 1 } = {
         }
       }
 
-      // 3. Seconde vue éclatée par étape (6 pièces)
+      // 3. Seconde vue éclatée par étape (6 pièces — sur mobile ≤ 640 px, le détail
+      // démarre replié et doit être immédiatement visible dès l'ouverture)
+      const mobileReplie =
+        window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
       racine.querySelectorAll('[data-etape-section]').forEach((carte) => {
         const pieces = carte.querySelectorAll('[data-etape-piece]');
         if (pieces.length === 0) return;
+        if (mobileReplie) {
+          gsap.set(pieces, { opacity: 1, y: 0 });
+          return;
+        }
         gsap.set(pieces, { opacity: 0, y: 16 });
         gsap.to(pieces, {
           opacity: 1,

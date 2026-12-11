@@ -16,13 +16,14 @@
 
 import {
   extraireEntreesSommaire,
-  determinerSectionActive
+  determinerSectionActive,
+  resoudreAccesEtape
 } from '../logique/sommaire.js';
 import { pictogrammeSvg } from './pictogrammes.js?v=8.3';
 
 /** Sélecteur des éléments focusables utilisés pour le piège de focus clavier. */
 const SELECTEUR_FOCUSABLES =
-  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /**
  * Indique si les animations sont réduites (interrupteur global ou système).
@@ -55,12 +56,12 @@ function echapperHtml(texte) {
 
 /**
  * Monte le bouton fixe « Sommaire » et son panneau latéral accessible sur la
- * page courante. S'actualise automatiquement lorsque `<main>` reçoit son
- * contenu dynamique.
+ * page courante (incluant l'accès direct par numéro d'étape 1 à 20).
  *
+ * @param {{pageCourante?: string|null}} [options={}] Contexte de la page courante.
  * @returns {{detruire: () => void, rafraichir: () => void}} Contrôleur du sommaire.
  */
-export function monterSommairePage() {
+export function monterSommairePage({ pageCourante = null } = {}) {
   if (document.getElementById('sommaire-flottant-racine')) {
     return { detruire() {}, rafraichir() {} };
   }
@@ -104,6 +105,38 @@ export function monterSommairePage() {
         </button>
       </div>
 
+      <div class="sommaire-acces-etape" role="search" aria-label="Accès direct par numéro d'étape">
+        <label for="sommaire-champ-etape" class="sommaire-acces-label">
+          Aller à l'étape (1 à 20)
+        </label>
+        <div class="sommaire-acces-ligne">
+          <input
+            type="number"
+            id="sommaire-champ-etape"
+            class="sommaire-acces-champ"
+            min="1"
+            max="20"
+            inputmode="numeric"
+            placeholder="Ex. 12"
+            aria-describedby="sommaire-acces-message"
+          >
+          <button
+            type="button"
+            id="sommaire-aller-etape"
+            class="bouton bouton-principal sommaire-acces-bouton"
+          >
+            Aller
+          </button>
+        </div>
+        <p
+          id="sommaire-acces-message"
+          class="sommaire-acces-message"
+          role="alert"
+          aria-live="polite"
+          hidden
+        ></p>
+      </div>
+
       <nav class="sommaire-tiroir-nav" aria-label="Sommaire de la page">
         <ol id="sommaire-tiroir-liste" class="sommaire-tiroir-liste"></ol>
       </nav>
@@ -118,6 +151,9 @@ export function monterSommairePage() {
   const panneau = racine.querySelector('#panneau-sommaire');
   const titrePageEl = racine.querySelector('#sommaire-titre-page');
   const listeEl = racine.querySelector('#sommaire-tiroir-liste');
+  const champEtape = racine.querySelector('#sommaire-champ-etape');
+  const boutonAllerEtape = racine.querySelector('#sommaire-aller-etape');
+  const messageEtape = racine.querySelector('#sommaire-acces-message');
 
   let estOuvert = false;
   let entreesCourantes = [];
@@ -279,6 +315,59 @@ export function monterSommairePage() {
 
   boutonFermer?.addEventListener('click', () => fermer({ rendreFocus: true }));
   voile?.addEventListener('click', () => fermer({ rendreFocus: true }));
+
+  /** Valide le numéro d'étape saisi et mène directement à cette étape. */
+  const executerAccesEtape = () => {
+    if (!champEtape || !messageEtape) return;
+    const res = resoudreAccesEtape(champEtape.value, pageCourante);
+    if (!res.valide) {
+      messageEtape.textContent = res.message;
+      messageEtape.hidden = false;
+      champEtape.setAttribute('aria-invalid', 'true');
+      champEtape.focus();
+      return;
+    }
+
+    messageEtape.hidden = true;
+    messageEtape.textContent = '';
+    champEtape.removeAttribute('aria-invalid');
+    champEtape.value = '';
+
+    if (res.surPageCourante) {
+      fermer({ rendreFocus: false });
+      window.dispatchEvent(
+        new CustomEvent('gps:ouvrir-etape', { detail: { numero: res.numero } })
+      );
+      const cible = document.getElementById(res.ancre);
+      if (cible) {
+        cible.scrollIntoView({
+          behavior: estAnimationReduite() ? 'auto' : 'smooth',
+          block: 'start'
+        });
+        if (!cible.hasAttribute('tabindex')) {
+          cible.setAttribute('tabindex', '-1');
+        }
+        cible.focus({ preventScroll: true });
+      }
+      return;
+    }
+
+    window.location.href = res.url;
+  };
+
+  boutonAllerEtape?.addEventListener('click', executerAccesEtape);
+  champEtape?.addEventListener('keydown', (evenement) => {
+    if (evenement.key === 'Enter') {
+      evenement.preventDefault();
+      executerAccesEtape();
+    }
+  });
+  champEtape?.addEventListener('input', () => {
+    if (messageEtape && !messageEtape.hidden) {
+      messageEtape.hidden = true;
+      champEtape.removeAttribute('aria-invalid');
+    }
+  });
 
   // Clic sur un titre du sommaire : défilement + focus sur le titre + fermeture
   listeEl?.addEventListener('click', (evenement) => {

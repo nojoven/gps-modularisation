@@ -7,8 +7,15 @@
  *  - construire la liste des entrées du sommaire depuis les titres `h2` ;
  *  - déterminer l'entrée active en fonction de la position de défilement et
  *    du décalage occupé par l'en-tête fixe (et, sur les pages de phase, le
- *    sommaire collant du logigramme).
+ *    sommaire collant du logigramme) ;
+ *  - résoudre un accès direct par numéro d'étape (1 à 20).
  */
+
+import {
+  etapeParNumero,
+  phaseDeLEtape,
+  urlDeLaPhase
+} from './navigation.js';
 
 /**
  * Transforme un titre français en identifiant d'ancre propre (minuscules,
@@ -128,4 +135,69 @@ export function determinerSectionActive(
   }
 
   return active;
+}
+
+/**
+ * Résout une saisie utilisateur pour l'accès direct « Aller à l'étape » (1 à 20).
+ * Renvoie un message neutre si la saisie est vide, non entière ou hors limites.
+ *
+ * @param {string|number|null|undefined} saisie Valeur saisie par l'utilisateur.
+ * @param {string|null} [pageCourante=null] Identifiant de la page courante (`accueil`, `cadrer`…).
+ * @returns {{
+ *   valide: boolean,
+ *   numero: number|null,
+ *   url: string|null,
+ *   ancre: string|null,
+ *   phaseId: string|null,
+ *   phaseNom: string|null,
+ *   surPageCourante: boolean,
+ *   message: string
+ * }} Résultat structuré.
+ */
+export function resoudreAccesEtape(saisie, pageCourante = null) {
+  const brut = String(saisie ?? '').trim();
+  if (!/^\d+$/.test(brut)) {
+    return {
+      valide: false,
+      numero: null,
+      url: null,
+      ancre: null,
+      phaseId: null,
+      phaseNom: null,
+      surPageCourante: false,
+      message: "Indiquez un numéro d'étape entre 1 et 20."
+    };
+  }
+
+  const numero = Number(brut);
+  const etape = etapeParNumero(numero);
+  const phase = phaseDeLEtape(numero);
+  if (!etape || !phase) {
+    return {
+      valide: false,
+      numero: null,
+      url: null,
+      ancre: null,
+      phaseId: null,
+      phaseNom: null,
+      surPageCourante: false,
+      message: "Aucune étape ne porte ce numéro. Choisissez un nombre entre 1 et 20."
+    };
+  }
+
+  const url = urlDeLaPhase(phase.id, numero);
+  const surPageCourante =
+    typeof pageCourante === 'string' &&
+    pageCourante.trim().toLowerCase() === phase.id;
+
+  return {
+    valide: true,
+    numero,
+    url,
+    ancre: `etape-${numero}`,
+    phaseId: phase.id,
+    phaseNom: phase.nom,
+    surPageCourante,
+    message: ''
+  };
 }

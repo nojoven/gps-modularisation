@@ -107,6 +107,7 @@ function rendreCarteEtapeEclatee(item, phaseNumero) {
       id="etape-${item.numero}"
       class="etape-eclatee"
       data-etape-section="${item.numero}"
+      data-mobile-ouvert="false"
       style="--couleur-case-role: ${echapperHtml(item.couleurPrincipale)};"
     >
       <header class="etape-eclatee-entete">
@@ -118,9 +119,23 @@ function rendreCarteEtapeEclatee(item, phaseNumero) {
           <span class="etape-badge-role-actif" hidden>Votre étape</span>
         </div>
         <h3 class="etape-eclatee-titre">${echapperHtml(item.intitule)}</h3>
+        <div class="etape-mobile-barre">
+          <div class="etape-mobile-porteur">${badgesPorteurs}</div>
+          <button
+            type="button"
+            class="etape-eclatee-toggle"
+            data-etape-toggle="${item.numero}"
+            aria-expanded="false"
+            aria-controls="etape-corps-${item.numero}"
+          >
+            <span class="etape-toggle-texte">Ouvrir le détail</span>
+            <span class="etape-toggle-chevron" aria-hidden="true">▾</span>
+          </button>
+        </div>
       </header>
 
-      <div class="etape-pieces-grille">
+      <div id="etape-corps-${item.numero}" class="etape-eclatee-corps">
+        <div class="etape-pieces-grille">
         <div class="etape-piece etape-piece-porteur" data-etape-piece>
           <span class="etape-piece-titre">
             ${pictogrammeSvg('role', { taille: 17 })}
@@ -171,6 +186,7 @@ function rendreCarteEtapeEclatee(item, phaseNumero) {
       </div>
 
       ${zoneControle}
+      </div>
     </article>
   `;
 }
@@ -202,6 +218,61 @@ export function monterEtapesEclatees(conteneur, modele) {
   conteneur.querySelectorAll('[data-controle-hote]').forEach((hote) => {
     monterPosteDeControle(hote, Number(hote.dataset.controleHote));
   });
+
+  // Dépliage / repliage individuel de chaque étape sur mobile (≤ 640 px)
+  conteneur.querySelectorAll('[data-etape-toggle]').forEach((bouton) => {
+    bouton.addEventListener('click', () => {
+      const carte = bouton.closest('[data-etape-section]');
+      if (!carte) return;
+      const ouvert = bouton.getAttribute('aria-expanded') === 'true';
+      definirOuvertureEtapeMobile(carte, !ouvert);
+    });
+  });
+
+  // Ouvre automatiquement une étape ciblée par l'ancre URL (#etape-N) ou le sommaire
+  const hashInitial = window.location.hash.match(/^#etape-(\d+)$/);
+  if (hashInitial) {
+    ouvrirEtapeMobile(conteneur, Number(hashInitial[1]));
+  }
+  window.addEventListener('gps:ouvrir-etape', (evenement) => {
+    const num = Number(evenement.detail?.numero);
+    if (Number.isInteger(num)) {
+      ouvrirEtapeMobile(conteneur, num);
+    }
+  });
+}
+
+/**
+ * Définit l'état ouvert/fermé d'une carte d'étape en vue mobile.
+ *
+ * @param {Element} carte Article `.etape-eclatee`.
+ * @param {boolean} ouvert `true` pour afficher le détail, `false` pour le replier.
+ */
+function definirOuvertureEtapeMobile(carte, ouvert) {
+  carte.setAttribute('data-mobile-ouvert', String(Boolean(ouvert)));
+  const bouton = carte.querySelector('[data-etape-toggle]');
+  if (bouton) {
+    bouton.setAttribute('aria-expanded', String(Boolean(ouvert)));
+    const texte = bouton.querySelector('.etape-toggle-texte');
+    if (texte) {
+      texte.textContent = ouvert ? 'Replier le détail' : 'Ouvrir le détail';
+    }
+  }
+}
+
+/**
+ * Ouvre le détail d'une étape donnée sur mobile (utile au clic dans la rangée
+ * du logigramme, le sommaire ou via une ancre `#etape-N`).
+ *
+ * @param {HTMLElement|null} conteneur Conteneur des étapes éclatées.
+ * @param {number} numero Numéro d'étape (1 à 20).
+ */
+export function ouvrirEtapeMobile(conteneur, numero) {
+  if (!conteneur) return;
+  const carte = conteneur.querySelector(`[data-etape-section="${Number(numero)}"]`);
+  if (carte) {
+    definirOuvertureEtapeMobile(carte, true);
+  }
 }
 
 /**

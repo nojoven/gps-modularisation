@@ -10,7 +10,8 @@ import assert from 'node:assert/strict';
 import {
   genererSlugTitre,
   extraireEntreesSommaire,
-  determinerSectionActive
+  determinerSectionActive,
+  resoudreAccesEtape
 } from '../js/logique/sommaire.js';
 
 test('genererSlugTitre normalise accents, apostrophes, espaces et cas vides', () => {
@@ -74,4 +75,30 @@ test('determinerSectionActive suit précisément le défilement, le haut et le b
 
   // Liste vide
   assert.equal(determinerSectionActive([], 200), null);
+});
+
+test('resoudreAccesEtape résout les étapes 1 à 20 et renvoie un message neutre hors limites', () => {
+  const etape1 = resoudreAccesEtape('1', 'accueil');
+  assert.equal(etape1.valide, true);
+  assert.equal(etape1.numero, 1);
+  assert.equal(etape1.url, 'phase-1-cadrer.html#etape-1');
+  assert.equal(etape1.ancre, 'etape-1');
+  assert.equal(etape1.surPageCourante, false);
+
+  const etape12Locale = resoudreAccesEtape(' 12 ', 'identifier');
+  assert.equal(etape12Locale.valide, true);
+  assert.equal(etape12Locale.numero, 12);
+  assert.equal(etape12Locale.url, 'phase-3-identifier.html#etape-12');
+  assert.equal(etape12Locale.surPageCourante, true);
+
+  const etape20 = resoudreAccesEtape(20, 'cadrer');
+  assert.equal(etape20.valide, true);
+  assert.equal(etape20.url, 'phase-5-integrer.html#etape-20');
+
+  for (const invalide of ['', '   ', '0', '21', '-3', '5.5', 'abc', null]) {
+    const res = resoudreAccesEtape(invalide, 'accueil');
+    assert.equal(res.valide, false, `Saisie « ${invalide} » doit être refusée`);
+    assert.equal(res.url, null);
+    assert.ok(res.message.length > 0);
+  }
 });

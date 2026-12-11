@@ -235,7 +235,7 @@ function rendreVarianteComplete(conteneur, modele) {
       const ariaCourant = troncon.estActive ? ' aria-current="page"' : '';
 
       return `
-        <li class="route-arret route-arret-phase-${troncon.numero}${actif}" data-phase-id="${troncon.id}">
+        <li class="route-arret route-arret-phase-${troncon.numero}${actif}" data-phase-id="${troncon.id}" data-mobile-ouvert="false">
           <span class="route-noeud" aria-hidden="true"></span>
           <article class="route-arret-carte">
             <div class="route-arret-entete">
@@ -247,26 +247,40 @@ function rendreVarianteComplete(conteneur, modele) {
               </span>
             </div>
 
-            <h3 class="route-arret-nom">
-              <span class="sr-seulement">Phase ${troncon.numero} : </span>${echapperHtml(troncon.nom)}
-            </h3>
-
-            <p class="route-arret-resume">
-              <strong>${nbEtapes} étapes</strong> (étapes ${troncon.debut} à ${troncon.fin})
-            </p>
-            <div class="route-arret-badge-ligne">
-              ${infoControles}
+            <div class="route-arret-titre-barre">
+              <h3 class="route-arret-nom">
+                <span class="sr-seulement">Phase ${troncon.numero} : </span>${echapperHtml(troncon.nom)}
+              </h3>
+              <button
+                type="button"
+                class="route-arret-toggle"
+                data-route-toggle="${troncon.id}"
+                aria-expanded="false"
+                aria-controls="route-arret-corps-${troncon.numero}"
+              >
+                <span class="route-arret-toggle-texte">Voir les ${nbEtapes} étapes</span>
+                <span class="route-arret-toggle-chevron" aria-hidden="true">▾</span>
+              </button>
             </div>
 
-            <ul class="route-arret-etapes" aria-label="Numéros des étapes de la phase ${echapperHtml(troncon.nom)}">
-              ${pastillesEtapes}
-            </ul>
+            <div id="route-arret-corps-${troncon.numero}" class="route-arret-corps">
+              <p class="route-arret-resume">
+                <strong>${nbEtapes} étapes</strong> (étapes ${troncon.debut} à ${troncon.fin})
+              </p>
+              <div class="route-arret-badge-ligne">
+                ${infoControles}
+              </div>
 
-            <div class="route-arret-pied">
-              <a class="route-arret-action" href="${troncon.href}"${ariaCourant}>
-                <span>Voir la phase</span>
-                <span class="route-arret-fleche" aria-hidden="true">→</span>
-              </a>
+              <ul class="route-arret-etapes" aria-label="Numéros des étapes de la phase ${echapperHtml(troncon.nom)}">
+                ${pastillesEtapes}
+              </ul>
+
+              <div class="route-arret-pied">
+                <a class="route-arret-action" href="${troncon.href}"${ariaCourant}>
+                  <span>Voir la phase</span>
+                  <span class="route-arret-fleche" aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
           </article>
         </li>`;
@@ -295,6 +309,35 @@ function rendreVarianteComplete(conteneur, modele) {
       </div>
     </div>
   `;
+
+  // Dépliage / repliage individuel de chaque phase sur mobile (≤ 640 px)
+  conteneur.querySelectorAll('[data-route-toggle]').forEach((bouton) => {
+    bouton.addEventListener('click', () => {
+      const arret = bouton.closest('.route-arret');
+      if (!arret) return;
+      const ouvert = bouton.getAttribute('aria-expanded') === 'true';
+      definirOuvertureArretMobile(arret, !ouvert);
+    });
+  });
+}
+
+/**
+ * Définit l'état ouvert/fermé d'une carte de phase de la route en mode mobile.
+ *
+ * @param {Element} arret Élément `.route-arret`.
+ * @param {boolean} ouvert `true` pour ouvrir la carte, `false` pour la replier.
+ */
+function definirOuvertureArretMobile(arret, ouvert) {
+  arret.setAttribute('data-mobile-ouvert', String(Boolean(ouvert)));
+  const bouton = arret.querySelector('[data-route-toggle]');
+  if (bouton) {
+    bouton.setAttribute('aria-expanded', String(Boolean(ouvert)));
+    const texte = bouton.querySelector('.route-arret-toggle-texte');
+    if (texte) {
+      const nb = arret.querySelectorAll('[data-etape]').length;
+      texte.textContent = ouvert ? 'Replier' : `Voir les ${nb} étapes`;
+    }
+  }
 }
 
 /**
@@ -325,19 +368,20 @@ export function surlignerEtapesRoute(
     conteneur.style.removeProperty('--couleur-role-actif');
   }
 
-  // Points SVG (hero) et pastilles HTML (complete + après exploitation)
+  // Points SVG (hero) et pastilles HTML (variante complète)
   conteneur.querySelectorAll('[data-etape]').forEach((element) => {
     const numero = Number(element.dataset.etape);
     const estSurlignee = actif && ensemble.has(numero);
     element.classList.toggle('est-surlignee', estSurlignee);
   });
 
-  // Cartes de phase concernées
+  // Cartes de phase concernées (et ouverture automatique sur mobile si rôle actif)
   conteneur.querySelectorAll('.route-arret').forEach((carte) => {
     const aUneEtape = Array.from(carte.querySelectorAll('[data-etape]')).some(
       (el) => ensemble.has(Number(el.dataset.etape))
     );
     carte.classList.toggle('est-concernee', actif && aUneEtape);
+    definirOuvertureArretMobile(carte, actif && aUneEtape);
   });
 
   // Bandeau discret de rappel au-dessus des cinq cartes
