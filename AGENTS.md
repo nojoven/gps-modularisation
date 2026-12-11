@@ -232,3 +232,13 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 4. Ne crée aucun bouton ou lien qui ne mène nulle part.
 5. **Tiens à jour `JOURNAL.md`** à la fin de chaque lot : date, prompt traité, ce qui est fait, ce qui reste, problèmes connus. Un autre agent (Claude Code, par exemple) doit pouvoir reprendre le travail en lisant `PASSATION.md` puis `JOURNAL.md`.
 6. **Git** : n'utilise git que si je t'ai donné le chemin complet de `git.exe`. N'installe jamais rien et ne modifie pas le PATH.
+
+---
+
+## 13. Sécurité (vérification permanente à chaque étape)
+
+À chaque modification, avant tout commit ou compte rendu, assure-toi qu'aucun fichier du dépôt ne contient de code malicieux, problématique ou dangereux pour le site, les utilisateurs, le poste ou l'entreprise :
+- **Aucune exécution dynamique ni injection** : jamais d'`eval`, `new Function`, `document.write`, `javascript:`, gestionnaires HTML inline (`onclick=`, `onerror=`, `onload=`), ni `<script>`/`<foreignObject>` dans les SVG ; toute donnée insérée en HTML passe par `echapperHtml` et toute URL média (`js/vues/video.js`) est validée.
+- **Zéro traceur, zéro appel réseau caché, zéro fuite** : aucun `fetch`/`XHR`/`WebSocket`/`sendBeacon` caché, aucun cookie, aucune donnée personnelle, aucune URL externe hors liste blanche des CDN figés (`jsdelivr` versions exactes + Google Fonts), aucun chemin local Windows ni secret/jeton, et `sources/`, `PASSATION.md`, `JOURNAL.md` strictement exclus du dépôt.
+- **Outils locaux sûrs** : `outils/serveur.mjs` écoute uniquement sur `127.0.0.1`, interdit la traversée de chemin (`path.relative`) et bloque les fichiers cachés et dossiers internes.
+- **Garde-fou automatisé** : `tests/securite.test.js` est exécuté à chaque `node --test` (en local et dans GitHub Actions avant toute publication) ; ne le contourne ni ne l'affaiblis jamais sans accord explicite.

@@ -27,6 +27,34 @@ function echapperHtml(texte) {
 }
 
 /**
+ * Vérifie qu'une adresse de média est sûre : `https://` uniquement pour une
+ * vidéo intégrée, ou chemin relatif local sans protocole ni remontée `..`
+ * pour un fichier local (`.mp4`, `.vtt`, affiche).
+ *
+ * @param {string|null|undefined} url Adresse à contrôler.
+ * @param {boolean} autoriserHttps Autorise `https://` en plus des chemins relatifs.
+ * @returns {boolean} `true` si l'adresse est sûre.
+ */
+function estUrlMediaSure(url, autoriserHttps) {
+  if (typeof url !== 'string' || url.trim() === '') {
+    return false;
+  }
+  const propre = url.trim();
+  if (/[\x00-\x1F\x7F]/.test(propre)) {
+    return false;
+  }
+  if (autoriserHttps && /^https:\/\/[^\s"'<>]+$/i.test(propre)) {
+    return true;
+  }
+  // Chemin relatif local uniquement (aucun protocole, aucun `//`, aucune remontée `..`)
+  return (
+    !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(propre) &&
+    !propre.startsWith('//') &&
+    !propre.includes('..')
+  );
+}
+
+/**
  * Monte l'emplacement ou le lecteur vidéo correspondant à `cleMedia` dans
  * `conteneur`.
  *
@@ -45,24 +73,28 @@ export function monterVideo(conteneur, cleMedia) {
   }
 
   let lecteurHtml = '';
-  if (media.src && media.type === 'embed') {
+  if (media.src && media.type === 'embed' && estUrlMediaSure(media.src, true)) {
     lecteurHtml = `
       <div class="video-cadre-lecteur">
         <iframe
           src="${echapperHtml(media.src)}"
           title="${echapperHtml(media.titre)}"
           loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          sandbox="allow-scripts allow-same-origin allow-presentation"
           allowfullscreen
         ></iframe>
       </div>
     `;
-  } else if (media.src) {
-    const piste = media.sousTitres
-      ? `<track kind="subtitles" srclang="fr" label="Français" src="${echapperHtml(media.sousTitres)}" default>`
-      : '';
-    const affiche = media.affiche
-      ? ` poster="${echapperHtml(media.affiche)}"`
-      : '';
+  } else if (media.src && estUrlMediaSure(media.src, false)) {
+    const piste =
+      media.sousTitres && estUrlMediaSure(media.sousTitres, false)
+        ? `<track kind="subtitles" srclang="fr" label="Français" src="${echapperHtml(media.sousTitres)}" default>`
+        : '';
+    const affiche =
+      media.affiche && estUrlMediaSure(media.affiche, false)
+        ? ` poster="${echapperHtml(media.affiche)}"`
+        : '';
     lecteurHtml = `
       <div class="video-cadre-lecteur">
         <video controls preload="metadata"${affiche}>
