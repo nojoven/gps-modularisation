@@ -75,7 +75,7 @@ Les couleurs relevées sur les captures de l'équipe sont un point de départ, �
 - **Couleurs des rôles** : celles du logigramme (`ROLES[].couleur` dans `donnees/processus.js`). Partout où un rôle apparaît, il porte sa couleur **et** son nom.
 - **Typographie** : « Source Sans 3 » pour le texte et « Source Serif 4 » pour les titres, les polices du kit de lancement que les utilisateurs connaissent déjà.
 - **Échelle de texte** (`css/variables.css`) : texte courant `--taille-texte: clamp(1.0625rem, 0.95rem + 0.3vw, 1.1875rem)`, soit 17 px sur petit écran et environ 19 px à 1920 px ; texte secondaire `--taille-petit` jamais sous 17 px ; seuls les badges et sur-titres en majuscules (`--taille-badge`) restent entre 14 et 16 px ; onglets de l'en-tête et libellé de l'interrupteur d'animations à 16 px au moins ; paragraphes limités à environ 70 caractères (`--largeur-ligne-max`).
-- **Largeur** : conteneur principal de 1 200 px, élargi à 1 360 px à partir de 1 600 px de large (sections, en-tête et pied alignés), la place gagnée allant aux visuels.
+- **Largeur** : conteneur principal de 1 200 px, élargi à `min(1760px, 100vw - 2 × 96px)` à partir de 1 600 px de large (sections, en-tête et pied alignés), la place gagnée allant aux visuels.
 
 ---
 
@@ -93,7 +93,7 @@ Les couleurs relevées sur les captures de l'équipe sont un point de départ, �
   - on n'anime que `transform` et `opacity`, jamais `width`, `height`, `top` ou `left` ; `will-change` seulement pendant l'animation ;
   - les micro-interactions (survol, focus, apparition d'une carte, bouton pressé) se font en **CSS pur** (`transition`, `@keyframes`), et GSAP prend le relais pour les séquences et le défilement ;
   - `content-visibility: auto` sur les longues sections ; images en `loading="lazy"` avec dimensions déclarées ;
-  - un seul fichier de composants, aucune règle dupliquée, aucun `!important`.
+  - des fichiers CSS modulaires par composant ou section dans `css/composants/` (400 lignes au plus chacun), chargés dans un ordre explicite, aucune règle dupliquée, aucun `!important`.
 - **Six pages HTML, pas une de plus** : l'accueil et une page par phase, reliées par des liens classiques. Cela fonctionne tel quel sur GitHub Pages. Ne crée aucune autre page sans mon accord écrit.
 - Stockage : `localStorage` seulement (progression, scores, rôle choisi, préférences), toujours dans un `try/catch`, avec une phrase indiquant que rien n'est synchronisé entre appareils.
 - Aucune donnée personnelle, aucun compte, aucune API payante, aucun traceur.
@@ -125,13 +125,15 @@ donnees/quiz.js                  Banque de questions sourcées
 donnees/rotations.js             La définition de la rotation
 donnees/innopia.js               La présentation d'INNOPIA pour l'accueil (tiré du document de référence — idem)
 donnees/medias.js                Vidéos et images : adresse, légende, transcription (à créer)
+js/pages/                        Points d'entrée des pages (`accueil.js`, `phase.js`)
 js/logique/                      Fonctions pures, sans DOM, toutes testées
-js/vues/                         Code qui touche le DOM, le plus mince possible
-js/animations/                   GSAP, Three.js, une animation par fichier
-css/                             variables.css, base.css, composants.css, animations.css
+js/vues/                         Code qui touche le DOM, le plus mince possible (≤ 300 lignes)
+js/animations/                   GSAP, Three.js, une animation par fichier (≤ 300 lignes)
+css/                             variables.css, fonts.css, base.css, animations.css, composants/*.css (≤ 400 lignes)
 medias/                          Images, vidéos légères, sous-titres .vtt
 tests/                           Tests unitaires (node:test)
-outils/serveur.mjs               Serveur local (fourni)
+outils/                          serveur.mjs (serveur local) et version.mjs (version ?v= unique)
+ARCHITECTURE.md                  Carte du code publiable (< 100 lignes)
 sources/                         Documents internes : à LIRE, JAMAIS à publier ni à copier dans le site
 ```
 
@@ -203,12 +205,21 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 
 ---
 
-## 10. Qualité du code
+## 10. Qualité et maintenabilité du code
 
 - **Commentaires en français**, clairs : un en-tête par fichier (son rôle), une JSDoc par fonction exportée (ce qu'elle fait, paramètres, valeur renvoyée), un commentaire avant chaque bloc dont l'intention n'est pas évidente. On commente le *pourquoi*.
-- Noms en français, explicites (`etapesDuRole`, pas `f2`).
-- Une fonction, une responsabilité ; environ 300 lignes au plus par fichier.
-- Toute la logique (filtres, navigation, quiz, score, progression, propagation d'un retard dans l'ordre des étapes, contrastes) vit dans `js/logique/` en **fonctions pures**, testables sans navigateur.
+- **Noms en français**, explicites (`etapesDuRole`, `pied-page.js`, pas `f2` ni `utils.js`).
+- **Tailles maximales (vérifiées par `tests/qualite.test.js`)** :
+  - **CSS** : au plus **400 lignes** par fichier dans `css/` ; découper par composant ou section dans `css/composants/`.
+  - **JavaScript** : au plus **300 lignes** par fichier dans `js/` ; **une responsabilité par fichier** (ex. en-tête et pied séparés, rendu HTML pur séparé du contrôleur d'état).
+- **Où ranger quoi** (voir aussi `ARCHITECTURE.md`) :
+  - Données officielles : `donnees/` (ne jamais modifier sans accord explicite, ne jamais supprimer une donnée pour faire passer un test).
+  - Logique métier pure et testable sans DOM : `js/logique/`.
+  - Rendu DOM et interactions : `js/vues/`.
+  - Séquences GSAP (ou Three.js bonus) : `js/animations/`.
+  - Points d'entrée de page : `js/pages/`.
+  - Styles partagés et modules par composant : `css/` et `css/composants/`.
+  - Fichiers temporaires, scripts d'audit et captures : **toujours hors du dossier du site**.
 
 ---
 
@@ -217,9 +228,10 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 - Tests avec `node:test` et `node:assert/strict`, **sans aucune dépendance**, dans `tests/*.test.js`.
 - **Chaque fonction de `js/logique/` a ses tests**, cas limites compris.
 - **Après chaque modification, lance `node --test` et montre-moi le résultat.** Ne me présente jamais un travail dont les tests échouent. Ne modifie jamais un test pour le faire passer sans mon accord.
-- Un test vérifie que les couleurs de `css/variables.css` utilisées pour du texte atteignent un contraste de 4,5:1.
+- `tests/contraste.test.js` vérifie que les couleurs de `css/variables.css` utilisées pour du texte atteignent au moins 4,5:1 (et 7:1 pour le texte courant/secondaire).
+- `tests/version.test.js` garantit un numéro `?v=` unique partout sur le site. Pour changer de version anti-cache en une commande : `node outils/version.mjs <X.Y>` (source unique `VERSION_SITE` dans `outils/version.mjs` ; sans argument, le script vérifie l'alignement).
+- `tests/qualite.test.js` vérifie les tailles maximales (CSS ≤ 400 lignes, JS ≤ 300 lignes), l'absence de fichier JS orphelin et d'export JS inutilisé, et la cohérence des exports de `donnees/` (avec liste blanche explicite des données conservées volontairement).
 - Les tests sont rejoués sur GitHub à chaque envoi (`.github/workflows/deploiement.yml`) : le site n'est publié que si tout passe.
-- **Tests** : `node:test` sans dépendance ; `tests/version.test.js` garantit un numéro `?v=` unique partout sur le site. Pour changer de version anti-cache en une commande : `node outils/version.mjs <X.Y>` (source unique `VERSION_SITE` dans `outils/version.mjs` ; sans argument, le script vérifie l'alignement).
 - Node.js est installé en version portable sur ce poste : utilise le chemin que je t'indique.
 
 ---
@@ -229,13 +241,19 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 1. Avant d'écrire du code, **présente un plan court et attends mon accord.**
 2. Travaille par petits lots. À la fin de chacun :
    - lance `node --test` ;
-   - lance `node outils/serveur.mjs`, **ouvre http://localhost:8080 dans ton navigateur intégré**, vérifie la page et la console, fais une capture d'écran ;
+   - lance `node outils/serveur.mjs`, **ouvre http://localhost:8080 dans ton navigateur intégré**, vérifie la page et la console, fais une capture d'écran, **puis arrête toujours le serveur local** ;
    - corrige toi-même les erreurs que tu vois avant de me rendre la main ;
+   - applique la **liste de nettoyage de fin de lot** :
+     1. aucun code mort, aucune règle CSS orpheline, aucun export JS inutilisé ;
+     2. aucun fichier ni image inutilisé (sauf fichiers conservés volontairement en réserve et signalés dans `ARCHITECTURE.md`) ;
+     3. version anti-cache `?v=` alignée partout via `node outils/version.mjs` ;
+     4. `ARCHITECTURE.md` à jour (< 100 lignes, sans chemin local ni nom de personne) ;
+     5. `tests/qualite.test.js` et `tests/securite.test.js` verts dans `node --test` ;
    - résume en cinq lignes ce qui a changé.
 3. Si une consigne te paraît contradictoire ou impossible, dis-le au lieu de contourner.
 4. Ne crée aucun bouton ou lien qui ne mène nulle part.
-5. **Tiens à jour `JOURNAL.md`** à la fin de chaque lot : date, prompt traité, ce qui est fait, ce qui reste, problèmes connus. Un autre agent (Claude Code, par exemple) doit pouvoir reprendre le travail en lisant `PASSATION.md` puis `JOURNAL.md`.
-6. **Git** : n'utilise git que si je t'ai donné le chemin complet de `git.exe`. N'installe jamais rien et ne modifie pas le PATH.
+5. **Tiens à jour `JOURNAL.md`** (< 150 lignes ; l'historique détaillé est archivé dans `JOURNAL-archive.md`, exclu de Git) à la fin de chaque lot : date, lot traité, ce qui est fait, ce qui reste, problèmes connus. Un autre agent doit pouvoir reprendre le travail en lisant `PASSATION.md` puis `JOURNAL.md`.
+6. **Git** : n'utilise git que si je t'ai donné le chemin complet de `git.exe`. N'ajoute à Git que des fichiers nommés explicitement (jamais `git add -A`, `git add .` ni `git add -f`), et jamais `JOURNAL.md`, `JOURNAL-archive.md`, `PASSATION.md` ni `sources/`. N'installe jamais rien et ne modifie pas le PATH.
 
 ---
 
