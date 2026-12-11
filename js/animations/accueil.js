@@ -15,9 +15,9 @@
  *  Obéit à `prefers-reduced-motion` et à l'interrupteur global de l'en-tête.
  */
 
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
+import { gsap } from '../../vendor/gsap/index.js';
+import { ScrollTrigger } from '../../vendor/gsap/ScrollTrigger.js';
+import { DrawSVGPlugin } from '../../vendor/gsap/DrawSVGPlugin.js';
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
 

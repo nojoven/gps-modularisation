@@ -10,10 +10,10 @@
  *    en bas du menu mobile déplié en dessous), interrupteur d'animations ;
  *  - le fil d'Ariane sur les pages de phase uniquement ;
  *  - le pied de page sombre (#191929) : « Où trouver de l'aide », colonne
- *    marque avec `innopia-vertical.png` + texte + `REGLE_IA` + logos
- *    partenaires, colonne « Les six pages » avec pastilles numérotées,
+ *    marque avec les trois logos alignés sur une ligne compacte + texte +
+ *    `REGLE_IA`, colonne « Les six pages » avec pastilles numérotées,
  *    pictogrammes et `aria-current`, colonne « Stockage local », et dernière
- *    ligne discrète centrée avec `label-ia.png` ;
+ *    ligne discrète centrée avec `gia-icone.png` à droite du texte ;
  *  - les boutons fixes « Haut / Bas de page » et le panneau latéral « Sommaire ».
  */
 
@@ -27,9 +27,9 @@ import {
   ecrireAnimationsReduites
 } from '../logique/stockage.js';
 import { EN_BREF, REGLE_IA, ACCOMPAGNEMENT } from '../../donnees/innopia.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.2';
-import { monterNavigationDefilement } from './defilement.js?v=8.2';
-import { monterSommairePage } from './sommaire.js?v=8.2';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.3';
+import { monterNavigationDefilement } from './defilement.js?v=8.3';
+import { monterSommairePage } from './sommaire.js?v=8.3';
 
 /**
  * Détermine l'état initial de la préférence « Réduire les animations » :
@@ -310,19 +310,17 @@ export function initialiserMiseEnPage({ pageCourante }) {
 
           <div class="pied-grille">
             <div class="pied-colonne pied-colonne-marque">
-              <div class="pied-plaque-marque">
-                <img
-                  class="pied-logo-innopia"
-                  src="images/logos/innopia-vertical.png"
-                  width="372"
-                  height="248"
-                  loading="lazy"
-                  alt="INNOPIA"
-                >
-              </div>
-              <p class="pied-texte">${presentationUnePhrase()}</p>
-              <p class="pied-regle-ia">« ${REGLE_IA} »</p>
-              <div class="pied-partenaires">
+              <div class="pied-logos-ligne" aria-label="Identité INNOPIA et partenaires institutionnels">
+                <span class="pied-plaque-marque">
+                  <img
+                    class="pied-logo-innopia"
+                    src="images/logos/innopia-vertical.png"
+                    width="372"
+                    height="248"
+                    loading="lazy"
+                    alt="INNOPIA"
+                  >
+                </span>
                 <span class="pied-plaque-partenaire">
                   <img
                     class="pied-logo-region"
@@ -342,6 +340,8 @@ export function initialiserMiseEnPage({ pageCourante }) {
                   alt="CCI Normandie"
                 >
               </div>
+              <p class="pied-texte">${presentationUnePhrase()}</p>
+              <p class="pied-regle-ia">« ${REGLE_IA} »</p>
             </div>
 
             <nav class="pied-colonne" aria-label="Navigation de pied de page">
@@ -369,17 +369,17 @@ export function initialiserMiseEnPage({ pageCourante }) {
           </div>
 
           <div class="pied-mention-ia">
-            <img
-              class="pied-logo-ia"
-              src="images/logos/label-ia.png"
-              width="456"
-              height="98"
-              loading="lazy"
-              alt="Mention : réalisé avec l'aide de l'intelligence artificielle"
-            >
             <p class="pied-mention-ia-texte">
               Site réalisé avec l'aide de l'intelligence artificielle ; contenus issus des documents officiels du processus.
             </p>
+            <img
+              class="pied-logo-ia"
+              src="images/logos/gia-icone.png"
+              width="58"
+              height="72"
+              loading="lazy"
+              alt="GIA : réalisé avec l'aide de l'intelligence artificielle"
+            >
           </div>
         </div>
       </footer>

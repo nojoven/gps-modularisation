@@ -16,14 +16,18 @@ import path from 'node:path';
 
 const RACINE = path.resolve('.');
 
-/** Liste blanche stricte des préfixes d'URL externes autorisés sur le site. */
-const PREFIXES_URLS_AUTORISES = [
-  'https://cdn.jsdelivr.net/npm/gsap@3.15.1/',
-  'https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/',
-  'https://fonts.googleapis.com',
-  'https://fonts.gstatic.com',
+/**
+ * Seule URI technique (non-réseau) autorisée dans le balisage SVG :
+ * l'espace de noms XML standard W3C (`xmlns="http://www.w3.org/2000/svg"`).
+ * Aucun domaine externe (CDN, Google Fonts ou autre) n'est autorisé.
+ */
+const URIS_TECHNIQUES_NON_RESEAU = new Set([
   'http://www.w3.org/2000/svg'
-];
+]);
+
+/** Politique Content-Security-Policy exacte exigée dans le `<head>` des six pages. */
+const CSP_ATTENDUE =
+  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'";
 
 /** Extensions interdites dans les dossiers publiés du site. */
 const EXTENSIONS_INTERDITES =
@@ -120,16 +124,13 @@ test('aucun appel réseau caché, traceur, cookie, géolocalisation ou exécutio
   }
 });
 
-test('toutes les URL externes du site appartiennent strictement à la liste blanche des CDN validés', () => {
+test('aucun domaine externe (cdn.jsdelivr.net, fonts.googleapis.com, fonts.gstatic.com ou autre) dans les fichiers publiés', () => {
   for (const { rel, contenu } of lireFichiersSite()) {
     const urls = contenu.match(/https?:\/\/[^\s"'`<>)]+/g) ?? [];
     for (const url of urls) {
-      const autorisee = PREFIXES_URLS_AUTORISES.some((prefixe) =>
-        url.startsWith(prefixe)
-      );
       assert.ok(
-        autorisee,
-        `URL externe non autorisée détectée dans ${rel} : ${url}`
+        URIS_TECHNIQUES_NON_RESEAU.has(url),
+        `URL externe interdite détectée dans ${rel} : ${url}`
       );
     }
   }
@@ -166,7 +167,7 @@ test('aucun exécutable ni script système dans les dossiers publiés du site', 
   }
 });
 
-test('les six pages HTML déclarent la politique referrer et il n’existe aucune page supplémentaire', () => {
+test('les six pages HTML déclarent referrer, CSP stricte, zéro script en ligne ni importmap, et aucune page supplémentaire', () => {
   const pagesHtml = fs
     .readdirSync(RACINE)
     .filter((f) => f.endsWith('.html'))
@@ -187,7 +188,49 @@ test('les six pages HTML déclarent la politique referrer et il n’existe aucun
       /<meta\s+name="referrer"\s+content="strict-origin-when-cross-origin">/i,
       `Balise meta referrer manquante dans ${page}`
     );
+    assert.ok(
+      html.includes(
+        `<meta http-equiv="Content-Security-Policy" content="${CSP_ATTENDUE}">`
+      ),
+      `Politique Content-Security-Policy absente ou non conforme dans ${page}`
+    );
+    assert.equal(
+      /<script\b[^>]*type=["']importmap["']/i.test(html),
+      false,
+      `Balise importmap interdite trouvée dans ${page}`
+    );
+    // Tout <script> présent doit charger un fichier externe (`src="..."`) et être vide
+    const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+    assert.ok(scripts.length >= 1, `Script d'entrée manquant dans ${page}`);
+    for (const [, attrs, corps] of scripts) {
+      assert.match(attrs, /\bsrc=["'][^"']+["']/i, `Script sans src détecté dans ${page}`);
+      assert.equal(corps.trim(), '', `Script en ligne interdit détecté dans ${page}`);
+    }
   }
+});
+
+test('les bibliothèques vendor/ et polices fonts/ sont hébergées localement avec leurs licences', () => {
+  for (const chemin of [
+    'vendor/gsap/index.js',
+    'vendor/gsap/ScrollTrigger.js',
+    'vendor/gsap/DrawSVGPlugin.js',
+    'vendor/gsap/MotionPathPlugin.js',
+    'vendor/splide/splide.esm.js',
+    'vendor/splide/splide.min.css',
+    'vendor/splide/LICENSE',
+    'fonts/source-sans-3-latin.woff2',
+    'fonts/source-serif-4-latin.woff2',
+    'fonts/OFL.txt',
+    'css/fonts.css',
+    'images/logos/gia-icone.png'
+  ]) {
+    assert.ok(fs.existsSync(path.join(RACINE, chemin)), `Fichier local manquant : ${chemin}`);
+  }
+  assert.equal(
+    fs.existsSync(path.join(RACINE, 'images/logos/label-ia.png')),
+    false,
+    'images/logos/label-ia.png doit être supprimé du dépôt'
+  );
 });
 
 test('outils/serveur.mjs écoute uniquement sur 127.0.0.1, bloque la traversée de chemin et les dossiers internes', () => {

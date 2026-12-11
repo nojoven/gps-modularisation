@@ -17,7 +17,7 @@
 
 import { ROTATION } from '../../donnees/rotations.js';
 import { NOMS } from '../../donnees/innopia.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=8.2';
+import { pictogrammeSvg } from './pictogrammes.js?v=8.3';
 
 /**
  * Échappe les caractères spéciaux HTML.

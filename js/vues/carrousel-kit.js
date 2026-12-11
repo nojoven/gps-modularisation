@@ -8,9 +8,9 @@
  *  bouton « Copier » produisant un retour immédiat.
  */
 
-import Splide from '@splidejs/splide';
+import Splide from '../../vendor/splide/splide.esm.js';
 import { piecesDuKitPourPhase, mailsPourPhase } from '../logique/fiches.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=8.2';
+import { pictogrammeSvg } from './pictogrammes.js?v=8.3';
 
 /**
  * Échappe les caractères spéciaux HTML.

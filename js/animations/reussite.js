@@ -8,9 +8,9 @@
  *  des neuf rôles retombent via GSAP. Version statique si animations réduites.
  */
 
-import { gsap } from 'gsap';
+import { gsap } from '../../vendor/gsap/index.js';
 import { ROLES } from '../../donnees/processus.js';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=6.0';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=8.3';
 
 /** Les cinq couleurs de phase utilisées pour illuminer la route à l'arrivée. */
 const COULEURS_PHASES = [

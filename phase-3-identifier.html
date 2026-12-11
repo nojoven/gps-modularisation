@@ -4,33 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>Phase 3 : Identifier — GPS de la modularisation · INNOPIA</title>
   <link rel="icon" href="images/logos/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="images/logos/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="images/logos/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/logos/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
-  <link rel="stylesheet" href="css/variables.css?v=8.2">
-  <link rel="stylesheet" href="css/base.css?v=8.2">
-  <link rel="stylesheet" href="css/composants.css?v=8.2">
-  <link rel="stylesheet" href="css/animations.css?v=8.2">
-  <script type="importmap">
-    {
-      "imports": {
-        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/+esm",
-        "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/ScrollTrigger/+esm",
-        "gsap/MotionPathPlugin": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/MotionPathPlugin/+esm",
-        "gsap/Flip": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/Flip/+esm",
-        "gsap/DrawSVGPlugin": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/DrawSVGPlugin/+esm",
-        "@splidejs/splide": "https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.esm.js"
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="css/fonts.css?v=8.3">
+  <link rel="stylesheet" href="vendor/splide/splide.min.css?v=8.3">
+  <link rel="stylesheet" href="css/variables.css?v=8.3">
+  <link rel="stylesheet" href="css/base.css?v=8.3">
+  <link rel="stylesheet" href="css/composants.css?v=8.3">
+  <link rel="stylesheet" href="css/animations.css?v=8.3">
 </head>
-<body>
+<body data-phase="identifier">
   <div id="entete-site"></div>
   <div id="fil-ariane"></div>
 
@@ -40,26 +27,6 @@
 
   <div id="pied-page"></div>
 
-  <script type="module">
-    import { initialiserMiseEnPage } from './js/vues/entete.js?v=8.2';
-    import { monterPagePhase } from './js/vues/phase-gabarit.js?v=8.2';
-    import { monterSchemaIdentifier } from './js/vues/schemas-phases-2-3.js?v=8.2';
-
-    initialiserMiseEnPage({ pageCourante: 'identifier' });
-    monterPagePhase({
-      idPhase: 'identifier',
-      chapeau:
-        "Avant de produire quoi que ce soit de nouveau, on recense, on range et on contrôle ce qui existe déjà : quatre étapes et un poste de contrôle (étape 11) pour ne commander que l'indispensable.",
-      principeARetenir: {
-        titre: 'On réutilise tout ce qui est conforme avant de commander une seule ressource à produire.',
-        texte:
-          "Un dossier RESSOURCES bien rangé par BC, Modules et OP et un tri rigoureux à l'étape 11 (grille de conformité) évitent de surcharger l'équipe de conception pédagogique régionale."
-      },
-      surtitreSectionSpecifique: 'Vue éclatée du recensement',
-      titreSectionSpecifique: 'Le dossier RESSOURCES et le tri avant commande',
-      monterSectionSpecifique: monterSchemaIdentifier,
-      titreQuiz: 'Vérifiez vos repères — Phase 3 : Identifier'
-    });
-  </script>
+  <script type="module" src="js/pages/phase.js?v=8.3"></script>
 </body>
 </html>

@@ -1,0 +1,109 @@
+/**
+ * ============================================================================
+ *  POINT D'ENTRÉE COMMUN DES CINQ PAGES DE PHASE — GPS INNOPIA
+ * ============================================================================
+ *  Fichier externe (aucun script en ligne pour respecter la CSP stricte) :
+ *  lit l'attribut `data-phase` de `<body>` et monte le gabarit de phase ainsi
+ *  que la vue éclatée et les sections spécifiques correspondantes.
+ */
+
+import { initialiserMiseEnPage } from '../vues/entete.js?v=8.3';
+import { monterPagePhase } from '../vues/phase-gabarit.js?v=8.3';
+import { monterAvantDePrendreLaRoute } from '../vues/avant-depart.js?v=8.3';
+import {
+  monterSchemaConcevoir,
+  monterSchemaIdentifier
+} from '../vues/schemas-phases-2-3.js?v=8.3';
+import {
+  monterSchemaProduire,
+  monterSchemaIntegrer,
+  monterSuiteIntegrer
+} from '../vues/schemas-phases-4-5.js?v=8.3';
+
+/** Configurations éditoriales des cinq pages de phase. */
+const CONFIGS_PHASES = Object.freeze({
+  cadrer: {
+    idPhase: 'cadrer',
+    chapeau:
+      "Avant de découper la moindre formation, on pose le cadre : décision d'ouverture, préparation de l'espace de travail partagé et réunion de lancement pour que chaque membre sache exactement quel rôle il porte.",
+    principeARetenir: {
+      titre:
+        'On ne démarre pas la modularisation sans fiche de cadrage complète ni temps libéré.',
+      texte:
+        "Une équipe nommée, des dates de validation déjà posées dans les agendas et un espace unique (Teams, Loop et Planner) évitent les retards qui se répercutent ensuite sur toute la route jusqu'à la mise en exploitation."
+    },
+    surtitreSectionSpecifique: 'Délais et conditions de réussite',
+    titreSectionSpecifique: 'Avant de prendre la route : préparez votre voyage',
+    monterSectionSpecifique: monterAvantDePrendreLaRoute,
+    titreQuiz: 'Vérifiez vos repères — Phase 1 : Cadrer'
+  },
+  concevoir: {
+    idPhase: 'concevoir',
+    chapeau:
+      "Du référentiel de certification au tableau de modularisation complet : cinq étapes et deux postes de contrôle (étapes 5 et 8) pour découper la formation en blocs, modules, objectifs et questions de positionnement.",
+    principeARetenir: {
+      titre:
+        "Double validation obligatoire : on ne passe pas au recensement tant que le tableau n'est pas validé aux étapes 5 et 8.",
+      texte:
+        "Les sorties des prompts sont toujours relues : l'expert métier valide la pertinence technique (feuilles 2, 3 et 4) à l'étape 5, puis le pilote de programme atteste la complétude et la cohérence de toutes les feuilles (sauf 6) à l'étape 8."
+    },
+    surtitreSectionSpecifique: 'Vue éclatée de la conception',
+    titreSectionSpecifique: 'Du référentiel au tableau de modularisation',
+    monterSectionSpecifique: monterSchemaConcevoir,
+    titreQuiz: 'Vérifiez vos repères — Phase 2 : Concevoir'
+  },
+  identifier: {
+    idPhase: 'identifier',
+    chapeau:
+      "Avant de produire quoi que ce soit de nouveau, on recense, on range et on contrôle ce qui existe déjà : quatre étapes et un poste de contrôle (étape 11) pour ne commander que l'indispensable.",
+    principeARetenir: {
+      titre:
+        'On réutilise tout ce qui est conforme avant de commander une seule ressource à produire.',
+      texte:
+        "Un dossier RESSOURCES bien rangé par BC, Modules et OP et un tri rigoureux à l'étape 11 (grille de conformité) évitent de surcharger l'équipe de conception pédagogique régionale."
+    },
+    surtitreSectionSpecifique: 'Vue éclatée du recensement',
+    titreSectionSpecifique: 'Le dossier RESSOURCES et le tri avant commande',
+    monterSectionSpecifique: monterSchemaIdentifier,
+    titreQuiz: 'Vérifiez vos repères — Phase 3 : Identifier'
+  },
+  produire: {
+    idPhase: 'produire',
+    chapeau:
+      "Les ressources digitales commandées sont conçues, testées en bac à sable, recettées par l'équipe pédagogique, ajustées puis publiées définitivement au catalogue régional.",
+    principeARetenir: {
+      titre:
+        "Une ressource n'est publiée définitivement qu'après recettage en bac à sable et traitement de chaque commentaire.",
+      texte:
+        "Le recettage de l'étape 15 dans le LMS (avec la feuille 04 de la grille qualité) garantit la pertinence pédagogique des CAPSULES et NON CAPSULES avant leur mise en ligne dans les parcours."
+    },
+    surtitreSectionSpecifique: 'Vue éclatée de la production',
+    titreSectionSpecifique: 'Bac à sable, recettage, ajustement et publication',
+    monterSectionSpecifique: monterSchemaProduire,
+    titreQuiz: 'Vérifiez vos repères — Phase 4 : Produire'
+  },
+  integrer: {
+    idPhase: 'integrer',
+    chapeau:
+      "La dernière ligne droite jusqu'à la mise en exploitation : clôture de l'ingénierie (étape 18), import dans l'application INNOPIA (étape 19) et vérification finale de l'alignement des codes et des ressources (étape 20).",
+    principeARetenir: {
+      titre:
+        'Un seul code partagé entre le tableau, la feuille 6 et le LMS, et chaque ligne reliée à une ressource publiée.',
+      texte:
+        "La mise en exploitation n'est annoncée au consortium (mail M9) qu'une fois le rendu POSI et Formation vérifié dans l'application INNOPIA et la codification confirmée sans erreur."
+    },
+    surtitreSectionSpecifique: "Vue éclatée de l'intégration",
+    titreSectionSpecifique: 'Alignement de la codification unique et arrivée',
+    monterSectionSpecifique: monterSchemaIntegrer,
+    titreQuiz: 'Vérifiez vos repères — Phase 5 : Intégrer',
+    monterSuiteFin: monterSuiteIntegrer
+  }
+});
+
+const idPhase = document.body?.dataset?.phase;
+const config = idPhase ? CONFIGS_PHASES[idPhase] : null;
+
+if (config) {
+  initialiserMiseEnPage({ pageCourante: config.idPhase });
+  monterPagePhase(config);
+}

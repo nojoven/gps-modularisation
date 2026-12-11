@@ -12,7 +12,7 @@
  */
 
 import { ROLES } from '../../donnees/processus.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=8.2';
+import { pictogrammeSvg } from './pictogrammes.js?v=8.3';
 
 /**
  * Retourne la couleur officielle d'un rôle depuis `donnees/processus.js`.

@@ -18,7 +18,7 @@ import {
   extraireEntreesSommaire,
   determinerSectionActive
 } from '../logique/sommaire.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=8.2';
+import { pictogrammeSvg } from './pictogrammes.js?v=8.3';
 
 /** Sélecteur des éléments focusables utilisés pour le piège de focus clavier. */
 const SELECTEUR_FOCUSABLES =

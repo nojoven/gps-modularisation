@@ -14,10 +14,10 @@
  *     critiques allumées en orange).
  */
 
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
-import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
+import { gsap } from '../../vendor/gsap/index.js';
+import { ScrollTrigger } from '../../vendor/gsap/ScrollTrigger.js';
+import { DrawSVGPlugin } from '../../vendor/gsap/DrawSVGPlugin.js';
+import { MotionPathPlugin } from '../../vendor/gsap/MotionPathPlugin.js';
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
 

@@ -3691,7 +3691,7 @@
 /* --- Pied de page sombre (#191929) en trois colonnes --- */
 .pied-page {
   width: 100%;
-  padding-block: var(--espace-xl) var(--espace-xxl);
+  padding-block: 1.75rem 3.4rem;
   border-top: 1px solid var(--couleur-bordure-sombre);
   font-size: 0.94rem;
 }
@@ -3699,14 +3699,14 @@
 .pied-grille {
   display: grid;
   grid-template-columns: 1.35fr 0.95fr 1fr;
-  gap: var(--espace-xl);
+  gap: 1.5rem;
   align-items: start;
 }
 
 .pied-colonne {
   display: flex;
   flex-direction: column;
-  gap: var(--espace-s);
+  gap: 0.5rem;
 }
 
 .pied-marque {
@@ -3905,8 +3905,8 @@
   }
 
   .pied-grille {
-    grid-template-columns: 1fr;
-    gap: var(--espace-l);
+    grid-template-columns: 1.2fr 0.9fr 1fr;
+    gap: 1.25rem;
   }
 
   .centres-liste {
@@ -4739,9 +4739,9 @@
 .pied-aide-bandeau {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: var(--espace-xl);
-  padding-bottom: var(--espace-xl);
-  margin-bottom: var(--espace-xl);
+  gap: 1.35rem;
+  padding-bottom: 1.2rem;
+  margin-bottom: 1.2rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
@@ -4752,14 +4752,14 @@
 }
 
 .pied-aide-message {
-  margin: var(--espace-s) 0 0;
+  margin: 0.45rem 0 0;
   font-weight: 700;
   color: #C7D2FE;
 }
 
 .pied-supports-liste {
   display: grid;
-  gap: 0.45rem;
+  gap: 0.32rem;
   margin: 0;
   padding: 0;
 }
@@ -4769,12 +4769,12 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.45rem 0.7rem;
+  gap: 0.4rem;
+  padding: 0.32rem 0.65rem;
   border-radius: var(--rayon-s);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   color: #F1F1FA;
 }
 
@@ -4794,8 +4794,16 @@
   }
 
   .pied-aide-bandeau {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.15rem;
+  }
+}
+
+@media (max-width: 780px) {
+  .pied-aide-bandeau,
+  .pied-grille {
     grid-template-columns: 1fr;
-    gap: var(--espace-l);
+    gap: 1rem;
   }
 }
 
@@ -4819,74 +4827,69 @@
  *  IDENTITÉ INSTITUTIONNELLE (PIED DE PAGE) & NAVIGATION FLOTTANTE (v8.1)
  * ============================================================================ */
 
-/* Pied de page : logos institutionnels, colonne « Les six pages » et mention IA */
-.pied-page {
-  padding-bottom: calc(var(--espace-xl) + 3.2rem);
-}
-
+/* Pied de page : logos institutionnels compacts, colonne « Les six pages » et mention IA */
 .pied-colonne-marque {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 
+.pied-logos-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.35rem;
+}
+
 .pied-plaque-marque {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.55rem 0.9rem;
-  margin-bottom: var(--espace-m);
-  border-radius: var(--rayon-m);
+  padding: 0.3rem 0.55rem;
+  border-radius: var(--rayon-s);
   background: var(--couleur-surface);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
 }
 
 .pied-logo-innopia {
   display: block;
-  height: 76px;
+  height: 44px;
   width: auto;
-}
-
-.pied-partenaires {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: var(--espace-m);
 }
 
 .pied-plaque-partenaire {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.28rem 0.45rem;
+  padding: 0.24rem 0.42rem;
   border-radius: var(--rayon-s);
   background: var(--couleur-surface);
 }
 
 .pied-logo-region {
   display: block;
-  height: 30px;
+  height: 28px;
   width: auto;
 }
 
 .pied-logo-cci {
   display: block;
-  height: 28px;
+  height: 26px;
   width: auto;
 }
 
 .pied-liens {
   display: grid;
-  gap: 0.42rem;
+  gap: 0.24rem;
 }
 
 .pied-lien {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   width: 100%;
-  padding: 0.4rem 0.65rem;
+  padding: 0.3rem 0.55rem;
   border-radius: var(--rayon-s);
   border: 1px solid transparent;
   color: var(--couleur-texte-sur-sombre);
@@ -4946,9 +4949,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  margin-top: var(--espace-xl);
-  padding-top: var(--espace-l);
+  gap: 0.55rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   text-align: center;
 }
@@ -4964,7 +4967,7 @@
 .pied-mention-ia-texte {
   margin: 0;
   max-width: none;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--couleur-texte-secondaire-sombre);
 }
 
@@ -5212,18 +5215,33 @@
     height: 30px;
   }
 
+  .pied-page {
+    padding-block: 1.35rem 3.6rem;
+  }
+
   .pied-colonne-marque {
     align-items: center;
     text-align: center;
   }
 
-  .pied-partenaires {
+  .pied-logos-ligne {
     justify-content: center;
   }
 
+  .pied-liens {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .pied-lien {
+    min-height: 44px;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.88rem;
+  }
+
   .pied-mention-ia {
-    flex-direction: column;
-    gap: 0.55rem;
+    justify-content: center;
+    gap: 0.45rem;
   }
 
   .nav-defilement-flottante {

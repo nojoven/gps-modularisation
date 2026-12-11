@@ -12,11 +12,11 @@
  *  `prefers-reduced-motion` ou interrupteur « Animations : réduites ».
  */
 
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
-import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=6.0';
+import { gsap } from '../../vendor/gsap/index.js';
+import { ScrollTrigger } from '../../vendor/gsap/ScrollTrigger.js';
+import { DrawSVGPlugin } from '../../vendor/gsap/DrawSVGPlugin.js';
+import { MotionPathPlugin } from '../../vendor/gsap/MotionPathPlugin.js';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=8.3';
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
 

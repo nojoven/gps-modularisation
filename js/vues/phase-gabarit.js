@@ -27,21 +27,21 @@ import {
   lireRoleChoisi,
   enregistrerRoleChoisi
 } from '../logique/roles.js';
-import { monterRoute, surlignerEtapesRoute } from './route.js?v=8.2';
+import { monterRoute, surlignerEtapesRoute } from './route.js?v=8.3';
 import {
   monterLogigramme,
   marquerEtapeCouranteLogigramme,
   surlignerRoleLogigramme
-} from './logigramme.js?v=8.2';
+} from './logigramme.js?v=8.3';
 import {
   monterEtapesEclatees,
   surlignerRoleEtapesEclatees
-} from './phase-etapes.js?v=8.2';
-import { monterCarrouselKit } from './carrousel-kit.js?v=8.2';
-import { monterVideo } from './video.js?v=8.2';
-import { monterQuiz } from './quiz.js?v=8.2';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.2';
-import { initialiserAnimationsPhase } from '../animations/phase.js?v=8.2';
+} from './phase-etapes.js?v=8.3';
+import { monterCarrouselKit } from './carrousel-kit.js?v=8.3';
+import { monterVideo } from './video.js?v=8.3';
+import { monterQuiz } from './quiz.js?v=8.3';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.3';
+import { initialiserAnimationsPhase } from '../animations/phase.js?v=8.3';
 
 /**
  * Échappe les caractères spéciaux HTML.
