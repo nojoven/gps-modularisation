@@ -219,6 +219,7 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 - **Après chaque modification, lance `node --test` et montre-moi le résultat.** Ne me présente jamais un travail dont les tests échouent. Ne modifie jamais un test pour le faire passer sans mon accord.
 - Un test vérifie que les couleurs de `css/variables.css` utilisées pour du texte atteignent un contraste de 4,5:1.
 - Les tests sont rejoués sur GitHub à chaque envoi (`.github/workflows/deploiement.yml`) : le site n'est publié que si tout passe.
+- **Tests** : `node:test` sans dépendance ; `tests/version.test.js` garantit un numéro `?v=` unique partout sur le site. Pour changer de version anti-cache en une commande : `node outils/version.mjs <X.Y>` (source unique `VERSION_SITE` dans `outils/version.mjs` ; sans argument, le script vérifie l'alignement).
 - Node.js est installé en version portable sur ce poste : utilise le chemin que je t'indique.
 
 ---
