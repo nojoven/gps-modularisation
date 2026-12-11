@@ -9,8 +9,8 @@
  *  sur les étapes concernées.
  */
 
-import { monterPosteDeControle } from './controle.js?v=8.0';
-import { pictogrammeSvg } from './pictogrammes.js?v=8.0';
+import { monterPosteDeControle } from './controle.js?v=8.1';
+import { pictogrammeSvg } from './pictogrammes.js?v=8.1';
 
 /**
  * Échappe les caractères spéciaux HTML.

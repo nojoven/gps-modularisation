@@ -34,7 +34,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espace-m);
+  gap: 0.75rem;
+  width: min(100% - 2rem, 84rem);
   min-height: 4.1rem;
   padding-block: 0.45rem;
 }
@@ -42,13 +43,11 @@
 .entete-marque {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.6rem;
   text-decoration: none;
   color: var(--couleur-encre);
-  font-family: var(--police-titre);
-  font-weight: 700;
-  font-size: 1.04rem;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .entete-marque:hover {
@@ -56,16 +55,51 @@
   text-decoration: none;
 }
 
-.entete-icone {
+.entete-logo-innopia {
+  display: block;
+  height: 36px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.entete-sous-titre {
+  font-family: var(--police-texte);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--couleur-texte-secondaire);
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--couleur-bordure-forte);
+}
+
+.entete-partenaires {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: var(--rayon-s);
-  background: var(--couleur-indigo);
-  color: var(--couleur-surface);
+  gap: 0.55rem;
+  padding-left: 0.7rem;
+  border-left: 1px solid var(--couleur-bordure-forte);
   flex-shrink: 0;
+}
+
+.entete-logo-region {
+  display: block;
+  height: 28px;
+  width: auto;
+}
+
+.entete-logo-cci {
+  display: block;
+  height: 22px;
+  width: auto;
+}
+
+.menu-mobile-partenaires {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-m);
+  padding-top: var(--espace-s);
+  border-top: 1px solid var(--couleur-bordure);
 }
 
 .navigation-principale {
@@ -2794,9 +2828,10 @@
 
 .logi-sommaire-interne {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: var(--espace-m);
+  gap: var(--espace-s);
+  overflow-x: auto;
 }
 
 .logi-sommaire-phase {
@@ -2804,12 +2839,13 @@
   font-weight: 700;
   color: var(--couleur-texte-secondaire);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .logi-sommaire-liste {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
   margin: 0;
 }
 
@@ -2851,7 +2887,7 @@
 }
 
 .logi-sommaire-nom {
-  max-width: 24ch;
+  max-width: 15ch;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -3757,60 +3793,15 @@
   font-weight: 600;
 }
 
-.pied-liens {
-  display: grid;
-  gap: 0.35rem;
-}
+/* --- Responsive : bascule menu mobile ≤ 1239 px et route verticale ≤ 1024 px --- */
 
-.pied-lien {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.25rem 0.45rem;
-  margin-left: -0.45rem;
-  border-radius: var(--rayon-s);
-  color: var(--couleur-lien-sur-sombre);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color var(--duree-rapide) var(--courbe-standard),
-              color var(--duree-rapide) var(--courbe-standard);
-}
-
-.pied-lien:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--couleur-surface);
-  text-decoration: none;
-}
-
-.pied-pastille {
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: var(--rayon-pilule);
-  flex-shrink: 0;
-}
-
-.pied-pastille-accueil {
-  background: var(--couleur-lien-sur-sombre);
-}
-
-/* --- Responsive : bascule route verticale ≤ 1024 px et menu mobile --- */
-@media (max-width: 1220px) {
-  .entete-marque {
-    font-size: 0.94rem;
-  }
-
-  .navigation-onglet {
-    padding: 0.36rem 0.5rem;
-    font-size: 0.84rem;
-  }
-
-  .interrupteur-animations {
-    padding: 0.32rem 0.52rem 0.32rem 0.65rem;
-    font-size: 0.8rem;
+@media (max-width: 1380px) {
+  .entete-sous-titre {
+    display: none;
   }
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1239px) {
   .entete-barre {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -3819,6 +3810,14 @@
 
   .entete-marque {
     min-width: 0;
+  }
+
+  .entete-partenaires {
+    display: none;
+  }
+
+  .menu-mobile-partenaires {
+    display: flex;
   }
 
   .bouton-menu-mobile {
@@ -4918,5 +4917,429 @@
 
   .onglet-bouton {
     justify-content: flex-start;
+  }
+}
+
+/* ============================================================================
+ *  IDENTITÉ INSTITUTIONNELLE (PIED DE PAGE) & NAVIGATION FLOTTANTE (v8.1)
+ * ============================================================================ */
+
+/* Pied de page : logos institutionnels, colonne « Les six pages » et mention IA */
+.pied-page {
+  padding-bottom: calc(var(--espace-xl) + 3.2rem);
+}
+
+.pied-colonne-marque {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pied-plaque-marque {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.9rem;
+  margin-bottom: var(--espace-m);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-surface);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+}
+
+.pied-logo-innopia {
+  display: block;
+  height: 76px;
+  width: auto;
+}
+
+.pied-partenaires {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: var(--espace-m);
+}
+
+.pied-plaque-partenaire {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.28rem 0.45rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-surface);
+}
+
+.pied-logo-region {
+  display: block;
+  height: 30px;
+  width: auto;
+}
+
+.pied-logo-cci {
+  display: block;
+  height: 28px;
+  width: auto;
+}
+
+.pied-liens {
+  display: grid;
+  gap: 0.42rem;
+}
+
+.pied-lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--rayon-s);
+  border: 1px solid transparent;
+  color: var(--couleur-texte-sur-sombre);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard),
+              transform var(--duree-rapide) var(--courbe-standard);
+}
+
+.pied-lien:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--couleur-surface);
+  text-decoration: none;
+  transform: translateX(2px);
+}
+
+.pied-lien:focus-visible {
+  outline: 3px solid var(--couleur-lien-sur-sombre);
+  outline-offset: 2px;
+}
+
+.pied-lien[aria-current="page"] {
+  background: rgba(199, 210, 254, 0.16);
+  border-color: var(--couleur-lien-sur-sombre);
+  color: var(--couleur-surface);
+}
+
+.pied-num-pastille {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--rayon-pilule);
+  color: var(--couleur-surface);
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.pied-num-accueil {
+  background: var(--couleur-indigo);
+}
+
+.pied-lien-picto {
+  display: inline-flex;
+  align-items: center;
+  color: var(--couleur-lien-sur-sombre);
+  flex-shrink: 0;
+}
+
+.pied-mention-ia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: var(--espace-xl);
+  padding-top: var(--espace-l);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: center;
+}
+
+.pied-logo-ia {
+  display: block;
+  height: 28px;
+  width: auto;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.pied-mention-ia-texte {
+  margin: 0;
+  max-width: none;
+  font-size: 0.9rem;
+  color: var(--couleur-texte-secondaire-sombre);
+}
+
+/* Boutons flottants bas droite : Haut de page / Bas de page (44 × 44 px) */
+.nav-defilement-flottante {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 85;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.bouton-flottant-rond {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--rayon-pilule);
+  border: 1px solid var(--couleur-bordure-forte);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  color: var(--couleur-encre);
+  box-shadow: var(--ombre-carte);
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity var(--duree-rapide) var(--courbe-standard),
+              transform var(--duree-rapide) var(--courbe-standard),
+              background-color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard),
+              color var(--duree-rapide) var(--courbe-standard);
+}
+
+.bouton-flottant-rond:hover {
+  background: var(--couleur-indigo-survol);
+  border-color: var(--couleur-indigo);
+  color: var(--couleur-indigo-fonce);
+  transform: translateY(-2px);
+}
+
+.bouton-flottant-rond:active {
+  transform: scale(0.95);
+}
+
+.bouton-flottant-rond.est-masque {
+  opacity: 0;
+  transform: translateY(8px) scale(0.9);
+  pointer-events: none;
+}
+
+.bouton-flottant-rond[data-infobulle]::after {
+  content: attr(data-infobulle);
+  position: absolute;
+  right: calc(100% + 0.55rem);
+  top: 50%;
+  transform: translateY(-50%) translateX(4px);
+  padding: 0.28rem 0.6rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-encre);
+  color: var(--couleur-texte-sur-sombre);
+  font-family: var(--police-texte);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duree-rapide) var(--courbe-standard),
+              transform var(--duree-rapide) var(--courbe-standard);
+}
+
+.bouton-flottant-rond[data-infobulle]:hover::after,
+.bouton-flottant-rond[data-infobulle]:focus-visible::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Bouton flottant bas gauche : Sommaire (en miroir des flèches) */
+.bouton-sommaire-flottant {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 85;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--rayon-pilule);
+  border: 1px solid var(--couleur-bordure-forte);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  color: var(--couleur-encre);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  box-shadow: var(--ombre-carte);
+  cursor: pointer;
+  transition: transform var(--duree-rapide) var(--courbe-standard),
+              background-color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard),
+              color var(--duree-rapide) var(--courbe-standard);
+}
+
+.bouton-sommaire-flottant:hover {
+  background: var(--couleur-indigo-survol);
+  border-color: var(--couleur-indigo);
+  color: var(--couleur-indigo-fonce);
+  transform: translateY(-2px);
+}
+
+.bouton-sommaire-flottant:active {
+  transform: scale(0.97);
+}
+
+/* Voile et panneau latéral gauche « Sommaire » */
+.sommaire-voile {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: rgba(25, 25, 41, 0.45);
+  opacity: 0;
+  transition: opacity var(--duree-normale) var(--courbe-standard);
+}
+
+.sommaire-voile.est-visible {
+  opacity: 1;
+}
+
+.sommaire-voile[hidden],
+.sommaire-tiroir[hidden] {
+  display: none;
+}
+
+.sommaire-tiroir {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 150;
+  width: min(22rem, 88vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--couleur-surface);
+  border-right: 1px solid var(--couleur-bordure);
+  box-shadow: var(--ombre-elevee);
+  transform: translateX(-100%);
+  transition: transform var(--duree-normale) var(--courbe-standard);
+}
+
+.sommaire-tiroir.est-ouvert {
+  transform: translateX(0);
+}
+
+.sommaire-tiroir-entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espace-s);
+  padding: var(--espace-l);
+  border-bottom: 1px solid var(--couleur-bordure);
+  background: var(--couleur-fond-page);
+}
+
+.sommaire-tiroir-surtitre {
+  margin: 0 0 0.2rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--couleur-indigo-fonce);
+}
+
+.sommaire-tiroir-titre {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--couleur-encre);
+}
+
+.sommaire-tiroir-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--espace-m);
+}
+
+.sommaire-tiroir-liste {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.sommaire-tiroir-lien {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--rayon-s);
+  border-left: 3px solid transparent;
+  color: var(--couleur-encre);
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background-color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard),
+              color var(--duree-rapide) var(--courbe-standard);
+}
+
+.sommaire-tiroir-lien:hover {
+  background: var(--couleur-fond-page);
+  color: var(--couleur-indigo-fonce);
+  text-decoration: none;
+}
+
+.sommaire-tiroir-lien.est-active {
+  background: var(--couleur-indigo-survol);
+  border-left-color: var(--couleur-indigo);
+  color: var(--couleur-indigo-fonce);
+}
+
+.sommaire-tiroir-num {
+  font-family: var(--police-titre);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--couleur-texte-secondaire);
+  flex-shrink: 0;
+  margin-top: 0.08rem;
+}
+
+.sommaire-tiroir-lien.est-active .sommaire-tiroir-num {
+  color: var(--couleur-indigo-fonce);
+}
+
+@media (max-width: 640px) {
+  .entete-logo-innopia {
+    height: 30px;
+  }
+
+  .pied-colonne-marque {
+    align-items: center;
+    text-align: center;
+  }
+
+  .pied-partenaires {
+    justify-content: center;
+  }
+
+  .pied-mention-ia {
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .nav-defilement-flottante {
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+
+  .bouton-sommaire-flottant {
+    left: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.5rem 0.82rem;
+    font-size: 0.88rem;
   }
 }

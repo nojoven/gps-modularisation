@@ -16,8 +16,8 @@
 
 import { construireModeleRoute } from '../logique/route.js';
 import { etapesDeLaPhase, urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.0';
-import { animerRouteSvg } from '../animations/route.js?v=8.0';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.1';
+import { animerRouteSvg } from '../animations/route.js?v=8.1';
 
 /**
  * Échappe les caractères spéciaux HTML.

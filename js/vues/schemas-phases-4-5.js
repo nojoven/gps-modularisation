@@ -17,9 +17,9 @@
 
 import { ROLES } from '../../donnees/processus.js';
 import { etapesDeLaPhase, roleParId } from '../logique/navigation.js';
-import { monterLogigrammeComplet } from './logigramme.js?v=8.0';
-import { monterQuiz } from './quiz.js?v=8.0';
-import { pictogrammeSvg } from './pictogrammes.js?v=8.0';
+import { monterLogigrammeComplet } from './logigramme.js?v=8.1';
+import { monterQuiz } from './quiz.js?v=8.1';
+import { pictogrammeSvg } from './pictogrammes.js?v=8.1';
 
 /**
  * Retourne la couleur officielle d'un rôle.

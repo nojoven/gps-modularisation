@@ -15,7 +15,7 @@ import {
   urlDeLaPhase,
   roleParId
 } from '../logique/navigation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.0';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.1';
 
 /**
  * Échappe les caractères spéciaux HTML avant insertion dans le DOM.

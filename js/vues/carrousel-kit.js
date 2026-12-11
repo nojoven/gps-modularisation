@@ -10,7 +10,7 @@
 
 import Splide from '@splidejs/splide';
 import { piecesDuKitPourPhase, mailsPourPhase } from '../logique/fiches.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=8.0';
+import { pictogrammeSvg } from './pictogrammes.js?v=8.1';
 
 /**
  * Échappe les caractères spéciaux HTML.

@@ -1,15 +1,20 @@
 /**
  * ============================================================================
- *  VUE EN-TÊTE ET PIED DE PAGE COMMUNS — GPS DE LA MODULARISATION INNOPIA
+ *  VUE EN-TÊTE, PIED DE PAGE ET NAVIGATION COMMUNE — GPS INNOPIA
  * ============================================================================
- *  Injecte :
- *  - l'en-tête fixe sur une ligne (marque GPS + INNOPIA à gauche, onglets des
- *    6 pages au centre avec pastille colorée et numéro, véritable interrupteur
- *    avec curseur glissant et libellé « Animations : activées / réduites » à
- *    droite, replacé dans le menu replié sur mobile, ombre au défilement) ;
+ *  Injecte sur les six pages :
+ *  - l'en-tête fixe sur une ligne (sans augmenter sa hauteur) : logo
+ *    `innopia-horizontal.png` (+ « GPS de la modularisation » si place),
+ *    six onglets colorés, logos institutionnels `region-normandie.png` et
+ *    `cci-normandie.png` (dans l'en-tête au-dessus du seuil de largeur, puis
+ *    en bas du menu mobile déplié en dessous), interrupteur d'animations ;
  *  - le fil d'Ariane sur les pages de phase uniquement ;
- *  - le pied de page sombre (#191929) en trois colonnes (INNOPIA + REGLE_IA,
- *    liens colorés des six pages, mention stockage local).
+ *  - le pied de page sombre (#191929) : « Où trouver de l'aide », colonne
+ *    marque avec `innopia-vertical.png` + texte + `REGLE_IA` + logos
+ *    partenaires, colonne « Les six pages » avec pastilles numérotées,
+ *    pictogrammes et `aria-current`, colonne « Stockage local », et dernière
+ *    ligne discrète centrée avec `label-ia.png` ;
+ *  - les boutons fixes « Haut / Bas de page » et le panneau latéral « Sommaire ».
  */
 
 import {
@@ -22,7 +27,9 @@ import {
   ecrireAnimationsReduites
 } from '../logique/stockage.js';
 import { EN_BREF, REGLE_IA, ACCOMPAGNEMENT } from '../../donnees/innopia.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=8.0';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.1';
+import { monterNavigationDefilement } from './defilement.js?v=8.1';
+import { monterSommairePage } from './sommaire.js?v=8.1';
 
 /**
  * Détermine l'état initial de la préférence « Réduire les animations » :
@@ -83,8 +90,9 @@ function presentationUnePhrase() {
 }
 
 /**
- * Initialise l'en-tête commun fixe, le fil d'Ariane (pages de phase seulement)
- * et le pied de page sombre en trois colonnes.
+ * Initialise l'en-tête commun fixe, le fil d'Ariane (pages de phase seulement),
+ * le pied de page institutionnel et les commandes flottantes (sommaire et
+ * haut/bas de page).
  *
  * @param {{pageCourante: string}} options `'accueil'` ou id de phase (`cadrer`…).
  */
@@ -93,6 +101,9 @@ export function initialiserMiseEnPage({ pageCourante }) {
   const conteneurAriane = document.getElementById('fil-ariane');
   const conteneurPied = document.getElementById('pied-page');
   const phases = phasesPrincipales();
+
+  // Indique aux styles si un sommaire collant de phase coexiste avec l'en-tête
+  document.body.classList.toggle('page-phase', pageCourante !== 'accueil');
 
   if (conteneurEntete) {
     const accueilActif = pageCourante === 'accueil' ? ' aria-current="page"' : '';
@@ -117,11 +128,15 @@ export function initialiserMiseEnPage({ pageCourante }) {
       <a class="lien-evitement" href="#contenu-principal">Aller au contenu principal</a>
       <header class="entete" id="entete-barre-fixe">
         <div class="conteneur entete-barre">
-          <a class="entete-marque" href="index.html">
-            <span class="entete-icone" aria-hidden="true">
-              ${pictogrammeSvg('marqueur', { taille: 18 })}
-            </span>
-            <span>GPS de la modularisation · INNOPIA</span>
+          <a class="entete-marque" href="index.html" aria-label="INNOPIA — GPS de la modularisation, retour à l'accueil">
+            <img
+              class="entete-logo-innopia"
+              src="images/logos/innopia-horizontal.png"
+              width="268"
+              height="55"
+              alt="INNOPIA"
+            >
+            <span class="entete-sous-titre">GPS de la modularisation</span>
           </a>
 
           <button
@@ -148,6 +163,23 @@ export function initialiserMiseEnPage({ pageCourante }) {
               ${itemsPhasesHtml}
             </ul>
 
+            <div class="entete-partenaires" aria-label="Partenaires institutionnels">
+              <img
+                class="entete-logo-region"
+                src="images/logos/region-normandie.png"
+                width="370"
+                height="311"
+                alt="Région Normandie"
+              >
+              <img
+                class="entete-logo-cci"
+                src="images/logos/cci-normandie.png"
+                width="132"
+                height="30"
+                alt="CCI Normandie"
+              >
+            </div>
+
             <button
               type="button"
               id="bouton-animations"
@@ -159,6 +191,23 @@ export function initialiserMiseEnPage({ pageCourante }) {
                 <span class="interrupteur-curseur"></span>
               </span>
             </button>
+
+            <div class="menu-mobile-partenaires" aria-label="Partenaires institutionnels">
+              <img
+                class="entete-logo-region"
+                src="images/logos/region-normandie.png"
+                width="370"
+                height="311"
+                alt="Région Normandie"
+              >
+              <img
+                class="entete-logo-cci"
+                src="images/logos/cci-normandie.png"
+                width="132"
+                height="30"
+                alt="CCI Normandie"
+              >
+            </div>
           </nav>
         </div>
       </header>
@@ -211,18 +260,21 @@ export function initialiserMiseEnPage({ pageCourante }) {
     }
   }
 
-  // Pied de page sombre (#191929) commun aux six pages : INNOPIA + aide + 6 pages + stockage
+  // Pied de page sombre (#191929) commun aux six pages
   if (conteneurPied) {
+    const accueilActifPied = pageCourante === 'accueil' ? ' aria-current="page"' : '';
     const liensPhasesPied = phases
-      .map(
-        (phase) => `
+      .map((phase) => {
+        const courant = phase.id === pageCourante ? ' aria-current="page"' : '';
+        return `
         <li>
-          <a class="pied-lien" href="${urlDeLaPhase(phase.id)}">
-            <span class="pied-pastille" style="background-color: var(--phase-${phase.numero});" aria-hidden="true"></span>
-            <span>${phase.numero}. ${phase.nom}</span>
+          <a class="pied-lien pied-lien-phase-${phase.numero}" href="${urlDeLaPhase(phase.id)}"${courant}>
+            <span class="pied-num-pastille" style="background-color: var(--phase-${phase.numero}-texte);" aria-hidden="true">${phase.numero}</span>
+            <span class="pied-lien-picto" aria-hidden="true">${pictogrammeSvg(pictoDeLaPhase(phase.numero), { taille: 16 })}</span>
+            <span class="pied-lien-libelle">${phase.numero}. ${phase.nom}</span>
           </a>
-        </li>`
-      )
+        </li>`;
+      })
       .join('');
 
     const supportsAideHtml = ACCOMPAGNEMENT.supports
@@ -257,24 +309,49 @@ export function initialiserMiseEnPage({ pageCourante }) {
           </div>
 
           <div class="pied-grille">
-            <div class="pied-colonne">
-              <p class="pied-marque">
-                <span class="pied-icone" aria-hidden="true">
-                  ${pictogrammeSvg('marqueur', { taille: 16 })}
-                </span>
-                <strong>GPS de la modularisation · INNOPIA</strong>
-              </p>
+            <div class="pied-colonne pied-colonne-marque">
+              <div class="pied-plaque-marque">
+                <img
+                  class="pied-logo-innopia"
+                  src="images/logos/innopia-vertical.png"
+                  width="372"
+                  height="248"
+                  loading="lazy"
+                  alt="INNOPIA"
+                >
+              </div>
               <p class="pied-texte">${presentationUnePhrase()}</p>
               <p class="pied-regle-ia">« ${REGLE_IA} »</p>
+              <div class="pied-partenaires">
+                <span class="pied-plaque-partenaire">
+                  <img
+                    class="pied-logo-region"
+                    src="images/logos/region-normandie.png"
+                    width="370"
+                    height="311"
+                    loading="lazy"
+                    alt="Région Normandie"
+                  >
+                </span>
+                <img
+                  class="pied-logo-cci"
+                  src="images/logos/cci-normandie.png"
+                  width="132"
+                  height="30"
+                  loading="lazy"
+                  alt="CCI Normandie"
+                >
+              </div>
             </div>
 
             <nav class="pied-colonne" aria-label="Navigation de pied de page">
               <h2 class="pied-titre">Les six pages</h2>
               <ul class="pied-liens">
                 <li>
-                  <a class="pied-lien" href="index.html">
-                    <span class="pied-pastille pied-pastille-accueil" aria-hidden="true"></span>
-                    <span>Accueil</span>
+                  <a class="pied-lien pied-lien-accueil" href="index.html"${accueilActifPied}>
+                    <span class="pied-num-pastille pied-num-accueil" aria-hidden="true">•</span>
+                    <span class="pied-lien-picto" aria-hidden="true">${pictogrammeSvg('marqueur', { taille: 16 })}</span>
+                    <span class="pied-lien-libelle">Accueil</span>
                   </a>
                 </li>
                 ${liensPhasesPied}
@@ -290,8 +367,26 @@ export function initialiserMiseEnPage({ pageCourante }) {
               </p>
             </div>
           </div>
+
+          <div class="pied-mention-ia">
+            <img
+              class="pied-logo-ia"
+              src="images/logos/label-ia.png"
+              width="456"
+              height="98"
+              loading="lazy"
+              alt="Mention : réalisé avec l'aide de l'intelligence artificielle"
+            >
+            <p class="pied-mention-ia-texte">
+              Site réalisé avec l'aide de l'intelligence artificielle ; contenus issus des documents officiels du processus.
+            </p>
+          </div>
         </div>
       </footer>
     `;
   }
+
+  // Navigation flottante transversale (identique sur les six pages)
+  monterNavigationDefilement();
+  monterSommairePage();
 }

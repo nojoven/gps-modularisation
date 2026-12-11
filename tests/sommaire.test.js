@@ -1,0 +1,77 @@
+/**
+ * ============================================================================
+ *  TESTS UNITAIRES — LOGIQUE DU SOMMAIRE DE PAGE (js/logique/sommaire.js)
+ * ============================================================================
+ */
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import {
+  genererSlugTitre,
+  extraireEntreesSommaire,
+  determinerSectionActive
+} from '../js/logique/sommaire.js';
+
+test('genererSlugTitre normalise accents, apostrophes, espaces et cas vides', () => {
+  assert.equal(genererSlugTitre("Pourquoi l'INNOPIA ?"), 'pourquoi-l-innopia');
+  assert.equal(genererSlugTitre('  Étapes 1 à 3 — Cadrer  '), 'etapes-1-a-3-cadrer');
+  assert.equal(genererSlugTitre('   '), 'section');
+});
+
+test('extraireEntreesSommaire filtre les titres masqués/vides et garantit des IDs uniques', () => {
+  const entrees = extraireEntreesSommaire([
+    { id: 'titre-innopia', texte: 'INNOPIA en bref' },
+    { id: '', texte: '  Pourquoi   INNOPIA  ' },
+    { id: 'cache', texte: 'Masqué', cache: true },
+    { id: 'vide', texte: '   ' },
+    { id: 'titre-innopia', texte: 'Doublon de titre' },
+    { id: null, texte: 'Pourquoi INNOPIA' }
+  ]);
+
+  assert.equal(entrees.length, 4);
+  assert.deepEqual(
+    entrees.map((e) => ({ id: e.id, texte: e.texte, idGenere: e.idGenere })),
+    [
+      { id: 'titre-innopia', texte: 'INNOPIA en bref', idGenere: false },
+      { id: 'section-pourquoi-innopia', texte: 'Pourquoi INNOPIA', idGenere: true },
+      { id: 'titre-innopia-2', texte: 'Doublon de titre', idGenere: true },
+      { id: 'section-pourquoi-innopia-2', texte: 'Pourquoi INNOPIA', idGenere: true }
+    ]
+  );
+});
+
+test('extraireEntreesSommaire renvoie un tableau vide si entrée invalide', () => {
+  assert.deepEqual(extraireEntreesSommaire(null), []);
+  assert.deepEqual(extraireEntreesSommaire([]), []);
+});
+
+test('determinerSectionActive suit précisément le défilement, le haut et le bas de page', () => {
+  const positions = [
+    { id: 's1', top: 600 },
+    { id: 's2', top: 1400 },
+    { id: 's3', top: 2300 },
+    { id: 's4', top: 3100 }
+  ];
+
+  // Tout en haut avant le premier h2 : active la première section
+  assert.equal(determinerSectionActive(positions, 0, { decalageHaut: 140 }), 's1');
+
+  // Juste au-dessus de s2 (1259 + 140 = 1399 < 1400) : reste sur s1
+  assert.equal(determinerSectionActive(positions, 1259, { decalageHaut: 140 }), 's1');
+
+  // Passage exact sur s2 (1260 + 140 = 1400) : bascule sur s2
+  assert.equal(determinerSectionActive(positions, 1260, { decalageHaut: 140 }), 's2');
+
+  // Milieu de s3
+  assert.equal(determinerSectionActive(positions, 2400, { decalageHaut: 140 }), 's3');
+
+  // En bas de page : force la dernière section même si s4 est encore sous la ligne repère
+  assert.equal(
+    determinerSectionActive(positions, 2500, { decalageHaut: 140, estEnBas: true }),
+    's4'
+  );
+
+  // Liste vide
+  assert.equal(determinerSectionActive([], 200), null);
+});

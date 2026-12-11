@@ -19,6 +19,7 @@ html {
 }
 
 body {
+  --marge-defilement-section: 5.5rem;
   margin: 0;
   font-family: var(--police-texte);
   font-size: var(--taille-texte);
@@ -26,6 +27,11 @@ body {
   color: var(--couleur-encre);
   background-color: var(--couleur-fond-page);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Sur les pages de phase, le décalage tient aussi compte du sommaire collant du logigramme */
+body.page-phase {
+  --marge-defilement-section: 9.2rem;
 }
 
 h1, h2, h3, h4 {
@@ -45,6 +51,21 @@ h1 {
 h2 {
   font-size: var(--taille-h2);
   margin-bottom: var(--espace-m);
+  scroll-margin-top: var(--marge-defilement-section);
+}
+
+main section[id] {
+  scroll-margin-top: var(--marge-defilement-section);
+}
+
+main h2:focus {
+  outline: none;
+}
+
+main h2:focus-visible {
+  outline: 3px solid var(--couleur-indigo);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 h3 {

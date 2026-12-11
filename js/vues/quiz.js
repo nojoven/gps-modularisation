@@ -22,7 +22,7 @@ import {
   lireMeilleurScore,
   enregistrerMeilleurScore
 } from '../logique/quiz.js';
-import { creerControleurRouteQuiz } from '../animations/reussite.js?v=8.0';
+import { creerControleurRouteQuiz } from '../animations/reussite.js?v=8.1';
 
 /**
  * Échappe les caractères spéciaux HTML avant insertion dans le DOM.
