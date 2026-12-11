@@ -242,12 +242,11 @@ test('les bibliothèques vendor/ et polices fonts/ sont hébergées localement a
     'images/logos/innopia-horizontal-slogan.svg',
     'images/logos/innopia-horizontal.svg',
     'images/logos/innopia-vertical.svg',
-    'images/logos/gia-icone.png'
+    'images/logos/label-ia.png'
   ]) {
     assert.ok(fs.existsSync(path.join(RACINE, chemin)), `Fichier local manquant : ${chemin}`);
   }
   for (const obsolete of [
-    'images/logos/label-ia.png',
     'images/logos/favicon.svg',
     'images/logos/innopia-horizontal.png',
     'images/logos/innopia-vertical.png'

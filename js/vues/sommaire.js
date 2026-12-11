@@ -177,6 +177,7 @@ export function monterSommairePage({ pageCourante = null } = {}) {
   const messageEtape = racine.querySelector('#sommaire-acces-message');
 
   let modeCourant = 'tiroir';
+  let declencheurTiroir = boutonOuvrir;
   let estOuvert = false;
   // En mode ancré : ouvert par défaut sauf préférence explicite `false` mémorisée
   let ancreOuvert = lireSommaireAncreOuvert() !== false;
@@ -218,7 +219,10 @@ export function monterSommairePage({ pageCourante = null } = {}) {
       }
     }
     const largeurFenetre = document.documentElement.clientWidth || window.innerWidth;
-    const largeurConteneur = largeurFenetre >= 1600 ? 1360 : 1200;
+    const largeurConteneur =
+      largeurFenetre >= 1600
+        ? Math.min(1760, Math.max(0, largeurFenetre - 192))
+        : 1200;
     return (largeurFenetre - largeurConteneur) / 2;
   };
 
@@ -242,6 +246,7 @@ export function monterSommairePage({ pageCourante = null } = {}) {
 
     if (modeCourant === 'ancre') {
       // Mode ancré : jamais de bouton flottant bas-gauche ni de voile modal
+      declencheurTiroir = ongletAncre;
       boutonOuvrir.hidden = true;
       boutonOuvrir.setAttribute('aria-expanded', 'false');
       voile.hidden = true;
@@ -271,10 +276,15 @@ export function monterSommairePage({ pageCourante = null } = {}) {
       return;
     }
 
-    // Mode tiroir : jamais d'onglet vertical ancré
-    ongletAncre.hidden = true;
-    ongletAncre.setAttribute('aria-expanded', 'false');
-    boutonOuvrir.hidden = false;
+    // Mode tiroir : si la marge gauche accueille sans chevauchement l'onglet vertical
+    // (44 px + 16 px d'écart minimum), affiche l'onglet à gauche ; sinon le bouton bas-gauche.
+    const utiliserOngletGauche = margeGauche >= 60;
+    declencheurTiroir = utiliserOngletGauche ? ongletAncre : boutonOuvrir;
+    ongletAncre.hidden = !utiliserOngletGauche;
+    boutonOuvrir.hidden = utiliserOngletGauche;
+    ongletAncre.setAttribute('aria-expanded', String(utiliserOngletGauche && estOuvert));
+    boutonOuvrir.setAttribute('aria-expanded', String(!utiliserOngletGauche && estOuvert));
+
     panneau.classList.remove('est-ancre', 'est-replie');
     panneau.setAttribute('role', 'dialog');
     panneau.setAttribute('aria-modal', 'true');
@@ -289,6 +299,7 @@ export function monterSommairePage({ pageCourante = null } = {}) {
       panneau.hidden = true;
       voile.hidden = true;
       voile.classList.remove('est-visible');
+      ongletAncre.setAttribute('aria-expanded', 'false');
       boutonOuvrir.setAttribute('aria-expanded', 'false');
     }
   };
@@ -415,7 +426,7 @@ export function monterSommairePage({ pageCourante = null } = {}) {
       panneau.classList.add('est-ouvert');
       voile.classList.add('est-visible');
     });
-    boutonOuvrir.setAttribute('aria-expanded', 'true');
+    declencheurTiroir?.setAttribute('aria-expanded', 'true');
     boutonFermer?.focus();
   };
 
@@ -446,8 +457,9 @@ export function monterSommairePage({ pageCourante = null } = {}) {
     panneau.hidden = true;
     voile.hidden = true;
     boutonOuvrir.setAttribute('aria-expanded', 'false');
+    ongletAncre.setAttribute('aria-expanded', 'false');
     if (rendreFocus) {
-      boutonOuvrir.focus();
+      declencheurTiroir?.focus();
     }
   };
 

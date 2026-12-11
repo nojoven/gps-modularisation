@@ -83,7 +83,7 @@
   --taille-petit: 1.0625rem; /* 17 px minimum pour tout texte courant ou secondaire */
   --taille-badge: 0.9rem; /* 14,4 px : réservé uniquement aux badges et sur-titres en majuscules */
   --interligne-texte: 1.62;
-  --largeur-ligne-max: 70ch; /* 50 à 75 caractères */
+  --largeur-ligne-max: 72ch; /* environ 72 caractères par ligne */
 
   /* Espacements */
   --espace-xs: 0.25rem;
@@ -111,9 +111,9 @@
   --largeur-conteneur: 75rem; /* 1200 px sous 1600 px */
 }
 
-/* Grands écrans (≥ 1600 px) : conteneur élargi à 1360 px au profit des visuels */
+/* Grands écrans (≥ 1600 px) : conteneur commun élargi jusqu'à 1760 px avec marges ≥ 64 px */
 @media (min-width: 1600px) {
   :root {
-    --largeur-conteneur: 85rem; /* 1360 px */
+    --largeur-conteneur: min(1760px, calc(100vw - 192px));
   }
 }
