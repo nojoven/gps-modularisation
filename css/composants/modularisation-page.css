@@ -1,0 +1,391 @@
+/**
+ * ============================================================================
+ *  PAGE « LA MODULARISATION » — ENTRÉE, QUATRE RAISONS & VOTRE MISSION
+ * ============================================================================
+ *  Styles de l'entrée topographique et sa « Fiche de route », des quatre
+ *  raisons de transformer une formation et de la section « Votre mission ».
+ *  Zéro double contour, texte ≥ 17 px, orange réservé aux postes de contrôle.
+ */
+
+/* --- 1. Entrée topographique & Fiche de route --- */
+.section-entree-modularisation {
+  position: relative;
+  overflow: hidden;
+  padding-block: 2.25rem 2.5rem;
+  background-color: #F4F5FB;
+  background-image:
+    radial-gradient(ellipse 52% 62% at 10% 80%, rgba(79, 70, 229, 0.12), transparent 72%),
+    radial-gradient(ellipse 44% 56% at 88% 22%, rgba(13, 148, 136, 0.11), transparent 70%),
+    radial-gradient(ellipse 36% 42% at 92% 76%, rgba(22, 163, 74, 0.09), transparent 68%);
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.entree-mod-paysage-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.entree-mod-contenu {
+  position: relative;
+  z-index: 1;
+}
+
+.entree-mod-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.88fr);
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.entree-mod-surtitre {
+  margin-bottom: var(--espace-m);
+}
+
+.entree-mod-titre {
+  font-size: var(--taille-hero);
+  line-height: 1.09;
+  margin: 0 0 var(--espace-m);
+}
+
+.entree-mod-chapeau {
+  margin: 0 0 1.4rem;
+  max-width: var(--largeur-ligne-max);
+}
+
+.entree-mod-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-m);
+}
+
+/* Carte unique « Fiche de route » (carte GPS intégrée en tête, sans double contour) */
+.fiche-route-carte {
+  border-radius: var(--rayon-l);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  box-shadow: var(--ombre-elevee);
+  overflow: hidden;
+}
+
+.fiche-route-carte-visuel {
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.fiche-route-carte-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fiche-route-corps-bloc {
+  padding: 1.15rem 1.35rem 1.25rem;
+}
+
+.fiche-route-titre {
+  margin: 0 0 0.85rem;
+  font-size: var(--taille-badge);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--couleur-indigo-fonce);
+}
+
+.fiche-route-liste {
+  position: relative;
+  display: grid;
+  gap: 0.85rem;
+  margin: 0 0 1rem;
+  padding-left: 1.5rem;
+}
+
+.fiche-route-liste::before {
+  content: "";
+  position: absolute;
+  left: 0.36rem;
+  top: 0.55rem;
+  bottom: 0.55rem;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--phase-1) 0%,
+    var(--phase-2) 50%,
+    var(--phase-5) 100%
+  );
+}
+
+.fiche-route-etape {
+  position: relative;
+  display: block;
+}
+
+.fiche-route-jalon {
+  position: absolute;
+  left: -1.5rem;
+  top: 0.32rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-surface);
+  border: 3px solid var(--phase-1);
+}
+
+.fiche-route-etape-itineraire .fiche-route-jalon {
+  border-color: var(--phase-2);
+}
+
+.fiche-route-etape-arrivee .fiche-route-jalon {
+  background: var(--phase-5);
+  border-color: var(--phase-5);
+}
+
+.fiche-route-corps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.fiche-route-etiquette {
+  font-size: var(--taille-badge);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--couleur-texte-secondaire);
+}
+
+.fiche-route-valeur {
+  font-size: var(--taille-petit);
+  font-weight: 700;
+  color: var(--couleur-encre);
+  line-height: 1.35;
+}
+
+.fiche-route-regle {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-orange-fond);
+  font-size: var(--taille-petit);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--couleur-orange-texte);
+}
+
+.fiche-route-regle .losange {
+  margin-top: 0.42rem;
+}
+
+/* --- 2. Quatre raisons de transformer une formation --- */
+.raisons-grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-top: 1.25rem;
+}
+
+.raison-carte {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.05rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  border-top: 4px solid var(--phase-1);
+  transition: transform var(--duree-normale) var(--courbe-standard),
+              box-shadow var(--duree-normale) var(--courbe-standard);
+}
+
+.raison-carte:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ombre-carte);
+}
+
+.raison-carte-teinte-1 { border-top-color: var(--phase-1); }
+.raison-carte-teinte-2 { border-top-color: var(--phase-2); }
+.raison-carte-teinte-3 { border-top-color: var(--phase-3); }
+.raison-carte-teinte-4 { border-top-color: var(--phase-4); }
+
+.raison-carte-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--rayon-s);
+  flex-shrink: 0;
+}
+
+.raison-icone-1 { background: var(--phase-1-fond); color: var(--phase-1-texte); }
+.raison-icone-2 { background: var(--phase-2-fond); color: var(--phase-2-texte); }
+.raison-icone-3 { background: var(--phase-3-fond); color: var(--phase-3-texte); }
+.raison-icone-4 { background: var(--phase-4-fond); color: var(--phase-4-texte); }
+
+.raison-carte-corps {
+  min-width: 0;
+}
+
+.raison-carte-titre {
+  margin: 0 0 0.35rem;
+  font-size: var(--taille-titre-carte);
+  color: var(--couleur-encre);
+}
+
+.raison-carte-texte {
+  margin: 0;
+  font-size: var(--taille-petit);
+  color: var(--couleur-texte-secondaire);
+  max-width: var(--largeur-ligne-max);
+}
+
+/* --- 3. Section « Votre mission » --- */
+.mission-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.mission-paragraphe {
+  margin: 0 0 1.15rem;
+  font-size: var(--taille-chapeau);
+  line-height: 1.58;
+  color: var(--couleur-texte-secondaire);
+  max-width: var(--largeur-ligne-max);
+}
+
+.mission-encart {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.95rem 1.15rem;
+  margin: 0 0 1.25rem;
+  border-radius: var(--rayon-m);
+  background: var(--couleur-indigo-survol);
+  border-left: 4px solid var(--couleur-indigo);
+}
+
+.mission-encart-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-surface);
+  color: var(--couleur-indigo-fonce);
+  flex-shrink: 0;
+}
+
+.mission-encart p {
+  margin: 0;
+  font-size: var(--taille-petit);
+  color: var(--couleur-encre);
+  max-width: var(--largeur-ligne-max);
+}
+
+.mission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+}
+
+.mission-visuels-grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.mission-visuel-carte {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0.9rem;
+  border-radius: var(--rayon-l);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  box-shadow: var(--ombre-carte);
+}
+
+.mission-visuel-cadre {
+  margin-bottom: 0.85rem;
+}
+
+.mission-visuel-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mission-visuel-legende {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-inline: 0.25rem;
+}
+
+.mission-visuel-titre {
+  font-family: var(--police-titre);
+  font-size: 1.18rem;
+  color: var(--couleur-encre);
+}
+
+.mission-visuel-desc {
+  font-size: var(--taille-petit);
+  color: var(--couleur-texte-secondaire);
+  line-height: 1.45;
+}
+
+/* Grands écrans (≥ 1600 px) : quatre colonnes équilibrées sans grande zone vide */
+@media (min-width: 1600px) {
+  .raisons-grille {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .raison-carte {
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .entree-mod-grille {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 3rem;
+  }
+}
+
+/* Tablette (≤ 1024 px) */
+@media (max-width: 1024px) {
+  .entree-mod-grille,
+  .mission-grille {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* Mobile (≤ 640 px) */
+@media (max-width: 640px) {
+  .section-entree-modularisation {
+    padding-block: 1.5rem 1.75rem;
+  }
+
+  .raisons-grille,
+  .mission-visuels-grille {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .raison-carte {
+    padding: 1rem;
+  }
+
+  .fiche-route-corps-bloc {
+    padding: 1rem;
+  }
+}

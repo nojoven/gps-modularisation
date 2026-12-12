@@ -182,7 +182,25 @@
 
 .route-arret-nom {
   font-size: 1.32rem;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.45rem;
+}
+
+.route-arret-visuel {
+  margin-bottom: 0.65rem;
+}
+
+.route-arret-visuel-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--rayon-s);
+}
+
+.route-arret-description {
+  margin: 0 0 0.7rem;
+  font-size: var(--taille-petit);
+  line-height: 1.48;
+  color: var(--couleur-texte-secondaire);
 }
 
 .route-arret-resume {

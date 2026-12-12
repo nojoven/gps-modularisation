@@ -134,8 +134,12 @@
     padding: 0.35rem 0.55rem;
   }
 
-  .role-carte-nom {
+  .role-carte-corps {
     padding: 0.45rem 0.55rem;
+    gap: 0.3rem;
+  }
+
+  .role-carte-nom {
     font-size: var(--taille-texte);
     line-height: 1.25;
   }
@@ -232,6 +236,14 @@
     margin-top: 0.65rem;
     padding-top: 0.65rem;
     border-top: 1px solid var(--couleur-bordure);
+  }
+
+  .route-arret[data-mobile-ouvert="true"] .route-arret-roles-mobile {
+    display: block;
+  }
+
+  .route-arret-roles-btn {
+    min-height: 44px;
   }
 
 }

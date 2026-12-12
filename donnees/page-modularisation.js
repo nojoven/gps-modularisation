@@ -1,0 +1,179 @@
+/**
+ * ============================================================================
+ *  DONNÉES DE LA PAGE « LA MODULARISATION » (modularisation.html)
+ * ============================================================================
+ *  Source : site base44 innopia-route-map, relevé sur capture, validé par
+ *  Cadaysi le 12/12/2026.
+ *
+ *  Centralise mot pour mot l'ensemble des textes propres à `modularisation.html`
+ *  (entrée, quatre raisons, animation « Du même parcours pour tous au parcours
+ *  de chacun », descriptions des cinq phases sur la route et section « Votre
+ *  mission »). Les plages, nombres d'étapes, postes de contrôle et rôles
+ *  restent calculés depuis `donnees/processus.js`.
+ */
+
+/** Entrée de la page « La modularisation » et carte « Fiche de route ». */
+export const ENTREE_MODULARISATION = Object.freeze({
+  surtitre: 'INNOPIA · GPS de la modularisation',
+  titre: 'Votre destination : une formation individualisable.',
+  chapeau:
+    "Découvrez comment transformer votre formation, mobiliser votre équipe et conduire votre projet de modularisation jusqu'à sa mise en exploitation.",
+  actionPrincipale: Object.freeze({
+    libelle: 'Commencer mon itinéraire →',
+    href: 'phase-1-cadrer.html'
+  }),
+  actionSecondaire: Object.freeze({
+    libelle: 'Explorer le processus',
+    href: '#route-et-role'
+  }),
+  ficheRoute: Object.freeze({
+    titre: 'Fiche de route',
+    etapes: Object.freeze([
+      Object.freeze({
+        type: 'depart',
+        etiquette: 'Départ',
+        valeur: 'La formation existante'
+      }),
+      Object.freeze({
+        type: 'itineraire',
+        etiquette: 'Itinéraire',
+        valeur: '5 phases · 20 étapes · 6 postes de contrôle'
+      }),
+      Object.freeze({
+        type: 'arrivee',
+        etiquette: 'Arrivée',
+        valeur: 'Une formation modularisée, validée, exploitable'
+      })
+    ]),
+    regleControle:
+      "Un recalcul d'itinéraire ne contourne jamais un poste de contrôle."
+  })
+});
+
+/** Section « Quatre raisons de transformer une formation ». */
+export const QUATRE_RAISONS = Object.freeze({
+  surtitre: 'Pourquoi modulariser ?',
+  titre: 'Quatre raisons de transformer une formation',
+  cartes: Object.freeze([
+    Object.freeze({
+      id: 'acquis',
+      picto: 'raison-acquis',
+      teinte: 1,
+      titre: 'Reconnaître les acquis',
+      texte: 'Ne pas faire réapprendre une compétence déjà maîtrisée.'
+    }),
+    Object.freeze({
+      id: 'besoins',
+      picto: 'raison-besoins',
+      teinte: 2,
+      titre: 'Répondre aux besoins réels',
+      texte:
+        'Concentrer les apprentissages sur les compétences à acquérir ou à renforcer.'
+    }),
+    Object.freeze({
+      id: 'mutualiser',
+      picto: 'raison-mutualiser',
+      teinte: 3,
+      titre: 'Mutualiser les ressources',
+      texte:
+        "Partager les ressources entre les centres et réutiliser l'existant avant de produire."
+    }),
+    Object.freeze({
+      id: 'pratiques',
+      picto: 'raison-pratiques',
+      teinte: 4,
+      titre: 'Transformer nos pratiques',
+      texte:
+        "Passer progressivement d'une logique de programme standard à une organisation pédagogique individualisable."
+    })
+  ])
+});
+
+/** Section « Du même parcours pour tous au parcours de chacun » (`#comprendre-modularisation`). */
+export const PARCOURS_ADAPTE = Object.freeze({
+  surtitre: 'Comprendre en une animation',
+  titre: 'Du même parcours pour tous au parcours de chacun',
+  chapeau:
+    "Modulariser ne veut pas dire découper des cours, produire des vidéos ou raccourcir les formations. C'est organiser la formation pour permettre un parcours adapté, sans jamais renoncer aux exigences de la certification.",
+  legendeVisuel:
+    'Une même formation, des parcours différents vers la même certification.',
+  titreAnimation: 'Du parcours unique au parcours adapté',
+  badgeInitial: 'Parcours unique · 6 modules obligatoires (exemple fictif)',
+  apprenants: Object.freeze(['Apprenant 1', 'Apprenant 2', 'Apprenant 3']),
+  modules: Object.freeze(['M1', 'M2', 'M3', 'M4', 'M5', 'M6']),
+  etats: Object.freeze([
+    Object.freeze({
+      id: 'a-suivre',
+      libelle: 'à suivre',
+      picto: 'etat-suivre'
+    }),
+    Object.freeze({
+      id: 'acquis-constate',
+      libelle: 'acquis constaté',
+      picto: 'etat-acquis'
+    }),
+    Object.freeze({
+      id: 'a-renforcer',
+      libelle: 'à renforcer',
+      picto: 'etat-renforcer'
+    }),
+    Object.freeze({
+      id: 'non-suivi',
+      libelle: 'non suivi (acquis validé)',
+      picto: 'etat-non-suivi'
+    })
+  ]),
+  temps: Object.freeze([
+    'Situation initiale. Trois apprenants suivent le même parcours, avec les mêmes points de passage.',
+    'Modulariser : construire le réseau. Les compétences du référentiel sont organisées en blocs et en modules reliés entre eux.',
+    "Positionner : identifier le point de départ. On repère ce que chaque apprenant maîtrise déjà, ce qu'il doit renforcer et ce qu'il doit acquérir.",
+    "Individualiser : définir l'itinéraire adapté. Chaque parcours ne retient que les modules nécessaires — dans le respect du référentiel et des prérequis.",
+    "Accompagner : suivre et ajuster. L'équipe pédagogique valide le parcours et suit la progression ; l'itinéraire peut être ajusté en cours de route."
+  ]),
+  note:
+    "Représentation pédagogique fictive. L'équipe pédagogique valide chaque parcours ; l'allègement d'un module ne dispense jamais des épreuves certificatives, et INNOPIA ne réduit pas la durée des formations."
+});
+
+/** Descriptions des cinq phases affichées dans les cartes existantes de la route. */
+export const DESCRIPTIONS_PHASES = Object.freeze({
+  cadrer:
+    "Préparer le voyage : définir la destination, réunir l'équipage, préparer les documents et poser les dates des validations.",
+  concevoir:
+    'Construire le réseau pédagogique : organiser les compétences, les modules, les objectifs, les prérequis, les modalités et les évaluations.',
+  identifier:
+    'Identifier les ressources existantes, vérifier leur conformité et déterminer ce qui manque.',
+  produire:
+    'Produire, tester, corriger et publier les ressources pédagogiques nécessaires.',
+  integrer:
+    "Finaliser l'ingénierie, intégrer la formation dans l'espace INNOPIA et vérifier son fonctionnement avant la mise en exploitation."
+});
+
+/** Section « Votre mission » (après la route et les rôles, avant le départ vers Cadrer). */
+export const MISSION_MODULARISATION = Object.freeze({
+  surtitre: 'Votre mission',
+  titre: 'Préparer la transformation de votre formation',
+  paragraphe:
+    "En tant que responsable de filière, vous allez préparer la transformation de votre formation. Pour réussir, vous devez connaître l'itinéraire, les acteurs, les postes de contrôle et les conditions d'arrivée.",
+  // L'encart « Repère important » de la section des rôles indique déjà qu'être responsable
+  // de filière n'équivaut pas automatiquement à occuper le rôle de pilote de programme :
+  // on ne conserve ici que la seconde phrase validée.
+  encartEtiquette: 'À savoir :',
+  encartTexte:
+    "À l'étape 1, le commanditaire nomme le chef de projet et constitue l'équipe projet.",
+  lienRoles: Object.freeze({
+    libelle: 'Trouver mon rôle sur la route ↑',
+    href: '#route-et-role'
+  }),
+  visuels: Object.freeze([
+    Object.freeze({
+      id: 'carte-formation',
+      titre: 'Carte de formation',
+      description: 'La formation découpée en blocs et modules reliés.'
+    }),
+    Object.freeze({
+      id: 'carte-parcours',
+      titre: 'Carte de parcours',
+      description: 'Des itinéraires différents vers la même certification.'
+    })
+  ])
+});

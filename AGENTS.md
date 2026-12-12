@@ -36,7 +36,7 @@ Ce cadre fixe la destination, pas la quantité de moyens. **Mets des animations,
 
 ### Le GPS, fil conducteur unique
 - Le processus est un **itinéraire**. Les cinq phases sont des **régions** traversées par une route continue, les 20 étapes des **points de passage** numérotés, et les 6 points de contrôle (étapes 5, 8, 11, 15, 18, 20) des **postes de contrôle** en forme de **losange**, comme dans le logigramme officiel.
-- Un **marqueur de position** accompagne l'utilisateur : c'est l'élément actif du menu, mis en évidence, et le marqueur GPS posé sur la route. **Pas de redondance** : pas de pastille « Vous êtes ici » en plus du menu, pas de fil d'Ariane sur l'accueil (seulement sur La modularisation et les pages de phase), pas de durée de lecture.
+- Un **marqueur de position** accompagne l'utilisateur : c'est l'élément actif du menu, mis en évidence, et le marqueur GPS posé sur la route. **Pas de redondance** : pas de pastille « Vous êtes ici » en plus du menu, pas de fil d'Ariane sur l'accueil (seulement sur La modularisation, les pages de phase et Vue d'ensemble), pas de durée de lecture.
 - Le vocabulaire du GPS sert de repère : itinéraire, étape, alerte trafic (retard), recalcul (correction après un refus), arrivée (mise en exploitation). Le vrai terme métier figure **toujours** à côté de la métaphore.
 - Un recalcul d'itinéraire ne contourne **jamais** un poste de contrôle.
 
@@ -93,7 +93,7 @@ Les couleurs relevées sur les captures de l'équipe sont un point de départ, �
   - les micro-interactions (survol, focus, apparition d'une carte, bouton pressé) se font en **CSS pur** (`transition`, `@keyframes`), et GSAP prend le relais pour les séquences et le défilement ;
   - `content-visibility: auto` sur les longues sections ; images en `loading="lazy"` avec dimensions déclarées ;
   - des fichiers CSS modulaires par composant ou section dans `css/composants/` (400 lignes au plus chacun), chargés dans un ordre explicite, aucune règle dupliquée, aucun `!important`.
-- **Sept pages HTML, pas une de plus** : l'accueil, La modularisation (`modularisation.html`) et une page par phase, reliées par des liens classiques. Cela fonctionne tel quel sur GitHub Pages. Ne crée aucune autre page sans mon accord écrit.
+- **Huit pages HTML, pas une de plus** : l'accueil, La modularisation (`modularisation.html`), une page par phase et Vue d'ensemble (`vue-ensemble.html`), reliées par des liens classiques. Cela fonctionne tel quel sur GitHub Pages. Ne crée aucune autre page sans mon accord écrit.
 - Stockage : `localStorage` seulement (progression, scores, rôle choisi, préférences), toujours dans un `try/catch`, avec une phrase indiquant que rien n'est synchronisé entre appareils.
 - Aucune donnée personnelle, aucun compte, aucune API payante, aucun traceur.
 
@@ -102,7 +102,7 @@ Les couleurs relevées sur les captures de l'équipe sont un point de départ, �
 ## 4. Arborescence
 
 ```
-LES SEPT PAGES DU SITE
+LES HUIT PAGES DU SITE
 index.html                       Accueil : haut de page, INNOPIA en bref, section sombre
                                  Pourquoi INNOPIA, repères 2022-2029 et Ce qu'INNOPIA n'est pas,
                                  puis appel vers La modularisation
@@ -116,9 +116,11 @@ phase-3-identifier.html          Étapes 9 à 12
 phase-4-produire.html            Étapes 13 à 17
 phase-5-integrer.html            Étapes 18 à 20, l'exemple concret (formation importée fictive),
                                  mention sur le déploiement commercial hors modularisation
-                                 (`DEPLOIEMENT`), logigramme complet et quiz de toute la route
-Il n'y a PAS de page séparée pour les rôles, le quiz final ou la boîte à outils :
-ces contenus sont des sections des sept pages. Le site ne présente plus « Où trouver de l'aide »
+                                 (`DEPLOIEMENT`), puis départ vers Vue d'ensemble
+vue-ensemble.html                Vue d'ensemble : entrée sombre, logigramme complet des cinq phases
+                                 et quiz de toute la route
+Il n'y a PAS de page séparée pour les rôles ou la boîte à outils :
+ces contenus sont des sections des huit pages. Le site ne présente plus « Où trouver de l'aide »
 ni « Supports d'appropriation » (`ACCOMPAGNEMENT` reste conservé dans `donnees/innopia.js`).
 Les pièces du kit, les mails et les documents utiles apparaissent dans la page de la phase
 où ils servent (carrousel « Les pièces du kit pour cette phase »).
@@ -130,7 +132,7 @@ donnees/quiz.js                  Banque de questions sourcées
 donnees/rotations.js             La définition de la rotation (conservée en référence)
 donnees/innopia.js               La présentation d'INNOPIA pour l'accueil (tiré du document de référence — idem)
 donnees/medias.js                Vidéos et images : adresse, légende, transcription (à créer)
-js/pages/                        Points d'entrée des pages (`accueil.js`, `modularisation.js`, `phase.js`)
+js/pages/                        Points d'entrée des pages (`accueil.js`, `modularisation.js`, `phase.js`, `vue-ensemble.js`)
 js/logique/                      Fonctions pures, sans DOM, toutes testées
 js/vues/                         Code qui touche le DOM, le plus mince possible (≤ 300 lignes)
 js/animations/                   GSAP, Three.js, une animation par fichier (≤ 300 lignes)
@@ -183,7 +185,7 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 
 ## 7. Les quiz
 
-- **Un quiz à la fin de chaque page de phase**, et un **quiz de toute la route** en fin de page Intégrer (pas de page à part). Questions tirées de `donnees/quiz.js`, propositions mélangées à chaque partie.
+- **Un quiz à la fin de chaque page de phase**, et un **quiz de toute la route** en fin de page Vue d'ensemble (`vue-ensemble.html`). Questions tirées de `donnees/quiz.js`, propositions mélangées à chaque partie.
 - Deux formes de questions : la question directe (« Qui valide en premier… ? ») et la **mise en situation** sur la route (« Vous êtes à l'étape 5. L'expert métier ne répond pas depuis huit jours. Que faites-vous ? »). Les mises en situation sont écrites dans `donnees/quiz.js`, avec leur source.
 - Déroulé d'une question : l'utilisateur choisit, peut changer d'avis, puis clique sur « Valider ma réponse » ; le site affiche aussitôt si c'est juste, la bonne réponse, l'explication, la source et un lien vers l'étape.
 - **Recommencer le quiz en un clic**, toujours visible, avec un bandeau « Annuler » de 8 secondes.
@@ -267,6 +269,6 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 À chaque modification, avant tout commit ou compte rendu, assure-toi qu'aucun fichier du dépôt ne contient de code malicieux, problématique ou dangereux pour le site, les utilisateurs, le poste ou l'entreprise :
 - **Aucune exécution dynamique ni injection** : jamais d'`eval`, `new Function`, `document.write`, `javascript:`, gestionnaires HTML inline (`onclick=`, `onerror=`, `onload=`), ni `<script>`/`<foreignObject>` dans les SVG ; toute donnée insérée en HTML passe par `echapperHtml` et toute URL média (`js/vues/video.js`) est validée.
 - **Zéro serveur tiers, zéro traceur, zéro fuite** : aucun `fetch`/`XHR`/`WebSocket`/`sendBeacon` caché, aucun cookie, aucune donnée personnelle, **aucun domaine externe autorisé** dans les fichiers publiés (GSAP, Splide et les polices Source Sans 3 / Source Serif 4 sont hébergés localement dans `vendor/` et `fonts/`), aucun chemin local Windows ni secret/jeton, et `sources/`, `PASSATION.md`, `JOURNAL.md` strictement exclus du dépôt.
-- **CSP stricte sans script en ligne** : les sept pages HTML déclarent `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'` et chargent leurs scripts par `<script type="module" src="...">` (aucun script en ligne ni `importmap`). **Note** : `frame-src 'none'` devra être ouvert (sur le domaine strict de l'hébergeur retenu) le jour où une vidéo hébergée ailleurs sera intégrée dans `donnees/medias.js`.
+- **CSP stricte sans script en ligne** : les huit pages HTML déclarent `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'` et chargent leurs scripts par `<script type="module" src="...">` (aucun script en ligne ni `importmap`). **Note** : `frame-src 'none'` devra être ouvert (sur le domaine strict de l'hébergeur retenu) le jour où une vidéo hébergée ailleurs sera intégrée dans `donnees/medias.js`.
 - **Outils locaux sûrs** : `outils/serveur.mjs` écoute uniquement sur `127.0.0.1`, interdit la traversée de chemin (`path.relative`) et bloque les fichiers cachés et dossiers internes.
 - **Garde-fou automatisé** : `tests/securite.test.js` est exécuté à chaque `node --test` (en local et dans GitHub Actions avant toute publication) ; ne le contourne ni ne l'affaiblis jamais sans accord explicite.

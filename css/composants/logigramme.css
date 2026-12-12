@@ -276,7 +276,7 @@
   white-space: nowrap;
 }
 
-/* Logigramme complet (5 rangées rassemblées sur la page Intégrer) */
+/* Logigramme complet (5 rangées rassemblées sur la page Vue d'ensemble) */
 .logi-complet-empilement {
   display: grid;
   gap: var(--espace-xl);

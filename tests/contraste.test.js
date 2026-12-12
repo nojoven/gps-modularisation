@@ -170,7 +170,10 @@ test('les deux sections sombres respectent 7:1 (textes courants et schémas), 4,
     ['#C7D2FE', '#262547', 'SVG RNCP : Référentiel de certification (RNCP)'],
     ['#F8F8FC', '#1A3133', 'SVG RNCP : Blocs'],
     ['#F8F8FC', '#1A2D42', 'SVG RNCP : Modules'],
-    ['#F8F8FC', '#1E1E34', 'SVG RNCP : attributs du module']
+    ['#F8F8FC', '#1E1E34', 'SVG RNCP : attributs du module'],
+    // Entrée sombre de vue-ensemble.html
+    ['#F8F8FC', '#23233A', 'Entrée Vue d ensemble : liens et chiffres phases SVG'],
+    ['#C7D2FE', '#23233A', 'Entrée Vue d ensemble : numéros losanges SVG']
   ];
 
   for (const [texte, fond, libelle] of textesCourants7) {
@@ -233,7 +236,16 @@ test('toutes les couleurs de texte des SVG clairs (briques et exemple concret) a
     ['#075985', '#EDF7FE', 'SVG exemple niveau Objectif'],
     ['#6B21A8', '#F6EEFE', 'SVG exemple niveau Activité'],
     ['#3730A3', '#FFFFFF', 'SVG exemple Bloc B'],
-    ['#0F665E', '#FFFFFF', 'SVG exemple Bloc C']
+    ['#0F665E', '#FFFFFF', 'SVG exemple Bloc C'],
+    // SVG et états de modularisation.html (étapes 4 et 5 : parcours adapté & Votre mission)
+    ['#3730A3', '#EEF0FF', 'SVG parcours & Carte formation : Formation / Bloc 1 / état à suivre'],
+    ['#166534', '#EDFDF3', 'SVG parcours & Carte parcours : Certification / état acquis constaté'],
+    ['#6B21A8', '#F6EEFE', 'Animation parcours : état à renforcer'],
+    ['#4E4E60', '#F1F1FA', 'Animation parcours : état non suivi (fond clair)'],
+    ['#4E4E60', '#E6E7F2', 'Animation parcours : état non suivi (bande hachurée)'],
+    ['#0F665E', '#EBFAF8', 'SVG Carte de formation : Bloc 2'],
+    ['#191929', '#FFFFFF', 'SVG Carte de formation : Modules M1 à M6'],
+    ['#B4500F', '#FEF8F4', 'Fiche de route : règle poste de contrôle']
   ];
 
   for (const [texte, fond, libelle] of couplesSvgClairs) {

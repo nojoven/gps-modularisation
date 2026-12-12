@@ -20,22 +20,22 @@ import {
   lireRoleChoisi,
   enregistrerRoleChoisi
 } from '../logique/roles.js';
-import { monterRoute, surlignerEtapesRoute } from './route.js?v=9.1';
+import { monterRoute, surlignerEtapesRoute } from './route.js?v=9.3';
 import {
   monterLogigramme,
   marquerEtapeCouranteLogigramme,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.1';
+} from './logigramme.js?v=9.3';
 import {
   monterEtapesEclatees,
   surlignerRoleEtapesEclatees,
   ouvrirEtapeMobile
-} from './phase-etapes.js?v=9.1';
-import { monterCarrouselKit } from './carrousel-kit.js?v=9.1';
-import { monterVideo } from './video.js?v=9.1';
-import { monterQuiz } from './quiz.js?v=9.1';
-import { construireStructurePagePhase } from './phase-structure.js?v=9.1';
-import { initialiserAnimationsPhase } from '../animations/phase.js?v=9.1';
+} from './phase-etapes.js?v=9.3';
+import { monterCarrouselKit } from './carrousel-kit.js?v=9.3';
+import { monterVideo } from './video.js?v=9.3';
+import { monterQuiz } from './quiz.js?v=9.3';
+import { construireStructurePagePhase } from './phase-structure.js?v=9.3';
+import { initialiserAnimationsPhase } from '../animations/phase.js?v=9.3';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -212,11 +212,11 @@ export function monterPagePhase({
   });
 
   const hoteSuiteFin = document.getElementById('hote-suite-fin');
-  const suiteFinRefs =
-    monterSuiteFin && hoteSuiteFin ? monterSuiteFin(hoteSuiteFin) ?? {} : {};
-  const hoteLogiComplet = suiteFinRefs.conteneurLogigrammeComplet ?? null;
+  if (monterSuiteFin && hoteSuiteFin) {
+    monterSuiteFin(hoteSuiteFin);
+  }
 
-  // Synchronisation du rôle mémorisé sur la route, le logigramme, le sommaire, les étapes et le logigramme complet
+  // Synchronisation du rôle mémorisé sur la route, le logigramme, le sommaire et les étapes
   monterBandeauRolePhase(hoteRole, phase.id, (resume) => {
     const numeros = resume ? resume.numerosPrincipaux : [];
     const role = resume ? resume.role : null;
@@ -224,9 +224,6 @@ export function monterPagePhase({
     surlignerRoleLogigramme(hoteLogi, numeros);
     surlignerRoleLogigramme(hoteSommaire, numeros);
     surlignerRoleEtapesEclatees(hoteEtapes, numeros);
-    if (hoteLogiComplet) {
-      surlignerRoleLogigramme(hoteLogiComplet, numeros);
-    }
   });
 
   // Suivi de l'étape active dans la rangée et le sommaire collant du logigramme

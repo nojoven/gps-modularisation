@@ -10,73 +10,56 @@
   <link rel="icon" type="image/png" sizes="32x32" href="images/logos/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="images/logos/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/logos/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/fonts.css?v=9.1">
-  <link rel="stylesheet" href="css/variables.css?v=9.1">
-  <link rel="stylesheet" href="css/base.css?v=9.1">
-  <link rel="stylesheet" href="css/composants/entete.css?v=9.1">
-  <link rel="stylesheet" href="css/composants/boutons-badges.css?v=9.1">
-  <link rel="stylesheet" href="css/composants/schemas-communs.css?v=9.1">
-  <link rel="stylesheet" href="css/composants/route.css?v=9.1">
-  <link rel="stylesheet" href="css/composants/route-filtre.css?v=9.1">
-  <link rel="stylesheet" href="css/composants/accueil-concepts.css?v=9.1">
-  <link rel="stylesheet" href="css/composants/accueil-roles.css?v=9.1">
-  <link rel="stylesheet" href="css/composants/pied.css?v=9.1">
-  <link rel="stylesheet" href="css/composants/defilement.css?v=9.1">
-  <link rel="stylesheet" href="css/composants/sommaire.css?v=9.1">
-  <link rel="stylesheet" href="css/composants/responsive-tablette.css?v=9.1">
-  <link rel="stylesheet" href="css/composants/responsive-mobile.css?v=9.1">
-  <link rel="stylesheet" href="css/composants/responsive-mobile-accueil.css?v=9.1">
-  <link rel="stylesheet" href="css/animations.css?v=9.1">
+  <link rel="stylesheet" href="css/fonts.css?v=9.3">
+  <link rel="stylesheet" href="css/variables.css?v=9.3">
+  <link rel="stylesheet" href="css/base.css?v=9.3">
+  <link rel="stylesheet" href="css/composants/entete.css?v=9.3">
+  <link rel="stylesheet" href="css/composants/boutons-badges.css?v=9.3">
+  <link rel="stylesheet" href="css/composants/hero.css?v=9.3">
+  <link rel="stylesheet" href="css/composants/schemas-communs.css?v=9.3">
+  <link rel="stylesheet" href="css/composants/route.css?v=9.3">
+  <link rel="stylesheet" href="css/composants/route-filtre.css?v=9.3">
+  <link rel="stylesheet" href="css/composants/accueil-concepts.css?v=9.3">
+  <link rel="stylesheet" href="css/composants/modularisation-page.css?v=9.3">
+  <link rel="stylesheet" href="css/composants/modularisation-parcours.css?v=9.3">
+  <link rel="stylesheet" href="css/composants/accueil-roles.css?v=9.3">
+  <link rel="stylesheet" href="css/composants/pied.css?v=9.3">
+  <link rel="stylesheet" href="css/composants/defilement.css?v=9.3">
+  <link rel="stylesheet" href="css/composants/sommaire.css?v=9.3">
+  <link rel="stylesheet" href="css/composants/responsive-tablette.css?v=9.3">
+  <link rel="stylesheet" href="css/composants/responsive-mobile.css?v=9.3">
+  <link rel="stylesheet" href="css/composants/responsive-mobile-accueil.css?v=9.3">
+  <link rel="stylesheet" href="css/animations.css?v=9.3">
 </head>
 <body>
   <div id="entete-site"></div>
   <div id="fil-ariane"></div>
 
   <main id="contenu-principal">
-    <!-- Entrée de la page : lien avec la démarche INNOPIA et cap vers les rôles -->
-    <section class="section-bande section-fond-teinte section-entree-modularisation" aria-labelledby="titre-modularisation">
-      <div class="conteneur entree-modularisation-grille">
-        <div>
-          <p class="section-surtitre">De la démarche INNOPIA à votre chantier</p>
-          <h1 id="titre-modularisation" class="entree-modularisation-titre">La modularisation</h1>
-          <p class="chapeau entree-modularisation-chapeau">
-            Vous connaissez le sens de la démarche INNOPIA ; découvrez maintenant comment une formation
-            se découpe en briques, comment les cinq phases s'enchaînent et quelles étapes relèvent de votre rôle.
-          </p>
-          <div class="entree-modularisation-actions">
-            <a class="bouton bouton-principal" href="#route-et-role">
-              Trouver mon rôle sur la route ↓
-            </a>
-            <a class="bouton bouton-secondaire" href="index.html">
-              ← Revoir la démarche INNOPIA
-            </a>
-          </div>
-        </div>
+    <!-- 1. Entrée de la page et Fiche de route -->
+    <div id="modularisation-entree"></div>
 
-        <aside class="entree-modularisation-repere" aria-label="Repères de cette page">
-          <p class="entree-repere-titre">Sur cette page</p>
-          <ol class="entree-repere-liste">
-            <li><a href="#comprendre-modularisation">Comprendre la modularisation en briques</a></li>
-            <li><a href="#route-et-role">Parcourir la route et situer votre rôle</a></li>
-            <li><a href="#ce-qui-change">Mesurer ce qui change dans vos pratiques</a></li>
-            <li><a href="#commencer-itineraire">Entrer dans la phase 1 : Cadrer</a></li>
-          </ol>
-        </aside>
-      </div>
-    </section>
+    <!-- 2. Quatre raisons de transformer une formation -->
+    <div id="modularisation-raisons"></div>
 
-    <!-- Comprendre la modularisation (vue éclatée des briques génériques) -->
-    <div id="modularisation-concepts"></div>
+    <!-- 3. Du même parcours pour tous au parcours de chacun (#comprendre-modularisation) -->
+    <div id="modularisation-parcours"></div>
 
-    <!-- La route des cinq phases fusionnée avec « Où suis-je ? » -->
+    <!-- 4. Ce qui change pour vous (section sombre) -->
+    <div id="modularisation-ce-qui-change"></div>
+
+    <!-- 5. La route des cinq phases et votre rôle (#route-et-role) -->
     <div id="modularisation-route-role"></div>
 
-    <!-- Ce qui change pour vous (section sombre) + départ vers 1. Cadrer (section claire) -->
-    <div id="modularisation-ce-qui-change"></div>
+    <!-- 6. Votre mission : préparer la transformation de votre formation -->
+    <div id="modularisation-mission"></div>
+
+    <!-- 7. Départ vers la phase 1 : Cadrer -->
+    <div id="modularisation-depart"></div>
   </main>
 
   <div id="pied-page"></div>
 
-  <script type="module" src="js/pages/modularisation.js?v=9.1"></script>
+  <script type="module" src="js/pages/modularisation.js?v=9.3"></script>
 </body>
 </html>

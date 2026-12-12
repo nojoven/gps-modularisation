@@ -1,0 +1,106 @@
+/** Page Vue d'ensemble : entrée sombre, mini-repère visuel et liens d'ancres. */
+
+.entree-vue-ensemble {
+  padding-block: var(--espace-xl);
+}
+
+.entree-vue-ensemble-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.entree-vue-ensemble-titre {
+  margin: 0 0 var(--espace-s);
+  font-size: var(--taille-h1-page);
+  color: var(--couleur-texte-sur-sombre);
+}
+
+.entree-vue-ensemble-chapeau {
+  margin: 0 0 1.25rem;
+  max-width: var(--largeur-ligne-max);
+  color: var(--couleur-texte-secondaire-sombre);
+}
+
+.entree-vue-ensemble-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+}
+
+.bouton-secondaire-sombre {
+  background: var(--couleur-surface-sombre);
+  color: var(--couleur-texte-sur-sombre);
+  border-color: var(--couleur-indigo-sur-sombre);
+}
+
+.bouton-secondaire-sombre:hover {
+  background: #2E2B61;
+  color: var(--couleur-surface);
+  border-color: var(--couleur-lien-sur-sombre);
+  text-decoration: none;
+}
+
+.entree-vue-ensemble-repere {
+  padding: 1.2rem 1.35rem;
+  border-radius: var(--rayon-l);
+  background: var(--couleur-surface-sombre);
+  border: 1px solid var(--couleur-bordure-sombre);
+  border-left: 5px solid var(--couleur-indigo-sur-sombre);
+}
+
+.entree-vue-ensemble-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--espace-m);
+}
+
+.entree-vue-ensemble-repere-titre {
+  margin: 0 0 var(--espace-s);
+  font-size: var(--taille-badge);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--couleur-lien-sur-sombre);
+}
+
+.entree-vue-ensemble-repere-liste {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  counter-reset: repere-vue;
+}
+
+.entree-vue-ensemble-repere-liste li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  counter-increment: repere-vue;
+}
+
+.entree-vue-ensemble-repere-liste li::before {
+  content: "0" counter(repere-vue);
+  font-family: var(--police-titre);
+  font-size: var(--taille-badge);
+  font-weight: 700;
+  color: var(--couleur-lien-sur-sombre);
+  flex-shrink: 0;
+}
+
+.entree-vue-ensemble-repere-liste a {
+  color: var(--couleur-texte-sur-sombre);
+  font-weight: 600;
+}
+
+.entree-vue-ensemble-repere-liste a:hover {
+  color: var(--couleur-lien-sur-sombre);
+}
+
+@media (max-width: 1024px) {
+  .entree-vue-ensemble-grille {
+    grid-template-columns: 1fr;
+  }
+}

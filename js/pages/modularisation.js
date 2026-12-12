@@ -3,20 +3,37 @@
  *  POINT D'ENTRÉE DE LA PAGE « LA MODULARISATION » (modularisation.html)
  * ============================================================================
  *  Fichier externe (aucun script en ligne pour respecter la CSP stricte) :
- *  monte l'en-tête, le fil d'Ariane et le pied communs, la vue éclatée des
- *  briques modulaires, la route fusionnée avec « Où suis-je ? », la section
- *  sombre « Ce qui change pour vous », le départ vers Cadrer et les animations
- *  uniques au défilement.
+ *  monte dans l'ordre l'entrée et la Fiche de route, les quatre raisons,
+ *  l'animation « Du même parcours pour tous au parcours de chacun », la
+ *  section sombre « Ce qui change pour vous », la route des cinq phases et les
+ *  neuf rôles, « Votre mission », le départ vers Cadrer et les animations.
  */
 
-import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.1';
-import { monterSectionsConcepts } from '../vues/accueil-concepts.js?v=9.1';
-import { monterSectionRouteEtRole } from '../vues/accueil-roles.js?v=9.1';
-import { monterSectionCeQuiChange } from '../vues/accueil-innopia.js?v=9.1';
-import { initialiserAnimationsAccueil } from '../animations/accueil.js?v=9.1';
+import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.3';
+import {
+  monterEntreeModularisation,
+  monterQuatreRaisons,
+  monterVotreMission
+} from '../vues/modularisation-sections.js?v=9.3';
+import { monterSectionParcoursAdapte } from '../vues/modularisation-parcours.js?v=9.3';
+import {
+  monterSectionCeQuiChange,
+  monterDepartCadrer
+} from '../vues/accueil-innopia.js?v=9.3';
+import { monterSectionRouteEtRole } from '../vues/accueil-roles.js?v=9.3';
+import { initialiserAnimationsAccueil } from '../animations/accueil.js?v=9.3';
+import { initialiserAnimationParcours } from '../animations/modularisation-parcours.js?v=9.3';
 
 initialiserMiseEnPage({ pageCourante: 'modularisation' });
-monterSectionsConcepts(document.getElementById('modularisation-concepts'));
-monterSectionRouteEtRole(document.getElementById('modularisation-route-role'));
+
+monterEntreeModularisation(document.getElementById('modularisation-entree'));
+monterQuatreRaisons(document.getElementById('modularisation-raisons'));
+monterSectionParcoursAdapte(document.getElementById('modularisation-parcours'));
 monterSectionCeQuiChange(document.getElementById('modularisation-ce-qui-change'));
-initialiserAnimationsAccueil(document.getElementById('contenu-principal'));
+monterSectionRouteEtRole(document.getElementById('modularisation-route-role'));
+monterVotreMission(document.getElementById('modularisation-mission'));
+monterDepartCadrer(document.getElementById('modularisation-depart'));
+
+const principal = document.getElementById('contenu-principal');
+initialiserAnimationsAccueil(principal);
+initialiserAnimationParcours(principal);

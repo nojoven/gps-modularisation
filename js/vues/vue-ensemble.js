@@ -1,0 +1,185 @@
+/**
+ * ============================================================================
+ *  VUE DE LA PAGE « VUE D'ENSEMBLE » (vue-ensemble.html) — GPS INNOPIA
+ * ============================================================================
+ *  Monte la page Vue d'ensemble :
+ *  1. Entrée sombre courte faisant le lien avec la phase 5 (Intégrer) ;
+ *  2. Le logigramme complet des cinq phases (surligné si un rôle est mémorisé) ;
+ *  3. Le quiz de toute la route (`toute-la-route`) ;
+ *  4. Navigation de fin vers Intégrer et l'accueil.
+ */
+
+import { phasesPrincipales } from '../logique/navigation.js';
+import { lireRoleChoisi, resumerRole } from '../logique/roles.js';
+import {
+  monterLogigrammeComplet,
+  surlignerRoleLogigramme
+} from './logigramme.js?v=9.3';
+import { monterQuiz } from './quiz.js?v=9.3';
+
+/**
+ * Construit le mini-schéma SVG synoptique des cinq phases et six losanges de
+ * contrôle dans l'entrée sombre (sans texte redondant ni donnée inventée).
+ *
+ * @returns {string} Balisage SVG décoratif (`aria-hidden="true"`).
+ */
+function rendreSchemaEntreeSvg() {
+  return `
+    <svg
+      class="entree-vue-ensemble-svg"
+      viewBox="0 0 420 74"
+      role="img"
+      aria-label="Cinq phases de Cadrer à Intégrer et six postes de contrôle en losange aux étapes 5, 8, 11, 15, 18 et 20"
+    >
+      <rect x="8" y="24" width="66" height="8" rx="4" fill="#818CF8" />
+      <rect x="82" y="24" width="84" height="8" rx="4" fill="#2DD4BF" />
+      <rect x="174" y="24" width="76" height="8" rx="4" fill="#38BDF8" />
+      <rect x="258" y="24" width="84" height="8" rx="4" fill="#C084FC" />
+      <rect x="350" y="24" width="62" height="8" rx="4" fill="#4ADE80" />
+
+      <g transform="translate(116,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#F17127" /></g>
+      <g transform="translate(158,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#F17127" /></g>
+      <g transform="translate(220,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#F17127" /></g>
+      <g transform="translate(300,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#F17127" /></g>
+      <g transform="translate(362,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#F17127" /></g>
+      <g transform="translate(402,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#F17127" /></g>
+
+      <g font-family="Source Sans 3, system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8F8FC" text-anchor="middle">
+        <text x="41" y="58">1</text>
+        <text x="124" y="58">2</text>
+        <text x="212" y="58">3</text>
+        <text x="300" y="58">4</text>
+        <text x="381" y="58">5</text>
+      </g>
+      <g font-family="Source Sans 3, system-ui, sans-serif" font-size="11" font-weight="700" fill="#C7D2FE" text-anchor="middle">
+        <text x="116" y="13">5</text>
+        <text x="158" y="13">8</text>
+        <text x="220" y="13">11</text>
+        <text x="300" y="13">15</text>
+        <text x="362" y="13">18</text>
+        <text x="402" y="13">20</text>
+      </g>
+    </svg>
+  `;
+}
+
+/**
+ * Monte le contenu complet de `vue-ensemble.html` dans `#vue-ensemble-racine`.
+ *
+ * @param {HTMLElement|null} conteneur Élément hôte principal.
+ */
+export function monterPageVueEnsemble(conteneur) {
+  if (!conteneur) {
+    return;
+  }
+
+  const nomsPhases = phasesPrincipales()
+    .map((p) => p.nom)
+    .join(', ');
+
+  conteneur.innerHTML = `
+    <!-- 1. Entrée sombre : lien avec la phase 5 (Intégrer) -->
+    <section
+      class="section-bande section-sombre entree-vue-ensemble"
+      aria-labelledby="titre-vue-ensemble"
+    >
+      <div class="conteneur entree-vue-ensemble-grille">
+        <div>
+          <p class="section-surtitre section-surtitre-sombre">Après la phase 5 : Intégrer</p>
+          <h1 id="titre-vue-ensemble" class="entree-vue-ensemble-titre">Vue d'ensemble</h1>
+          <p class="chapeau entree-vue-ensemble-chapeau">
+            Les cinq phases (${nomsPhases}), leurs vingt étapes et leurs six postes de contrôle réunis au même endroit, suivis du quiz de toute la route.
+          </p>
+          <div class="entree-vue-ensemble-actions">
+            <a class="bouton bouton-principal" href="#logigramme-complet">
+              Voir le logigramme complet ↓
+            </a>
+            <a class="bouton bouton-secondaire bouton-secondaire-sombre" href="#quiz-toute-la-route">
+              Accéder au quiz de toute la route ↓
+            </a>
+          </div>
+        </div>
+
+        <aside class="entree-vue-ensemble-repere" aria-label="Repères de cette page">
+          ${rendreSchemaEntreeSvg()}
+          <p class="entree-vue-ensemble-repere-titre">Sur cette page</p>
+          <ol class="entree-vue-ensemble-repere-liste">
+            <li><a href="#logigramme-complet">Le logigramme complet des cinq phases</a></li>
+            <li><a href="#quiz-toute-la-route">Quiz de toute la route</a></li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. Le logigramme complet des 5 phases -->
+    <section
+      id="logigramme-complet"
+      class="section-bande section-fond-blanc"
+      aria-labelledby="titre-logigramme-complet"
+    >
+      <div class="conteneur">
+        <p class="section-surtitre">Vue d'ensemble des 20 étapes</p>
+        <h2 id="titre-logigramme-complet">Le logigramme complet des cinq phases</h2>
+        <p class="chapeau section-chapeau">
+          Les cinq rangées réunies au même endroit : cliquez sur n'importe quelle case pour ouvrir directement l'étape correspondante.
+        </p>
+        <div id="hote-logigramme-complet"></div>
+      </div>
+    </section>
+
+    <!-- 3. Le quiz de toute la route -->
+    <section
+      id="quiz-toute-la-route"
+      class="section-bande section-fond-page"
+      aria-label="Quiz de toute la route"
+    >
+      <div class="conteneur">
+        <p class="section-surtitre">Bilan de l'itinéraire</p>
+        <h2>Quiz de toute la route</h2>
+        <p class="chapeau section-chapeau">
+          Questions générales et deux questions par phase pour vérifier que vous maîtrisez l'ensemble du processus, de Cadrer jusqu'à la mise en exploitation.
+        </p>
+        <div id="hote-quiz-toute-la-route"></div>
+      </div>
+    </section>
+
+    <!-- 4. Navigation de fin de page -->
+    <section
+      class="section-bande section-fond-teinte"
+      aria-label="Poursuivre la navigation"
+    >
+      <div class="conteneur">
+        <nav class="nav-phase-bas" aria-label="Navigation de fin de vue d'ensemble">
+          <a class="bouton bouton-secondaire" href="phase-5-integrer.html">
+            ← Phase 5 : Intégrer
+          </a>
+          <a class="bouton bouton-principal" href="index.html">
+            Revenir à l'accueil →
+          </a>
+        </nav>
+      </div>
+    </section>
+  `;
+
+  const hoteLogiComplet = conteneur.querySelector('#hote-logigramme-complet');
+  const hoteQuizComplet = conteneur.querySelector('#hote-quiz-toute-la-route');
+
+  monterLogigrammeComplet(hoteLogiComplet);
+  monterQuiz(hoteQuizComplet, {
+    identifiant: 'toute-la-route',
+    titre: 'Quiz de toute la route — Les 5 phases',
+    phaseNumero: 5
+  });
+
+  // Surligne automatiquement les étapes du rôle mémorisé s'il existe déjà
+  const synchroniserRoleMemorise = () => {
+    const idRole = lireRoleChoisi();
+    const resume = idRole ? resumerRole(idRole) : null;
+    surlignerRoleLogigramme(
+      hoteLogiComplet,
+      resume ? resume.numerosPrincipaux : []
+    );
+  };
+  synchroniserRoleMemorise();
+  window.addEventListener('gps:progression-effacee', synchroniserRoleMemorise);
+}

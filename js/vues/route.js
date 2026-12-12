@@ -8,12 +8,12 @@
  */
 
 import { construireModeleRoute } from '../logique/route.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.1';
-import { animerRouteSvg } from '../animations/route.js?v=9.1';
-import {
-  rendreVarianteHero,
-  rendreVarianteEntreePhase
-} from './route-svg.js?v=9.1';
+import { rolesDeLaPhase } from '../logique/roles.js';
+import { DESCRIPTIONS_PHASES } from '../../donnees/page-modularisation.js';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.3';
+import { illustrationPhaseSvg } from './modularisation-illustrations.js?v=9.3';
+import { animerRouteSvg } from '../animations/route.js?v=9.3';
+import { rendreVarianteHero, rendreVarianteEntreePhase } from './route-svg.js?v=9.3';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -55,12 +55,16 @@ function definirOuvertureArretMobile(arret, ouvert) {
  * @param {HTMLElement} conteneur Élément hôte.
  * @param {object} modele Modèle issu de `construireModeleRoute`.
  */
-function rendreVarianteComplete(conteneur, modele) {
+function rendreVarianteComplete(conteneur, modele, { surClicRolesPhase = null } = {}) {
   const arretsHtml = modele.troncons
     .map((troncon) => {
       const etapesTroncon = modele.points.filter((pt) => pt.phaseId === troncon.id);
       const nbEtapes = etapesTroncon.length;
       const numeroGrand = String(troncon.numero).padStart(2, '0');
+      const rolesPhase = rolesDeLaPhase(troncon.id);
+      const nomsRolesTexte = rolesPhase.map((r) => echapperHtml(r.libelle)).join(', ');
+      const descriptionPhase = DESCRIPTIONS_PHASES[troncon.id] ?? '';
+      const visuelPhase = illustrationPhaseSvg(troncon.id);
 
       const pastillesEtapes = etapesTroncon
         .map((pt) => {
@@ -93,22 +97,16 @@ function rendreVarianteComplete(conteneur, modele) {
             </div>
 
             <div class="route-arret-titre-barre">
-              <h3 class="route-arret-nom">
-                <span class="sr-seulement">Phase ${troncon.numero} : </span>${echapperHtml(troncon.nom)}
-              </h3>
-              <button
-                type="button"
-                class="route-arret-toggle"
-                data-route-toggle="${troncon.id}"
-                aria-expanded="false"
-                aria-controls="route-arret-corps-${troncon.numero}"
-              >
+              <h3 class="route-arret-nom"><span class="sr-seulement">Phase ${troncon.numero} : </span>${echapperHtml(troncon.nom)}</h3>
+              <button type="button" class="route-arret-toggle" data-route-toggle="${troncon.id}" aria-expanded="false" aria-controls="route-arret-corps-${troncon.numero}">
                 <span class="route-arret-toggle-texte">Voir les ${nbEtapes} étapes</span>
                 <span class="route-arret-toggle-chevron" aria-hidden="true">▾</span>
               </button>
             </div>
 
             <div id="route-arret-corps-${troncon.numero}" class="route-arret-corps">
+              <div class="route-arret-visuel" aria-hidden="true">${visuelPhase}</div>
+              ${descriptionPhase ? `<p class="route-arret-description">${echapperHtml(descriptionPhase)}</p>` : ''}
               <p class="route-arret-resume">
                 <strong>${nbEtapes} étapes</strong> (étapes ${troncon.debut} à ${troncon.fin})
               </p>
@@ -120,10 +118,16 @@ function rendreVarianteComplete(conteneur, modele) {
                 ${pastillesEtapes}
               </ul>
 
+              <p class="route-arret-roles-mobile">
+                <strong>Rôles concernés (${rolesPhase.length}) :</strong> ${nomsRolesTexte}
+              </p>
+
               <div class="route-arret-pied">
+                <button type="button" class="route-arret-roles-btn" data-phase-roles="${troncon.id}" aria-pressed="false">
+                  ${pictogrammeSvg('role', { taille: 16 })}<span>Rôles concernés</span>
+                </button>
                 <a class="route-arret-action" href="${troncon.href}"${ariaCourant}>
-                  <span>Voir la phase</span>
-                  <span class="route-arret-fleche" aria-hidden="true">→</span>
+                  <span>Voir la phase</span><span class="route-arret-fleche" aria-hidden="true">→</span>
                 </a>
               </div>
             </div>
@@ -162,6 +166,34 @@ function rendreVarianteComplete(conteneur, modele) {
       const ouvert = bouton.getAttribute('aria-expanded') === 'true';
       definirOuvertureArretMobile(arret, !ouvert);
     });
+  });
+
+  if (typeof surClicRolesPhase === 'function') {
+    conteneur.querySelectorAll('[data-phase-roles]').forEach((bouton) => {
+      bouton.addEventListener('click', () => {
+        surClicRolesPhase(bouton.dataset.phaseRoles);
+      });
+    });
+  }
+}
+
+/**
+ * Met à jour l'état `aria-pressed` des boutons « Rôles concernés » et l'état
+ * visuel de la carte de phase consultée sur la route complète.
+ *
+ * @param {HTMLElement|null} conteneur Conteneur racine où la route est montée.
+ * @param {string|null} [idPhase=null] Identifiant de la phase consultée ou `null`.
+ */
+export function marquerPhaseRolesActive(conteneur, idPhase = null) {
+  if (!conteneur) return;
+  conteneur.querySelectorAll('[data-phase-roles]').forEach((bouton) => {
+    const active = Boolean(idPhase) && bouton.dataset.phaseRoles === idPhase;
+    bouton.setAttribute('aria-pressed', String(active));
+    bouton.classList.toggle('est-active', active);
+  });
+  conteneur.querySelectorAll('.route-arret').forEach((arret) => {
+    const active = Boolean(idPhase) && arret.dataset.phaseId === idPhase;
+    arret.classList.toggle('est-phase-consultee', active);
   });
 }
 
@@ -230,7 +262,12 @@ export function surlignerEtapesRoute(conteneur, numerosEtapes = [], role = null)
  */
 export function monterRoute(
   conteneur,
-  { phaseActive = null, variante = 'complete', animer = true } = {}
+  {
+    phaseActive = null,
+    variante = 'complete',
+    animer = true,
+    surClicRolesPhase = null
+  } = {}
 ) {
   if (!conteneur) return null;
 
@@ -246,6 +283,6 @@ export function monterRoute(
     return null;
   }
 
-  rendreVarianteComplete(conteneur, modeleHorizontal);
+  rendreVarianteComplete(conteneur, modeleHorizontal, { surClicRolesPhase });
   return null;
 }

@@ -7,17 +7,17 @@
  *  que la vue éclatée et les sections spécifiques correspondantes.
  */
 
-import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.1';
-import { monterPagePhase } from '../vues/phase-gabarit.js?v=9.1';
-import { monterAvantDePrendreLaRoute } from '../vues/avant-depart.js?v=9.1';
-import { monterSchemaConcevoir } from '../vues/schema-concevoir.js?v=9.1';
-import { monterSchemaIdentifier } from '../vues/schema-identifier.js?v=9.1';
-import { monterSchemaProduire } from '../vues/schema-produire.js?v=9.1';
+import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.3';
+import { monterPagePhase } from '../vues/phase-gabarit.js?v=9.3';
+import { monterAvantDePrendreLaRoute } from '../vues/avant-depart.js?v=9.3';
+import { monterSchemaConcevoir } from '../vues/schema-concevoir.js?v=9.3';
+import { monterSchemaIdentifier } from '../vues/schema-identifier.js?v=9.3';
+import { monterSchemaProduire } from '../vues/schema-produire.js?v=9.3';
 import {
   monterSchemaIntegrer,
   monterSuiteIntegrer
-} from '../vues/schema-integrer.js?v=9.1';
-import { monterSchemaExemple } from '../vues/schema-exemple.js?v=9.1';
+} from '../vues/schema-integrer.js?v=9.3';
+import { monterSchemaExemple } from '../vues/schema-exemple.js?v=9.3';
 
 /** Configurations éditoriales des cinq pages de phase. */
 const CONFIGS_PHASES = Object.freeze({
@@ -100,10 +100,34 @@ const CONFIGS_PHASES = Object.freeze({
   }
 });
 
+const ANCRES_DEPLACEES_INTEGRER = new Set([
+  '#logigramme-complet',
+  '#titre-logigramme-complet',
+  '#hote-logigramme-complet',
+  '#quiz-toute-la-route',
+  '#hote-quiz-toute-la-route'
+]);
+
 const idPhase = document.body?.dataset?.phase;
+
+const redirigerSiAncreDeplaceeIntegrer = () => {
+  if (idPhase !== 'integrer') {
+    return false;
+  }
+  const ancre = window.location.hash;
+  if (ANCRES_DEPLACEES_INTEGRER.has(ancre)) {
+    window.location.replace(`vue-ensemble.html${ancre}`);
+    return true;
+  }
+  return false;
+};
+
+const redirectionEnCours = redirigerSiAncreDeplaceeIntegrer();
+window.addEventListener('hashchange', redirigerSiAncreDeplaceeIntegrer);
+
 const config = idPhase ? CONFIGS_PHASES[idPhase] : null;
 
-if (config) {
+if (!redirectionEnCours && config) {
   initialiserMiseEnPage({ pageCourante: config.idPhase });
   monterPagePhase(config);
 }

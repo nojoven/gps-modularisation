@@ -306,7 +306,7 @@
   border-top: 1px solid var(--couleur-bordure);
 }
 
-/* Sur-titres et chapeaux de section communs aux sept pages */
+/* Sur-titres et chapeaux de section communs aux huit pages */
 .section-surtitre {
   margin: 0 0 var(--espace-xs);
   font-size: var(--taille-badge);

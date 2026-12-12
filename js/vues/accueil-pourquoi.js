@@ -14,7 +14,7 @@ import {
   HISTORIQUE,
   LECON_INNOPIA_1
 } from '../../donnees/innopia.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.1';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.3';
 
 /** Pictogrammes distincts associés dans l'ordre aux 3 cartes affichées. */
 const PICTOS_MYTHES = Object.freeze([

@@ -4,7 +4,7 @@
  * ============================================================================
  *  Définit, pour chaque zone animée de `index.html` et `modularisation.html`,
  *  son état statique final (animations réduites) et sa timeline GSAP unique
- *  (sans boucle) : `trois-temps`, `frise-historique`, `geste-pro`, `lego`.
+ *  (sans boucle) : `trois-temps`, `frise-historique`, `geste-pro`.
  */
 
 import { gsap } from '../../vendor/gsap/index.js';
@@ -16,7 +16,7 @@ gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
 /**
  * Fabrique l'état statique et la timeline GSAP pour une zone animée donnée.
  *
- * @param {string} type Identifiant (`trois-temps`, `frise-historique`, `geste-pro`, `lego`).
+ * @param {string} type Identifiant (`trois-temps`, `frise-historique`, `geste-pro`).
  * @param {HTMLElement} conteneur Élément DOM contenant les pièces à animer.
  * @param {boolean} [avecScrollTrigger=true] Lie la timeline au défilement si vrai, sinon joue immédiatement.
  * @returns {{statique: () => void, construire: () => gsap.core.Timeline}} Recette d'animation.
@@ -156,40 +156,10 @@ export function obtenirRecetteAnimation(type, conteneur, avecScrollTrigger = tru
     };
   }
 
-  // `lego`
-  const briques = conteneur.querySelectorAll('.lego-brique');
-  const parcours = conteneur.querySelectorAll('.lego-parcours');
-  const cert = conteneur.querySelector('.lego-certification');
   return {
-    statique() {
-      gsap.set(briques, { opacity: 1, x: 0, y: 0, scale: 1 });
-      gsap.set(parcours, { opacity: 1, x: 0 });
-      if (cert) gsap.set(cert, { opacity: 1, scale: 1 });
-    },
+    statique() {},
     construire() {
-      gsap.set(briques, { opacity: 0, x: -34, scale: 0.88, transformOrigin: 'center center' });
-      gsap.set(parcours, { opacity: 0, x: -16 });
-      if (cert) gsap.set(cert, { opacity: 0, scale: 0.9, transformOrigin: 'center center' });
-      const tl = gsap.timeline(optionsTimeline);
-      tl.to(briques, {
-        opacity: 1,
-        x: 0,
-        scale: 1,
-        duration: 0.38,
-        stagger: 0.07,
-        ease: 'back.out(1.3)'
-      });
-      tl.to(parcours, {
-        opacity: 1,
-        x: 0,
-        duration: 0.36,
-        stagger: 0.15,
-        ease: 'power2.out'
-      });
-      if (cert) {
-        tl.to(cert, { opacity: 1, scale: 1, duration: 0.32, ease: 'back.out(1.5)' });
-      }
-      return tl;
+      return gsap.timeline();
     }
   };
 }

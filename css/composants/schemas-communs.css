@@ -1,4 +1,4 @@
-/** Cadres communs aux schémas SVG (briques sur La modularisation, exemple concret sur Intégrer). */
+/** Cadres communs aux schémas SVG (exemple concret sur Intégrer et schémas de phase). */
 
 .schema-cadre {
   margin: 0;
@@ -23,13 +23,4 @@
   font-size: var(--taille-petit);
   color: var(--couleur-texte-secondaire);
   max-width: var(--largeur-ligne-max);
-}
-
-.concept-briques-bloc {
-  margin-top: var(--espace-m);
-}
-
-.concept-sous-titre {
-  margin: 0 0 0.75rem;
-  font-size: 1.35rem;
 }

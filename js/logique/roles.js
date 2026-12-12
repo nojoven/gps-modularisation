@@ -9,7 +9,12 @@
  */
 
 import { ROLES, ETAPES, PHASES } from '../../donnees/processus.js';
-import { phaseDeLEtape, urlDeLaPhase } from './navigation.js';
+import {
+  phaseParId,
+  etapesDeLaPhase,
+  phaseDeLEtape,
+  urlDeLaPhase
+} from './navigation.js';
 import {
   CLES_STOCKAGE,
   lireJSON,
@@ -69,6 +74,46 @@ export function etapesDuRole(
         Array.isArray(etape.porteurs) && etape.porteurs.includes(role.id)
     )
     .sort((a, b) => a.numero - b.numero);
+}
+
+/**
+ * Renvoie les rôles officiels porteurs d'au moins une étape d'une phase donnée,
+ * dans l'ordre officiel du logigramme et sans doublon (étape 17 et ses deux
+ * rôles compris ; ignore tout identifiant de porteur inconnu).
+ *
+ * @param {string} idOuClePhase Identifiant (`produire`) ou clé Excel (`PRODUIRE`).
+ * @param {object} [options={}] Données injectables pour les tests.
+ * @param {Array<object>} [options.etapes=ETAPES] Liste des étapes.
+ * @param {Array<object>} [options.phases=PHASES] Liste des phases.
+ * @param {Array<object>} [options.roles=ROLES] Liste des rôles officiels.
+ * @returns {Array<object>} Rôles officiels concernés (tableau vide si phase inexistante).
+ */
+export function rolesDeLaPhase(
+  idOuClePhase,
+  { etapes = ETAPES, phases = PHASES, roles = ROLES } = {}
+) {
+  const phase = phaseParId(idOuClePhase, phases);
+  if (!phase) {
+    return [];
+  }
+
+  const etapesPhase = etapesDeLaPhase(phase.id, etapes, phases);
+  const idsPorteurs = new Set();
+  for (const etape of etapesPhase) {
+    if (!Array.isArray(etape.porteurs)) {
+      continue;
+    }
+    for (const idPorteur of etape.porteurs) {
+      const role = roleOfficielParId(idPorteur, roles);
+      if (role) {
+        idsPorteurs.add(role.id);
+      }
+    }
+  }
+
+  return roles
+    .filter((role) => idsPorteurs.has(role.id))
+    .map((role) => ({ ...role }));
 }
 
 /**

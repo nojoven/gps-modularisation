@@ -12,9 +12,9 @@
 
 import { GESTE_PROFESSIONNEL, MODULARISATION } from '../../donnees/innopia.js';
 import { urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.1';
-import { rendreSectionEnBref } from './accueil-en-bref.js?v=9.1';
-import { rendreSectionPourquoi } from './accueil-pourquoi.js?v=9.1';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.3';
+import { rendreSectionEnBref } from './accueil-en-bref.js?v=9.3';
+import { rendreSectionPourquoi } from './accueil-pourquoi.js?v=9.3';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -116,8 +116,7 @@ function rendreSchemaDecoupageRncp() {
 /**
  * Construit la section sombre « Ce qui change pour vous » (`GESTE_PROFESSIONNEL`
  * et `MODULARISATION.principe` ; les champs `avant`, `processus` et `apres`
- * restent conservés dans `donnees/innopia.js` sans être affichés), suivie de
- * la section claire de départ vers `1. Cadrer`.
+ * restent conservés dans `donnees/innopia.js` sans être affichés).
  *
  * @returns {string} Fragment HTML pour `modularisation.html`.
  */
@@ -173,10 +172,20 @@ function rendreSectionCeQuiChange() {
         </div>
       </div>
     </section>
+  `;
+}
 
+/**
+ * Construit la section claire de départ vers la phase 1 : Cadrer en pied de
+ * `modularisation.html` (fond de page, alterné après `#votre-mission` blanc).
+ *
+ * @returns {string} Fragment HTML de départ vers Cadrer.
+ */
+function rendreDepartCadrer() {
+  return `
     <section
       id="commencer-itineraire"
-      class="section-bande section-fond-blanc"
+      class="section-bande section-fond-page"
       aria-labelledby="titre-commencer-itineraire"
     >
       <div class="conteneur">
@@ -269,12 +278,21 @@ export function monterAppelModularisation(conteneur) {
 }
 
 /**
- * Monte la section sombre « Ce qui change pour vous » et la section claire de
- * départ vers Cadrer sur `modularisation.html`.
+ * Monte la section sombre « Ce qui change pour vous » sur `modularisation.html`.
  *
  * @param {HTMLElement|null} conteneur Conteneur hôte sur `modularisation.html`.
  */
 export function monterSectionCeQuiChange(conteneur) {
   if (!conteneur) return;
   conteneur.innerHTML = rendreSectionCeQuiChange();
+}
+
+/**
+ * Monte la section finale de départ vers Cadrer en bas de `modularisation.html`.
+ *
+ * @param {HTMLElement|null} conteneur Conteneur hôte sur `modularisation.html`.
+ */
+export function monterDepartCadrer(conteneur) {
+  if (!conteneur) return;
+  conteneur.innerHTML = rendreDepartCadrer();
 }

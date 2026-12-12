@@ -14,6 +14,7 @@ import {
   listerRoles,
   roleOfficielParId,
   etapesDuRole,
+  rolesDeLaPhase,
   resumerRole,
   formaterResumeInterventions,
   lireRoleChoisi,
@@ -117,5 +118,62 @@ describe('Logique des rôles — mémorisation protégée', () => {
 
     stockage.setItem('gps-innopia:role-choisi', JSON.stringify('role-obsolete'));
     assert.equal(lireRoleChoisi(stockage), null);
+  });
+});
+
+describe('Logique des rôles — rôles concernés par une phase (rolesDeLaPhase)', () => {
+  it('inclut les deux rôles porteurs de l’étape 17 pour la phase Produire', () => {
+    const rolesProduire = rolesDeLaPhase('produire');
+    assert.deepEqual(
+      rolesProduire.map((r) => r.id),
+      ['equipe', 'controleur', 'concepteur', 'lms']
+    );
+    assert.equal(rolesProduire.length, 4);
+  });
+
+  it('ne renvoie aucun rôle inconnu sur les cinq phases officielles ni sur des données injectées', () => {
+    const idsOfficiels = new Set(listerRoles().map((r) => r.id));
+    for (const idPhase of ['cadrer', 'concevoir', 'identifier', 'produire', 'integrer']) {
+      const roles = rolesDeLaPhase(idPhase);
+      assert.ok(roles.length > 0, `Aucun rôle trouvé pour ${idPhase}`);
+      for (const role of roles) {
+        assert.ok(idsOfficiels.has(role.id), `Rôle inconnu renvoyé : ${role.id}`);
+      }
+    }
+
+    assert.deepEqual(
+      rolesDeLaPhase('cadrer').map((r) => r.id),
+      ['commanditaire', 'pilote']
+    );
+    assert.deepEqual(
+      rolesDeLaPhase('concevoir').map((r) => r.id),
+      ['pilote', 'ingenieur', 'expert', 'equipe']
+    );
+    assert.deepEqual(
+      rolesDeLaPhase('identifier').map((r) => r.id),
+      ['pilote', 'equipe', 'controleur']
+    );
+    assert.deepEqual(
+      rolesDeLaPhase('integrer').map((r) => r.id),
+      ['pilote', 'admin']
+    );
+
+    const etapesAvecInconnu = [
+      { numero: 1, porteurs: ['commanditaire', 'role-fantome'] },
+      { numero: 2, porteurs: ['pilote'] },
+      { numero: 3, porteurs: ['pilote', 'autre-inconnu'] }
+    ];
+    assert.deepEqual(
+      rolesDeLaPhase('cadrer', { etapes: etapesAvecInconnu }).map((r) => r.id),
+      ['commanditaire', 'pilote']
+    );
+  });
+
+  it('renvoie un tableau vide pour une phase inexistante ou invalide', () => {
+    assert.deepEqual(rolesDeLaPhase('phase-inexistante'), []);
+    assert.deepEqual(rolesDeLaPhase('mettre-a-jour'), []);
+    assert.deepEqual(rolesDeLaPhase(''), []);
+    assert.deepEqual(rolesDeLaPhase(null), []);
+    assert.deepEqual(rolesDeLaPhase(undefined), []);
   });
 });

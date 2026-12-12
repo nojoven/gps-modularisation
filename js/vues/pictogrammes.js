@@ -78,7 +78,25 @@ const TRACES_PICTOGRAMMES = Object.freeze({
   'fleche-haut':
     '<line x1="12" y1="19" x2="12" y2="5"/><polyline points="6 11 12 5 18 11"/>',
   'fleche-bas':
-    '<line x1="12" y1="5" x2="12" y2="19"/><polyline points="6 13 12 19 18 13"/>'
+    '<line x1="12" y1="5" x2="12" y2="19"/><polyline points="6 13 12 19 18 13"/>',
+  // Quatre raisons de transformer une formation
+  'raison-acquis':
+    '<line x1="5" y1="19" x2="5" y2="14"/><line x1="10" y1="19" x2="10" y2="10"/><line x1="15" y1="19" x2="15" y2="6"/><polyline points="16.5 11.5 18.5 13.5 22 9"/>',
+  'raison-besoins':
+    '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><line x1="12" y1="2.5" x2="12" y2="5.5"/><line x1="12" y1="18.5" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5.5" y2="12"/><line x1="18.5" y1="12" x2="21.5" y2="12"/>',
+  'raison-mutualiser':
+    '<circle cx="8.5" cy="9" r="3.5"/><circle cx="15.5" cy="9" r="3.5"/><circle cx="12" cy="15.5" r="3.5"/>',
+  'raison-pratiques':
+    '<path d="M4 12h6"/><path d="M10 12c2.5 0 3.5-5 6.5-5H20"/><path d="M10 12c2.5 0 3.5 5 6.5 5H20"/><polyline points="17.5 4.5 20 7 17.5 9.5"/><polyline points="17.5 14.5 20 17 17.5 19.5"/>',
+  // États des modules dans l'animation du parcours adapté (forme + couleur)
+  'etat-suivre':
+    '<circle cx="12" cy="12" r="7.5"/><polyline points="10.5 8.5 14.5 12 10.5 15.5"/>',
+  'etat-acquis':
+    '<circle cx="12" cy="12" r="8"/><polyline points="8.5 12.2 11 14.8 16 9.5"/>',
+  'etat-renforcer':
+    '<polyline points="7 15 12 10 17 15"/><polyline points="7 10 12 5 17 10"/><line x1="6" y1="19" x2="18" y2="19"/>',
+  'etat-non-suivi':
+    '<path d="M4 15c2.5-6 13.5-6 16 0"/><polyline points="17 12.5 20 15 17.5 17.5"/><circle cx="12" cy="16" r="2.2"/>'
 });
 
 /**

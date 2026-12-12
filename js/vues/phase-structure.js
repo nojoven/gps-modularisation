@@ -7,7 +7,7 @@
  */
 
 import { urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.1';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.3';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -207,10 +207,10 @@ export function construireStructurePagePhase({
       </div>
     </section>
 
-    <!-- 8b. Sections complémentaires de fin (ex. mention DEPLOIEMENT, logigramme complet et quiz global sur Intégrer) -->
+    <!-- 8b. Section complémentaire de fin (mention DEPLOIEMENT sur Intégrer) -->
     ${aSuiteFin ? '<div id="hote-suite-fin"></div>' : ''}
 
-    <!-- 9. Navigation vers la phase suivante -->
+    <!-- 9. Navigation vers la phase suivante ou la Vue d'ensemble -->
     <section
       class="section-bande ${fondNav}"
       aria-label="Poursuivre l'itinéraire"
@@ -225,7 +225,7 @@ export function construireStructurePagePhase({
           ${
             suiv
               ? `<a class="bouton bouton-principal" href="${urlDeLaPhase(suiv.id)}">Phase suivante : ${echapperHtml(suiv.nom)} →</a>`
-              : `<a class="bouton bouton-principal" href="index.html">Revenir à l'accueil →</a>`
+              : `<a class="bouton bouton-principal" href="vue-ensemble.html">Vue d'ensemble : logigramme et quiz →</a>`
           }
         </nav>
       </div>

@@ -1,6 +1,27 @@
 /** Accueil : Sélecteur des 9 rôles, synthèse et bloc départ. */
 
-/* Section 10 : « Où suis-je ? » (en-tête 2 colonnes + 9 cartes de rôles + synthèse) */
+.route-section-entete {
+  margin-bottom: 1.25rem;
+}
+
+.roles-zone-bloc {
+  margin-top: 1.6rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--couleur-bordure);
+}
+
+.roles-sous-titre {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.32rem, 1.15rem + 0.5vw, 1.65rem);
+}
+
+.roles-aide-texte {
+  margin: 0;
+  max-width: var(--largeur-ligne-max);
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Section « Où suis-je ? » (en-tête 2 colonnes avec encart Repère + 9 cartes + synthèse) */
 .roles-haut-grille {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
@@ -82,6 +103,121 @@
   box-shadow: 0 0 0 3px var(--couleur-indigo-survol), var(--ombre-elevee);
 }
 
+.role-carte.est-concerne-phase {
+  border-width: 2.5px;
+  box-shadow: var(--ombre-elevee);
+}
+
+.role-carte.est-concerne-phase-1 { border-color: var(--phase-1-texte); box-shadow: 0 0 0 3px var(--phase-1-fond), var(--ombre-carte); }
+.role-carte.est-concerne-phase-2 { border-color: var(--phase-2-texte); box-shadow: 0 0 0 3px var(--phase-2-fond), var(--ombre-carte); }
+.role-carte.est-concerne-phase-3 { border-color: var(--phase-3-texte); box-shadow: 0 0 0 3px var(--phase-3-fond), var(--ombre-carte); }
+.role-carte.est-concerne-phase-4 { border-color: var(--phase-4-texte); box-shadow: 0 0 0 3px var(--phase-4-fond), var(--ombre-carte); }
+.role-carte.est-concerne-phase-5 { border-color: var(--phase-5-texte); box-shadow: 0 0 0 3px var(--phase-5-fond), var(--ombre-carte); }
+
+.role-carte-corps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.85rem 0.95rem;
+}
+
+.role-carte-etiquettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.role-carte-votre-badge,
+.role-carte-phase-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--rayon-pilule);
+  font-size: var(--taille-badge);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.role-carte-votre-badge {
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+  border: 1px solid var(--couleur-indigo);
+}
+
+.role-carte-votre-badge[hidden],
+.role-carte-phase-badge[hidden],
+.phase-retour-bandeau[hidden],
+.role-retour-rapide[hidden] {
+  display: none;
+}
+
+.roles-barres-retour {
+  display: grid;
+  gap: 0.65rem;
+  margin-bottom: var(--espace-m);
+}
+
+.phase-retour-bandeau,
+.role-retour-rapide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-s) var(--espace-m);
+  padding: 0.7rem 1rem;
+  border-radius: var(--rayon-m);
+  background: var(--couleur-surface);
+  border: 1.5px solid var(--couleur-bordure-forte);
+  box-shadow: var(--ombre-carte);
+}
+
+.phase-retour-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.phase-retour-picto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--rayon-s);
+  flex-shrink: 0;
+}
+
+.phase-retour-texte,
+.role-retour-rapide-texte {
+  font-size: var(--taille-petit);
+  font-weight: 600;
+  color: var(--couleur-encre);
+}
+
+.role-retour-rapide {
+  justify-content: flex-start;
+  border-color: var(--couleur-indigo);
+}
+
+.role-retour-rapide-lien {
+  font-weight: 700;
+  color: var(--couleur-indigo-fonce);
+  white-space: nowrap;
+}
+
+.phase-retour-phase-1 { border-color: var(--phase-1-texte); }
+.phase-retour-phase-2 { border-color: var(--phase-2-texte); }
+.phase-retour-phase-3 { border-color: var(--phase-3-texte); }
+.phase-retour-phase-4 { border-color: var(--phase-4-texte); }
+.phase-retour-phase-5 { border-color: var(--phase-5-texte); }
+
+.phase-retour-phase-1 .phase-retour-picto { background: var(--phase-1-texte); color: var(--couleur-surface); }
+.phase-retour-phase-2 .phase-retour-picto { background: var(--phase-2-texte); color: var(--couleur-surface); }
+.phase-retour-phase-3 .phase-retour-picto { background: var(--phase-3-texte); color: var(--couleur-surface); }
+.phase-retour-phase-4 .phase-retour-picto { background: var(--phase-4-texte); color: var(--couleur-surface); }
+.phase-retour-phase-5 .phase-retour-picto { background: var(--phase-5-texte); color: var(--couleur-surface); }
+
 .role-carte-bandeau {
   display: flex;
   align-items: center;
@@ -106,7 +242,6 @@
 }
 
 .role-carte-nom {
-  padding: 0.85rem 0.95rem;
   font-weight: 700;
   font-size: var(--taille-petit);
   color: var(--couleur-encre);

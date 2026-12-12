@@ -2,9 +2,9 @@
  * ============================================================================
  *  VUE PIED DE PAGE SOMBRE ET EFFACEMENT PROGRESSION — GPS INNOPIA
  * ============================================================================
- *  Injecte le pied de page commun aux sept pages : colonne marque
+ *  Injecte le pied de page commun aux huit pages : colonne marque
  *  (`innopia-horizontal-slogan.svg` + `EN_BREF_PIED` + `REGLE_IA` + Région +
- *  CCI), colonne « Les sept pages », colonne « Stockage local » avec bouton
+ *  CCI), colonne « Les huit pages », colonne « Stockage local » avec bouton
  *  « Effacer ma progression » et son dialogue modal accessible, et dernière
  *  ligne IA (`label-ia.png`). Les données `ACCOMPAGNEMENT` restent conservées
  *  dans `donnees/innopia.js` sans être affichées.
@@ -13,7 +13,7 @@
 import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js';
 import { effacerProgression } from '../logique/stockage.js';
 import { EN_BREF_PIED, REGLE_IA } from '../../donnees/innopia.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.1';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.3';
 
 /**
  * Branche le dialogue modal accessible de confirmation « Effacer ma progression ».
@@ -78,9 +78,9 @@ function brancherDialogueEffacement() {
 }
 
 /**
- * Monte le pied de page institutionnel sombre commun aux sept pages dans `#pied-page`.
+ * Monte le pied de page institutionnel sombre commun aux huit pages dans `#pied-page`.
  *
- * @param {{pageCourante: string}} options `'accueil'`, `'modularisation'` ou identifiant de phase.
+ * @param {{pageCourante: string}} options `'accueil'`, `'modularisation'`, `'vue-ensemble'` ou identifiant de phase.
  */
 export function monterPiedDePage({ pageCourante }) {
   const conteneurPied = document.getElementById('pied-page');
@@ -92,6 +92,8 @@ export function monterPiedDePage({ pageCourante }) {
   const accueilActifPied = pageCourante === 'accueil' ? ' aria-current="page"' : '';
   const modularisationActivePied =
     pageCourante === 'modularisation' ? ' aria-current="page"' : '';
+  const vueEnsembleActivePied =
+    pageCourante === 'vue-ensemble' ? ' aria-current="page"' : '';
   const liensPhasesPied = phases
     .map((phase) => {
       const courant = phase.id === pageCourante ? ' aria-current="page"' : '';
@@ -146,7 +148,7 @@ export function monterPiedDePage({ pageCourante }) {
             </div>
 
             <nav class="pied-colonne" aria-label="Navigation de pied de page">
-              <h2 class="pied-titre">Les sept pages</h2>
+              <h2 class="pied-titre">Les huit pages</h2>
               <ul class="pied-liens">
                 <li>
                   <a class="pied-lien pied-lien-accueil" href="index.html"${accueilActifPied}>
@@ -163,6 +165,13 @@ export function monterPiedDePage({ pageCourante }) {
                   </a>
                 </li>
                 ${liensPhasesPied}
+                <li>
+                  <a class="pied-lien pied-lien-accueil" href="vue-ensemble.html"${vueEnsembleActivePied}>
+                    <span class="pied-num-pastille pied-num-accueil" aria-hidden="true">•</span>
+                    <span class="pied-lien-picto" aria-hidden="true">${pictogrammeSvg('sommaire', { taille: 16 })}</span>
+                    <span class="pied-lien-libelle">Vue d'ensemble</span>
+                  </a>
+                </li>
               </ul>
             </nav>
 

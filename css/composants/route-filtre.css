@@ -1,4 +1,4 @@
-/** Surlignage dynamique des étapes d'un rôle sur les routes (commun aux sept pages). */
+/** Surlignage dynamique des étapes d'un rôle sur les routes (commun aux huit pages). */
 
 .route-bandeau-filtre {
   display: flex;
@@ -64,4 +64,94 @@
 .route-filtree .route-point-etape.est-surlignee .route-point-halo {
   opacity: 1;
   fill: var(--couleur-role-actif, var(--couleur-indigo-survol));
+}
+
+/* --- Étape 3 : bouton « Rôles concernés » sur chaque carte de phase & liste mobile --- */
+.route-arret-pied {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.route-arret-roles-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 40px;
+  padding: 0.42rem 0.65rem;
+  border-radius: var(--rayon-s);
+  border: 1.5px solid var(--couleur-bordure-forte);
+  background: var(--couleur-fond-page);
+  color: var(--couleur-encre);
+  font-family: var(--police-texte);
+  font-size: var(--taille-badge);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--duree-rapide) var(--courbe-standard),
+              border-color var(--duree-rapide) var(--courbe-standard),
+              color var(--duree-rapide) var(--courbe-standard),
+              box-shadow var(--duree-rapide) var(--courbe-standard);
+}
+
+.route-arret-roles-btn:hover {
+  border-color: var(--couleur-encre);
+  background: var(--couleur-surface);
+}
+
+.route-arret-phase-1 .route-arret-roles-btn.est-active {
+  background: var(--phase-1-fond);
+  border-color: var(--phase-1-texte);
+  color: var(--phase-1-texte);
+  box-shadow: 0 0 0 2px var(--phase-1-fond);
+}
+
+.route-arret-phase-2 .route-arret-roles-btn.est-active {
+  background: var(--phase-2-fond);
+  border-color: var(--phase-2-texte);
+  color: var(--phase-2-texte);
+  box-shadow: 0 0 0 2px var(--phase-2-fond);
+}
+
+.route-arret-phase-3 .route-arret-roles-btn.est-active {
+  background: var(--phase-3-fond);
+  border-color: var(--phase-3-texte);
+  color: var(--phase-3-texte);
+  box-shadow: 0 0 0 2px var(--phase-3-fond);
+}
+
+.route-arret-phase-4 .route-arret-roles-btn.est-active {
+  background: var(--phase-4-fond);
+  border-color: var(--phase-4-texte);
+  color: var(--phase-4-texte);
+  box-shadow: 0 0 0 2px var(--phase-4-fond);
+}
+
+.route-arret-phase-5 .route-arret-roles-btn.est-active {
+  background: var(--phase-5-fond);
+  border-color: var(--phase-5-texte);
+  color: var(--phase-5-texte);
+  box-shadow: 0 0 0 2px var(--phase-5-fond);
+}
+
+.route-arret.est-phase-consultee {
+  opacity: 1;
+}
+
+.route-arret.est-phase-consultee .route-arret-carte {
+  box-shadow: var(--ombre-elevee);
+}
+
+/* Liste textuelle des rôles concernés : affichée uniquement sur mobile (≤ 640 px) dans la carte ouverte */
+.route-arret-roles-mobile {
+  display: none;
+  margin: 0 0 0.75rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--rayon-s);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+  color: var(--couleur-encre);
 }

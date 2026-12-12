@@ -13,7 +13,7 @@
 
 import { construireRangeeLogigramme } from '../logique/logigramme.js';
 import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.1';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.3';
 
 /**
  * Échappe les caractères spéciaux HTML.

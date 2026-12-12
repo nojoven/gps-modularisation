@@ -3,13 +3,13 @@
  *  NAVIGATION RAPIDE HAUT / BAS DE PAGE — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
  *  Monte deux boutons ronds empilés (44 × 44 px) fixés en bas à droite sur
- *  les sept pages :
+ *  les huit pages :
  *  - « Haut de page » : n'apparaît qu'après un écran de défilement ;
  *  - « Bas de page » : disparaît à l'approche du bas de la page.
  *  Défilement doux en mode normal, instantané si les animations sont réduites.
  */
 
-import { pictogrammeSvg } from './pictogrammes.js?v=9.1';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.3';
 
 /**
  * Indique si les animations sont réduites (interrupteur global ou système).

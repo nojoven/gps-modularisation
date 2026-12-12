@@ -2,10 +2,10 @@
  * ============================================================================
  *  VUE EN-TÊTE FIXE ET FIL D'ARIANE — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
- *  Injecte sur les sept pages l'en-tête fixe sur une ligne (`innopia-horizontal.svg`,
- *  sept onglets colorés ≥ 16 px, logos partenaires Région & CCI, interrupteur
+ *  Injecte sur les huit pages l'en-tête fixe sur une ligne (`innopia-horizontal.svg`,
+ *  huit onglets colorés ≥ 16 px, logos partenaires Région & CCI, interrupteur
  *  d'animations ≥ 16 px et menu mobile) ainsi que le fil d'Ariane sur la page
- *  La modularisation et les cinq pages de phase (jamais sur l'accueil).
+ *  La modularisation, les cinq pages de phase et Vue d'ensemble (jamais sur l'accueil).
  */
 
 import {
@@ -17,7 +17,7 @@ import {
   lireAnimationsReduites,
   ecrireAnimationsReduites
 } from '../logique/stockage.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.1';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.3';
 
 /**
  * Détermine l'état initial de la préférence « Réduire les animations » :
@@ -68,9 +68,9 @@ function appliquerPreferenceAnimations(reduites, bouton) {
 
 /**
  * Monte l'en-tête fixe commun dans `#entete-site` et le fil d'Ariane dans
- * `#fil-ariane` (pages de phase uniquement).
+ * `#fil-ariane` (toutes pages sauf l'accueil).
  *
- * @param {{pageCourante: string}} options `'accueil'`, `'modularisation'` ou id de phase (`cadrer`…).
+ * @param {{pageCourante: string}} options `'accueil'`, `'modularisation'`, `'vue-ensemble'` ou id de phase (`cadrer`…).
  */
 export function monterEnteteEtAriane({ pageCourante }) {
   const conteneurEntete = document.getElementById('entete-site');
@@ -81,6 +81,8 @@ export function monterEnteteEtAriane({ pageCourante }) {
     const accueilActif = pageCourante === 'accueil' ? ' aria-current="page"' : '';
     const modularisationActive =
       pageCourante === 'modularisation' ? ' aria-current="page"' : '';
+    const vueEnsembleActive =
+      pageCourante === 'vue-ensemble' ? ' aria-current="page"' : '';
     const itemsPhasesHtml = phases
       .map((phase) => {
         const courant = phase.id === pageCourante ? ' aria-current="page"' : '';
@@ -137,6 +139,9 @@ export function monterEnteteEtAriane({ pageCourante }) {
                 <a class="navigation-onglet navigation-modularisation" href="modularisation.html"${modularisationActive}>Modularisation</a>
               </li>
               ${itemsPhasesHtml}
+              <li>
+                <a class="navigation-onglet navigation-vue-ensemble" href="vue-ensemble.html"${vueEnsembleActive}>Vue d'ensemble</a>
+              </li>
             </ul>
 
             <div class="entete-partenaires" aria-label="Partenaires institutionnels">
@@ -218,7 +223,7 @@ export function monterEnteteEtAriane({ pageCourante }) {
     });
   }
 
-  // Fil d'Ariane : sur La modularisation et les pages de phase, jamais sur l'accueil
+  // Fil d'Ariane : sur La modularisation, les pages de phase et Vue d'ensemble, jamais sur l'accueil
   if (conteneurAriane) {
     if (pageCourante === 'accueil') {
       conteneurAriane.innerHTML = '';
@@ -227,9 +232,11 @@ export function monterEnteteEtAriane({ pageCourante }) {
       const libelle =
         pageCourante === 'modularisation'
           ? 'La modularisation'
-          : phase
-            ? `Phase ${phase.numero} — ${phase.nom}`
-            : '';
+          : pageCourante === 'vue-ensemble'
+            ? "Vue d'ensemble"
+            : phase
+              ? `Phase ${phase.numero} — ${phase.nom}`
+              : '';
       conteneurAriane.innerHTML = `
         <nav class="fil-ariane conteneur" aria-label="Fil d'Ariane">
           <ol>
