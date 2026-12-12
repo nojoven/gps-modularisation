@@ -20,22 +20,22 @@ import {
   lireRoleChoisi,
   enregistrerRoleChoisi
 } from '../logique/roles.js';
-import { monterRoute, surlignerEtapesRoute } from './route.js?v=8.4';
+import { monterRoute, surlignerEtapesRoute } from './route.js?v=9.0';
 import {
   monterLogigramme,
   marquerEtapeCouranteLogigramme,
   surlignerRoleLogigramme
-} from './logigramme.js?v=8.4';
+} from './logigramme.js?v=9.0';
 import {
   monterEtapesEclatees,
   surlignerRoleEtapesEclatees,
   ouvrirEtapeMobile
-} from './phase-etapes.js?v=8.4';
-import { monterCarrouselKit } from './carrousel-kit.js?v=8.4';
-import { monterVideo } from './video.js?v=8.4';
-import { monterQuiz } from './quiz.js?v=8.4';
-import { construireStructurePagePhase } from './phase-structure.js?v=8.4';
-import { initialiserAnimationsPhase } from '../animations/phase.js?v=8.4';
+} from './phase-etapes.js?v=9.0';
+import { monterCarrouselKit } from './carrousel-kit.js?v=9.0';
+import { monterVideo } from './video.js?v=9.0';
+import { monterQuiz } from './quiz.js?v=9.0';
+import { construireStructurePagePhase } from './phase-structure.js?v=9.0';
+import { initialiserAnimationsPhase } from '../animations/phase.js?v=9.0';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -142,6 +142,7 @@ export function monterPagePhase({
   monterSectionSpecifique = null,
   titreSectionSpecifique = '',
   surtitreSectionSpecifique = '',
+  monterExempleConcret = null,
   monterSuiteFin = null
 }) {
   const racine = document.getElementById('page-phase-racine');
@@ -159,6 +160,7 @@ export function monterPagePhase({
     aSectionSpecifique: Boolean(monterSectionSpecifique),
     titreSectionSpecifique,
     surtitreSectionSpecifique,
+    aExempleConcret: Boolean(monterExempleConcret),
     aSuiteFin: Boolean(monterSuiteFin)
   });
 
@@ -196,6 +198,11 @@ export function monterPagePhase({
 
   if (monterSectionSpecifique && hoteSpecifique) {
     monterSectionSpecifique(hoteSpecifique);
+  }
+
+  const hoteExemple = document.getElementById('hote-exemple-concret');
+  if (monterExempleConcret && hoteExemple) {
+    monterExempleConcret(hoteExemple);
   }
 
   monterQuiz(hoteQuiz, {

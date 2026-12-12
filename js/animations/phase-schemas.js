@@ -24,12 +24,18 @@ export function appliquerStatiqueSchemas(racine) {
   const tracesSchema = racine.querySelectorAll('.schema-trace-svg');
   const jetonsCode = racine.querySelectorAll('[data-code-jeton]');
   const lignesLogiComplet = racine.querySelectorAll('[data-logi-complet-phase]');
+  const niveauxExemple = racine.querySelectorAll('.exemple-niveau');
+  const blocAcquisExemple = racine.querySelectorAll('.exemple-bloc-acquis');
+  const contourExemple = racine.querySelectorAll('.exemple-route-contour');
 
   gsap.set(elementsSchema, { opacity: 1, y: 0, x: 0, scale: 1 });
   gsap.set(feuillesSchema, { opacity: 1, x: 0 });
   gsap.set(tracesSchema, { drawSVG: '0% 100%', opacity: 1 });
   gsap.set(jetonsCode, { opacity: 1, x: 0 });
   gsap.set(lignesLogiComplet, { opacity: 1, y: 0 });
+  if (niveauxExemple.length > 0) gsap.set(niveauxExemple, { opacity: 1, y: 0 });
+  if (blocAcquisExemple.length > 0) gsap.set(blocAcquisExemple, { opacity: 0.55 });
+  if (contourExemple.length > 0) gsap.set(contourExemple, { drawSVG: '0% 100%', opacity: 1 });
 }
 
 /**
@@ -111,6 +117,29 @@ export function animerSchemasPhase(racine) {
             once: true
           }
         });
+      }
+    }
+
+    if (type === 'exemple-concret') {
+      const niveaux = blocSchema.querySelectorAll('.exemple-niveau');
+      const blocAcquis = blocSchema.querySelector('.exemple-bloc-acquis');
+      const contour = blocSchema.querySelector('.exemple-route-contour');
+      gsap.set(niveaux, { opacity: 0, y: -14 });
+      if (blocAcquis) gsap.set(blocAcquis, { opacity: 1 });
+      if (contour) gsap.set(contour, { drawSVG: '0% 0%', opacity: 1 });
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: blocSchema,
+          start: 'top 80%',
+          once: true
+        }
+      });
+      tl.to(niveaux, { opacity: 1, y: 0, duration: 0.36, stagger: 0.14, ease: 'power2.out' });
+      if (blocAcquis) {
+        tl.to(blocAcquis, { opacity: 0.55, duration: 0.45, ease: 'power2.out' });
+      }
+      if (contour) {
+        tl.to(contour, { drawSVG: '0% 100%', duration: 0.85, ease: 'power2.inOut' }, '-=0.25');
       }
     }
 

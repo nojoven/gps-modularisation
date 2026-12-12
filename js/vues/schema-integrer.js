@@ -11,9 +11,9 @@
  */
 
 import { DEPLOIEMENT } from '../../donnees/innopia.js';
-import { monterLogigrammeComplet } from './logigramme.js?v=8.4';
-import { monterQuiz } from './quiz.js?v=8.4';
-import { pictogrammeSvg } from './pictogrammes.js?v=8.4';
+import { monterLogigrammeComplet } from './logigramme.js?v=9.0';
+import { monterQuiz } from './quiz.js?v=9.0';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.0';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -119,7 +119,7 @@ export function monterSuiteIntegrer(conteneur) {
     <!-- Section A : Suite hors modularisation (mention unique DEPLOIEMENT, statique) -->
     <section
       id="deploiement-commercial"
-      class="section-bande section-fond-teinte"
+      class="section-bande section-fond-page"
       aria-labelledby="titre-deploiement-commercial"
     >
       <div class="conteneur">

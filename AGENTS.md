@@ -18,7 +18,7 @@ Des professionnels de la formation, d'environ quarante ans en moyenne, compéten
 3. Leur permettre de **se situer** : retrouver leur rôle et les étapes où ils interviennent.
 4. Leur faire mesurer l'importance de **respecter les délais**.
 
-Avant le processus, l'accueil **présente INNOPIA et rappelle tout le projet** : ce qu'est la démarche, pourquoi elle existe, d'où elle vient, ce qui change pour eux, où trouver de l'aide. Un responsable de filière qui arrive sans rien savoir doit comprendre pourquoi on lui demande de suivre ce processus avant qu'on le lui détaille.
+Avant le processus, l'accueil **présente INNOPIA et rappelle tout le projet** : ce qu'est la démarche, pourquoi elle existe et d'où elle vient ; il mène ensuite vers la page **La modularisation**, qui explique ce que l'on construit, ce qui change pour eux, la route des cinq phases et où se situe leur rôle (« Où trouver de l'aide » figure dans le pied de page commun). Un responsable de filière qui arrive sans rien savoir doit comprendre pourquoi on lui demande de suivre ce processus avant qu'on le lui détaille.
 
 ### Document de référence sur INNOPIA (prime sur tous les autres)
 `sources/INNOPIA-presentation-reference.md` décrit le projet ; ce qu'il contient d'utile au site est rassemblé dans `donnees/innopia.js`. Ce document **n'est pas destiné aux équipes** : n'en recopie rien d'autre que ce qui figure dans `donnees/innopia.js`. Applique ses règles :
@@ -36,7 +36,7 @@ Ce cadre fixe la destination, pas la quantité de moyens. **Mets des animations,
 
 ### Le GPS, fil conducteur unique
 - Le processus est un **itinéraire**. Les cinq phases sont des **régions** traversées par une route continue, les 20 étapes des **points de passage** numérotés, et les 6 points de contrôle (étapes 5, 8, 11, 15, 18, 20) des **postes de contrôle** en forme de **losange**, comme dans le logigramme officiel.
-- Un **marqueur de position** accompagne l'utilisateur : c'est l'élément actif du menu, mis en évidence, et le marqueur GPS posé sur la route. **Pas de redondance** : pas de pastille « Vous êtes ici » en plus du menu, pas de fil d'Ariane sur l'accueil (seulement sur les pages de phase), pas de durée de lecture.
+- Un **marqueur de position** accompagne l'utilisateur : c'est l'élément actif du menu, mis en évidence, et le marqueur GPS posé sur la route. **Pas de redondance** : pas de pastille « Vous êtes ici » en plus du menu, pas de fil d'Ariane sur l'accueil (seulement sur La modularisation et les pages de phase), pas de durée de lecture.
 - Le vocabulaire du GPS sert de repère : itinéraire, étape, alerte trafic (retard), recalcul (correction après un refus), arrivée (mise en exploitation). Le vrai terme métier figure **toujours** à côté de la métaphore.
 - Un recalcul d'itinéraire ne contourne **jamais** un poste de contrôle.
 
@@ -47,11 +47,10 @@ Chaque concept, chaque phase et chaque étape importante se présente d'abord **
 - au **tableau de modularisation**, qui s'éclate en ses feuilles (0 à 6, feuilles modules, POSI, EVAL) ;
 - à la **formation**, qui s'éclate en blocs de compétences, modules, objectifs et activités ;
 - au **dossier RESSOURCES**, qui s'éclate en son arborescence (BC, modules, OP, présentiel, distanciel capsules et non capsules) ;
-- à la **codification unique**, dont les trois occurrences (tableau, import, LMS) viennent s'aligner ;
-- à la **rotation** : une rotation s'éclate en une semaine d'école et deux semaines en entreprise ; puis des modules génériques (« Module A », « Module B »…) viennent se répartir sur une suite de rotations, sans aucun chiffre.
+- à la **codification unique**, dont les trois occurrences (tableau, import, LMS) viennent s'aligner.
 
-### Le LEGO, modèle mental de l'accueil
-Sur l'accueil uniquement, des briques **génériques** (aucune marque, aucun logo) expliquent ce qu'est la modularisation : une formation monobloc se décompose en briques, que des parcours différents assemblent pour atteindre la même certification. Le LEGO explique *ce qu'on construit*, et la route *comment on y arrive*.
+### Le LEGO, modèle mental de la page La modularisation
+Sur la page **La modularisation** (`modularisation.html`) uniquement, des briques **génériques** (aucune marque, aucun logo) expliquent ce qu'est la modularisation : une formation monobloc se décompose en briques, que des parcours différents assemblent pour atteindre la même certification. Le LEGO explique *ce qu'on construit*, et la route *comment on y arrive*.
 
 ### Inspirations, pas modèles
 Les sites de l'équipe (« INNOP'IA · Prise en main », première version du GPS) et le kit de lancement HTML sont des **sources d'inspiration**. Ne les recopie pas : fais mieux, en restant plus lisible, plus guidant et plus cohérent avec la route et la vue éclatée. Ce qu'on en garde : l'emplacement vidéo « bientôt disponible », la carte « le principe à retenir », les mises en situation concrètes, une palette indigo et orange. Ce qu'on améliore : des retours d'erreur qui expliquent, un sens jamais porté par la seule couleur, des colonnes assez larges pour éviter un texte haché, et une navigation libre.
@@ -94,7 +93,7 @@ Les couleurs relevées sur les captures de l'équipe sont un point de départ, �
   - les micro-interactions (survol, focus, apparition d'une carte, bouton pressé) se font en **CSS pur** (`transition`, `@keyframes`), et GSAP prend le relais pour les séquences et le défilement ;
   - `content-visibility: auto` sur les longues sections ; images en `loading="lazy"` avec dimensions déclarées ;
   - des fichiers CSS modulaires par composant ou section dans `css/composants/` (400 lignes au plus chacun), chargés dans un ordre explicite, aucune règle dupliquée, aucun `!important`.
-- **Six pages HTML, pas une de plus** : l'accueil et une page par phase, reliées par des liens classiques. Cela fonctionne tel quel sur GitHub Pages. Ne crée aucune autre page sans mon accord écrit.
+- **Sept pages HTML, pas une de plus** : l'accueil, La modularisation (`modularisation.html`) et une page par phase, reliées par des liens classiques. Cela fonctionne tel quel sur GitHub Pages. Ne crée aucune autre page sans mon accord écrit.
 - Stockage : `localStorage` seulement (progression, scores, rôle choisi, préférences), toujours dans un `try/catch`, avec une phrase indiquant que rien n'est synchronisé entre appareils.
 - Aucune donnée personnelle, aucun compte, aucune API payante, aucun traceur.
 
@@ -103,29 +102,33 @@ Les couleurs relevées sur les captures de l'équipe sont un point de départ, �
 ## 4. Arborescence
 
 ```
-LES SIX PAGES DU SITE
-index.html                       Accueil : INNOPIA (en bref, pourquoi, d'où il vient, ce qui change
-                                 pour vous), la modularisation (LEGO), la rotation, l'exemple concret,
-                                 la route des 5 phases, « Où suis-je ? » (choix du rôle, qui surligne
-                                 ensuite « vos étapes » partout), et « Où trouver de l'aide »
+LES SEPT PAGES DU SITE
+index.html                       Accueil : haut de page, INNOPIA en bref (avec le bloc sombre
+                                 REGLE_IA), Pourquoi INNOPIA, puis appel vers La modularisation
+modularisation.html              La modularisation : entrée, comprendre la modularisation (briques),
+                                 la route des 5 phases et « Où suis-je ? » (choix du rôle, qui surligne
+                                 ensuite « vos étapes » partout), ce qui change pour vous (section
+                                 sombre), puis départ vers Cadrer
 phase-1-cadrer.html              Étapes 1 à 3, avec la section sur les délais
 phase-2-concevoir.html           Étapes 4 à 8
 phase-3-identifier.html          Étapes 9 à 12
 phase-4-produire.html            Étapes 13 à 17
-phase-5-integrer.html            Étapes 18 à 20, mention sur le déploiement commercial hors
-                                 modularisation (`DEPLOIEMENT`), puis le quiz de toute la route
+phase-5-integrer.html            Étapes 18 à 20, l'exemple concret (formation importée fictive),
+                                 mention sur le déploiement commercial hors modularisation
+                                 (`DEPLOIEMENT`), logigramme complet et quiz de toute la route
 Il n'y a PAS de page séparée pour les rôles, le quiz final ou la boîte à outils :
-ces contenus sont des sections des six pages. Les pièces du kit, les mails et les documents utiles
-apparaissent dans la page de la phase où ils servent (carrousel « Les pièces du kit pour cette phase »).
+ces contenus sont des sections des sept pages. « Où trouver de l'aide » est dans le pied de page
+commun. Les pièces du kit, les mails et les documents utiles apparaissent dans la page de la phase
+où ils servent (carrousel « Les pièces du kit pour cette phase »).
 
 LES AUTRES FICHIERS
 donnees/processus.js             Étapes, rôles, phases (tiré de l'Excel — NE PAS MODIFIER sans accord)
 donnees/kit.js                   Livrables, critères, mails, risques (tiré du kit — idem)
 donnees/quiz.js                  Banque de questions sourcées
-donnees/rotations.js             La définition de la rotation
+donnees/rotations.js             La définition de la rotation (conservée en référence)
 donnees/innopia.js               La présentation d'INNOPIA pour l'accueil (tiré du document de référence — idem)
 donnees/medias.js                Vidéos et images : adresse, légende, transcription (à créer)
-js/pages/                        Points d'entrée des pages (`accueil.js`, `phase.js`)
+js/pages/                        Points d'entrée des pages (`accueil.js`, `modularisation.js`, `phase.js`)
 js/logique/                      Fonctions pures, sans DOM, toutes testées
 js/vues/                         Code qui touche le DOM, le plus mince possible (≤ 300 lignes)
 js/animations/                   GSAP, Three.js, une animation par fichier (≤ 300 lignes)
@@ -144,11 +147,11 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 - Tout numéro, intitulé, rôle, action, moyen, livrable, critère de sortie, relais ou point de contrôle **vient de `donnees/`**. Rien en dur dans le HTML.
 - **N'invente aucun rôle, document, délai, chiffre ou règle.**
 - **Le site concerne toutes les formations du consortium (plusieurs dizaines), jamais une formation en particulier.** Aucune formation précise ne sert d'exemple chiffré.
-- **Aucune durée, aucun calcul d'heures, aucun simulateur de calendrier** : n'affiche jamais qu'une étape, une phase, un module ou une formation dure tant de temps, ni ne le fais calculer à l'utilisateur. On ne le sait pas pour les autres formations. Pour parler des délais, montre l'**ordre** et les **dépendances** (une étape attend la précédente, un retard se répercute sur toutes les suivantes), jamais des jours, des semaines ou des dates. Seule exception : la définition de la rotation (3 semaines, 1 à l'école, 2 en entreprise).
+- **Aucune durée, aucun calcul d'heures, aucun simulateur de calendrier** : n'affiche jamais qu'une étape, une phase, un module ou une formation dure tant de temps, ni ne le fais calculer à l'utilisateur. On ne le sait pas pour les autres formations. Pour parler des délais, montre l'**ordre** et les **dépendances** (une étape attend la précédente, un retard se répercute sur toutes les suivantes), jamais des jours, des semaines ou des dates.
 - **Aucune durée de lecture** sur aucune page.
 - **Aucune rubrique « Points à clarifier », aucun badge « À confirmer » sur le site.** `POINTS_OUVERTS` est à usage interne : tant qu'un point n'est pas tranché, affiche pour l'étape concernée uniquement ce que dit l'Excel officiel (sans son point d'interrogation), ne prends pas parti, et n'affiche rien de ce qui reste incertain (par exemple, n'affirme pas qu'il existe une revue de validation à l'étape 18, ni que le parcours EVAL est saisi à l'étape 19 : écris « et, s'il est retenu, le parcours d'évaluation », comme le kit). Signale-moi ces points dans tes comptes rendus.
 - Corps des mails M1 à M9 et textes détaillés du kit : à recopier **mot pour mot** depuis `sources/Kit_lancement_modularisation_INNOPIA2_v2.html` dans `donnees/`, sans reformuler.
-- **La rotation** (définition de l'équipe, dans `donnees/rotations.js`) : une période de **3 semaines**, **1 semaine à l'école et 2 semaines en entreprise**. Dans le tableau de modularisation, onglet « 4. ORDONNANCEMENT HORAIRE », chaque rotation s'appelle un **« Stage »**. Utilise toujours les deux mots ensemble : « rotation (appelée Stage dans le tableau) ». Illustre-la avec des modules génériques, sans heures ni nombre de rotations.
+- **La rotation** : le site n'explique plus la rotation ; si le mot apparaît, il garde sa définition exacte (`donnees/rotations.js` : période de **3 semaines**, **1 semaine à l'école et 2 semaines en entreprise**, appelée **« Stage »** dans l'onglet « 4. ORDONNANCEMENT HORAIRE » du tableau de modularisation).
 - Plages : Cadrer 1-3, Concevoir 4-8, **Identifier 9-12**, **Produire 13-17**, Intégrer 18-20 (le processus de modularisation s'arrête à l'étape 20 ; le déploiement commercial qui suit est conduit par d'autres équipes).
 
 ---
@@ -262,6 +265,6 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 À chaque modification, avant tout commit ou compte rendu, assure-toi qu'aucun fichier du dépôt ne contient de code malicieux, problématique ou dangereux pour le site, les utilisateurs, le poste ou l'entreprise :
 - **Aucune exécution dynamique ni injection** : jamais d'`eval`, `new Function`, `document.write`, `javascript:`, gestionnaires HTML inline (`onclick=`, `onerror=`, `onload=`), ni `<script>`/`<foreignObject>` dans les SVG ; toute donnée insérée en HTML passe par `echapperHtml` et toute URL média (`js/vues/video.js`) est validée.
 - **Zéro serveur tiers, zéro traceur, zéro fuite** : aucun `fetch`/`XHR`/`WebSocket`/`sendBeacon` caché, aucun cookie, aucune donnée personnelle, **aucun domaine externe autorisé** dans les fichiers publiés (GSAP, Splide et les polices Source Sans 3 / Source Serif 4 sont hébergés localement dans `vendor/` et `fonts/`), aucun chemin local Windows ni secret/jeton, et `sources/`, `PASSATION.md`, `JOURNAL.md` strictement exclus du dépôt.
-- **CSP stricte sans script en ligne** : les six pages HTML déclarent `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'` et chargent leurs scripts par `<script type="module" src="...">` (aucun script en ligne ni `importmap`). **Note** : `frame-src 'none'` devra être ouvert (sur le domaine strict de l'hébergeur retenu) le jour où une vidéo hébergée ailleurs sera intégrée dans `donnees/medias.js`.
+- **CSP stricte sans script en ligne** : les sept pages HTML déclarent `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'` et chargent leurs scripts par `<script type="module" src="...">` (aucun script en ligne ni `importmap`). **Note** : `frame-src 'none'` devra être ouvert (sur le domaine strict de l'hébergeur retenu) le jour où une vidéo hébergée ailleurs sera intégrée dans `donnees/medias.js`.
 - **Outils locaux sûrs** : `outils/serveur.mjs` écoute uniquement sur `127.0.0.1`, interdit la traversée de chemin (`path.relative`) et bloque les fichiers cachés et dossiers internes.
 - **Garde-fou automatisé** : `tests/securite.test.js` est exécuté à chaque `node --test` (en local et dans GitHub Actions avant toute publication) ; ne le contourne ni ne l'affaiblis jamais sans accord explicite.

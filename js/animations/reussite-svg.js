@@ -8,7 +8,7 @@
  */
 
 import { ROLES } from '../../donnees/processus.js';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=8.4';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.0';
 
 /** Les cinq couleurs de phase utilisées pour illuminer la route à l'arrivée. */
 const COULEURS_PHASES = [

@@ -140,3 +140,50 @@ test('le texte courant et le texte secondaire (#4E4E60) atteignent 7:1 (WCAG AAA
     );
   }
 });
+
+test('toutes les couleurs de texte de la section sombre « Ce qui change pour vous » et des SVG atteignent 4,5:1 (WCAG AA)', () => {
+  const couplesHorsVariables = [
+    // Section sombre #ce-qui-change (modularisation.html)
+    ['#C7D2FE', '#191929', 'Sur-titre section sombre'],
+    ['#F8F8FC', '#191929', 'Titre h2 section sombre'],
+    ['#C9C9DF', '#23233A', 'Étiquette geste avant (sombre)'],
+    ['#F8F8FC', '#23233A', 'Texte geste avant et modularisation (sombre)'],
+    ['#C7D2FE', '#262547', 'Étiquette geste après (sombre)'],
+    ['#F8F8FC', '#262547', 'Texte geste après (sombre)'],
+    ['#F8F8FC', '#2E2E4A', 'Puce verbe avant (sombre)'],
+    ['#FFFFFF', '#4F46E5', 'Puce verbe après et flèche (sombre)'],
+    ['#C9C9DF', '#1E1E34', 'Étiquette modularisation avant (sombre)'],
+    ['#F8F8FC', '#1E1E34', 'Texte modularisation avant (sombre)'],
+    ['#C7D2FE', '#26254A', 'Étiquette processus commun (sombre)'],
+    ['#F8F8FC', '#26254A', 'Texte processus commun (sombre)'],
+    ['#86EFAC', '#18312A', 'Étiquette modularisation après (sombre)'],
+    ['#F8F8FC', '#18312A', 'Texte modularisation après (sombre)'],
+    // SVG Briques modulaires (accueil-briques.js)
+    ['#4E4E60', '#F8F8FC', 'SVG briques titres et briques pointillées'],
+    ['#191929', '#EFEFFE', 'SVG briques programme unique'],
+    ['#4E4E60', '#EFEFFE', 'SVG briques sous-texte programme'],
+    ['#FFFFFF', '#4F46E5', 'SVG brique A'],
+    ['#FFFFFF', '#0F665E', 'SVG brique B'],
+    ['#FFFFFF', '#075985', 'SVG brique C'],
+    ['#FFFFFF', '#6B21A8', 'SVG brique D'],
+    ['#FFFFFF', '#166534', 'SVG brique E'],
+    ['#FFFFFF', '#3730A3', 'SVG brique F'],
+    ['#166534', '#EDFDF3', 'SVG briques même certification'],
+    // SVG Exemple concret (schema-exemple.js sur phase-5-integrer.html)
+    ['#626274', '#F8F8FC', 'SVG exemple titres et bloc acquis'],
+    ['#3730A3', '#EEF0FF', 'SVG exemple niveau Bloc'],
+    ['#0F665E', '#EBFAF8', 'SVG exemple niveau Module'],
+    ['#075985', '#EDF7FE', 'SVG exemple niveau Objectif'],
+    ['#6B21A8', '#F6EEFE', 'SVG exemple niveau Activité'],
+    ['#3730A3', '#FFFFFF', 'SVG exemple Bloc B'],
+    ['#0F665E', '#FFFFFF', 'SVG exemple Bloc C']
+  ];
+
+  for (const [texte, fond, libelle] of couplesHorsVariables) {
+    const ratio = ratioDeContraste(texte, fond);
+    assert.ok(
+      ratio >= 4.5,
+      `Contraste insuffisant pour ${libelle} (${texte} sur ${fond}) : ${ratio}:1 (< 4,5:1)`
+    );
+  }
+});

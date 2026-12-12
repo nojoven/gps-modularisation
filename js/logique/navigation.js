@@ -3,7 +3,7 @@
  *  LOGIQUE DE NAVIGATION — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
  *  Fonctions pures (sans DOM) pour parcourir les phases, leurs étapes,
- *  les rôles et les adresses des six pages du site.
+ *  les rôles et les adresses des sept pages du site.
  */
 
 import {
@@ -15,7 +15,7 @@ import {
 
 /**
  * Adresses relatives des pages associées à chaque identifiant de phase.
- * Le site ne comporte que six pages HTML : accueil + 5 phases (étapes 1 à 20).
+ * Le site comporte sept pages HTML : accueil, la modularisation et 5 phases (étapes 1 à 20).
  */
 export const URLS_PHASES = Object.freeze({
   cadrer: 'phase-1-cadrer.html',

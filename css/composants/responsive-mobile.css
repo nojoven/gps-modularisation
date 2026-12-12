@@ -69,18 +69,12 @@
 }
 
 @media (max-width: 640px) {
-  .bandeau-regle-ia,
-  .onglets-panneau {
+  .bandeau-regle-ia {
     padding: var(--espace-m);
   }
 
-  .mythes-rangee-compacte,
-  .onglets-liste {
+  .mythes-rangee-compacte {
     grid-template-columns: 1fr;
-  }
-
-  .onglet-bouton {
-    justify-content: flex-start;
   }
 }
 

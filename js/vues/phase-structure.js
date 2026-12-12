@@ -7,7 +7,7 @@
  */
 
 import { urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.4';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.0';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -38,6 +38,7 @@ export function construireStructurePagePhase({
   aSectionSpecifique,
   titreSectionSpecifique,
   surtitreSectionSpecifique,
+  aExempleConcret = false,
   aSuiteFin
 }) {
   const debut = phase.etapes[0];
@@ -58,9 +59,26 @@ export function construireStructurePagePhase({
       </section>`
     : '';
 
-  const fondQuiz = aSectionSpecifique
-    ? 'section-fond-blanc'
-    : 'section-fond-page';
+  const sectionExempleHtml = aExempleConcret
+    ? `
+      <section
+        id="exemple-concret"
+        class="section-bande section-fond-blanc"
+        aria-labelledby="titre-exemple-concret"
+      >
+        <div class="conteneur">
+          <p class="section-surtitre">Après l'import dans l'espace INNOPIA</p>
+          <h2 id="titre-exemple-concret">L'exemple concret : ce qui se passe une fois la formation importée (exemple fictif)</h2>
+          <div id="hote-exemple-concret"></div>
+        </div>
+      </section>`
+    : '';
+
+  const fondQuiz = aExempleConcret
+    ? 'section-fond-teinte'
+    : aSectionSpecifique
+      ? 'section-fond-blanc'
+      : 'section-fond-page';
   const fondNav = aSectionSpecifique
     ? 'section-fond-teinte'
     : 'section-fond-blanc';
@@ -175,6 +193,9 @@ export function construireStructurePagePhase({
     <!-- 7. Section propre à la phase -->
     ${sectionSpecifiqueHtml}
 
+    <!-- 7b. Bloc « L'exemple concret » (phase 5 Intégrer uniquement) -->
+    ${sectionExempleHtml}
+
     <!-- 8. Quiz de la phase -->
     <section
       id="quiz-phase"
@@ -199,7 +220,7 @@ export function construireStructurePagePhase({
           ${
             prec
               ? `<a class="bouton bouton-secondaire" href="${urlDeLaPhase(prec.id)}">← Phase précédente : ${echapperHtml(prec.nom)}</a>`
-              : `<a class="bouton bouton-secondaire" href="index.html">← Retour à l'accueil</a>`
+              : `<a class="bouton bouton-secondaire" href="modularisation.html">← La modularisation</a>`
           }
           ${
             suiv

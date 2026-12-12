@@ -118,6 +118,8 @@ test('extraireLienEtape renvoie un lien valide pour chacune des questions de la 
   }
   const qEtape5 = QUESTIONS.find((q) => q.id === 's-expert-silence');
   assert.equal(extraireLienEtape(qEtape5).href, 'phase-2-concevoir.html#etape-5');
+  const qGenerale = QUESTIONS.find((q) => q.id === 'g-ordre-phases');
+  assert.equal(extraireLienEtape(qGenerale).href, 'modularisation.html#route-et-role');
 });
 
 test('meilleur score est mémorisé et ne régresse jamais (stockage injectable)', () => {

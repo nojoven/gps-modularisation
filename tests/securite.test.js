@@ -25,7 +25,7 @@ const URIS_TECHNIQUES_NON_RESEAU = new Set([
   'http://www.w3.org/2000/svg'
 ]);
 
-/** Politique Content-Security-Policy exacte exigée dans le `<head>` des six pages. */
+/** Politique Content-Security-Policy exacte exigée dans le `<head>` des sept pages. */
 const CSP_ATTENDUE =
   "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'";
 
@@ -167,13 +167,14 @@ test('aucun exécutable ni script système dans les dossiers publiés du site', 
   }
 });
 
-test('les six pages HTML déclarent referrer, CSP stricte, zéro script en ligne ni importmap, et aucune page supplémentaire', () => {
+test('les sept pages HTML déclarent referrer, CSP stricte, zéro script en ligne ni importmap, et aucune page supplémentaire', () => {
   const pagesHtml = fs
     .readdirSync(RACINE)
     .filter((f) => f.endsWith('.html'))
     .sort();
   assert.deepEqual(pagesHtml, [
     'index.html',
+    'modularisation.html',
     'phase-1-cadrer.html',
     'phase-2-concevoir.html',
     'phase-3-identifier.html',

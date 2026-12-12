@@ -2,7 +2,7 @@
  * ============================================================================
  *  CONTRÔLEUR DU SOMMAIRE DE PAGE — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
- *  Orchestre le sommaire accessible sur les six pages : bascule automatique
+ *  Orchestre le sommaire accessible sur les sept pages : bascule automatique
  *  déléguée à `sommaire-mode.js`, accès direct par numéro d'étape délégué à
  *  `sommaire-acces-etape.js`, suivi de la section active au défilement et
  *  piège de focus clavier en mode tiroir.
@@ -19,12 +19,12 @@ import {
 import {
   construireBalisageSommaire,
   construireListeSommaireHtml
-} from './sommaire-gabarit.js?v=8.4';
-import { brancherAccesDirectEtape } from './sommaire-acces-etape.js?v=8.4';
+} from './sommaire-gabarit.js?v=9.0';
+import { brancherAccesDirectEtape } from './sommaire-acces-etape.js?v=9.0';
 import {
   calculerHauteursFixes,
   appliquerModeSommaire
-} from './sommaire-mode.js?v=8.4';
+} from './sommaire-mode.js?v=9.0';
 
 const SELECTEUR_FOCUSABLES =
   'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';

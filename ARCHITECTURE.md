@@ -6,13 +6,13 @@ Site pédagogique statique en HTML, CSS et JavaScript ES natifs (sans framework 
 
 | Emplacement | Rôle |
 |---|---|
-| `index.html`, `phase-1-cadrer.html` … `phase-5-integrer.html` | Les **six pages** du site (coquilles HTML légères, zéro script en ligne). |
+| `index.html`, `modularisation.html`, `phase-1-cadrer.html` … `phase-5-integrer.html` | Les **sept pages** du site (coquilles HTML légères, zéro script en ligne). |
 | `donnees/` | **Source de vérité unique** : `processus.js` (phases, 20 étapes, 9 rôles), `kit.js` (livrables, mails M1–M9, fiches), `innopia.js` (présentation, centres, `DEPLOIEMENT`), `rotations.js`, `quiz.js`, `medias.js`. |
-| `js/pages/` | Points d'entrée des pages : `accueil.js` et `phase.js`. |
+| `js/pages/` | Points d'entrée des pages : `accueil.js`, `modularisation.js` et `phase.js`. |
 | `js/logique/` | Fonctions **pures**, sans DOM, toutes couvertes par `node --test` (`navigation.js`, `roles.js`, `logigramme.js`, `quiz.js`, `route.js`, `retard.js`, `fiches.js`, `sommaire.js`, `stockage.js`, `contraste.js`). |
-| `js/vues/` | Rendu DOM mince (≤ 300 lignes par fichier) : en-tête (`entete.js`), pied (`pied-page.js`), orchestrateur (`mise-en-page.js`), sommaire (`sommaire*.js`), route (`route*.js`), accueil (`accueil-*.js`), gabarit et étapes de phase (`phase-*.js`), schémas propres (`schema-*.js`), carrousel kit (`carrousel-kit.js`), postes de contrôle (`controle.js`), quiz (`quiz*.js`), vidéo (`video.js`), carte de Normandie (`carte-normandie.js`), pictogrammes (`pictogrammes.js`). |
+| `js/vues/` | Rendu DOM mince (≤ 300 lignes par fichier) : en-tête (`entete.js`), pied (`pied-page.js`), orchestrateur (`mise-en-page.js`), sommaire (`sommaire*.js`), route (`route*.js`), accueil & modularisation (`accueil-*.js`), gabarit et étapes de phase (`phase-*.js`), schémas propres (`schema-*.js`, dont `schema-exemple.js`), carrousel kit (`carrousel-kit.js`), postes de contrôle (`controle.js`), quiz (`quiz*.js`), vidéo (`video.js`), carte de Normandie (`carte-normandie.js`), pictogrammes (`pictogrammes.js`). |
 | `js/animations/` | Animations GSAP uniques au défilement ou à l'action (`accueil*.js`, `route.js`, `phase*.js`, `reussite*.js`), respectant `prefers-reduced-motion` et l'interrupteur d'en-tête. |
-| `css/` | `variables.css` (palette, phases 1–5, échelle de texte, espacements), `fonts.css`, `base.css`, `animations.css` et 24 modules dans `css/composants/` (≤ 400 lignes chacun), chargés dans un ordre explicite. |
+| `css/` | `variables.css` (palette, phases 1–5, échelle de texte, espacements), `fonts.css`, `base.css`, `animations.css` et 25 modules dans `css/composants/` (≤ 400 lignes chacun), chargés dans un ordre explicite. |
 | `vendor/` et `fonts/` | Dépendances locales exactes (`gsap` 3.15.1, `splide` 4.1.4) et polices `.woff2` (Source Sans 3, Source Serif 4) avec leurs licences. |
 | `images/logos/` | Favicons PNG/ICO, logos SVG INNOPIA, logos institutionnels Région / CCI et badge `label-ia.png`. |
 | `outils/` | `serveur.mjs` (serveur de prévisualisation local sur `127.0.0.1`) et `version.mjs` (source unique des `?v=`). |
@@ -31,7 +31,7 @@ Site pédagogique statique en HTML, CSS et JavaScript ES natifs (sans framework 
 
 ### Ajouter une vidéo
 1. Déposer le fichier local (ou renseigner l'adresse validée) et la transcription complète dans `donnees/medias.js` pour la phase concernée.
-2. Si la vidéo est hébergée sur un domaine externe, ouvrir explicitement `frame-src` dans la meta CSP des six pages HTML et documenter l'exception.
+2. Si la vidéo est hébergée sur un domaine externe, ouvrir explicitement `frame-src` dans la meta CSP des sept pages HTML et documenter l'exception.
 
 ### Ajouter une section
 1. Créer un module de vue dédié dans `js/vues/` (≤ 300 lignes) et, si nécessaire, un module CSS dans `css/composants/` (≤ 400 lignes) référencé dans les pages HTML concernées avec `?v=`.
@@ -48,7 +48,7 @@ Site pédagogique statique en HTML, CSS et JavaScript ES natifs (sans framework 
 ## Fichiers et données conservés volontairement
 
 - **`images/logos/innopia-vertical.svg`** : conservé en réserve dans `images/logos/` pour d'éventuels besoins futurs d'affichage vertical.
-- **Exports de `donnees/` gardés pour référence ou évolutions** : `LIGNES_ROUGES`, `REGLES`, `RITUELS`, `RISQUES`, `INDICATEURS`, `POINTS_RESOLUS`, `POINTS_OUVERTS`, `CADRE_GENERAL`.
+- **Exports de `donnees/` gardés pour référence ou évolutions** : `LIGNES_ROUGES`, `REGLES`, `RITUELS`, `RISQUES`, `INDICATEURS`, `POINTS_RESOLUS`, `POINTS_OUVERTS`, `CADRE_GENERAL`, `ROTATION` (le site n'explique plus la rotation, mais sa définition officielle reste conservée dans `donnees/rotations.js`).
 
 ## Commandes de contrôle
 

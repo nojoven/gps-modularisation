@@ -1,6 +1,8 @@
 # PROMPTS À DONNER À L'AGENT, UN PAR UN, DANS L'ORDRE
 
-Le site compte **six pages** : l'accueil et une page par phase. Il y a **9 prompts**, plus un bonus 3D à faire seulement une fois le site en ligne.
+Le site compte **sept pages** : l'accueil, La modularisation et une page par phase. Il y a **9 prompts**, plus un bonus 3D à faire seulement une fois le site en ligne.
+
+> **Note historique** : les prompts 1 à 7 ci-dessous retracent la construction initiale du site ; les étapes 21 à 24 qu'ils citent ont été supprimées depuis (le processus de modularisation s'arrête à l'étape 20).
 
 `AGENTS.md` est chargé automatiquement ; le rappeler avec `@AGENTS.md` ne coûte rien.
 
@@ -136,7 +138,7 @@ Tests, une capture par page, JOURNAL.md à jour.
 
 ```
 @AGENTS.md
-Fais une recette complète, sans ajouter de fonctionnalité : critère par critère du tableau AGENTS.md §6, puis liens et boutons, concordance des données affichées avec donnees/, absence de toute durée ou chiffre d'heures, les huit règles visuelles de AGENTS.md §2, les noms et les lignes rouges de AGENTS.md §1, animations réduites, clavier, mobile, console vide, commentaires et JSDoc, poids des pages, node --test. Vérifie qu'il n'existe que six pages HTML.
+Fais une recette complète, sans ajouter de fonctionnalité : critère par critère du tableau AGENTS.md §6, puis liens et boutons, concordance des données affichées avec donnees/, absence de toute durée ou chiffre d'heures, les huit règles visuelles de AGENTS.md §2, les noms et les lignes rouges de AGENTS.md §1, animations réduites, clavier, mobile, console vide, commentaires et JSDoc, poids des pages, node --test. Vérifie qu'il n'existe que sept pages HTML.
 Rends deux listes : corrigé, et reste à faire. JOURNAL.md à jour.
 ```
 

@@ -187,21 +187,7 @@
     padding: 0.7rem 0.85rem;
   }
 
-  /* Section 4 (onglets) & Section 6 accueil compactes */
-  .onglets-liste {
-    gap: 0.4rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .onglet-bouton {
-    padding: 0.5rem 0.75rem;
-    min-height: 44px;
-  }
-
-  .onglets-panneau {
-    padding: 0.85rem;
-  }
-
+  /* Section « Ce qui change pour vous » compacte sur mobile */
   .geste-bloc,
   .modularisation-schema {
     gap: 0.6rem;
@@ -210,11 +196,6 @@
   .geste-colonne,
   .modularisation-etape {
     padding: 0.75rem 0.85rem;
-  }
-
-  .depart-carte-integree {
-    margin-top: 0.9rem;
-    padding: 0.9rem;
   }
 
   .route-arret-toggle {

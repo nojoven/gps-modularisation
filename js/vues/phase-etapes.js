@@ -8,9 +8,9 @@
  *  monte le poste de contrôle en losange sur les étapes concernées.
  */
 
-import { monterPosteDeControle } from './controle.js?v=8.4';
-import { pictogrammeSvg } from './pictogrammes.js?v=8.4';
-import { rendreRelaisEntreEtapes } from './phase-relais.js?v=8.4';
+import { monterPosteDeControle } from './controle.js?v=9.0';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.0';
+import { rendreRelaisEntreEtapes } from './phase-relais.js?v=9.0';
 
 /**
  * Échappe les caractères spéciaux HTML.

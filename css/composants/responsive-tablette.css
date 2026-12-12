@@ -1,14 +1,14 @@
-/** Adaptations responsives 1439 px, 1239 px, 1024 px et 780 px. */
+/** Adaptations responsives 1725 px, 1354 px, 1024 px et 780 px. */
 
-/* --- Responsive : partenaires dans l'en-tête dès 1440 px, menu mobile ≤ 1239 px --- */
+/* --- Responsive : partenaires dans l'en-tête dès 1726 px, menu mobile ≤ 1354 px (marge ≥ 40 px) --- */
 
-@media (max-width: 1439px) {
+@media (max-width: 1725px) {
   .entete-partenaires {
     display: none;
   }
 }
 
-@media (max-width: 1239px) {
+@media (max-width: 1354px) {
   .entete-barre {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -71,6 +71,7 @@
   }
 
   .hero-grille,
+  .entree-modularisation-grille,
   .centres-ensemble,
   .pourquoi-haut-grille,
   .roles-haut-grille,

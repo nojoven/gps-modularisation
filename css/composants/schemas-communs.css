@@ -1,0 +1,36 @@
+/** Cadres communs aux schémas SVG (briques sur La modularisation, exemple concret sur Intégrer). */
+
+.schema-cadre {
+  margin: 0;
+  padding: var(--espace-l);
+  border-radius: var(--rayon-l);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  box-shadow: var(--ombre-carte);
+}
+
+.section-fond-blanc .schema-cadre {
+  background: var(--couleur-fond-page);
+}
+
+.schema-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.schema-legende {
+  margin-top: var(--espace-m);
+  font-size: var(--taille-petit);
+  color: var(--couleur-texte-secondaire);
+  max-width: var(--largeur-ligne-max);
+}
+
+.concept-briques-bloc {
+  margin-top: var(--espace-m);
+}
+
+.concept-sous-titre {
+  margin: 0 0 var(--espace-m);
+  font-size: 1.35rem;
+}

@@ -58,20 +58,6 @@ export const QUESTIONS = [
     source: "Excel, étape 20 ; kit §8, modèle M9"
   },
 
-  {
-    id: "g-rotation", phase: "general",
-    question: "Qu'est-ce qu'une rotation pour un apprenti ?",
-    choix: [
-      "Trois semaines : une semaine à l'école, deux semaines en entreprise",
-      "Une semaine à l'école, une semaine en entreprise",
-      "Un changement d'entreprise d'accueil",
-      "Un changement de formateur à chaque module"
-    ],
-    bonne: 0,
-    explication: "Une rotation dure trois semaines : une à l'école, deux en entreprise. Dans le tableau de modularisation, onglet « 4. ORDONNANCEMENT HORAIRE », chaque rotation s'appelle un « Stage ».",
-    source: "Définition de l'équipe INNOP'IA ; tableau de modularisation, onglet 4"
-  },
-
   // --- Cadrer ---------------------------------------------------------------
   {
     id: "c-decision", phase: "cadrer",

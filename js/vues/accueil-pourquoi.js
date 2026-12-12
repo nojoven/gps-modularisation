@@ -16,7 +16,7 @@ import {
   HISTORIQUE,
   LECON_INNOPIA_1
 } from '../../donnees/innopia.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=8.4';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.0';
 
 /** Pictogrammes distincts associés dans l'ordre aux 4 cartes `CE_QUE_CE_N_EST_PAS`. */
 const PICTOS_MYTHES = Object.freeze([

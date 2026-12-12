@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  VUE ACCUEIL — ONGLET 1 : LES BRIQUES MODULAIRES
+ *  VUE — VUE ÉCLATÉE DES BRIQUES MODULAIRES (SANS MARQUE)
  * ============================================================================
  *  Rend le schéma SVG de la décomposition d'une formation monobloc en briques
  *  génériques assemblées en trois parcours vers la même certification.
@@ -36,7 +36,7 @@ function briqueSvg({
 }) {
   const remplissage = pointille ? '#F8F8FC' : couleur;
   const contour = pointille ? '#94A3B8' : couleur;
-  const texteFill = pointille ? '#626274' : couleurTexte;
+  const texteFill = pointille ? '#4E4E60' : couleurTexte;
   const tirets = pointille ? ' stroke-dasharray="4 3"' : '';
   const tenon1 = Math.round(largeur * 0.24);
   const tenon2 = Math.round(largeur * 0.62);
@@ -50,17 +50,17 @@ function briqueSvg({
 }
 
 /**
- * Contenu de l'onglet 1 : briques génériques (monobloc → briques → 3 parcours).
+ * Construit le bloc de la vue éclatée des briques génériques (monobloc → briques → 3 parcours).
  *
- * @returns {string} HTML du panneau 1.
+ * @returns {string} HTML du schéma des briques.
  */
 export function rendrePanneauBriques() {
   const briques = [
     { etiquette: 'Brique A', couleur: '#4F46E5', x: 256, y: 58 },
-    { etiquette: 'Brique B', couleur: '#0D9488', x: 362, y: 58 },
-    { etiquette: 'Brique C', couleur: '#0284C7', x: 256, y: 118 },
-    { etiquette: 'Brique D', couleur: '#9333EA', x: 362, y: 118 },
-    { etiquette: 'Brique E', couleur: '#16A34A', x: 256, y: 178 },
+    { etiquette: 'Brique B', couleur: '#0F665E', x: 362, y: 58 },
+    { etiquette: 'Brique C', couleur: '#075985', x: 256, y: 118 },
+    { etiquette: 'Brique D', couleur: '#6B21A8', x: 362, y: 118 },
+    { etiquette: 'Brique E', couleur: '#166534', x: 256, y: 178 },
     { etiquette: 'Brique F', couleur: '#3730A3', x: 362, y: 178 }
   ];
 
@@ -76,20 +76,8 @@ export function rendrePanneauBriques() {
     .join('');
 
   return `
-    <div
-      id="panneau-briques"
-      class="onglets-panneau"
-      role="tabpanel"
-      aria-labelledby="onglet-briques"
-      tabindex="0"
-      data-anim-onglet="lego"
-    >
-      <h3 class="onglet-panneau-titre">D'une formation monobloc à des briques assemblables</h3>
-      <p class="onglet-panneau-intro">
-        Une formation conçue d'un seul tenant se décompose en briques autonomes :
-        selon les acquis de chacun, des parcours différents assemblent les briques
-        nécessaires pour atteindre la <strong>même certification</strong>.
-      </p>
+    <div id="panneau-briques" class="concept-briques-bloc">
+      <h3 class="concept-sous-titre">D'une formation monobloc à des briques assemblables</h3>
 
       <figure class="schema-cadre">
         <svg
@@ -98,9 +86,9 @@ export function rendrePanneauBriques() {
           aria-label="Vue éclatée : une formation monobloc se décompose en six briques génériques A à F, puis trois parcours différents assemblent des combinaisons adaptées vers la même certification"
           class="schema-svg"
         >
-          <text x="98" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#626274">1. FORMATION MONOBLOC</text>
-          <text x="355" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#626274">2. BRIQUES MODULAIRES</text>
-          <text x="658" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#626274">3. TROIS PARCOURS ADAPTÉS</text>
+          <text x="98" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#4E4E60">1. FORMATION MONOBLOC</text>
+          <text x="355" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#4E4E60">2. BRIQUES MODULAIRES</text>
+          <text x="658" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#4E4E60">3. TROIS PARCOURS ADAPTÉS</text>
           <text x="886" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">MÊME DIPLÔME</text>
 
           <g class="lego-monobloc" transform="translate(24, 52)">
@@ -109,7 +97,7 @@ export function rendrePanneauBriques() {
             <line x1="18" y1="108" x2="130" y2="108" stroke="#C7C7DA" stroke-width="1.5" stroke-dasharray="4 4" />
             <text x="74" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#191929">Programme</text>
             <text x="74" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#191929">unique</text>
-            <text x="74" y="138" text-anchor="middle" font-size="12" fill="#626274">pour tout le groupe</text>
+            <text x="74" y="138" text-anchor="middle" font-size="12" fill="#4E4E60">pour tout le groupe</text>
           </g>
 
           <g class="lego-fleche" stroke="#4F46E5" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -128,10 +116,10 @@ export function rendrePanneauBriques() {
             <g class="lego-parcours" data-parcours="1">
               <text x="0" y="14" font-size="11.5" font-weight="700" fill="#191929">Parcours 1 · complet</text>
               <g transform="translate(0, 24)">${briqueSvg({ etiquette: 'A', couleur: '#4F46E5', largeur: 38 })}</g>
-              <g transform="translate(42, 24)">${briqueSvg({ etiquette: 'B', couleur: '#0D9488', largeur: 38 })}</g>
-              <g transform="translate(84, 24)">${briqueSvg({ etiquette: 'C', couleur: '#0284C7', largeur: 38 })}</g>
-              <g transform="translate(126, 24)">${briqueSvg({ etiquette: 'D', couleur: '#9333EA', largeur: 38 })}</g>
-              <g transform="translate(168, 24)">${briqueSvg({ etiquette: 'E', couleur: '#16A34A', largeur: 38 })}</g>
+              <g transform="translate(42, 24)">${briqueSvg({ etiquette: 'B', couleur: '#0F665E', largeur: 38 })}</g>
+              <g transform="translate(84, 24)">${briqueSvg({ etiquette: 'C', couleur: '#075985', largeur: 38 })}</g>
+              <g transform="translate(126, 24)">${briqueSvg({ etiquette: 'D', couleur: '#6B21A8', largeur: 38 })}</g>
+              <g transform="translate(168, 24)">${briqueSvg({ etiquette: 'E', couleur: '#166534', largeur: 38 })}</g>
               <g transform="translate(210, 24)">${briqueSvg({ etiquette: 'F', couleur: '#3730A3', largeur: 38 })}</g>
             </g>
           </g>
@@ -140,10 +128,10 @@ export function rendrePanneauBriques() {
             <g class="lego-parcours" data-parcours="2">
               <text x="0" y="14" font-size="11.5" font-weight="700" fill="#191929">Parcours 2 · acquis en A et B</text>
               <g transform="translate(0, 24)">${briqueSvg({ etiquette: 'A', couleur: '#4F46E5', largeur: 38, pointille: true })}</g>
-              <g transform="translate(42, 24)">${briqueSvg({ etiquette: 'B', couleur: '#0D9488', largeur: 38, pointille: true })}</g>
-              <g transform="translate(84, 24)">${briqueSvg({ etiquette: 'C', couleur: '#0284C7', largeur: 38 })}</g>
-              <g transform="translate(126, 24)">${briqueSvg({ etiquette: 'D', couleur: '#9333EA', largeur: 38 })}</g>
-              <g transform="translate(168, 24)">${briqueSvg({ etiquette: 'E', couleur: '#16A34A', largeur: 38 })}</g>
+              <g transform="translate(42, 24)">${briqueSvg({ etiquette: 'B', couleur: '#0F665E', largeur: 38, pointille: true })}</g>
+              <g transform="translate(84, 24)">${briqueSvg({ etiquette: 'C', couleur: '#075985', largeur: 38 })}</g>
+              <g transform="translate(126, 24)">${briqueSvg({ etiquette: 'D', couleur: '#6B21A8', largeur: 38 })}</g>
+              <g transform="translate(168, 24)">${briqueSvg({ etiquette: 'E', couleur: '#166534', largeur: 38 })}</g>
               <g transform="translate(210, 24)">${briqueSvg({ etiquette: 'F', couleur: '#3730A3', largeur: 38 })}</g>
             </g>
           </g>
@@ -152,10 +140,10 @@ export function rendrePanneauBriques() {
             <g class="lego-parcours" data-parcours="3">
               <text x="0" y="14" font-size="11.5" font-weight="700" fill="#191929">Parcours 3 · acquis en C, enrichi</text>
               <g transform="translate(0, 24)">${briqueSvg({ etiquette: 'A', couleur: '#4F46E5', largeur: 38 })}</g>
-              <g transform="translate(42, 24)">${briqueSvg({ etiquette: 'B', couleur: '#0D9488', largeur: 38 })}</g>
-              <g transform="translate(84, 24)">${briqueSvg({ etiquette: 'C', couleur: '#0284C7', largeur: 38, pointille: true })}</g>
-              <g transform="translate(126, 24)">${briqueSvg({ etiquette: 'D', couleur: '#9333EA', largeur: 38 })}</g>
-              <g transform="translate(168, 24)">${briqueSvg({ etiquette: 'E', couleur: '#16A34A', largeur: 38 })}</g>
+              <g transform="translate(42, 24)">${briqueSvg({ etiquette: 'B', couleur: '#0F665E', largeur: 38 })}</g>
+              <g transform="translate(84, 24)">${briqueSvg({ etiquette: 'C', couleur: '#075985', largeur: 38, pointille: true })}</g>
+              <g transform="translate(126, 24)">${briqueSvg({ etiquette: 'D', couleur: '#6B21A8', largeur: 38 })}</g>
+              <g transform="translate(168, 24)">${briqueSvg({ etiquette: 'E', couleur: '#166534', largeur: 38 })}</g>
               <g transform="translate(210, 24)">${briqueSvg({ etiquette: '+', couleur: '#3730A3', largeur: 38 })}</g>
             </g>
           </g>

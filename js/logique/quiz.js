@@ -83,7 +83,7 @@ export function extraireLienEtape(question) {
   }
 
   return {
-    href: 'index.html',
+    href: 'modularisation.html#route-et-role',
     libelle: 'Revoir la carte des cinq phases',
     numeroEtape: null
   };

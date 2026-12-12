@@ -15,7 +15,7 @@ import {
   TROIS_TEMPS,
   REGLE_IA
 } from '../../donnees/innopia.js';
-import { CARTE_NORMANDIE_SVG } from './carte-normandie.js?v=8.4';
+import { CARTE_NORMANDIE_SVG } from './carte-normandie.js?v=9.0';
 
 /**
  * Échappe les caractères spéciaux HTML.

@@ -3,7 +3,7 @@
  *  GESTIONNAIRE DE VERSION UNIQUE (?v=) — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
  *  Source unique du numéro de version anti-cache (`?v=`) appliqué aux feuilles
- *  de style et aux modules ES sur les six pages HTML et dans `js/`.
+ *  de style et aux modules ES sur les sept pages HTML et dans `js/`.
  *
  *  Usage en ligne de commande :
  *    node outils/version.mjs          -> affiche la version et vérifie l'alignement
@@ -15,7 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /** Source unique de la version anti-cache publiée sur tout le site. */
-export const VERSION_SITE = '8.4';
+export const VERSION_SITE = '9.0';
 
 const MOTIF_VERSION = /^\d+(?:\.\d+){1,2}$/;
 const MOTIF_PARAM_V = /\?v=(\d+(?:\.\d+){1,2})/g;
@@ -31,7 +31,7 @@ export function estVersionValide(valeur) {
 }
 
 /**
- * Liste les six pages HTML racine et tous les fichiers `.js` sous `js/`.
+ * Liste les sept pages HTML racine et tous les fichiers `.js` sous `js/`.
  *
  * @param {string} [racine=process.cwd()] Dossier racine du dépôt.
  * @returns {string[]} Chemins absolus triés.
@@ -104,7 +104,7 @@ export function collecterVersions(racine = process.cwd()) {
 
 /**
  * Met à jour `VERSION_SITE` dans `outils/version.mjs` ainsi que toutes les
- * occurrences de `?v=` dans les six pages HTML et les modules de `js/`.
+ * occurrences de `?v=` dans les sept pages HTML et les modules de `js/`.
  *
  * @param {string} nouvelleVersion Nouveau numéro (ex. `'8.5'`).
  * @param {string} [racine=process.cwd()] Dossier racine du dépôt.

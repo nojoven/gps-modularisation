@@ -1,6 +1,80 @@
-/** Accueil : Geste professionnel, modularisation, onglets et schémas. */
+/** Page La modularisation : entrée, geste professionnel (section sombre) et modularisation. */
 
-/* Section 5 : Ce qui change pour vous */
+/* Entrée de la page La modularisation (lien avec l'accueil INNOPIA) */
+.entree-modularisation-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: var(--espace-xl);
+  align-items: center;
+}
+
+.entree-modularisation-titre {
+  margin: 0 0 var(--espace-s);
+}
+
+.entree-modularisation-chapeau {
+  margin: 0 0 var(--espace-l);
+  max-width: var(--largeur-ligne-max);
+}
+
+.entree-modularisation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+}
+
+.entree-modularisation-repere {
+  padding: var(--espace-l);
+  border-radius: var(--rayon-l);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-left: 5px solid var(--couleur-indigo);
+  box-shadow: var(--ombre-carte);
+}
+
+.entree-repere-titre {
+  margin: 0 0 var(--espace-s);
+  font-size: var(--taille-badge);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--couleur-indigo-fonce);
+}
+
+.entree-repere-liste {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  counter-reset: repere-mod;
+}
+
+.entree-repere-liste li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  counter-increment: repere-mod;
+}
+
+.entree-repere-liste li::before {
+  content: "0" counter(repere-mod);
+  font-family: var(--police-titre);
+  font-size: var(--taille-badge);
+  font-weight: 700;
+  color: var(--couleur-indigo-fonce);
+  flex-shrink: 0;
+}
+
+.entree-repere-liste a {
+  color: var(--couleur-encre);
+  font-weight: 600;
+}
+
+.entree-repere-liste a:hover {
+  color: var(--couleur-indigo-fonce);
+}
+
+/* Section « Ce qui change pour vous » (section sombre sur modularisation.html) */
 .geste-bloc {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.35fr);
@@ -148,109 +222,67 @@
   color: var(--phase-5-texte);
 }
 
-/* Sections 6 à 8 : Cadres de schémas SVG */
-.schema-cadre {
-  margin: 0;
-  padding: var(--espace-l);
-  border-radius: var(--rayon-l);
-  background: var(--couleur-surface);
-  border: 1px solid var(--couleur-bordure);
-  box-shadow: var(--ombre-carte);
+/* Adaptation contrastée WCAG AA/AAA lorsque « Ce qui change pour vous » est en section sombre */
+.section-sombre .geste-colonne {
+  background: #23233A;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: none;
 }
 
-.section-fond-blanc .schema-cadre {
-  background: var(--couleur-fond-page);
+.section-sombre .geste-apres {
+  background: #262547;
+  border-color: #818CF8;
 }
 
-.schema-svg {
-  display: block;
-  width: 100%;
-  height: auto;
+.section-sombre .geste-etiquette,
+.section-sombre .modularisation-etiquette {
+  color: var(--couleur-texte-secondaire-sombre);
 }
 
-.schema-legende {
-  margin-top: var(--espace-m);
-  font-size: var(--taille-petit);
-  color: var(--couleur-texte-secondaire);
-  max-width: var(--largeur-ligne-max);
+.section-sombre .geste-etiquette-apres,
+.section-sombre .modularisation-etiquette-pont {
+  color: var(--couleur-lien-sur-sombre);
 }
 
-/* Section 4 : Onglets accessibles « Comprendre la modularisation » */
-.onglets-concepts {
-  margin-top: var(--espace-l);
+.section-sombre .geste-phrase-complete,
+.section-sombre .modularisation-principe,
+.section-sombre .modularisation-etape p {
+  color: var(--couleur-texte-sur-sombre);
 }
 
-.onglets-liste {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--espace-s);
-  margin-bottom: var(--espace-m);
+.section-sombre .geste-puce-avant {
+  background: #2E2E4A;
+  color: var(--couleur-texte-sur-sombre);
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
-.onglet-bouton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  padding: 0.85rem var(--espace-m);
-  border-radius: var(--rayon-m);
-  border: 1.5px solid var(--couleur-bordure-forte);
-  background: var(--couleur-fond-page);
-  color: var(--couleur-encre);
-  font: inherit;
-  font-size: 1.02rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color var(--duree-rapide) var(--courbe-standard),
-              border-color var(--duree-rapide) var(--courbe-standard),
-              color var(--duree-rapide) var(--courbe-standard),
-              box-shadow var(--duree-rapide) var(--courbe-standard);
-}
-
-.onglet-bouton:hover {
-  background: var(--couleur-indigo-survol);
-  border-color: var(--couleur-indigo);
-}
-
-.onglet-bouton:focus-visible {
-  outline: 3px solid var(--couleur-indigo);
-  outline-offset: 2px;
-}
-
-.onglet-bouton.est-actif {
+.section-sombre .geste-puce-apres {
   background: var(--couleur-indigo);
-  border-color: var(--couleur-indigo);
   color: var(--couleur-surface);
-  box-shadow: var(--ombre-carte);
+  border-color: #818CF8;
 }
 
-.onglet-picto {
-  display: inline-flex;
-  flex-shrink: 0;
+.section-sombre .modularisation-bloc {
+  background: #23233A;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: none;
 }
 
-.onglets-panneau {
-  padding: var(--espace-l);
-  border-radius: var(--rayon-l);
-  background: var(--couleur-fond-page);
-  border: 1px solid var(--couleur-bordure);
+.section-sombre .modularisation-etape {
+  background: #1E1E34;
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
-.onglets-panneau[hidden] {
-  display: none;
+.section-sombre .modularisation-pont {
+  background: #26254A;
+  border-color: #818CF8;
 }
 
-.onglet-panneau-titre {
-  margin: 0 0 var(--espace-xs);
-  font-size: 1.35rem;
+.section-sombre .modularisation-apres {
+  background: #18312A;
+  border-color: #34D399;
 }
 
-.onglet-panneau-intro {
-  margin: 0 0 var(--espace-m);
-  color: var(--couleur-texte-secondaire);
-  max-width: 68ch;
-}
-
-.onglets-panneau .schema-cadre {
-  margin-top: 0;
+.section-sombre .modularisation-etiquette-apres {
+  color: #86EFAC;
 }

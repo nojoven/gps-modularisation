@@ -72,7 +72,7 @@ test('etapeParNumero et phaseDeLEtape gèrent nombres, chaînes et cas invalides
   assert.equal(phaseDeLEtape(99), null);
 });
 
-test('urlDeLaPhase construit les URL des 6 pages et les ancres d’étape', () => {
+test('urlDeLaPhase construit les URL des phases et les ancres d’étape (site en 7 pages)', () => {
   assert.equal(URLS_PHASES.cadrer, 'phase-1-cadrer.html');
   assert.equal(urlDeLaPhase('concevoir'), 'phase-2-concevoir.html');
   assert.equal(urlDeLaPhase('concevoir', 5), 'phase-2-concevoir.html#etape-5');

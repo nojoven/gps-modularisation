@@ -1,9 +1,12 @@
 /**
  * ============================================================================
- *  VUE ACCUEIL — ONGLET 3 : L'EXEMPLE CONCRET FICTIF
+ *  VUE PHASE 5 (INTÉGRER) — L'EXEMPLE CONCRET FICTIF
  * ============================================================================
- *  Rend le schéma SVG de la structure importée dans l'espace INNOPIA
- *  (Bloc › Module › Objectif › Activité) et du contournement d'un bloc acquis.
+ *  Déplacé tel quel depuis l'ancien `js/vues/accueil-exemple.js` vers la page
+ *  `phase-5-integrer.html` (section `#exemple-concret`, après la codification
+ *  unique et avant le quiz de la phase 5) : structure importée dans l'espace
+ *  INNOPIA (Bloc › Module › Objectif › Activité) et contournement d'un bloc
+ *  déjà acquis.
  */
 
 import { NOMS } from '../../donnees/innopia.js';
@@ -23,23 +26,19 @@ function echapperHtml(texte) {
 }
 
 /**
- * Contenu de l'onglet 3 : l'exemple concret fictif (sans chiffres).
+ * Monte le bloc « L'exemple concret : ce qui se passe une fois la formation
+ * importée (exemple fictif) » dans `conteneur` sur `phase-5-integrer.html`.
  *
- * @returns {string} HTML du panneau 3.
+ * @param {HTMLElement|null} conteneur Conteneur hôte dans la section `#exemple-concret`.
  */
-export function rendrePanneauExemple() {
-  return `
-    <div
-      id="panneau-exemple"
-      class="onglets-panneau"
-      role="tabpanel"
-      aria-labelledby="onglet-exemple"
-      tabindex="0"
-      data-anim-onglet="exemple-concret"
-      hidden
-    >
-      <h3 class="onglet-panneau-titre">Ce qui se passe une fois la formation importée (exemple fictif)</h3>
-      <p class="onglet-panneau-intro">
+export function monterSchemaExemple(conteneur) {
+  if (!conteneur) {
+    return;
+  }
+
+  conteneur.innerHTML = `
+    <div data-anim-schema="exemple-concret">
+      <p class="chapeau section-chapeau">
         Une fois la modularisation importée dans l'<strong>${echapperHtml(NOMS.applicationApprenants)}</strong>,
         la formation s'organise en quatre niveaux emboîtés. Sur cet exemple fictif (sans chiffres), lorsqu'un bloc
         est reconnu comme déjà acquis après positionnement et validation de l'équipe pédagogique,
