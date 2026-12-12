@@ -85,10 +85,13 @@ test('toutes les couleurs de texte de css/variables.css atteignent au moins 4,5:
     ['--phase-5-texte', '--couleur-surface'],
     ['--phase-5-texte', '--couleur-fond-page'],
     ['--couleur-surface', '--phase-5-texte'],
-    // Section sombre : texte principal, secondaire et liens clairs sur fond sombre
+    // Section sombre : texte principal, secondaire, étiquettes et liens clairs sur fond sombre
     ['--couleur-texte-sur-sombre', '--couleur-fond-sombre'],
     ['--couleur-texte-secondaire-sombre', '--couleur-fond-sombre'],
     ['--couleur-lien-sur-sombre', '--couleur-fond-sombre'],
+    ['--couleur-texte-sur-sombre', '--couleur-surface-sombre'],
+    ['--couleur-lien-sur-sombre', '--couleur-surface-sombre'],
+    ['--couleur-phase-2-texte-sombre', '--couleur-surface-sombre'],
     ['--couleur-surface', '--couleur-encre'],
     // Texte encre sur chacun des 9 fonds de rôles du logigramme
     ['--couleur-encre', '--role-commanditaire'],
@@ -129,6 +132,8 @@ test('le texte courant et le texte secondaire (#4E4E60) atteignent 7:1 (WCAG AAA
     ['--couleur-texte-sur-sombre', '--couleur-fond-sombre'],
     ['--couleur-texte-secondaire-sombre', '--couleur-fond-sombre'],
     ['--couleur-lien-sur-sombre', '--couleur-fond-sombre'],
+    ['--couleur-texte-sur-sombre', '--couleur-surface-sombre'],
+    ['--couleur-surface', '--couleur-indigo-fonce'],
     ['--couleur-indigo-fonce', '--couleur-surface']
   ];
 
@@ -141,23 +146,75 @@ test('le texte courant et le texte secondaire (#4E4E60) atteignent 7:1 (WCAG AAA
   }
 });
 
-test('toutes les couleurs de texte de la section sombre « Ce qui change pour vous » et des SVG atteignent 4,5:1 (WCAG AA)', () => {
-  const couplesHorsVariables = [
-    // Section sombre #ce-qui-change (modularisation.html)
-    ['#C7D2FE', '#191929', 'Sur-titre section sombre'],
-    ['#F8F8FC', '#191929', 'Titre h2 section sombre'],
-    ['#C9C9DF', '#23233A', 'Étiquette geste avant (sombre)'],
-    ['#F8F8FC', '#23233A', 'Texte geste avant et modularisation (sombre)'],
-    ['#C7D2FE', '#262547', 'Étiquette geste après (sombre)'],
+test('les deux sections sombres respectent 7:1 (textes courants et schémas), 4,5:1 (surtitres/étiquettes) et 3:1 (filets)', () => {
+  const contenu = readFileSync(cheminVariables, 'utf8');
+  const vars = extraireCouleursVariablesCss(contenu);
+
+  const textesCourants7 = [
+    // Bloc sombre autonome de l'accueil (#pourquoi-innopia-cap)
+    [vars['--couleur-texte-sur-sombre'], vars['--couleur-fond-sombre'], 'Titre Pourquoi INNOPIA (sombre)'],
+    [vars['--couleur-texte-secondaire-sombre'], vars['--couleur-fond-sombre'], 'CONSTAT sur fond sombre'],
+    [vars['--couleur-texte-sur-sombre'], vars['--couleur-surface-sombre'], 'Citations Raison d être et Ambition'],
+    ['#C7D2FE', '#23233A', 'SVG IA → Humain : libellé OUTIL IA'],
+    ['#F8F8FC', '#23233A', 'SVG IA → Humain : Prépare une proposition'],
+    ['#FFFFFF', '#2E2B61', 'SVG IA → Humain : Décide'],
+    ['#C9C9DF', '#2E2B61', 'SVG IA → Humain : Valide · Modifie · Refuse'],
+    // Section sombre « Ce qui change pour vous » (modularisation.html)
+    [vars['--couleur-texte-sur-sombre'], vars['--couleur-fond-sombre'], 'Titre h2 Ce qui change'],
+    [vars['--couleur-texte-sur-sombre'], vars['--couleur-surface-sombre'], 'Texte geste avant et paragraphe RNCP'],
     ['#F8F8FC', '#262547', 'Texte geste après (sombre)'],
     ['#F8F8FC', '#2E2E4A', 'Puce verbe avant (sombre)'],
-    ['#FFFFFF', '#4F46E5', 'Puce verbe après et flèche (sombre)'],
-    ['#C9C9DF', '#1E1E34', 'Étiquette modularisation avant (sombre)'],
-    ['#F8F8FC', '#1E1E34', 'Texte modularisation avant (sombre)'],
-    ['#C7D2FE', '#26254A', 'Étiquette processus commun (sombre)'],
-    ['#F8F8FC', '#26254A', 'Texte processus commun (sombre)'],
-    ['#86EFAC', '#18312A', 'Étiquette modularisation après (sombre)'],
-    ['#F8F8FC', '#18312A', 'Texte modularisation après (sombre)'],
+    ['#FFFFFF', vars['--couleur-indigo-fonce'], 'Puce verbe après et flèche (sombre)'],
+    // Schéma SVG découpage RNCP (#ce-qui-change)
+    ['#F8F8FC', '#262547', 'SVG RNCP : Formation'],
+    ['#C7D2FE', '#262547', 'SVG RNCP : Référentiel de certification (RNCP)'],
+    ['#F8F8FC', '#1A3133', 'SVG RNCP : Blocs'],
+    ['#F8F8FC', '#1A2D42', 'SVG RNCP : Modules'],
+    ['#F8F8FC', '#1E1E34', 'SVG RNCP : attributs du module']
+  ];
+
+  for (const [texte, fond, libelle] of textesCourants7) {
+    const ratio = ratioDeContraste(texte, fond);
+    assert.ok(
+      ratio >= 7,
+      `Contraste insuffisant pour ${libelle} (${texte} sur ${fond}) : ${ratio}:1 (< 7:1)`
+    );
+  }
+
+  const surtitresEtiquettes45 = [
+    [vars['--couleur-lien-sur-sombre'], vars['--couleur-fond-sombre'], 'Surtitres sections sombres'],
+    [vars['--couleur-lien-sur-sombre'], vars['--couleur-surface-sombre'], 'Étiquette Raison d être (sombre)'],
+    [vars['--couleur-phase-2-texte-sombre'], vars['--couleur-surface-sombre'], 'Étiquette Ambition (sombre)'],
+    [vars['--couleur-texte-secondaire-sombre'], vars['--couleur-surface-sombre'], 'Étiquette geste avant (sombre)'],
+    [vars['--couleur-lien-sur-sombre'], '#262547', 'Étiquette geste après (sombre)']
+  ];
+
+  for (const [texte, fond, libelle] of surtitresEtiquettes45) {
+    const ratio = ratioDeContraste(texte, fond);
+    assert.ok(
+      ratio >= 4.5,
+      `Contraste insuffisant pour ${libelle} (${texte} sur ${fond}) : ${ratio}:1 (< 4,5:1)`
+    );
+  }
+
+  const filets3 = [
+    [vars['--couleur-indigo-sur-sombre'], vars['--couleur-surface-sombre'], 'Filet indigo sur carte sombre'],
+    [vars['--couleur-indigo-sur-sombre'], vars['--couleur-fond-sombre'], 'Filet indigo sur fond sombre'],
+    [vars['--couleur-phase-2-sur-sombre'], vars['--couleur-surface-sombre'], 'Filet Ambition sur carte sombre'],
+    [vars['--couleur-phase-2-sur-sombre'], vars['--couleur-fond-sombre'], 'Filet Ambition sur fond sombre']
+  ];
+
+  for (const [filet, fond, libelle] of filets3) {
+    const ratio = ratioDeContraste(filet, fond);
+    assert.ok(
+      ratio >= 3,
+      `Contraste insuffisant pour ${libelle} (${filet} sur ${fond}) : ${ratio}:1 (< 3:1)`
+    );
+  }
+});
+
+test('toutes les couleurs de texte des SVG clairs (briques et exemple concret) atteignent 4,5:1 (WCAG AA)', () => {
+  const couplesSvgClairs = [
     // SVG Briques modulaires (accueil-briques.js)
     ['#4E4E60', '#F8F8FC', 'SVG briques titres et briques pointillées'],
     ['#191929', '#EFEFFE', 'SVG briques programme unique'],
@@ -179,7 +236,7 @@ test('toutes les couleurs de texte de la section sombre « Ce qui change pour vo
     ['#0F665E', '#FFFFFF', 'SVG exemple Bloc C']
   ];
 
-  for (const [texte, fond, libelle] of couplesHorsVariables) {
+  for (const [texte, fond, libelle] of couplesSvgClairs) {
     const ratio = ratioDeContraste(texte, fond);
     assert.ok(
       ratio >= 4.5,

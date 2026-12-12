@@ -100,16 +100,27 @@ export function obtenirRecetteAnimation(type, conteneur, avecScrollTrigger = tru
     const avant = conteneur.querySelectorAll('.geste-puce-avant');
     const fleche = conteneur.querySelector('.geste-fleche');
     const apres = conteneur.querySelectorAll('.geste-puce-apres');
+    const rncpNoeuds = conteneur.querySelectorAll('.rncp-noeud');
+    const rncpLiens = conteneur.querySelectorAll('.rncp-lien');
+    const rncpAttributs = conteneur.querySelectorAll('.rncp-attribut');
     return {
       statique() {
         gsap.set(avant, { opacity: 1, x: 0 });
         if (fleche) gsap.set(fleche, { opacity: 1, scale: 1 });
         gsap.set(apres, { opacity: 1, x: 0, scale: 1 });
+        if (rncpNoeuds.length > 0) gsap.set(rncpNoeuds, { opacity: 1, y: 0 });
+        if (rncpLiens.length > 0) gsap.set(rncpLiens, { opacity: 1 });
+        if (rncpAttributs.length > 0) gsap.set(rncpAttributs, { opacity: 1, y: 0, scale: 1 });
       },
       construire() {
         gsap.set(avant, { opacity: 0, x: -16 });
         if (fleche) gsap.set(fleche, { opacity: 0, scale: 0.7 });
         gsap.set(apres, { opacity: 0, x: 18, scale: 0.94 });
+        if (rncpNoeuds.length > 0) gsap.set(rncpNoeuds, { opacity: 0, y: -10 });
+        if (rncpLiens.length > 0) gsap.set(rncpLiens, { opacity: 0 });
+        if (rncpAttributs.length > 0) {
+          gsap.set(rncpAttributs, { opacity: 0, y: 10, scale: 0.96, transformOrigin: 'center center' });
+        }
         const tl = gsap.timeline(optionsTimeline);
         tl.to(avant, { opacity: 1, x: 0, duration: 0.32, stagger: 0.1, ease: 'power2.out' });
         if (fleche) {
@@ -123,6 +134,23 @@ export function obtenirRecetteAnimation(type, conteneur, avecScrollTrigger = tru
           stagger: 0.1,
           ease: 'power2.out'
         });
+        if (rncpNoeuds.length > 0) {
+          tl.to(
+            rncpNoeuds,
+            { opacity: 1, y: 0, duration: 0.34, stagger: 0.14, ease: 'power2.out' },
+            '-=0.15'
+          );
+        }
+        if (rncpLiens.length > 0) {
+          tl.to(rncpLiens, { opacity: 1, duration: 0.24, stagger: 0.1, ease: 'power1.out' }, '-=0.35');
+        }
+        if (rncpAttributs.length > 0) {
+          tl.to(
+            rncpAttributs,
+            { opacity: 1, y: 0, scale: 1, duration: 0.3, stagger: 0.08, ease: 'power2.out' },
+            '-=0.1'
+          );
+        }
         return tl;
       }
     };

@@ -4,7 +4,7 @@
  * ============================================================================
  *  Pictogrammes au trait uniforme (stroke-width 1.85, extrémités arrondies) :
  *  un par phase (1 à 5), losange de contrôle, marqueur GPS, rôle, alerte,
- *  aide, quatre pictogrammes distincts pour « Ce qu'INNOPIA n'est pas » et
+ *  aide, trois pictogrammes distincts pour « Ce qu'INNOPIA n'est pas » et
  *  commandes d'interface.
  */
 
@@ -43,9 +43,7 @@ const TRACES_PICTOGRAMMES = Object.freeze({
   // Centre de formation / campus
   centre:
     '<path d="M4 20h16"/><path d="M6 20V8l6-4 6 4v12"/><path d="M10 20v-5h4v5"/><line x1="9.5" y1="10.5" x2="9.5" y2="10.6"/><line x1="14.5" y1="10.5" x2="14.5" y2="10.6"/>',
-  // Ce qu'INNOPIA n'est pas : 4 pictogrammes distincts
-  'mythe-label':
-    '<path d="M20.2 13.2l-7 7a2 2 0 0 1-2.8 0L3.5 13.3V4.5a1 1 0 0 1 1-1h8.8l6.9 6.9a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.1" fill="currentColor"/><line x1="4" y1="20" x2="20" y2="4"/>',
+  // Ce qu'INNOPIA n'est pas : 3 pictogrammes distincts
   'mythe-hybride':
     '<rect x="2.5" y="4.5" width="11.5" height="8" rx="1.5"/><line x1="5.8" y1="15.5" x2="10.8" y2="15.5"/><circle cx="17.8" cy="11.2" r="2.4"/><path d="M13.5 19.5a4.3 4.3 0 0 1 8.6 0"/>',
   'mythe-duree':

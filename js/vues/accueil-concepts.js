@@ -7,7 +7,7 @@
  *  été retirée et l'exemple concret vit désormais sur `phase-5-integrer.html`).
  */
 
-import { rendrePanneauBriques } from './accueil-briques.js?v=9.0';
+import { rendrePanneauBriques } from './accueil-briques.js?v=9.1';
 
 /**
  * Monte la section « Comprendre la modularisation » dans `conteneur`.

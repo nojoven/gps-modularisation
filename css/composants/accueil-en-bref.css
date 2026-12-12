@@ -176,49 +176,84 @@
   color: var(--couleur-texte-secondaire);
 }
 
-/* Section 2 : Section sombre REGLE_IA */
-.regle-ia-grille {
+/* Section 3 : Section sombre autonome « Pourquoi INNOPIA » + schéma IA / Humain */
+.bloc-pourquoi-grille {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: var(--espace-xl);
   align-items: center;
 }
 
-.regle-ia-citation {
-  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
-  line-height: 1.18;
-  color: var(--couleur-texte-sur-sombre);
-  margin-bottom: var(--espace-m);
+.bloc-pourquoi-propos {
+  min-width: 0;
 }
 
-.regle-ia-detail {
-  margin: 0;
-  font-size: 1.1rem;
+.bloc-pourquoi-titre {
+  color: var(--couleur-texte-sur-sombre);
+  margin: 0 0 var(--espace-s);
+}
+
+.bloc-pourquoi-constat {
+  margin: 0 0 var(--espace-m);
+  font-size: var(--taille-texte);
+  line-height: var(--interligne-texte);
   color: var(--couleur-texte-secondaire-sombre);
-  max-width: 58ch;
+  max-width: var(--largeur-ligne-max);
 }
 
-.regle-ia-detail strong {
+.citations-sombres-grille {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.citation-carte-sombre {
+  margin: 0;
+  padding: 0.9rem var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-surface-sombre);
+  border: 1px solid var(--couleur-bordure-sombre);
+  border-left: 5px solid var(--couleur-indigo-sur-sombre);
+}
+
+.citation-carte-sombre-ambition {
+  border-left-color: var(--couleur-phase-2-sur-sombre);
+}
+
+.citation-etiquette-sombre {
+  display: inline-block;
+  font-size: var(--taille-badge);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--couleur-lien-sur-sombre);
+  margin-bottom: var(--espace-xs);
+}
+
+.citation-carte-sombre-ambition .citation-etiquette-sombre {
+  color: var(--couleur-phase-2-texte-sombre);
+}
+
+.citation-texte-sombre {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+  line-height: 1.48;
   color: var(--couleur-texte-sur-sombre);
+  max-width: none;
 }
 
 .regle-ia-visuel {
   margin: 0;
   padding: var(--espace-m);
   border-radius: var(--rayon-l);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--couleur-surface-sombre);
   border: 1px solid var(--couleur-bordure-sombre);
 }
 
-/* Section 2 : Bandeau sombre intégré pour REGLE_IA */
-.bandeau-regle-ia {
-  margin-top: var(--espace-xl);
-  padding: var(--espace-xl);
-  border-radius: var(--rayon-l);
-  box-shadow: var(--ombre-elevee);
-}
-
-.bandeau-regle-ia .regle-ia-citation {
-  font-size: clamp(1.65rem, 2.7vw, 2.3rem);
-  margin: var(--espace-xs) 0 var(--espace-s);
+/* Sur très grands écrans (≥ 1600 px), les deux citations passent côte à côte (≥ 45 car./ligne) */
+@media (min-width: 1600px) {
+  .citations-sombres-grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

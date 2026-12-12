@@ -1,21 +1,25 @@
 /**
  * ============================================================================
- *  VUE ACCUEIL — SECTION 2 : INNOPIA EN BREF & BANDEAU RÈGLE IA
+ *  VUE ACCUEIL — SECTIONS 2 ET 3 : INNOPIA EN BREF & BLOC SOMBRE POURQUOI
  * ============================================================================
- *  Construit la section `#innopia-en-bref` depuis `donnees/innopia.js` :
- *  - `EN_BREF`, carte officielle de la Normandie (`CARTE_NORMANDIE_SVG`) et
- *    liste des quatre centres (`CENTRES`) ;
- *  - `TROIS_TEMPS` en trois panneaux éclatés ;
- *  - bandeau sombre intégré portant `REGLE_IA` et `TROIS_TEMPS[1]`.
+ *  Construit deux sections distinctes depuis `donnees/innopia.js` :
+ *  - `#innopia-en-bref` (fond blanc) : `EN_BREF`, carte officielle de la
+ *    Normandie (`CARTE_NORMANDIE_SVG`), quatre centres (`CENTRES`) et
+ *    `TROIS_TEMPS` en trois panneaux éclatés ;
+ *  - `#pourquoi-innopia-cap` (section sombre autonome) : surtitre « Origine et
+ *    cap », titre `<h2>` « Pourquoi INNOPIA », `CONSTAT`, citations
+ *    `RAISON_D_ETRE` et `AMBITION` face au schéma Outil IA → Équipe pédagogique.
  */
 
 import {
   EN_BREF,
   CENTRES,
   TROIS_TEMPS,
-  REGLE_IA
+  CONSTAT,
+  RAISON_D_ETRE,
+  AMBITION
 } from '../../donnees/innopia.js';
-import { CARTE_NORMANDIE_SVG } from './carte-normandie.js?v=9.0';
+import { CARTE_NORMANDIE_SVG } from './carte-normandie.js?v=9.1';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -32,14 +36,13 @@ function echapperHtml(texte) {
 }
 
 /**
- * Construit la section 2 : « INNOPIA en bref », incluant la carte des centres,
- * les trois temps et le bandeau sombre dédié à `REGLE_IA`.
+ * Construit la section « INNOPIA en bref » (fond blanc) suivie de la section
+ * sombre autonome « Pourquoi INNOPIA » (constat, raison d'être, ambition et
+ * schéma Outil IA → Équipe pédagogique).
  *
- * @returns {string} Fragment HTML de la section 2.
+ * @returns {string} Fragment HTML des sections 2 et 3.
  */
 export function rendreSectionEnBref() {
-  const tempsHumain = TROIS_TEMPS[1];
-
   const centresListeHtml = CENTRES.map(
     (centre) => `
       <li class="centre-item">
@@ -102,42 +105,51 @@ export function rendreSectionEnBref() {
             ${tempsHtml}
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Bandeau sombre intégré pour la règle sur l'IA -->
-        <div id="regle-ia" class="bandeau-regle-ia section-sombre" role="region" aria-labelledby="titre-regle-ia">
-          <div class="regle-ia-grille">
-            <div class="regle-ia-propos">
-              <p class="section-surtitre section-surtitre-sombre">
-                La place de l'humain et de l'outil
-              </p>
-              <h3 id="titre-regle-ia" class="regle-ia-citation">
-                « ${echapperHtml(REGLE_IA)} »
-              </h3>
-              <p class="regle-ia-detail">
-                <strong>${echapperHtml(tempsHumain.titre)} :</strong>
-                ${echapperHtml(tempsHumain.texte)}
-              </p>
+    <section
+      id="pourquoi-innopia-cap"
+      class="section-bande section-sombre"
+      aria-labelledby="titre-bloc-pourquoi"
+    >
+      <div class="conteneur">
+        <div class="bloc-pourquoi-grille">
+          <div class="bloc-pourquoi-propos">
+            <p class="section-surtitre section-surtitre-sombre">Origine et cap</p>
+            <h2 id="titre-bloc-pourquoi" class="bloc-pourquoi-titre">Pourquoi INNOPIA</h2>
+            <p class="bloc-pourquoi-constat">${echapperHtml(CONSTAT)}</p>
+
+            <div class="citations-sombres-grille">
+              <blockquote class="citation-carte-sombre">
+                <span class="citation-etiquette-sombre">Raison d'être</span>
+                <p class="citation-texte-sombre">« ${echapperHtml(RAISON_D_ETRE)} »</p>
+              </blockquote>
+              <blockquote class="citation-carte-sombre citation-carte-sombre-ambition">
+                <span class="citation-etiquette-sombre">Ambition</span>
+                <p class="citation-texte-sombre">« ${echapperHtml(AMBITION)} »</p>
+              </blockquote>
             </div>
-
-            <figure class="regle-ia-visuel">
-              <svg viewBox="0 0 380 210" role="img" aria-label="Schéma : l'outil prépare une proposition, l'équipe pédagogique valide, modifie ou refuse" class="schema-svg">
-                <rect x="14" y="42" width="136" height="124" rx="14" fill="rgba(255,255,255,0.05)" stroke="#818CF8" stroke-width="1.6" stroke-dasharray="5 4" />
-                <text x="82" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C7D2FE" letter-spacing="0.06em">OUTIL IA</text>
-                <text x="82" y="106" text-anchor="middle" font-size="14" font-weight="600" fill="#F8F8FC">Prépare une</text>
-                <text x="82" y="126" text-anchor="middle" font-size="14" font-weight="600" fill="#F8F8FC">proposition</text>
-
-                <line x1="154" y1="104" x2="200" y2="104" stroke="#C7D2FE" stroke-width="2.4" stroke-linecap="round" />
-                <polyline points="192 96 202 104 192 112" fill="none" stroke="#C7D2FE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-
-                <rect x="208" y="24" width="158" height="160" rx="16" fill="rgba(79,70,229,0.28)" stroke="#C7D2FE" stroke-width="2.2" />
-                <circle cx="287" cy="56" r="16" fill="#4F46E5" stroke="#C7D2FE" stroke-width="1.6" />
-                <polyline points="280 56 285 61 295 51" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
-                <text x="287" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#C7D2FE" letter-spacing="0.05em">ÉQUIPE PÉDAGOGIQUE</text>
-                <text x="287" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">Décide</text>
-                <text x="287" y="148" text-anchor="middle" font-size="12" fill="#C9C9DF">Valide · Modifie · Refuse</text>
-              </svg>
-            </figure>
           </div>
+
+          <figure class="regle-ia-visuel">
+            <svg viewBox="0 0 380 210" role="img" aria-label="Schéma : l'outil prépare une proposition, l'équipe pédagogique valide, modifie ou refuse" class="schema-svg">
+              <rect x="14" y="42" width="136" height="124" rx="14" fill="rgba(255,255,255,0.05)" stroke="#818CF8" stroke-width="1.6" stroke-dasharray="5 4" />
+              <text x="82" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C7D2FE" letter-spacing="0.06em">OUTIL IA</text>
+              <text x="82" y="106" text-anchor="middle" font-size="14" font-weight="600" fill="#F8F8FC">Prépare une</text>
+              <text x="82" y="126" text-anchor="middle" font-size="14" font-weight="600" fill="#F8F8FC">proposition</text>
+
+              <line x1="154" y1="104" x2="200" y2="104" stroke="#C7D2FE" stroke-width="2.4" stroke-linecap="round" />
+              <polyline points="192 96 202 104 192 112" fill="none" stroke="#C7D2FE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+              <rect x="208" y="24" width="158" height="160" rx="16" fill="rgba(79,70,229,0.28)" stroke="#C7D2FE" stroke-width="2.2" />
+              <circle cx="287" cy="56" r="16" fill="#4F46E5" stroke="#C7D2FE" stroke-width="1.6" />
+              <polyline points="280 56 285 61 295 51" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="287" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#C7D2FE" letter-spacing="0.05em">ÉQUIPE PÉDAGOGIQUE</text>
+              <text x="287" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">Décide</text>
+              <text x="287" y="148" text-anchor="middle" font-size="12" fill="#C9C9DF">Valide · Modifie · Refuse</text>
+            </svg>
+          </figure>
         </div>
       </div>
     </section>

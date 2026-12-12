@@ -79,21 +79,20 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.35fr);
   gap: var(--espace-l);
-  align-items: center;
+  align-items: stretch;
   margin-bottom: var(--espace-xl);
 }
 
 .geste-colonne {
-  background: var(--couleur-surface);
-  border: 1px solid var(--couleur-bordure);
+  background: var(--couleur-surface-sombre);
+  border: 1px solid var(--couleur-bordure-sombre);
   border-radius: var(--rayon-m);
   padding: var(--espace-l);
-  box-shadow: var(--ombre-carte);
 }
 
 .geste-apres {
-  border-color: var(--couleur-indigo);
-  box-shadow: var(--ombre-elevee);
+  background: #262547;
+  border-color: var(--couleur-indigo-sur-sombre);
 }
 
 .geste-etiquette {
@@ -102,20 +101,20 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--couleur-texte-secondaire);
+  color: var(--couleur-texte-secondaire-sombre);
   margin-bottom: var(--espace-s);
 }
 
 .geste-etiquette-apres {
-  color: var(--couleur-indigo-fonce);
+  color: var(--couleur-lien-sur-sombre);
 }
 
 .geste-phrase-complete {
   margin: 0 0 var(--espace-m);
   font-family: var(--police-titre);
-  font-size: 1.15rem;
+  font-size: 1.18rem;
   font-weight: 700;
-  color: var(--couleur-encre);
+  color: var(--couleur-texte-sur-sombre);
 }
 
 .geste-puces {
@@ -126,22 +125,22 @@
 
 .geste-puce {
   display: inline-block;
-  padding: 0.3rem 0.72rem;
+  padding: 0.32rem 0.78rem;
   border-radius: var(--rayon-pilule);
-  font-size: 0.9rem;
+  font-size: var(--taille-petit);
   font-weight: 600;
 }
 
 .geste-puce-avant {
-  background: var(--couleur-fond-page);
-  color: var(--couleur-texte-secondaire);
-  border: 1px solid var(--couleur-bordure-forte);
+  background: #2E2E4A;
+  color: var(--couleur-texte-sur-sombre);
+  border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .geste-puce-apres {
-  background: var(--couleur-indigo-survol);
-  color: var(--couleur-indigo-fonce);
-  border: 1px solid var(--couleur-indigo);
+  background: var(--couleur-indigo-fonce);
+  color: var(--couleur-surface);
+  border: 1px solid var(--couleur-indigo-sur-sombre);
 }
 
 .geste-pivot {
@@ -157,132 +156,48 @@
   width: 2.8rem;
   height: 2.8rem;
   border-radius: var(--rayon-pilule);
-  background: var(--couleur-indigo);
+  background: var(--couleur-indigo-fonce);
   color: var(--couleur-surface);
+  border: 1px solid var(--couleur-indigo-sur-sombre);
   font-size: 1.35rem;
   font-weight: 700;
 }
 
+/* Bloc principe RNCP rééquilibré : texte à gauche + schéma SVG à droite sur fond sombre */
 .modularisation-bloc {
-  background: var(--couleur-surface);
-  border: 1px solid var(--couleur-bordure);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--espace-xl);
+  align-items: center;
+  background: var(--couleur-surface-sombre);
+  border: 1px solid var(--couleur-bordure-sombre);
+  border-left: 5px solid var(--couleur-indigo-sur-sombre);
   border-radius: var(--rayon-l);
-  padding: var(--espace-l);
-  box-shadow: var(--ombre-carte);
+  padding: var(--espace-l) var(--espace-xl);
+}
+
+.modularisation-principe-colonne {
+  min-width: 0;
 }
 
 .modularisation-principe {
-  margin: 0 0 var(--espace-l);
+  margin: 0;
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.28rem);
+  line-height: 1.62;
+  color: var(--couleur-texte-sur-sombre);
   max-width: var(--largeur-ligne-max);
 }
 
-.modularisation-schema {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--espace-m);
-}
-
-.modularisation-etape {
-  padding: var(--espace-m);
-  border-radius: var(--rayon-m);
-  background: var(--couleur-fond-page);
-  border: 1px solid var(--couleur-bordure);
-}
-
-.modularisation-etape p {
+.modularisation-schema-visuel {
   margin: 0;
-  font-size: var(--taille-petit);
+  padding: var(--espace-s);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-sombre);
+  border: 1px solid var(--couleur-bordure-sombre);
 }
 
-.modularisation-pont {
-  background: var(--couleur-indigo-survol);
-  border-color: var(--couleur-indigo);
-}
-
-.modularisation-apres {
-  background: var(--phase-5-fond);
-  border-color: var(--phase-5);
-}
-
-.modularisation-etiquette {
-  display: inline-block;
-  font-size: var(--taille-badge);
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--couleur-texte-secondaire);
-  margin-bottom: var(--espace-xs);
-}
-
-.modularisation-etiquette-pont {
-  color: var(--couleur-indigo-fonce);
-}
-
-.modularisation-etiquette-apres {
-  color: var(--phase-5-texte);
-}
-
-/* Adaptation contrastée WCAG AA/AAA lorsque « Ce qui change pour vous » est en section sombre */
-.section-sombre .geste-colonne {
-  background: #23233A;
-  border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: none;
-}
-
-.section-sombre .geste-apres {
-  background: #262547;
-  border-color: #818CF8;
-}
-
-.section-sombre .geste-etiquette,
-.section-sombre .modularisation-etiquette {
-  color: var(--couleur-texte-secondaire-sombre);
-}
-
-.section-sombre .geste-etiquette-apres,
-.section-sombre .modularisation-etiquette-pont {
-  color: var(--couleur-lien-sur-sombre);
-}
-
-.section-sombre .geste-phrase-complete,
-.section-sombre .modularisation-principe,
-.section-sombre .modularisation-etape p {
-  color: var(--couleur-texte-sur-sombre);
-}
-
-.section-sombre .geste-puce-avant {
-  background: #2E2E4A;
-  color: var(--couleur-texte-sur-sombre);
-  border-color: rgba(255, 255, 255, 0.25);
-}
-
-.section-sombre .geste-puce-apres {
-  background: var(--couleur-indigo);
-  color: var(--couleur-surface);
-  border-color: #818CF8;
-}
-
-.section-sombre .modularisation-bloc {
-  background: #23233A;
-  border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: none;
-}
-
-.section-sombre .modularisation-etape {
-  background: #1E1E34;
-  border-color: rgba(255, 255, 255, 0.14);
-}
-
-.section-sombre .modularisation-pont {
-  background: #26254A;
-  border-color: #818CF8;
-}
-
-.section-sombre .modularisation-apres {
-  background: #18312A;
-  border-color: #34D399;
-}
-
-.section-sombre .modularisation-etiquette-apres {
-  color: #86EFAC;
+.modularisation-rncp-svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }

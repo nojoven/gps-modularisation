@@ -11,18 +11,8 @@
 
 import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js';
 import { effacerProgression } from '../logique/stockage.js';
-import { EN_BREF, REGLE_IA, ACCOMPAGNEMENT } from '../../donnees/innopia.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.0';
-
-/**
- * Raccourcit `EN_BREF` (issu de `donnees/innopia.js`) en une phrase unique
- * fidèle pour le pied de page.
- *
- * @returns {string} Présentation d'INNOPIA en une phrase.
- */
-function presentationUnePhrase() {
-  return EN_BREF.replace('. Elle vise', ' visant');
-}
+import { EN_BREF_PIED, REGLE_IA, ACCOMPAGNEMENT } from '../../donnees/innopia.js';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.1';
 
 /**
  * Branche le dialogue modal accessible de confirmation « Effacer ma progression ».
@@ -158,7 +148,7 @@ export function monterPiedDePage({ pageCourante }) {
                   alt="INNOPIA"
                 >
               </div>
-              <p class="pied-texte">${presentationUnePhrase()}</p>
+              <p class="pied-texte">${EN_BREF_PIED}</p>
               <p class="pied-regle-ia">« ${REGLE_IA} »</p>
               <div class="pied-partenaires-ligne" aria-label="Partenaires institutionnels">
                 <span class="pied-plaque-partenaire">

@@ -9,11 +9,11 @@
  *  uniques au défilement.
  */
 
-import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.0';
-import { monterSectionsConcepts } from '../vues/accueil-concepts.js?v=9.0';
-import { monterSectionRouteEtRole } from '../vues/accueil-roles.js?v=9.0';
-import { monterSectionCeQuiChange } from '../vues/accueil-innopia.js?v=9.0';
-import { initialiserAnimationsAccueil } from '../animations/accueil.js?v=9.0';
+import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.1';
+import { monterSectionsConcepts } from '../vues/accueil-concepts.js?v=9.1';
+import { monterSectionRouteEtRole } from '../vues/accueil-roles.js?v=9.1';
+import { monterSectionCeQuiChange } from '../vues/accueil-innopia.js?v=9.1';
+import { initialiserAnimationsAccueil } from '../animations/accueil.js?v=9.1';
 
 initialiserMiseEnPage({ pageCourante: 'modularisation' });
 monterSectionsConcepts(document.getElementById('modularisation-concepts'));

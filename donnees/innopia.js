@@ -40,10 +40,17 @@ export const NOMS = {
   }
 };
 
-/** INNOPIA en une phrase (§ 1). */
+/** INNOPIA en bref (page d'accueil, textes validés par l'utilisateur). */
 export const EN_BREF =
-  "INNOPIA est une démarche commune à quatre centres de formation consulaires normands du réseau CCI Normandie. " +
-  "Elle vise à construire, pour chaque apprenant, un parcours de formation certifiante qui part de ce qu'il sait déjà.";
+  "Dans notre contexte marqué par les évolutions démographiques et face à la transformation des métiers, " +
+  "INNOPIA est une démarche qui permet de construire des parcours de formation adaptés aux acquis et aux besoins de chaque apprenant, " +
+  "tout en tenant compte des attentes du marché du travail. " +
+  "Commune à quatre centres de formation consulaires du réseau CCI Normandie, elle vise à construire, pour chaque apprenant, un parcours de formation certifiante sur mesure.";
+
+/** INNOPIA en une phrase pour le pied de page commun (texte validé par l'utilisateur). */
+export const EN_BREF_PIED =
+  "INNOPIA est une démarche commune à quatre centres de formation consulaires du réseau CCI Normandie, " +
+  "visant à construire, pour chaque apprenant, un parcours de formation certifiante sur mesure.";
 
 /** Les quatre centres d'INNOP'IA 2 (§ 1 et § 3). */
 export const CENTRES = [
@@ -53,19 +60,19 @@ export const CENTRES = [
   { nom: "FIM", ville: "Quatre sites : Cherbourg, Saint-Lô (deux sites), Granville", precision: "" }
 ];
 
-/** Le principe en trois temps (§ 1). */
+/** Le principe en trois temps (panneau 01 issu de § 1 ; panneaux 02 et 03 validés par l'utilisateur). */
 export const TROIS_TEMPS = [
   {
     titre: "Repérer finement les acquis",
     texte: "de la personne, grâce à un positionnement appuyé sur un outil qui utilise l'intelligence artificielle."
   },
   {
-    titre: "Faire décider le parcours par des humains",
-    texte: "l'outil prépare une proposition, l'équipe pédagogique la valide, la modifie ou la refuse."
+    titre: "Permettre aux équipes pédagogiques de se recentrer sur le cœur de leur métier",
+    texte: "la transmission des savoirs et des compétences, en proposant un accompagnement ciblé, adapté aux besoins et à la progression de chaque apprenant."
   },
   {
-    titre: "Former sur ce qui manque",
-    texte: "pour le même diplôme, en enrichissant le parcours de compétences utiles au métier, puis suivre les progrès pour ajuster le parcours jusqu'à la fin."
+    titre: "Enrichir et ajuster le parcours",
+    texte: "Développer les compétences restant à acquérir, enrichir le parcours par des compétences complémentaires en phase avec les évolutions du métier et suivre les progrès de chaque apprenant en ajustant le parcours au besoin."
   }
 ];
 

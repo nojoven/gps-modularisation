@@ -8,12 +8,12 @@
  */
 
 import { construireModeleRoute } from '../logique/route.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.0';
-import { animerRouteSvg } from '../animations/route.js?v=9.0';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.1';
+import { animerRouteSvg } from '../animations/route.js?v=9.1';
 import {
   rendreVarianteHero,
   rendreVarianteEntreePhase
-} from './route-svg.js?v=9.0';
+} from './route-svg.js?v=9.1';
 
 /**
  * Échappe les caractères spéciaux HTML.

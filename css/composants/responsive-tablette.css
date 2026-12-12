@@ -73,7 +73,7 @@
   .hero-grille,
   .entree-modularisation-grille,
   .centres-ensemble,
-  .pourquoi-haut-grille,
+  .bloc-pourquoi-grille,
   .roles-haut-grille,
   .principe-grille,
   .avant-depart-grille {
@@ -166,8 +166,7 @@
   }
 
   .trois-temps-grille,
-  .regle-ia-grille,
-  .modularisation-schema {
+  .modularisation-bloc {
     grid-template-columns: 1fr;
   }
 
@@ -225,7 +224,7 @@
 
 @media (max-width: 1024px) {
   .mythes-rangee-compacte {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 
   .pied-aide-bandeau {

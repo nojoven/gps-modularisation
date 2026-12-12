@@ -26,9 +26,13 @@
   --couleur-surface: #FFFFFF;
   --couleur-surface-teintee: #F1F1FA;
   --couleur-fond-sombre: #191929;
+  --couleur-surface-sombre: #23233A;
   --couleur-texte-sur-sombre: #F8F8FC;
   --couleur-texte-secondaire-sombre: #C9C9DF;
   --couleur-lien-sur-sombre: #C7D2FE;
+  --couleur-indigo-sur-sombre: #818CF8;
+  --couleur-phase-2-sur-sombre: #2DD4BF;
+  --couleur-phase-2-texte-sombre: #5EEAD4;
   --couleur-bordure-sombre: #2E2E48;
   --couleur-bordure: #E2E2EE;
   --couleur-bordure-forte: #C7C7DA;

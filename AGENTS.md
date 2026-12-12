@@ -103,8 +103,9 @@ Les couleurs relevées sur les captures de l'équipe sont un point de départ, �
 
 ```
 LES SEPT PAGES DU SITE
-index.html                       Accueil : haut de page, INNOPIA en bref (avec le bloc sombre
-                                 REGLE_IA), Pourquoi INNOPIA, puis appel vers La modularisation
+index.html                       Accueil : haut de page, INNOPIA en bref, section sombre
+                                 Pourquoi INNOPIA, repères 2022-2029 et Ce qu'INNOPIA n'est pas,
+                                 puis appel vers La modularisation
 modularisation.html              La modularisation : entrée, comprendre la modularisation (briques),
                                  la route des 5 phases et « Où suis-je ? » (choix du rôle, qui surligne
                                  ensuite « vos étapes » partout), ce qui change pour vous (section

@@ -69,16 +69,6 @@
 }
 
 @media (max-width: 640px) {
-  .bandeau-regle-ia {
-    padding: var(--espace-m);
-  }
-
-  .mythes-rangee-compacte {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 640px) {
   .entete-logo-innopia {
     width: min(288px, calc(100vw - 9rem));
     height: auto;

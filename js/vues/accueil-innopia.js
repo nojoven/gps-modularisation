@@ -12,9 +12,9 @@
 
 import { GESTE_PROFESSIONNEL, MODULARISATION } from '../../donnees/innopia.js';
 import { urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.0';
-import { rendreSectionEnBref } from './accueil-en-bref.js?v=9.0';
-import { rendreSectionPourquoi } from './accueil-pourquoi.js?v=9.0';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.1';
+import { rendreSectionEnBref } from './accueil-en-bref.js?v=9.1';
+import { rendreSectionPourquoi } from './accueil-pourquoi.js?v=9.1';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -46,9 +46,84 @@ function decouperVerbes(phrase) {
 }
 
 /**
+ * Construit le schéma SVG de découpage RNCP illustrant mot pour mot
+ * `MODULARISATION.principe` (équivalent texte assuré par le paragraphe voisin).
+ *
+ * @returns {string} Balisage SVG décoratif et animable au défilement.
+ */
+function rendreSchemaDecoupageRncp() {
+  return `
+    <figure class="modularisation-schema-visuel" aria-hidden="true">
+      <svg viewBox="0 0 480 264" class="schema-svg modularisation-rncp-svg" focusable="false">
+        <!-- Niveau 1 : Formation / Référentiel de certification (RNCP) -->
+        <g class="rncp-noeud">
+          <rect x="64" y="8" width="352" height="52" rx="12" fill="#262547" stroke="#818CF8" stroke-width="1.8" />
+          <text x="240" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#F8F8FC">Formation</text>
+          <text x="240" y="49" text-anchor="middle" font-size="12.5" font-weight="600" fill="#C7D2FE">Référentiel de certification (RNCP)</text>
+        </g>
+
+        <!-- Liaison 1 -->
+        <g class="rncp-lien">
+          <line x1="240" y1="60" x2="240" y2="75" stroke="#818CF8" stroke-width="2" stroke-linecap="round" />
+          <polyline points="234 70 240 76 246 70" fill="none" stroke="#818CF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+
+        <!-- Niveau 2 : Blocs -->
+        <g class="rncp-noeud">
+          <rect x="128" y="82" width="236" height="34" rx="10" fill="none" stroke="#2DD4BF" stroke-opacity="0.38" stroke-width="1.4" />
+          <rect x="122" y="78" width="236" height="36" rx="10" fill="#1A3133" stroke="#2DD4BF" stroke-width="1.8" />
+          <text x="240" y="101" text-anchor="middle" font-size="14.5" font-weight="700" fill="#F8F8FC">Blocs</text>
+        </g>
+
+        <!-- Liaison 2 -->
+        <g class="rncp-lien">
+          <line x1="240" y1="114" x2="240" y2="129" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" />
+          <polyline points="234 124 240 130 246 124" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+
+        <!-- Niveau 3 : Modules -->
+        <g class="rncp-noeud">
+          <rect x="128" y="136" width="236" height="34" rx="10" fill="none" stroke="#7DD3FC" stroke-opacity="0.38" stroke-width="1.4" />
+          <rect x="122" y="132" width="236" height="36" rx="10" fill="#1A2D42" stroke="#7DD3FC" stroke-width="1.8" />
+          <text x="240" y="155" text-anchor="middle" font-size="14.5" font-weight="700" fill="#F8F8FC">Modules</text>
+        </g>
+
+        <!-- Rameau vers les attributs d'un module -->
+        <g class="rncp-lien">
+          <line x1="240" y1="168" x2="240" y2="178" stroke="#818CF8" stroke-width="1.8" stroke-linecap="round" />
+          <line x1="72" y1="178" x2="416" y2="178" stroke="#818CF8" stroke-width="1.6" stroke-linecap="round" />
+          <line x1="72" y1="178" x2="72" y2="188" stroke="#818CF8" stroke-width="1.6" />
+          <line x1="248" y1="178" x2="248" y2="188" stroke="#818CF8" stroke-width="1.6" />
+          <line x1="416" y1="178" x2="416" y2="188" stroke="#818CF8" stroke-width="1.6" />
+        </g>
+
+        <!-- Attributs du module (termes exacts de MODULARISATION.principe) -->
+        <g class="rncp-attribut">
+          <rect x="8" y="188" width="128" height="30" rx="15" fill="#1E1E34" stroke="#818CF8" stroke-width="1.5" />
+          <text x="72" y="207.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#F8F8FC">Compétences</text>
+        </g>
+        <g class="rncp-attribut">
+          <rect x="146" y="188" width="204" height="30" rx="15" fill="#1E1E34" stroke="#818CF8" stroke-width="1.5" />
+          <text x="248" y="207.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#F8F8FC">Place dans le parcours</text>
+        </g>
+        <g class="rncp-attribut">
+          <rect x="360" y="188" width="112" height="30" rx="15" fill="#1E1E34" stroke="#818CF8" stroke-width="1.5" />
+          <text x="416" y="207.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#F8F8FC">Objectifs</text>
+        </g>
+        <g class="rncp-attribut">
+          <rect x="46" y="226" width="388" height="30" rx="15" fill="#1E1E34" stroke="#818CF8" stroke-width="1.5" />
+          <text x="240" y="245.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#F8F8FC">Modalités de positionnement et d'évaluation</text>
+        </g>
+      </svg>
+    </figure>
+  `;
+}
+
+/**
  * Construit la section sombre « Ce qui change pour vous » (`GESTE_PROFESSIONNEL`
- * et `MODULARISATION`), suivie de la section claire de départ vers `1. Cadrer`
- * afin que deux fonds sombres ne se touchent jamais au-dessus du pied de page.
+ * et `MODULARISATION.principe` ; les champs `avant`, `processus` et `apres`
+ * restent conservés dans `donnees/innopia.js` sans être affichés), suivie de
+ * la section claire de départ vers `1. Cadrer`.
  *
  * @returns {string} Fragment HTML pour `modularisation.html`.
  */
@@ -97,24 +172,10 @@ function rendreSectionCeQuiChange() {
         </div>
 
         <div class="modularisation-bloc">
-          <p class="modularisation-principe">${echapperHtml(MODULARISATION.principe)}</p>
-
-          <div class="modularisation-schema" aria-label="Passage d'un parcours unique à plusieurs combinaisons de modules">
-            <div class="modularisation-etape modularisation-avant">
-              <span class="modularisation-etiquette">Avant</span>
-              <p>${echapperHtml(MODULARISATION.avant)}</p>
-            </div>
-
-            <div class="modularisation-etape modularisation-pont">
-              <span class="modularisation-etiquette modularisation-etiquette-pont">Le processus commun</span>
-              <p>${echapperHtml(MODULARISATION.processus)}</p>
-            </div>
-
-            <div class="modularisation-etape modularisation-apres">
-              <span class="modularisation-etiquette modularisation-etiquette-apres">Après</span>
-              <p>${echapperHtml(MODULARISATION.apres)}</p>
-            </div>
+          <div class="modularisation-principe-colonne">
+            <p class="modularisation-principe">${echapperHtml(MODULARISATION.principe)}</p>
           </div>
+          ${rendreSchemaDecoupageRncp()}
         </div>
       </div>
     </section>
@@ -193,20 +254,14 @@ function rendreAppelModularisation() {
 }
 
 /**
- * Monte les sections « INNOPIA en bref » (avec le bloc sombre `REGLE_IA`) et
- * « Pourquoi INNOPIA » (avec la rangée « Ce qu'INNOPIA n'est pas ») sur `index.html`.
+ * Monte les sections « INNOPIA en bref », la section sombre « Pourquoi INNOPIA »
+ * et « De 2022 à 2029 : les repères du projet » sur `index.html`.
  *
  * @param {HTMLElement|null} conteneur Conteneur hôte sur `index.html`.
  */
 export function monterSectionsInnopia(conteneur) {
-  if (!conteneur) {
-    return;
-  }
-
-  conteneur.innerHTML = [
-    rendreSectionEnBref(),
-    rendreSectionPourquoi()
-  ].join('');
+  if (!conteneur) return;
+  conteneur.innerHTML = [rendreSectionEnBref(), rendreSectionPourquoi()].join('');
 }
 
 /**
@@ -215,10 +270,7 @@ export function monterSectionsInnopia(conteneur) {
  * @param {HTMLElement|null} conteneur Conteneur hôte en bas de `index.html`.
  */
 export function monterAppelModularisation(conteneur) {
-  if (!conteneur) {
-    return;
-  }
-
+  if (!conteneur) return;
   conteneur.innerHTML = rendreAppelModularisation();
 }
 
@@ -229,9 +281,6 @@ export function monterAppelModularisation(conteneur) {
  * @param {HTMLElement|null} conteneur Conteneur hôte sur `modularisation.html`.
  */
 export function monterSectionCeQuiChange(conteneur) {
-  if (!conteneur) {
-    return;
-  }
-
+  if (!conteneur) return;
   conteneur.innerHTML = rendreSectionCeQuiChange();
 }

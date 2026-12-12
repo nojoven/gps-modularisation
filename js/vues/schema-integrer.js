@@ -11,9 +11,9 @@
  */
 
 import { DEPLOIEMENT } from '../../donnees/innopia.js';
-import { monterLogigrammeComplet } from './logigramme.js?v=9.0';
-import { monterQuiz } from './quiz.js?v=9.0';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.0';
+import { monterLogigrammeComplet } from './logigramme.js?v=9.1';
+import { monterQuiz } from './quiz.js?v=9.1';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.1';
 
 /**
  * Échappe les caractères spéciaux HTML.

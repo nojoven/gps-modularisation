@@ -15,7 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /** Source unique de la version anti-cache publiée sur tout le site. */
-export const VERSION_SITE = '9.0';
+export const VERSION_SITE = '9.1';
 
 const MOTIF_VERSION = /^\d+(?:\.\d+){1,2}$/;
 const MOTIF_PARAM_V = /\?v=(\d+(?:\.\d+){1,2})/g;
