@@ -2,16 +2,17 @@
  * ============================================================================
  *  VUE PIED DE PAGE SOMBRE ET EFFACEMENT PROGRESSION — GPS INNOPIA
  * ============================================================================
- *  Injecte le pied de page commun aux sept pages : bandeau « Où trouver de
- *  l'aide », colonne marque (`innopia-horizontal-slogan.svg` + Région + CCI),
- *  colonne « Les sept pages », colonne « Stockage local » avec bouton « Effacer
- *  ma progression » et son dialogue modal accessible, et dernière ligne IA
- *  (`label-ia.png`).
+ *  Injecte le pied de page commun aux sept pages : colonne marque
+ *  (`innopia-horizontal-slogan.svg` + `EN_BREF_PIED` + `REGLE_IA` + Région +
+ *  CCI), colonne « Les sept pages », colonne « Stockage local » avec bouton
+ *  « Effacer ma progression » et son dialogue modal accessible, et dernière
+ *  ligne IA (`label-ia.png`). Les données `ACCOMPAGNEMENT` restent conservées
+ *  dans `donnees/innopia.js` sans être affichées.
  */
 
 import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js';
 import { effacerProgression } from '../logique/stockage.js';
-import { EN_BREF_PIED, REGLE_IA, ACCOMPAGNEMENT } from '../../donnees/innopia.js';
+import { EN_BREF_PIED, REGLE_IA } from '../../donnees/innopia.js';
 import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.1';
 
 /**
@@ -105,37 +106,9 @@ export function monterPiedDePage({ pageCourante }) {
     })
     .join('');
 
-  const supportsAideHtml = ACCOMPAGNEMENT.supports
-    .map(
-      (support) => `
-        <li class="pied-support-item">
-          <span>${support}</span>
-          <span class="pied-badge-bientot">bientôt disponible</span>
-        </li>`
-    )
-    .join('');
-
   conteneurPied.innerHTML = `
       <footer class="pied-page section-sombre">
         <div class="conteneur">
-          <div id="ou-trouver-aide" class="pied-aide-bandeau" aria-labelledby="titre-pied-aide">
-            <div class="pied-aide-pilotes">
-              <h2 id="titre-pied-aide" class="pied-titre pied-titre-aide">
-                <span aria-hidden="true">${pictogrammeSvg('aide', { taille: 17 })}</span>
-                <span>Où trouver de l'aide</span>
-              </h2>
-              <p class="pied-texte">${ACCOMPAGNEMENT.pilotes}</p>
-              <p class="pied-aide-message">${ACCOMPAGNEMENT.message}</p>
-            </div>
-
-            <div class="pied-aide-supports">
-              <h3 class="pied-titre">Supports d'appropriation</h3>
-              <ul class="pied-supports-liste">
-                ${supportsAideHtml}
-              </ul>
-            </div>
-          </div>
-
           <div class="pied-grille">
             <div class="pied-colonne pied-colonne-marque">
               <div class="pied-plaque-marque">

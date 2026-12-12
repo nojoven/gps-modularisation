@@ -226,15 +226,9 @@
   .mythes-rangee-compacte {
     grid-template-columns: 1fr;
   }
-
-  .pied-aide-bandeau {
-    grid-template-columns: 1fr 1fr;
-    gap: 1.15rem;
-  }
 }
 
 @media (max-width: 780px) {
-  .pied-aide-bandeau,
   .pied-grille {
     grid-template-columns: 1fr;
     gap: 1rem;

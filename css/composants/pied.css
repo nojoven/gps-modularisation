@@ -1,17 +1,17 @@
-/** Pied de page sombre, bandeau d'aide, logos, mention IA et dialogue d'effacement. */
+/** Pied de page sombre, logos, navigation, stockage local, mention IA et dialogue d'effacement. */
 
 /* --- Pied de page sombre (#191929) en trois colonnes --- */
 .pied-page {
   width: 100%;
-  padding-block: 1.75rem 3.4rem;
+  padding-block: 1.5rem 2.25rem;
   border-top: 1px solid var(--couleur-bordure-sombre);
   font-size: var(--taille-petit);
 }
 
 .pied-grille {
   display: grid;
-  grid-template-columns: 1.5fr 0.9fr 0.95fr;
-  gap: 1.5rem;
+  grid-template-columns: 1.45fr 0.9fr 1fr;
+  gap: 1.75rem;
   align-items: start;
 }
 
@@ -47,66 +47,8 @@
   font-weight: 600;
 }
 
-/* Pied de page commun : bandeau « Où trouver de l'aide » sur fond sombre */
-#ou-trouver-aide {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 420px;
-}
-
-.pied-aide-bandeau {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 1.35rem;
-  padding-bottom: 1.2rem;
-  margin-bottom: 1.2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.pied-titre-aide {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.pied-aide-message {
-  margin: 0.45rem 0 0;
-  font-weight: 700;
-  color: var(--couleur-lien-sur-sombre);
-}
-
-.pied-supports-liste {
-  display: grid;
-  gap: 0.32rem;
-  margin: 0;
-  padding: 0;
-}
-
-.pied-support-item {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem;
-  padding: 0.32rem 0.65rem;
-  border-radius: var(--rayon-s);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: var(--taille-petit);
-  color: var(--couleur-surface-teintee);
-}
-
-.pied-badge-bientot {
-  padding: 0.12rem 0.55rem;
-  border-radius: var(--rayon-pilule);
-  background: rgba(199, 210, 254, 0.16);
-  color: #E0E7FF;
-  font-size: var(--taille-badge);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 /* ============================================================================
- *  IDENTITÉ INSTITUTIONNELLE (PIED DE PAGE) & NAVIGATION FLOTTANTE (v8.1)
+ *  IDENTITÉ INSTITUTIONNELLE (PIED DE PAGE) & NAVIGATION FLOTTANTE
  * ============================================================================ */
 
 /* Pied de page : logos institutionnels compacts, colonne « Les sept pages » et mention IA */

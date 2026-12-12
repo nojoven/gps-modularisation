@@ -4,7 +4,7 @@
 .entree-modularisation-grille {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-  gap: var(--espace-xl);
+  gap: 1.75rem;
   align-items: center;
 }
 
@@ -13,7 +13,7 @@
 }
 
 .entree-modularisation-chapeau {
-  margin: 0 0 var(--espace-l);
+  margin: 0 0 1.15rem;
   max-width: var(--largeur-ligne-max);
 }
 
@@ -24,7 +24,7 @@
 }
 
 .entree-modularisation-repere {
-  padding: var(--espace-l);
+  padding: 1.15rem 1.35rem;
   border-radius: var(--rayon-l);
   background: var(--couleur-surface);
   border: 1px solid var(--couleur-bordure);
@@ -78,16 +78,16 @@
 .geste-bloc {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.35fr);
-  gap: var(--espace-l);
+  gap: 1.1rem;
   align-items: stretch;
-  margin-bottom: var(--espace-xl);
+  margin-bottom: 1.35rem;
 }
 
 .geste-colonne {
   background: var(--couleur-surface-sombre);
   border: 1px solid var(--couleur-bordure-sombre);
   border-radius: var(--rayon-m);
-  padding: var(--espace-l);
+  padding: 1.15rem 1.35rem;
 }
 
 .geste-apres {
@@ -134,13 +134,11 @@
 .geste-puce-avant {
   background: #2E2E4A;
   color: var(--couleur-texte-sur-sombre);
-  border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .geste-puce-apres {
   background: var(--couleur-indigo-fonce);
   color: var(--couleur-surface);
-  border: 1px solid var(--couleur-indigo-sur-sombre);
 }
 
 .geste-pivot {
@@ -158,22 +156,21 @@
   border-radius: var(--rayon-pilule);
   background: var(--couleur-indigo-fonce);
   color: var(--couleur-surface);
-  border: 1px solid var(--couleur-indigo-sur-sombre);
   font-size: 1.35rem;
   font-weight: 700;
 }
 
-/* Bloc principe RNCP rééquilibré : texte à gauche + schéma SVG à droite sur fond sombre */
+/* Bloc principe RNCP rééquilibré : texte en haut à gauche + schéma SVG à droite sur fond sombre */
 .modularisation-bloc {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: var(--espace-xl);
-  align-items: center;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 1.5rem;
+  align-items: start;
   background: var(--couleur-surface-sombre);
   border: 1px solid var(--couleur-bordure-sombre);
   border-left: 5px solid var(--couleur-indigo-sur-sombre);
   border-radius: var(--rayon-l);
-  padding: var(--espace-l) var(--espace-xl);
+  padding: 1.25rem 1.5rem;
 }
 
 .modularisation-principe-colonne {
@@ -182,22 +179,33 @@
 
 .modularisation-principe {
   margin: 0;
-  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.28rem);
-  line-height: 1.62;
+  font-size: clamp(1.2rem, 1.05rem + 0.4vw, 1.52rem);
+  line-height: 1.55;
   color: var(--couleur-texte-sur-sombre);
   max-width: var(--largeur-ligne-max);
 }
 
 .modularisation-schema-visuel {
   margin: 0;
-  padding: var(--espace-s);
-  border-radius: var(--rayon-m);
-  background: var(--couleur-fond-sombre);
-  border: 1px solid var(--couleur-bordure-sombre);
+  padding: 0;
+  background: transparent;
+  border: none;
 }
 
 .modularisation-rncp-svg {
   display: block;
   width: 100%;
   height: auto;
+}
+
+@media (min-width: 1600px) {
+  .modularisation-bloc {
+    grid-template-columns: minmax(0, 0.64fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .modularisation-principe {
+    font-size: 1.62rem;
+    line-height: 1.58;
+  }
 }

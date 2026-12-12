@@ -1,11 +1,11 @@
 /** Accueil : repères du projet (frise 2022-2029), leçon d'INNOP'IA 1 et idées reçues. */
 
 .frise-enveloppe {
-  margin-bottom: var(--espace-xl);
+  margin-bottom: 1.5rem;
 }
 
 .frise-titre {
-  margin-bottom: var(--espace-l);
+  margin-bottom: 1.1rem;
 }
 
 .frise-rail-svg-wrap {
@@ -67,7 +67,9 @@
   display: flex;
   align-items: flex-start;
   gap: var(--espace-m);
-  padding: var(--espace-l);
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--espace-m);
   border-radius: var(--rayon-m);
   background: var(--couleur-surface);
   border: 1px solid var(--couleur-bordure-forte);
@@ -88,13 +90,17 @@
 }
 
 .lecon-titre {
-  margin: 0 0 0.25rem;
+  margin: 0 0 var(--espace-xs);
+  font-size: var(--taille-titre-carte);
   font-weight: 700;
+  line-height: 1.28;
   color: var(--phase-3-texte);
 }
 
 .lecon-texte {
   margin: 0;
+  font-size: var(--taille-chapeau);
+  line-height: var(--interligne-texte);
   max-width: var(--largeur-ligne-max);
 }
 
@@ -117,19 +123,23 @@
 
 .mythes-rangee-bloc {
   margin-top: var(--espace-xl);
-  padding-top: var(--espace-l);
-  border-top: 1px solid var(--couleur-bordure);
+  padding-top: var(--espace-xl);
+  border-top: 1px solid var(--couleur-bordure-forte);
 }
 
 .mythes-rangee-titre {
   margin: 0 0 var(--espace-l);
-  font-size: 1.4rem;
+  font-family: var(--police-titre);
+  font-size: var(--taille-h2);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--couleur-encre);
 }
 
 .mythes-rangee-compacte {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--espace-l);
+  gap: 1.15rem;
   margin: 0;
   padding: 0;
 }
@@ -138,7 +148,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--espace-s);
-  padding: var(--espace-l);
+  padding: 1.2rem 1.3rem;
   border-radius: var(--rayon-m);
   background: var(--couleur-surface);
   border: 1px solid var(--couleur-bordure);
@@ -147,16 +157,16 @@
 
 .mythe-compact-titre {
   margin: 0;
-  font-size: 1.24rem;
+  font-size: var(--taille-titre-carte);
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.28;
   color: var(--couleur-encre);
 }
 
 .mythe-compact-texte {
   margin: 0;
-  font-size: var(--taille-texte);
+  font-size: var(--taille-chapeau);
   line-height: 1.56;
   color: var(--couleur-texte-secondaire);
-  max-width: none;
+  max-width: var(--largeur-ligne-max);
 }

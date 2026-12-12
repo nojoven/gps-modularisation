@@ -2,10 +2,9 @@
 
 .schema-cadre {
   margin: 0;
-  padding: var(--espace-l);
+  padding: 1.15rem 1.25rem;
   border-radius: var(--rayon-l);
   background: var(--couleur-surface);
-  border: 1px solid var(--couleur-bordure);
   box-shadow: var(--ombre-carte);
 }
 
@@ -20,7 +19,7 @@
 }
 
 .schema-legende {
-  margin-top: var(--espace-m);
+  margin-top: 0.75rem;
   font-size: var(--taille-petit);
   color: var(--couleur-texte-secondaire);
   max-width: var(--largeur-ligne-max);
@@ -31,6 +30,6 @@
 }
 
 .concept-sous-titre {
-  margin: 0 0 var(--espace-m);
+  margin: 0 0 0.75rem;
   font-size: 1.35rem;
 }

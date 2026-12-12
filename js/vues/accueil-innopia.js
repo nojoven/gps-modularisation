@@ -54,65 +54,59 @@ function decouperVerbes(phrase) {
 function rendreSchemaDecoupageRncp() {
   return `
     <figure class="modularisation-schema-visuel" aria-hidden="true">
-      <svg viewBox="0 0 480 264" class="schema-svg modularisation-rncp-svg" focusable="false">
-        <!-- Niveau 1 : Formation / Référentiel de certification (RNCP) -->
+      <svg viewBox="0 0 640 156" class="schema-svg modularisation-rncp-svg" focusable="false">
+        <!-- Ligne 1 : Formation (RNCP) → Blocs → Modules -->
         <g class="rncp-noeud">
-          <rect x="64" y="8" width="352" height="52" rx="12" fill="#262547" stroke="#818CF8" stroke-width="1.8" />
-          <text x="240" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#F8F8FC">Formation</text>
-          <text x="240" y="49" text-anchor="middle" font-size="12.5" font-weight="600" fill="#C7D2FE">Référentiel de certification (RNCP)</text>
+          <rect x="4" y="6" width="320" height="48" rx="12" fill="#262547" stroke="#818CF8" stroke-width="1.8" />
+          <text x="164" y="27" text-anchor="middle" font-size="15.5" font-weight="700" fill="#F8F8FC">Formation</text>
+          <text x="164" y="45" text-anchor="middle" font-size="13" font-weight="600" fill="#C7D2FE">Référentiel de certification (RNCP)</text>
         </g>
 
-        <!-- Liaison 1 -->
         <g class="rncp-lien">
-          <line x1="240" y1="60" x2="240" y2="75" stroke="#818CF8" stroke-width="2" stroke-linecap="round" />
-          <polyline points="234 70 240 76 246 70" fill="none" stroke="#818CF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="328" y1="30" x2="346" y2="30" stroke="#818CF8" stroke-width="2" stroke-linecap="round" />
+          <polyline points="341 24 347 30 341 36" fill="none" stroke="#818CF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
         </g>
 
-        <!-- Niveau 2 : Blocs -->
         <g class="rncp-noeud">
-          <rect x="128" y="82" width="236" height="34" rx="10" fill="none" stroke="#2DD4BF" stroke-opacity="0.38" stroke-width="1.4" />
-          <rect x="122" y="78" width="236" height="36" rx="10" fill="#1A3133" stroke="#2DD4BF" stroke-width="1.8" />
-          <text x="240" y="101" text-anchor="middle" font-size="14.5" font-weight="700" fill="#F8F8FC">Blocs</text>
+          <rect x="352" y="10" width="114" height="40" rx="10" fill="#1A3133" stroke="#2DD4BF" stroke-width="1.8" />
+          <text x="409" y="35" text-anchor="middle" font-size="15" font-weight="700" fill="#F8F8FC">Blocs</text>
         </g>
 
-        <!-- Liaison 2 -->
         <g class="rncp-lien">
-          <line x1="240" y1="114" x2="240" y2="129" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" />
-          <polyline points="234 124 240 130 246 124" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="470" y1="30" x2="488" y2="30" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" />
+          <polyline points="483 24 489 30 483 36" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
         </g>
 
-        <!-- Niveau 3 : Modules -->
         <g class="rncp-noeud">
-          <rect x="128" y="136" width="236" height="34" rx="10" fill="none" stroke="#7DD3FC" stroke-opacity="0.38" stroke-width="1.4" />
-          <rect x="122" y="132" width="236" height="36" rx="10" fill="#1A2D42" stroke="#7DD3FC" stroke-width="1.8" />
-          <text x="240" y="155" text-anchor="middle" font-size="14.5" font-weight="700" fill="#F8F8FC">Modules</text>
+          <rect x="494" y="10" width="142" height="40" rx="10" fill="#1A2D42" stroke="#7DD3FC" stroke-width="1.8" />
+          <text x="565" y="35" text-anchor="middle" font-size="15" font-weight="700" fill="#F8F8FC">Modules</text>
         </g>
 
-        <!-- Rameau vers les attributs d'un module -->
+        <!-- Rameau depuis Modules vers les attributs du module -->
         <g class="rncp-lien">
-          <line x1="240" y1="168" x2="240" y2="178" stroke="#818CF8" stroke-width="1.8" stroke-linecap="round" />
-          <line x1="72" y1="178" x2="416" y2="178" stroke="#818CF8" stroke-width="1.6" stroke-linecap="round" />
-          <line x1="72" y1="178" x2="72" y2="188" stroke="#818CF8" stroke-width="1.6" />
-          <line x1="248" y1="178" x2="248" y2="188" stroke="#818CF8" stroke-width="1.6" />
-          <line x1="416" y1="178" x2="416" y2="188" stroke="#818CF8" stroke-width="1.6" />
+          <line x1="565" y1="50" x2="565" y2="66" stroke="#818CF8" stroke-width="1.8" stroke-linecap="round" />
+          <line x1="90" y1="66" x2="565" y2="66" stroke="#818CF8" stroke-width="1.6" stroke-linecap="round" />
+          <line x1="90" y1="66" x2="90" y2="76" stroke="#818CF8" stroke-width="1.6" />
+          <line x1="326" y1="66" x2="326" y2="76" stroke="#818CF8" stroke-width="1.6" />
+          <line x1="556" y1="66" x2="556" y2="76" stroke="#818CF8" stroke-width="1.6" />
         </g>
 
         <!-- Attributs du module (termes exacts de MODULARISATION.principe) -->
         <g class="rncp-attribut">
-          <rect x="8" y="188" width="128" height="30" rx="15" fill="#1E1E34" stroke="#818CF8" stroke-width="1.5" />
-          <text x="72" y="207.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#F8F8FC">Compétences</text>
+          <rect x="4" y="76" width="172" height="32" rx="16" fill="#1E1E34" stroke="#818CF8" stroke-width="1.5" />
+          <text x="90" y="97" text-anchor="middle" font-size="13.5" font-weight="600" fill="#F8F8FC">Compétences</text>
         </g>
         <g class="rncp-attribut">
-          <rect x="146" y="188" width="204" height="30" rx="15" fill="#1E1E34" stroke="#818CF8" stroke-width="1.5" />
-          <text x="248" y="207.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#F8F8FC">Place dans le parcours</text>
+          <rect x="190" y="76" width="272" height="32" rx="16" fill="#1E1E34" stroke="#818CF8" stroke-width="1.5" />
+          <text x="326" y="97" text-anchor="middle" font-size="13.5" font-weight="600" fill="#F8F8FC">Place dans le parcours</text>
         </g>
         <g class="rncp-attribut">
-          <rect x="360" y="188" width="112" height="30" rx="15" fill="#1E1E34" stroke="#818CF8" stroke-width="1.5" />
-          <text x="416" y="207.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#F8F8FC">Objectifs</text>
+          <rect x="476" y="76" width="160" height="32" rx="16" fill="#1E1E34" stroke="#818CF8" stroke-width="1.5" />
+          <text x="556" y="97" text-anchor="middle" font-size="13.5" font-weight="600" fill="#F8F8FC">Objectifs</text>
         </g>
         <g class="rncp-attribut">
-          <rect x="46" y="226" width="388" height="30" rx="15" fill="#1E1E34" stroke="#818CF8" stroke-width="1.5" />
-          <text x="240" y="245.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#F8F8FC">Modalités de positionnement et d'évaluation</text>
+          <rect x="64" y="118" width="512" height="32" rx="16" fill="#1E1E34" stroke="#818CF8" stroke-width="1.5" />
+          <text x="320" y="139" text-anchor="middle" font-size="13.5" font-weight="600" fill="#F8F8FC">Modalités de positionnement et d'évaluation</text>
         </g>
       </svg>
     </figure>

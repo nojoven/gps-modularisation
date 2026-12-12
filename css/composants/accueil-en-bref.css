@@ -12,9 +12,9 @@
 .centres-ensemble {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
-  gap: var(--espace-xl);
+  gap: 1.5rem;
   align-items: stretch;
-  margin-bottom: var(--espace-xl);
+  margin-bottom: 1.5rem;
 }
 
 .carte-normandie-cadre {
@@ -115,7 +115,7 @@
 .trois-temps-grille {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--espace-l);
+  gap: 1.15rem;
 }
 
 .panneau-eclate {
@@ -123,7 +123,7 @@
   border: 1px solid var(--couleur-bordure);
   border-top: 4px solid var(--couleur-indigo);
   border-radius: var(--rayon-m);
-  padding: var(--espace-l);
+  padding: 1.15rem 1.25rem;
   box-shadow: var(--ombre-carte);
   transition: transform var(--duree-normale) var(--courbe-standard),
               box-shadow var(--duree-normale) var(--courbe-standard);
@@ -248,7 +248,41 @@
   padding: var(--espace-m);
   border-radius: var(--rayon-l);
   background: var(--couleur-surface-sombre);
-  border: 1px solid var(--couleur-bordure-sombre);
+}
+
+/* Option 4B (1025–1599 px) : cartes empilées confortables, schéma agrandi et écart < 60 px */
+@media (min-width: 1025px) and (max-width: 1599px) {
+  .bloc-pourquoi-grille {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+    gap: 1.5rem;
+  }
+
+  .bloc-pourquoi-titre {
+    margin-bottom: 0.45rem;
+  }
+
+  .bloc-pourquoi-constat {
+    margin-bottom: 0.8rem;
+    font-size: var(--taille-petit);
+    line-height: 1.48;
+  }
+
+  .citations-sombres-grille {
+    gap: 0.6rem;
+  }
+
+  .citation-carte-sombre {
+    padding: 0.68rem 1rem;
+  }
+
+  .citation-texte-sombre {
+    font-size: var(--taille-petit);
+    line-height: 1.42;
+  }
+
+  .regle-ia-visuel {
+    padding: 1.5rem 1rem;
+  }
 }
 
 /* Sur très grands écrans (≥ 1600 px), les deux citations passent côte à côte (≥ 45 car./ligne) */

@@ -113,7 +113,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--espace-s);
-  padding: 0.78rem 1.35rem;
+  padding: 0.65rem 1.15rem;
   border-radius: var(--rayon-s);
   border: 1.5px solid transparent;
   font: inherit;
@@ -322,7 +322,7 @@
 
 .section-chapeau {
   max-width: var(--largeur-ligne-max);
-  margin-bottom: var(--espace-l);
+  margin-bottom: 1.15rem;
 }
 
 /* Bloc d'appel de transition (fin d'accueil vers La modularisation, fin de La modularisation vers Cadrer) */
@@ -331,8 +331,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espace-l);
-  padding: var(--espace-xl);
+  gap: 1.25rem;
+  padding: 1.35rem 1.65rem;
   border-radius: var(--rayon-l);
   background: var(--phase-1-fond);
   border: 1px solid var(--couleur-bordure);

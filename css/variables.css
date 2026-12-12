@@ -81,6 +81,7 @@
   --taille-hero: clamp(2.35rem, 4.2vw, 3.5rem);
   --taille-h1-page: clamp(2rem, 3.4vw, 2.85rem);
   --taille-h2: clamp(1.6rem, 2.5vw, 2.15rem);
+  --taille-titre-carte: clamp(1.32rem, 1.2rem + 0.4vw, 1.5rem);
   --taille-h3: 1.28rem;
   --taille-chapeau: clamp(1.125rem, 1.05rem + 0.35vw, 1.32rem);
   --taille-texte: clamp(1.0625rem, 0.95rem + 0.3vw, 1.1875rem); /* 17 px sur petit écran, ~19 px à 1920 px */
@@ -95,7 +96,7 @@
   --espace-m: 1rem;
   --espace-l: 1.5rem;
   --espace-xl: 2.5rem;
-  --espace-xxl: 4.5rem;
+  --espace-xxl: 2.75rem;
 
   /* Rayons et ombres en couches douces */
   --rayon-s: 0.5rem;

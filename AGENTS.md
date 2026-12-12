@@ -18,14 +18,14 @@ Des professionnels de la formation, d'environ quarante ans en moyenne, compéten
 3. Leur permettre de **se situer** : retrouver leur rôle et les étapes où ils interviennent.
 4. Leur faire mesurer l'importance de **respecter les délais**.
 
-Avant le processus, l'accueil **présente INNOPIA et rappelle tout le projet** : ce qu'est la démarche, pourquoi elle existe et d'où elle vient ; il mène ensuite vers la page **La modularisation**, qui explique ce que l'on construit, ce qui change pour eux, la route des cinq phases et où se situe leur rôle (« Où trouver de l'aide » figure dans le pied de page commun). Un responsable de filière qui arrive sans rien savoir doit comprendre pourquoi on lui demande de suivre ce processus avant qu'on le lui détaille.
+Avant le processus, l'accueil **présente INNOPIA et rappelle tout le projet** : ce qu'est la démarche, pourquoi elle existe et d'où elle vient ; il mène ensuite vers la page **La modularisation**, qui explique ce que l'on construit, ce qui change pour eux, la route des cinq phases et où se situe leur rôle (le site ne présente plus de bloc « Où trouver de l'aide » ni de « Supports d'appropriation »). Un responsable de filière qui arrive sans rien savoir doit comprendre pourquoi on lui demande de suivre ce processus avant qu'on le lui détaille.
 
 ### Document de référence sur INNOPIA (prime sur tous les autres)
 `sources/INNOPIA-presentation-reference.md` décrit le projet ; ce qu'il contient d'utile au site est rassemblé dans `donnees/innopia.js`. Ce document **n'est pas destiné aux équipes** : n'en recopie rien d'autre que ce qui figure dans `donnees/innopia.js`. Applique ses règles :
 - **Les noms.** La démarche s'écrit **INNOPIA**, sans apostrophe, partout dans les textes du site (titre du site compris). **INNOP'IA 2**, avec apostrophe, désigne seulement le projet financé par la Région. Les libellés officiels des rôles et des étapes, repris de l'Excel et du logigramme, restent tels quels.
 - **La règle sur l'IA** affichée sur le site est `REGLE_IA` : « L'IA prépare, l'équipe pédagogique décide. » Ne l'écris jamais autrement, et ne présente jamais l'IA au centre du propos.
 - **Les lignes rouges** (`LIGNES_ROUGES`) ne sont jamais franchies. Vérifie-les avant chaque compte rendu.
-- **Partir de ce que vit le lecteur**, pas de ce que fait le projet : ce qui change pour lui, ce qu'on attend de lui, où trouver de l'aide. Valoriser le travail collectif sans l'exagérer. Rassurer sur la place de l'humain. Rester concret ; ne décrire comme fait que ce qui est livré.
+- **Partir de ce que vit le lecteur**, pas de ce que fait le projet : ce qui change pour lui, ce qu'on attend de lui. Valoriser le travail collectif sans l'exagérer. Rassurer sur la place de l'humain. Rester concret ; ne décrire comme fait que ce qui est livré.
 - N'affiche **aucun chiffre** de production, de pilotage ou d'impact, aucun calendrier de formations, aucun point encore ouvert.
 
 Ce cadre fixe la destination, pas la quantité de moyens. **Mets des animations, des visualisations, des carrousels, des quiz et des emplacements vidéo partout où ils aident à comprendre**, et nulle part où ils ne font que décorer.
@@ -118,8 +118,9 @@ phase-5-integrer.html            Étapes 18 à 20, l'exemple concret (formation 
                                  mention sur le déploiement commercial hors modularisation
                                  (`DEPLOIEMENT`), logigramme complet et quiz de toute la route
 Il n'y a PAS de page séparée pour les rôles, le quiz final ou la boîte à outils :
-ces contenus sont des sections des sept pages. « Où trouver de l'aide » est dans le pied de page
-commun. Les pièces du kit, les mails et les documents utiles apparaissent dans la page de la phase
+ces contenus sont des sections des sept pages. Le site ne présente plus « Où trouver de l'aide »
+ni « Supports d'appropriation » (`ACCOMPAGNEMENT` reste conservé dans `donnees/innopia.js`).
+Les pièces du kit, les mails et les documents utiles apparaissent dans la page de la phase
 où ils servent (carrousel « Les pièces du kit pour cette phase »).
 
 LES AUTRES FICHIERS

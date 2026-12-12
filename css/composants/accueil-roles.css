@@ -4,9 +4,9 @@
 .roles-haut-grille {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-  gap: var(--espace-xl);
+  gap: 1.5rem;
   align-items: start;
-  margin-bottom: var(--espace-l);
+  margin-bottom: 1.15rem;
 }
 
 .roles-chapeau {
@@ -18,7 +18,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--espace-m);
-  padding: var(--espace-m) var(--espace-l);
+  padding: 0.9rem 1.15rem;
   margin: 0;
   border-radius: var(--rayon-m);
   background: var(--couleur-indigo-survol);
@@ -46,8 +46,8 @@
 .roles-grille {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--espace-m);
-  margin-bottom: var(--espace-l);
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
 }
 
 .role-carte {
@@ -116,8 +116,7 @@
 .role-synthese {
   border-radius: var(--rayon-l);
   background: var(--couleur-fond-page);
-  border: 1px solid var(--couleur-bordure);
-  padding: var(--espace-l);
+  padding: 1.1rem 1.25rem;
 }
 
 .role-synthese-vide {
@@ -241,5 +240,5 @@
 }
 
 .route-fusionnee-bloc {
-  margin-bottom: var(--espace-l);
+  margin-bottom: 1.15rem;
 }

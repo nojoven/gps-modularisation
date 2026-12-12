@@ -48,7 +48,7 @@ Site pédagogique statique en HTML, CSS et JavaScript ES natifs (sans framework 
 ## Fichiers et données conservés volontairement
 
 - **`images/logos/innopia-vertical.svg`** : conservé en réserve dans `images/logos/` pour d'éventuels besoins futurs d'affichage vertical.
-- **Exports de `donnees/` gardés pour référence ou évolutions** : `LIGNES_ROUGES`, `REGLES`, `RITUELS`, `RISQUES`, `INDICATEURS`, `POINTS_RESOLUS`, `POINTS_OUVERTS`, `CADRE_GENERAL`, `ROTATION` (définition officielle conservée dans `donnees/rotations.js`), ainsi que `CE_QUE_CE_N_EST_PAS[0]` et `MODULARISATION.{avant, processus, apres}` dans `donnees/innopia.js` (conservés sans être affichés).
+- **Exports de `donnees/` gardés pour référence ou évolutions** : `LIGNES_ROUGES`, `REGLES`, `RITUELS`, `RISQUES`, `INDICATEURS`, `POINTS_RESOLUS`, `POINTS_OUVERTS`, `CADRE_GENERAL`, `ROTATION` (`donnees/rotations.js`), `ACCOMPAGNEMENT`, ainsi que `CE_QUE_CE_N_EST_PAS[0]` et `MODULARISATION.{avant, processus, apres}` (`donnees/innopia.js`, conservés sans être affichés).
 
 ## Commandes de contrôle
 

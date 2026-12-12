@@ -6,7 +6,7 @@
   overflow: hidden;
   width: 100%;
   min-height: 0;
-  padding-block: 2.35rem 1.4rem;
+  padding-block: 1.75rem 1.1rem;
   background-color: #F4F5FB;
   background-image:
     radial-gradient(ellipse 52% 58% at 10% 82%, rgba(79, 70, 229, 0.14), transparent 72%),
@@ -34,7 +34,7 @@
 .hero-grille {
   display: grid;
   grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.12fr);
-  gap: var(--espace-xl);
+  gap: 1.75rem;
   align-items: center;
 }
 
@@ -74,8 +74,8 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--espace-m);
-  margin: var(--espace-l) 0 0;
-  padding-top: var(--espace-l);
+  margin: 1.25rem 0 0;
+  padding-top: 1rem;
   border-top: 1px solid rgba(25, 25, 41, 0.1);
 }
 
@@ -127,7 +127,7 @@
 .hero-defiler-zone {
   display: flex;
   justify-content: center;
-  margin-top: 1.35rem;
+  margin-top: 0.85rem;
 }
 
 .hero-defiler {

@@ -93,12 +93,13 @@
   }
 
   .lecon-encart {
-    padding: 0.8rem 0.9rem;
-    margin-top: 1rem;
+    padding: var(--espace-m);
+    margin-top: var(--espace-m);
   }
 
   .mythes-rangee-bloc {
-    margin-top: 1.15rem;
+    margin-top: var(--espace-l);
+    padding-top: var(--espace-l);
   }
 
   .mythes-rangee-compacte {
@@ -108,10 +109,6 @@
 
   .mythe-compact-item {
     padding: 0.95rem 1rem;
-  }
-
-  .mythe-compact-texte {
-    font-size: var(--taille-texte);
   }
 
   /* #route-et-role : une seule version verticale compacte avec cartes ouvrables */

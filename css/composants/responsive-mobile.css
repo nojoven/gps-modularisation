@@ -80,18 +80,8 @@
     padding-block: 1.15rem 4.8rem;
   }
 
-  .pied-aide-bandeau {
-    gap: 0.75rem;
-    padding-bottom: 0.85rem;
-    margin-bottom: 0.85rem;
-  }
-
   .pied-grille {
     gap: 0.85rem;
-  }
-
-  .pied-support-item {
-    padding: 0.25rem 0.55rem;
   }
 
   .pied-colonne-marque {
