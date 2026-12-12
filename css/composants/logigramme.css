@@ -5,6 +5,10 @@
   padding-block: var(--espace-xl);
 }
 
+.section-logigramme .pin-spacer {
+  max-width: 100%;
+}
+
 .logi-scene {
   display: grid;
   gap: var(--espace-l);

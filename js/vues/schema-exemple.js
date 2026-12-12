@@ -53,7 +53,7 @@ export function monterSchemaExemple(conteneur) {
           aria-label="Exemple fictif : la formation importée s'organise en Bloc, Module, Objectif et Activité ; un bloc déjà acquis s'éteint pendant que la route du parcours le contourne vers les blocs à travailler"
           class="schema-svg"
         >
-          <text x="24" y="24" font-size="12" font-weight="700" fill="#626274">1. STRUCTURE IMPORTÉE DANS L'${echapperHtml(NOMS.applicationApprenants.toUpperCase())}</text>
+          <text x="24" y="24" font-size="12" font-weight="700" fill="#4E4E60">1. STRUCTURE IMPORTÉE DANS L'${echapperHtml(NOMS.applicationApprenants.toUpperCase())}</text>
 
           <g transform="translate(24, 40)">
             <g class="exemple-niveau" data-niveau="1">
@@ -67,7 +67,7 @@ export function monterSchemaExemple(conteneur) {
           <g transform="translate(252, 40)">
             <g class="exemple-niveau" data-niveau="2">
               <rect x="0" y="0" width="194" height="58" rx="12" fill="#EBFAF8" stroke="#0D9488" stroke-width="2" />
-              <text x="97" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F665E">Module</text>
+              <text x="97" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0B5851">Module</text>
               <text x="97" y="44" text-anchor="middle" font-size="11.5" fill="#191929">Ex. fictif : Module B1</text>
             </g>
           </g>
@@ -90,7 +90,7 @@ export function monterSchemaExemple(conteneur) {
             </g>
           </g>
 
-          <text x="24" y="138" font-size="12" font-weight="700" fill="#626274">2. ADAPTATION VALIDÉE PAR L'ÉQUIPE PÉDAGOGIQUE (EXEMPLE FICTIF)</text>
+          <text x="24" y="138" font-size="12" font-weight="700" fill="#4E4E60">2. ADAPTATION VALIDÉE PAR L'ÉQUIPE PÉDAGOGIQUE (EXEMPLE FICTIF)</text>
 
           <path d="M56 218 L890 218" fill="none" stroke="#E2E2EE" stroke-width="6" stroke-dasharray="6 6" />
           <path
@@ -108,8 +108,8 @@ export function monterSchemaExemple(conteneur) {
           <g transform="translate(174, 184)">
             <g class="exemple-bloc-acquis">
               <rect x="0" y="0" width="192" height="68" rx="12" fill="#F8F8FC" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4" />
-              <text x="96" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#626274">Bloc A · déjà acquis</text>
-              <text x="96" y="49" text-anchor="middle" font-size="11.5" fill="#626274">Contourné (non refait)</text>
+              <text x="96" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#4E4E60">Bloc A · déjà acquis</text>
+              <text x="96" y="49" text-anchor="middle" font-size="11.5" fill="#4E4E60">Contourné (non refait)</text>
             </g>
           </g>
 
@@ -122,7 +122,7 @@ export function monterSchemaExemple(conteneur) {
           <g transform="translate(678, 184)">
             <rect x="0" y="0" width="176" height="68" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.2" />
             <text x="88" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#191929">Bloc C</text>
-            <text x="88" y="49" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F665E">À travailler</text>
+            <text x="88" y="49" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0B5851">À travailler</text>
           </g>
 
           <circle cx="894" cy="218" r="11" fill="#166534" />

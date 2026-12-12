@@ -49,8 +49,8 @@ Chaque concept, chaque phase et chaque étape importante se présente d'abord **
 - au **dossier RESSOURCES**, qui s'éclate en son arborescence (BC, modules, OP, présentiel, distanciel capsules et non capsules) ;
 - à la **codification unique**, dont les trois occurrences (tableau, import, LMS) viennent s'aligner.
 
-### Le LEGO, modèle mental de la page La modularisation
-Sur la page **La modularisation** (`modularisation.html`) uniquement, des briques **génériques** (aucune marque, aucun logo) expliquent ce qu'est la modularisation : une formation monobloc se décompose en briques, que des parcours différents assemblent pour atteindre la même certification. Le LEGO explique *ce qu'on construit*, et la route *comment on y arrive*.
+### « Du même parcours pour tous au parcours de chacun », modèle mental de la page La modularisation
+Sur la page **La modularisation** (`modularisation.html`), l'animation « Du même parcours pour tous au parcours de chacun » (`#comprendre-modularisation`) montre sur trois apprenants fictifs (« Apprenant 1 » à « Apprenant 3 ») et six modules génériques (`M1` à `M6`) comment une formation organisée en blocs et modules reliés passe d'un parcours unique à des itinéraires différenciés vers la même certification (quatre états distingués par pictogramme, motif et couleur : à suivre, acquis constaté, à renforcer, non suivi). Ce visuel explique *ce qu'on construit*, et la route *comment on y arrive*.
 
 ### Inspirations, pas modèles
 Les sites de l'équipe (« INNOP'IA · Prise en main », première version du GPS) et le kit de lancement HTML sont des **sources d'inspiration**. Ne les recopie pas : fais mieux, en restant plus lisible, plus guidant et plus cohérent avec la route et la vue éclatée. Ce qu'on en garde : l'emplacement vidéo « bientôt disponible », la carte « le principe à retenir », les mises en situation concrètes, une palette indigo et orange. Ce qu'on améliore : des retours d'erreur qui expliquent, un sens jamais porté par la seule couleur, des colonnes assez larges pour éviter un texte haché, et une navigation libre.
@@ -74,6 +74,7 @@ Les couleurs relevées sur les captures de l'équipe sont un point de départ, �
 - **Couleurs des rôles** : celles du logigramme (`ROLES[].couleur` dans `donnees/processus.js`). Partout où un rôle apparaît, il porte sa couleur **et** son nom.
 - **Typographie** : « Source Sans 3 » pour le texte et « Source Serif 4 » pour les titres, les polices du kit de lancement que les utilisateurs connaissent déjà.
 - **Échelle de texte** (`css/variables.css`) : texte courant `--taille-texte: clamp(1.0625rem, 0.95rem + 0.3vw, 1.1875rem)`, soit 17 px sur petit écran et environ 19 px à 1920 px ; texte secondaire `--taille-petit` jamais sous 17 px ; seuls les badges et sur-titres en majuscules (`--taille-badge`) restent entre 14 et 16 px ; onglets de l'en-tête et libellé de l'interrupteur d'animations à 16 px au moins ; paragraphes limités à environ 70 caractères (`--largeur-ligne-max`).
+- **En-tête commun** : barre fixe sur une ligne à huit onglets (`Accueil`, `Modularisation`, `1. Cadrer` à `5. Intégrer`, `Vue d'ensemble`), avec menu repliable jusqu'à 1 386 px, logos Région Normandie et CCI Normandie dans l'en-tête à partir de 1 755 px (dans le menu mobile en dessous), et logo INNOPIA à 40 px de haut jusqu'à 1 599 px (44 px à partir de 1 600 px).
 - **Largeur** : conteneur principal de 1 200 px, élargi à `min(1760px, 100vw - 2 × 96px)` à partir de 1 600 px de large (sections, en-tête et pied alignés), la place gagnée allant aux visuels.
 
 ---
@@ -106,10 +107,12 @@ LES HUIT PAGES DU SITE
 index.html                       Accueil : haut de page, INNOPIA en bref, section sombre
                                  Pourquoi INNOPIA, repères 2022-2029 et Ce qu'INNOPIA n'est pas,
                                  puis appel vers La modularisation
-modularisation.html              La modularisation : entrée, comprendre la modularisation (briques),
-                                 la route des 5 phases et « Où suis-je ? » (choix du rôle, qui surligne
-                                 ensuite « vos étapes » partout), ce qui change pour vous (section
-                                 sombre), puis départ vers Cadrer
+modularisation.html              La modularisation : entrée (« Votre destination » + Fiche de route),
+                                 quatre raisons de transformer une formation, « Du même parcours
+                                 pour tous au parcours de chacun », ce qui change pour vous (section
+                                 sombre), la route des 5 phases et « Où suis-je ? » (choix du rôle
+                                 qui surligne « vos étapes » partout + bouton « Rôles concernés »
+                                 par phase), votre mission, puis départ vers Cadrer
 phase-1-cadrer.html              Étapes 1 à 3, avec la section sur les délais
 phase-2-concevoir.html           Étapes 4 à 8
 phase-3-identifier.html          Étapes 9 à 12
@@ -127,11 +130,13 @@ où ils servent (carrousel « Les pièces du kit pour cette phase »).
 
 LES AUTRES FICHIERS
 donnees/processus.js             Étapes, rôles, phases (tiré de l'Excel — NE PAS MODIFIER sans accord)
-donnees/kit.js                   Livrables, critères, mails, risques (tiré du kit — idem)
+donnees/kit.js                   Livrables, critères, métadonnées des mails, risques (tiré du kit — idem)
+donnees/mails.js                 Corps complets des mails M1 à M9 (mot pour mot depuis le kit — idem)
 donnees/quiz.js                  Banque de questions sourcées
 donnees/rotations.js             La définition de la rotation (conservée en référence)
 donnees/innopia.js               La présentation d'INNOPIA pour l'accueil (tiré du document de référence — idem)
-donnees/medias.js                Vidéos et images : adresse, légende, transcription (à créer)
+donnees/page-modularisation.js   Textes validés propres à `modularisation.html` (source et date en en-tête)
+donnees/medias.js                Vidéos et images : adresse, légende, transcription
 js/pages/                        Points d'entrée des pages (`accueil.js`, `modularisation.js`, `phase.js`, `vue-ensemble.js`)
 js/logique/                      Fonctions pures, sans DOM, toutes testées
 js/vues/                         Code qui touche le DOM, le plus mince possible (≤ 300 lignes)

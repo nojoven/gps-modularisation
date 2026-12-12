@@ -129,14 +129,26 @@
 
 /* Carrousel Splide : Les pièces du kit pour cette phase */
 .kit-carrousel {
+  padding-inline: 3.25rem;
   padding-bottom: 2.5rem;
 }
 
 .kit-carrousel .splide__arrow {
+  top: calc(50% - 1.25rem);
+  width: 2.5rem;
+  height: 2.5rem;
   background: var(--couleur-surface);
   border: 1.5px solid var(--couleur-bordure-forte);
   opacity: 1;
   box-shadow: var(--ombre-carte);
+}
+
+.kit-carrousel .splide__arrow--prev {
+  left: 0;
+}
+
+.kit-carrousel .splide__arrow--next {
+  right: 0;
 }
 
 .kit-carrousel .splide__arrow:hover {

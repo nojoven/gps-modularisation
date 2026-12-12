@@ -230,13 +230,14 @@ test('toutes les couleurs de texte des SVG clairs (briques et exemple concret) a
     ['#FFFFFF', '#3730A3', 'SVG brique F'],
     ['#166534', '#EDFDF3', 'SVG briques même certification'],
     // SVG Exemple concret (schema-exemple.js sur phase-5-integrer.html)
-    ['#626274', '#F8F8FC', 'SVG exemple titres et bloc acquis'],
+    ['#4E4E60', '#F8F8FC', 'SVG exemple titres et bloc acquis'],
+    ['#4E4E60', '#FFFFFF', 'SVG exemple sur-titres sur fond blanc'],
     ['#3730A3', '#EEF0FF', 'SVG exemple niveau Bloc'],
-    ['#0F665E', '#EBFAF8', 'SVG exemple niveau Module'],
+    ['#0B5851', '#EBFAF8', 'SVG exemple niveau Module'],
     ['#075985', '#EDF7FE', 'SVG exemple niveau Objectif'],
     ['#6B21A8', '#F6EEFE', 'SVG exemple niveau Activité'],
     ['#3730A3', '#FFFFFF', 'SVG exemple Bloc B'],
-    ['#0F665E', '#FFFFFF', 'SVG exemple Bloc C'],
+    ['#0B5851', '#FFFFFF', 'SVG exemple Bloc C'],
     // SVG et états de modularisation.html (étapes 4 et 5 : parcours adapté & Votre mission)
     ['#3730A3', '#EEF0FF', 'SVG parcours & Carte formation : Formation / Bloc 1 / état à suivre'],
     ['#166534', '#EDFDF3', 'SVG parcours & Carte parcours : Certification / état acquis constaté'],
@@ -253,6 +254,21 @@ test('toutes les couleurs de texte des SVG clairs (briques et exemple concret) a
     assert.ok(
       ratio >= 4.5,
       `Contraste insuffisant pour ${libelle} (${texte} sur ${fond}) : ${ratio}:1 (< 4,5:1)`
+    );
+  }
+
+  const couplesExempleConcret7 = [
+    ['#4E4E60', '#F8F8FC', 'SVG exemple concret : Bloc A déjà acquis'],
+    ['#4E4E60', '#FFFFFF', 'SVG exemple concret : sur-titres sur fond blanc'],
+    ['#0B5851', '#EBFAF8', 'SVG exemple concret : libellé Module'],
+    ['#0B5851', '#FFFFFF', 'SVG exemple concret : Bloc C À travailler']
+  ];
+
+  for (const [texte, fond, libelle] of couplesExempleConcret7) {
+    const ratio = ratioDeContraste(texte, fond);
+    assert.ok(
+      ratio >= 7,
+      `Contraste insuffisant pour ${libelle} (${texte} sur ${fond}) : ${ratio}:1 (< 7:1)`
     );
   }
 });

@@ -212,7 +212,7 @@ export function monterPiedDePage({ pageCourante }) {
               width="456"
               height="98"
               loading="lazy"
-              alt="GIA : généré par l'intelligence artificielle"
+              alt="Label IA : réalisé avec l'aide de l'intelligence artificielle"
             >
           </div>
         </div>

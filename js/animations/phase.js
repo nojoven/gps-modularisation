@@ -53,9 +53,14 @@ export function initialiserAnimationsPhase(racine, { phaseActiveNumero = 1 } = {
   }
 
   let contexte = null;
+  let mmResponsive = null;
 
   /** Affiche immédiatement tous les éléments dans leur état final statique. */
   function appliquerStatique() {
+    if (mmResponsive) {
+      mmResponsive.revert();
+      mmResponsive = null;
+    }
     if (contexte) {
       contexte.revert();
       contexte = null;
@@ -71,6 +76,10 @@ export function initialiserAnimationsPhase(racine, { phaseActiveNumero = 1 } = {
 
   /** Lance les animations uniques (sans boucle) avec `gsap.context`. */
   function lancerAnimations() {
+    if (mmResponsive) {
+      mmResponsive.revert();
+      mmResponsive = null;
+    }
     if (contexte) {
       contexte.revert();
       contexte = null;
@@ -80,16 +89,16 @@ export function initialiserAnimationsPhase(racine, { phaseActiveNumero = 1 } = {
       // 1. Entrée route (< 5 s, une seule fois, sans boucle)
       animerRouteEntree(racine, phaseActiveNumero);
 
-      // 2. Logigramme officiel en vue éclatée épinglée (ScrollTrigger pin > 1024 px)
+      // 2. Logigramme officiel en vue éclatée épinglée (> 1024 px via matchMedia
+      // pour nettoyer automatiquement .pin-spacer lors d'un redimensionnement)
       const sceneLogi = racine.querySelector('[data-logi-scene]');
       const elementsLogi = sceneLogi
         ? sceneLogi.querySelectorAll('.logi-element, .logi-fleche')
         : [];
       if (sceneLogi && elementsLogi.length > 0) {
-        const bureau = window.matchMedia && window.matchMedia('(min-width: 1025px)').matches;
-        gsap.set(elementsLogi, { opacity: 0, y: 18, scale: 0.96 });
-
-        if (bureau) {
+        mmResponsive = gsap.matchMedia();
+        mmResponsive.add('(min-width: 1025px)', () => {
+          gsap.set(elementsLogi, { opacity: 0, y: 18, scale: 0.96 });
           const tlLogi = gsap.timeline({
             scrollTrigger: {
               trigger: sceneLogi,
@@ -109,7 +118,9 @@ export function initialiserAnimationsPhase(racine, { phaseActiveNumero = 1 } = {
             stagger: 0.14,
             ease: 'power2.out'
           });
-        } else {
+        });
+        mmResponsive.add('(max-width: 1024px)', () => {
+          gsap.set(elementsLogi, { opacity: 0, y: 18, scale: 0.96 });
           gsap.to(elementsLogi, {
             opacity: 1,
             y: 0,
@@ -123,7 +134,7 @@ export function initialiserAnimationsPhase(racine, { phaseActiveNumero = 1 } = {
               once: true
             }
           });
-        }
+        });
       }
 
       // 3. Seconde vue éclatée par étape (6 pièces ; sur mobile ≤ 640 px, visible dès ouverture)

@@ -40,9 +40,9 @@ Métaphore : un itinéraire GPS ; les phases sont des régions, les étapes des 
 Ton clair, posé, sans jargon non expliqué. Durée courte.
 ```
 
-**V0 — La modularisation en trois minutes (accueil)**
+**V0 — La modularisation en trois minutes (La modularisation)**
 ```
-Explique ce qu'est la modularisation d'une formation : la découper en briques (blocs de compétences, modules, objectifs) que des parcours différents assemblent vers la même certification. Explique la rotation : trois semaines, dont une à l'école et deux en entreprise, appelées « Stage » dans l'onglet « 4. ORDONNANCEMENT HORAIRE » du tableau de modularisation ; l'ordonnancement répartit les modules de la formation sur ces rotations. Ne cite aucune formation particulière, aucun nombre d'heures, aucune durée. Puis présente la route : cinq phases, vingt étapes et six postes de contrôle jusqu'à la mise en exploitation.
+Explique ce qu'est la modularisation d'une formation : la découper en briques (blocs de compétences, modules, objectifs) que des parcours différents assemblent vers la même certification. Ne cite aucune formation particulière, aucun nombre d'heures, aucune durée. Puis présente la route : cinq phases, vingt étapes et six postes de contrôle jusqu'à la mise en exploitation.
 ```
 
 **V1 — Cadrer (étapes 1 à 3)**
@@ -52,7 +52,7 @@ Montre pourquoi le cadrage conditionne tout le reste : décision d'ouverture par
 
 **V2 — Concevoir (étapes 4 à 8)**
 ```
-Montre comment on passe du référentiel au tableau de modularisation : feuilles 2, 3 et 4 par l'ingénieur modularisation, validation métier par l'expert métier, feuilles modules, POSI et EVAL par l'équipe pédagogique, finalisation, puis validation qualité et conformité réglementaire par le pilote. Rappelle que l'IA propose et que l'humain décide.
+Montre comment on passe du référentiel au tableau de modularisation : feuilles 2, 3 et 4 par l'ingénieur modularisation, validation métier par l'expert métier, feuilles modules, POSI et EVAL par l'équipe pédagogique, finalisation, puis validation qualité et conformité réglementaire par le pilote. Rappelle que l'IA prépare et que l'équipe pédagogique décide.
 ```
 
 **V3 — Identifier (étapes 9 à 12)**
@@ -67,7 +67,7 @@ Montre la boucle de production : conception des capsules et non capsules, public
 
 **V5 — Intégrer (étapes 18 à 20)**
 ```
-Explique la clôture de l'ingénierie, l'administration du parcours dans l'appli INNOP'IA, puis la validation de l'import : codification identique entre le tableau, l'import et le LMS, et chaque ligne reliée à une ressource publiée. Termine sur l'arrivée : la formation est en exploitation.
+Explique la clôture de l'ingénierie, l'administration du parcours dans l'espace INNOPIA, puis la validation de l'import : codification identique entre le tableau, l'import et le LMS, et chaque ligne reliée à une ressource publiée. Termine sur l'arrivée : la formation est en exploitation.
 ```
 
 **V6 — Les délais et les postes de contrôle**

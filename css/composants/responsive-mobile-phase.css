@@ -128,4 +128,13 @@
   .logi-complet-ligne .logi-fleche {
     display: none;
   }
+
+  .kit-carrousel {
+    padding-inline: 2.75rem;
+  }
+
+  .kit-carrousel .splide__arrow {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
 }
