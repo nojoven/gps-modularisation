@@ -12,7 +12,7 @@
 import { gsap } from '../../vendor/gsap/index.js';
 import { ScrollTrigger } from '../../vendor/gsap/ScrollTrigger.js';
 import { PARCOURS_ADAPTE } from '../../donnees/page-modularisation.js';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.7';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.8';
 
 gsap.registerPlugin(ScrollTrigger);
 

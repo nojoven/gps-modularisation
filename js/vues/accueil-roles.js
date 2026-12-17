@@ -1,20 +1,20 @@
 /** Consultation croisée des étapes, phases et rôles, sans persistance du choix. */
-import { construireFicheRole } from '../logique/fiche-role.js?v=9.7';
-import { rendreFicheRoleHtml } from './fiche-role.js?v=9.7';
+import { construireFicheRole } from '../logique/fiche-role.js?v=9.8';
+import { rendreFicheRoleHtml } from './fiche-role.js?v=9.8';
 import { basculerSelection } from '../logique/selection-route.js';
 import { listerRoles, enregistrerRoleChoisi } from '../logique/roles.js';
 import {
   monterRoute,
   surlignerEtapesRoute,
   marquerPhaseRolesActive
-} from './route.js?v=9.7';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.7';
+} from './route.js?v=9.8';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.8';
 import {
   echapperHtml,
   rendreCartesRolesHtml,
   rendreReponseHtml,
   rendreInvitationRoleHtml
-} from './accueil-roles-rendu.js?v=9.7';
+} from './accueil-roles-rendu.js?v=9.8';
 
 /**
  * Monte la route et les cartes. Seul le bouton de suivi enregistre un rôle.
