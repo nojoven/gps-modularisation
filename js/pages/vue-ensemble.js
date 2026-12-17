@@ -7,10 +7,10 @@
  *  haut/bas), le contenu de la page Vue d'ensemble et ses animations uniques.
  */
 
-import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.13';
-import { monterSuiviRole } from '../vues/suivi-role.js?v=9.13';
-import { monterPageVueEnsemble, actualiserRoleVueEnsemble } from '../vues/vue-ensemble.js?v=9.13';
-import { initialiserAnimationsVueEnsemble } from '../animations/vue-ensemble.js?v=9.13';
+import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.14';
+import { monterSuiviRole } from '../vues/suivi-role.js?v=9.14';
+import { monterPageVueEnsemble, actualiserRoleVueEnsemble } from '../vues/vue-ensemble.js?v=9.14';
+import { initialiserAnimationsVueEnsemble } from '../animations/vue-ensemble.js?v=9.14';
 
 initialiserMiseEnPage({ pageCourante: 'vue-ensemble' });
 const racine = document.getElementById('vue-ensemble-racine');

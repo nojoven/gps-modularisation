@@ -1,3 +1,5 @@
+> **Archive historique** — Ce fichier retrace la construction initiale du site. Le site compte aujourd’hui huit pages. Three.js fait désormais partie du chantier. Les mentions de « bonus » ci-dessous correspondent au plan initial.
+
 # PROMPTS À DONNER À L'AGENT, UN PAR UN, DANS L'ORDRE
 
 Le site compte **huit pages** : l'accueil, La modularisation, une page par phase et Vue d'ensemble. Il y a **9 prompts**, plus un bonus 3D à faire seulement une fois le site en ligne.
