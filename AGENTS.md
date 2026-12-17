@@ -53,7 +53,7 @@ Chaque concept, chaque phase et chaque étape importante se présente d'abord **
 Sur la page **La modularisation** (`modularisation.html`), l'animation « Du même parcours pour tous au parcours de chacun » (`#comprendre-modularisation`) montre sur trois apprenants fictifs (« Apprenant 1 » à « Apprenant 3 ») et six modules génériques (`M1` à `M6`) comment une formation organisée en blocs et modules reliés passe d'un parcours unique à des itinéraires différenciés vers la même certification (quatre états distingués par pictogramme, motif et couleur : à suivre, acquis constaté, à renforcer, non suivi). Ce visuel explique *ce qu'on construit*, et la route *comment on y arrive*.
 
 ### Inspirations, pas modèles
-Les sites de l'équipe (« INNOP'IA · Prise en main », première version du GPS) et le kit de lancement HTML sont des **sources d'inspiration**. Ne les recopie pas : fais mieux, en restant plus lisible, plus guidant et plus cohérent avec la route et la vue éclatée. Ce qu'on en garde : l'emplacement vidéo « bientôt disponible », la carte « le principe à retenir », les mises en situation concrètes, une palette indigo et orange. Ce qu'on améliore : des retours d'erreur qui expliquent, un sens jamais porté par la seule couleur, des colonnes assez larges pour éviter un texte haché, et une navigation libre.
+Les sites de l'équipe (« INNOP'IA · Prise en main », première version du GPS) et le kit de lancement HTML sont des **sources d'inspiration**. Ne les recopie pas : fais mieux, en restant plus lisible, plus guidant et plus cohérent avec la route et la vue éclatée. Ce qu'on en garde : la carte « le principe à retenir », les mises en situation concrètes, une palette indigo et orange. Ce qu'on améliore : des retours d'erreur qui expliquent, un sens jamais porté par la seule couleur, des colonnes assez larges pour éviter un texte haché, et une navigation libre.
 
 ### Un site vivant, jamais fade (règles vérifiables)
 La première version de l'accueil était **fade** : texte à gauche et moitié droite vide, une grille de cartes blanches identiques, une seule couleur, aucun visuel, aucune trace de la route. Ces règles l'interdisent :
@@ -213,7 +213,7 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 ## 9. Vidéos et images
 
 - Un composant réutilisable `js/vues/video.js` accepte un fichier mp4 local (moins de 50 Mo, sous-titres `.vtt`) **ou** une adresse de vidéo intégrée, et affiche une transcription dépliable.
-- Tant qu'une vidéo n'existe pas : emplacement « Vidéo explicative — bientôt disponible », avec une phrase qui dit ce qu'elle montrera.
+- La section vidéo reste masquée tant que `src` vaut `null`. Pour la faire apparaître, renseigne `src`, `sousTitres` et `transcription` dans `donnees/medias.js`.
 - Toutes les vidéos et images sont déclarées dans `donnees/medias.js`. Pour en ajouter une, je modifie seulement ce fichier.
 
 ---

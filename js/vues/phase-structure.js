@@ -6,8 +6,10 @@
  *  en respectant le rythme alterné des fonds (`AGENTS.md § 2`).
  */
 
+import { VIDEOS } from '../../donnees/medias.js?v=9.9';
+import { rendreVideo } from './video.js?v=9.9';
 import { urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.8';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.9';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -39,7 +41,8 @@ export function construireStructurePagePhase({
   titreSectionSpecifique,
   surtitreSectionSpecifique,
   aExempleConcret = false,
-  aSuiteFin
+  aSuiteFin,
+  video = VIDEOS[phase.id]
 }) {
   const debut = phase.etapes[0];
   const fin = phase.etapes[phase.etapes.length - 1];
@@ -82,6 +85,20 @@ export function construireStructurePagePhase({
   const fondNav = aSectionSpecifique
     ? 'section-fond-teinte'
     : 'section-fond-blanc';
+
+  const lecteurVideo = rendreVideo(video);
+  const sectionVideoHtml = lecteurVideo ? `
+    <section
+      id="video-phase"
+      class="section-bande section-fond-teinte"
+      aria-labelledby="titre-video-phase"
+    >
+      <div class="conteneur">
+        <p class="section-surtitre">En vidéo</p>
+        <h2 id="titre-video-phase">Comprendre la phase ${echapperHtml(phase.nom)} en un coup d'œil</h2>
+        ${lecteurVideo}
+      </div>
+    </section>` : '';
 
   return `
     <!-- 1. Entrée de phase : bandeau coloré + route des 5 phases + filtre de rôle -->
@@ -151,18 +168,7 @@ export function construireStructurePagePhase({
       </div>
     </section>
 
-    <!-- 5. Emplacement vidéo explicative -->
-    <section
-      id="video-phase"
-      class="section-bande section-fond-teinte"
-      aria-labelledby="titre-video-phase"
-    >
-      <div class="conteneur">
-        <p class="section-surtitre">En vidéo</p>
-        <h2 id="titre-video-phase">Comprendre la phase ${echapperHtml(phase.nom)} en un coup d'œil</h2>
-        <div id="hote-video-phase"></div>
-      </div>
-    </section>
+    ${sectionVideoHtml}
 
     <!-- 6. Section sombre : Le principe à retenir -->
     <section

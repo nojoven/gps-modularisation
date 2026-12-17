@@ -7,17 +7,17 @@
  *  que la vue éclatée et les sections spécifiques correspondantes.
  */
 
-import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.8';
-import { monterPagePhase } from '../vues/phase-gabarit.js?v=9.8';
-import { monterAvantDePrendreLaRoute } from '../vues/avant-depart.js?v=9.8';
-import { monterSchemaConcevoir } from '../vues/schema-concevoir.js?v=9.8';
-import { monterSchemaIdentifier } from '../vues/schema-identifier.js?v=9.8';
-import { monterSchemaProduire } from '../vues/schema-produire.js?v=9.8';
+import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.9';
+import { monterPagePhase } from '../vues/phase-gabarit.js?v=9.9';
+import { monterAvantDePrendreLaRoute } from '../vues/avant-depart.js?v=9.9';
+import { monterSchemaConcevoir } from '../vues/schema-concevoir.js?v=9.9';
+import { monterSchemaIdentifier } from '../vues/schema-identifier.js?v=9.9';
+import { monterSchemaProduire } from '../vues/schema-produire.js?v=9.9';
 import {
   monterSchemaIntegrer,
   monterSuiteIntegrer
-} from '../vues/schema-integrer.js?v=9.8';
-import { monterSchemaExemple } from '../vues/schema-exemple.js?v=9.8';
+} from '../vues/schema-integrer.js?v=9.9';
+import { monterSchemaExemple } from '../vues/schema-exemple.js?v=9.9';
 
 /** Configurations éditoriales des cinq pages de phase. */
 const CONFIGS_PHASES = Object.freeze({
