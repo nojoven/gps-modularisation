@@ -2,14 +2,14 @@
  * ============================================================================
  *  STRUCTURE HTML D'UNE PAGE DE PHASE — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
- *  Construit le balisage complet des neuf sections d'une page de phase (1 à 5)
+ *  Construit le balisage complet des sections d'une page de phase (1 à 5)
  *  en respectant le rythme alterné des fonds (`AGENTS.md § 2`).
  */
 
-import { VIDEOS } from '../../donnees/medias.js?v=9.10';
-import { rendreVideo } from './video.js?v=9.10';
+import { VIDEOS } from '../../donnees/medias.js?v=9.11';
+import { rendreVideo } from './video.js?v=9.11';
 import { urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.10';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.11';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -51,7 +51,7 @@ export function construireStructurePagePhase({
     ? `
       <section
         id="section-specifique-phase"
-        class="section-bande section-fond-page"
+        class="section-bande section-fond-blanc"
         aria-labelledby="titre-section-specifique"
       >
         <div class="conteneur">
@@ -66,7 +66,7 @@ export function construireStructurePagePhase({
     ? `
       <section
         id="exemple-concret"
-        class="section-bande section-fond-blanc"
+        class="section-bande section-fond-teinte"
         aria-labelledby="titre-exemple-concret"
       >
         <div class="conteneur">
@@ -76,15 +76,6 @@ export function construireStructurePagePhase({
         </div>
       </section>`
     : '';
-
-  const fondQuiz = aExempleConcret
-    ? 'section-fond-teinte'
-    : aSectionSpecifique
-      ? 'section-fond-blanc'
-      : 'section-fond-page';
-  const fondNav = aSectionSpecifique
-    ? 'section-fond-teinte'
-    : 'section-fond-blanc';
 
   const lecteurVideo = rendreVideo(video);
   const sectionVideoHtml = lecteurVideo ? `
@@ -127,7 +118,9 @@ export function construireStructurePagePhase({
       </div>
     </section>
 
-    <!-- 2. Rangée du logigramme officiel en vue éclatée épinglée -->
+    ${sectionVideoHtml}
+
+    <!-- 3. Rangée du logigramme officiel en vue éclatée épinglée -->
     <section
       id="logigramme-phase"
       class="section-bande section-fond-blanc section-logigramme"
@@ -139,7 +132,7 @@ export function construireStructurePagePhase({
     <!-- Sommaire fixé en haut au défilement après ouverture du logigramme -->
     <div id="hote-sommaire-fixe" class="logi-sommaire-hote"></div>
 
-    <!-- 3. Vue éclatée de chaque étape + relais de livrable -->
+    <!-- 4. Vue éclatée de chaque étape + relais de livrable -->
     <section
       id="etapes-phase"
       class="section-bande section-fond-page"
@@ -152,23 +145,9 @@ export function construireStructurePagePhase({
       </div>
     </section>
 
-    <!-- 4. Carrousel Splide « Les pièces du kit pour cette phase » -->
-    <section
-      id="pieces-du-kit"
-      class="section-bande section-fond-blanc"
-      aria-labelledby="titre-kit-phase"
-    >
-      <div class="conteneur">
-        <p class="section-surtitre">Boîte à outils de la phase</p>
-        <h2 id="titre-kit-phase">Les pièces du kit pour cette phase</h2>
-        <p class="chapeau section-chapeau">
-          Retrouvez les modèles de mails prêts à copier et les documents du kit qui outillent les étapes ${debut} à ${fin}.
-        </p>
-        <div id="hote-carrousel-kit"></div>
-      </div>
-    </section>
-
-    ${sectionVideoHtml}
+    <!-- 5. Explication propre à la phase, puis exemple concret sur Intégrer -->
+    ${sectionSpecifiqueHtml}
+    ${sectionExempleHtml}
 
     <!-- 6. Section sombre : Le principe à retenir -->
     <section
@@ -196,16 +175,26 @@ export function construireStructurePagePhase({
       </div>
     </section>
 
-    <!-- 7. Section propre à la phase -->
-    ${sectionSpecifiqueHtml}
-
-    <!-- 7b. Bloc « L'exemple concret » (phase 5 Intégrer uniquement) -->
-    ${sectionExempleHtml}
+    <!-- 7. Modèles de mails et liste des pièces du kit -->
+    <section
+      id="pieces-du-kit"
+      class="section-bande section-fond-blanc"
+      aria-labelledby="titre-kit-phase"
+    >
+      <div class="conteneur">
+        <p class="section-surtitre">Boîte à outils de la phase</p>
+        <h2 id="titre-kit-phase">Les pièces du kit pour cette phase</h2>
+        <p class="chapeau section-chapeau">
+          Les modèles de mails prêts à copier, et la liste des pièces du kit de lancement qui outillent les étapes ${debut} à ${fin}.
+        </p>
+        <div id="hote-carrousel-kit"></div>
+      </div>
+    </section>
 
     <!-- 8. Quiz de la phase -->
     <section
       id="quiz-phase"
-      class="section-bande ${fondQuiz}"
+      class="section-bande section-fond-teinte"
       aria-label="Quiz de la phase ${echapperHtml(phase.nom)}"
     >
       <div class="conteneur">
@@ -218,7 +207,7 @@ export function construireStructurePagePhase({
 
     <!-- 9. Navigation vers la phase suivante ou la Vue d'ensemble -->
     <section
-      class="section-bande ${fondNav}"
+      class="section-bande section-fond-blanc"
       aria-label="Poursuivre l'itinéraire"
     >
       <div class="conteneur">

@@ -128,8 +128,15 @@ entre les phases, puis mènent à Vue d'ensemble après sa dernière étape.
 Il n'y a PAS de page séparée pour les rôles ou la boîte à outils :
 ces contenus sont des sections des huit pages. Le site ne présente plus « Où trouver de l'aide »
 ni « Supports d'appropriation » (`ACCOMPAGNEMENT` reste conservé dans `donnees/innopia.js`).
-Les pièces du kit, les mails et les documents utiles apparaissent dans la page de la phase
-où ils servent (carrousel « Les pièces du kit pour cette phase »).
+L'action principale de l'accueil mène à La modularisation. Sur cette page, le premier
+bouton mène à #route-et-role et le dernier à Cadrer.
+
+Chaque phase présente l'entrée avec la route et le suivi, la vidéo si elle existe,
+le logigramme, les fiches et les relais, puis l'explication propre à la phase.
+Viennent ensuite le principe à retenir, le kit, le quiz et la navigation. Sur Intégrer,
+l'exemple concret suit l'explication et « Et ensuite ? » suit le quiz.
+Le kit réunit une liste compacte des pièces utiles à la phase et, si elle comporte
+des modèles de mails, un carrousel réservé à ces mails.
 
 LES AUTRES FICHIERS
 donnees/processus.js             Étapes, rôles, phases (tiré de l'Excel — NE PAS MODIFIER sans accord)

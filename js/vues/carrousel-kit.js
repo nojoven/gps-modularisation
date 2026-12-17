@@ -1,16 +1,8 @@
-/**
- * ============================================================================
- *  VUE CARROUSEL SPLIDE « LES PIÈCES DU KIT POUR CETTE PHASE » — INNOPIA
- * ============================================================================
- *  Monte un carrousel accessible Splide (`@splidejs/splide`) rassemblant les
- *  pièces du kit utiles à la phase et les modèles de mails recopiés mot pour
- *  mot depuis `sources/Kit_lancement_modularisation_INNOPIA2_v2.html`, avec un
- *  bouton « Copier » produisant un retour immédiat.
- */
+/** Modèles de mails à copier dans Splide et liste compacte des pièces de la phase. */
 
 import Splide from '../../vendor/splide/splide.esm.js';
-import { piecesDuKitPourPhase, mailsPourPhase } from '../logique/fiches.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.10';
+import { piecesDuKitPourPhase, mailsPourPhase } from '../logique/fiches.js?v=9.11';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.11';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -58,28 +50,21 @@ async function copierTexte(texte) {
   }
 }
 
-/**
- * Rend une diapositive Splide pour une pièce du kit.
- *
- * @param {object} piece Pièce issue de `piecesDuKitPourPhase`.
- * @returns {string} HTML de la diapositive `<li>`.
- */
-function rendreSlidePiece(piece) {
+function rendreListePieces(pieces) {
+  const lignes = pieces.map(({ section, piece, etapes, utilisateur }) => `
+    <li>
+      <span class="kit-badge">§ ${echapperHtml(section)}</span>
+      <strong>${echapperHtml(piece)}</strong>
+      <span class="kit-etapes">${/^\d+$/.test(etapes) ? 'Étape' : 'Étapes'} ${echapperHtml(etapes)}</span>
+      <span class="kit-utilisateur">
+        ${pictogrammeSvg('role', { taille: 18 })}
+        <span><span class="sr-seulement">Utilisateur principal </span>${echapperHtml(utilisateur)}</span>
+      </span>
+    </li>`).join('');
+
   return `
-    <li class="splide__slide">
-      <article class="kit-carte">
-        <div class="kit-carte-entete">
-          <span class="kit-badge">Pièce du kit · § ${echapperHtml(piece.section)}</span>
-          <span class="kit-etapes">Étapes ${echapperHtml(piece.etapes)}</span>
-        </div>
-        <h3 class="kit-carte-titre">${echapperHtml(piece.piece)}</h3>
-        <p class="kit-carte-meta">
-          <span aria-hidden="true">${pictogrammeSvg('role', { taille: 16 })}</span>
-          <span>Utilisateur principal : <strong>${echapperHtml(piece.utilisateur)}</strong></span>
-        </p>
-      </article>
-    </li>
-  `;
+    <h3 id="titre-liste-kit">Dans le kit de lancement, pour cette phase</h3>
+    <ul class="kit-pieces" aria-labelledby="titre-liste-kit">${lignes}</ul>`;
 }
 
 /**
@@ -140,35 +125,41 @@ function rendreSlideMail(mail) {
 }
 
 /**
- * Monte le carrousel Splide des pièces du kit et mails d'une phase.
+ * Construit les deux parties du kit. Une phase sans mail garde uniquement sa liste.
+ * @param {string} idPhase Identifiant de phase.
+ * @param {object[]} mails Modèles complets de cette phase.
+ * @returns {string} Balisage du kit.
+ */
+export function rendreKitPhase(idPhase, mails = mailsPourPhase(idPhase)) {
+  const liste = rendreListePieces(piecesDuKitPourPhase(idPhase));
+  if (!mails.length) return liste;
+
+  return `
+    <div class="kit-avec-mails">
+      <div class="splide kit-carrousel" aria-label="Modèles de mails de cette phase">
+        <div class="splide__track">
+          <ul class="splide__list">${mails.map(rendreSlideMail).join('')}</ul>
+        </div>
+      </div>
+      <div>${liste}</div>
+    </div>`;
+}
+
+/**
+ * Monte les pièces du kit et le carrousel de mails d'une phase.
  *
  * @param {HTMLElement|null} conteneur Conteneur cible.
  * @param {string} idPhase Identifiant de la phase (`cadrer` à `integrer`).
- * @returns {{detruire: () => void}|null} Contrôleur Splide.
+ * @returns {{detruire: () => void}|null} Contrôleur Splide si la phase possède des mails.
  */
 export function monterCarrouselKit(conteneur, idPhase) {
-  if (!conteneur) {
-    return null;
-  }
+  if (!conteneur) return null;
 
-  const pieces = piecesDuKitPourPhase(idPhase);
   const mails = mailsPourPhase(idPhase);
+  conteneur.innerHTML = rendreKitPhase(idPhase, mails);
+  if (!mails.length) return null;
+
   const mailsParId = new Map(mails.map((m) => [m.id, m]));
-
-  const slidesHtml = [
-    ...mails.map(rendreSlideMail),
-    ...pieces.map(rendreSlidePiece)
-  ].join('');
-
-  conteneur.innerHTML = `
-    <div class="splide kit-carrousel" aria-label="Les pièces du kit pour cette phase">
-      <div class="splide__track">
-        <ul class="splide__list">
-          ${slidesHtml}
-        </ul>
-      </div>
-    </div>
-  `;
 
   // Boutons « Copier le mail » avec retour immédiat < 0,1 s
   conteneur.querySelectorAll('[data-copier-mail]').forEach((bouton) => {
@@ -188,35 +179,26 @@ export function monterCarrouselKit(conteneur, idPhase) {
   });
 
   const racineSplide = conteneur.querySelector('.splide');
-  if (!racineSplide) {
-    return null;
-  }
-
   const splide = new Splide(racineSplide, {
     type: 'slide',
-    perPage: 2,
+    perPage: 1,
     perMove: 1,
     gap: '1.25rem',
-    pagination: true,
-    arrows: true,
+    pagination: mails.length > 1,
+    arrows: mails.length > 1,
     reducedMotion: {
       speed: 0,
       rewindSpeed: 0
     },
     i18n: {
-      prev: 'Pièce précédente',
-      next: 'Pièce suivante',
-      first: 'Aller à la première pièce',
-      last: 'Aller à la dernière pièce',
-      slideX: 'Aller à la pièce %s',
+      prev: 'Mail précédent',
+      next: 'Mail suivant',
+      first: 'Aller au premier mail',
+      last: 'Aller au dernier mail',
+      slideX: 'Aller au mail %s',
       pageX: 'Aller à la page %s',
-      carousel: 'Carrousel des pièces du kit',
+      carousel: 'Carrousel des modèles de mails',
       slideLabel: '%s sur %s'
-    },
-    breakpoints: {
-      960: {
-        perPage: 1
-      }
     }
   });
   splide.mount();

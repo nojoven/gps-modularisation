@@ -29,7 +29,7 @@ test('sans source, les huit pages ne prévoient aucun emplacement vidéo dans le
   }
 });
 
-test('une vidéo locale apparaît entre les pièces du kit et le principe, avec sa transcription', () => {
+test('une vidéo locale apparaît avant le logigramme et les étapes, avec sa transcription', () => {
   for (const phase of PHASES) {
     const html = rendre(phase, {
       video: {
@@ -43,7 +43,7 @@ test('une vidéo locale apparaît entre les pièces du kit et le principe, avec 
     const sections = [...html.matchAll(/<section\s+id="([^"]+)"/g)].map(([, id]) => id);
     const kit = sections.indexOf('pieces-du-kit');
     assert.ok(kit >= 0);
-    assert.deepEqual(sections.slice(kit, kit + 3), ['pieces-du-kit', 'video-phase', 'principe-a-retenir']);
+    assert.deepEqual(sections.slice(0, 3), ['video-phase', 'logigramme-phase', 'etapes-phase']);
     assert.match(html, /<section\s+id="video-phase"[\s\S]*?<video\b[\s\S]*?<source src="medias\/exemple-test\.mp4"[\s\S]*?<track[^>]+src="medias\/exemple-test\.vtt"[\s\S]*?Transcription de test\.[\s\S]*?<\/section>/);
   }
 });

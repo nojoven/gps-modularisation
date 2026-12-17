@@ -17,7 +17,7 @@ import {
   lireAnimationsReduites,
   ecrireAnimationsReduites
 } from '../logique/stockage.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.10';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.11';
 
 /**
  * Détermine l'état initial de la préférence « Réduire les animations » :

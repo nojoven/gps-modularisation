@@ -20,7 +20,7 @@ export const ENTREE_MODULARISATION = Object.freeze({
     "Découvrez comment transformer votre formation, mobiliser votre équipe et conduire votre projet de modularisation jusqu'à sa mise en exploitation.",
   actionPrincipale: Object.freeze({
     libelle: 'Commencer mon itinéraire →',
-    href: 'phase-1-cadrer.html'
+    href: '#route-et-role'
   }),
   actionSecondaire: Object.freeze({
     libelle: 'Explorer le processus',

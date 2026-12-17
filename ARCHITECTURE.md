@@ -10,7 +10,7 @@ Site pédagogique statique en HTML, CSS et JavaScript ES natifs (sans framework 
 | `donnees/` | **Source de vérité unique** : `processus.js` (phases, 20 étapes, 9 rôles), `responsabilites.js` (décisions et validations sourcées), `kit.js` (livrables, métadonnées des mails, fiches), `mails.js` (corps complets M1–M9), `innopia.js` (présentation, centres, `DEPLOIEMENT`), `page-modularisation.js` (contenus validés de `modularisation.html`), `rotations.js`, `quiz.js`, `medias.js`. |
 | `js/pages/` | Points d'entrée des pages : `accueil.js`, `modularisation.js`, `phase.js` et `vue-ensemble.js`. |
 | `js/logique/` | Fonctions **pures**, sans DOM, toutes couvertes par `node --test` (`navigation.js`, `roles.js`, `fiche-role.js`, `selection-route.js`, `logigramme.js`, `quiz.js`, `route.js`, `retard.js`, `fiches.js`, `sommaire.js`, `stockage.js`, `contraste.js`). |
-| `js/vues/` | Rendu DOM mince (≤ 300 lignes par fichier) : en-tête à 8 onglets (`entete.js` : menu repliable ≤ 1386 px, Région/CCI ≥ 1755 px, logo 40 px ≤ 1599 px), pied (`pied-page.js`, sans « Où trouver de l'aide »), orchestrateur (`mise-en-page.js`), sommaire (`sommaire*.js`), route (`route*.js`), accueil (`accueil-*.js`), page La modularisation (`modularisation-*.js`), gabarit et étapes de phase (`phase-*.js`), schémas propres (`schema-*.js`, dont `schema-exemple.js`), vue d'ensemble (`vue-ensemble.js`), carrousel kit (`carrousel-kit.js`), postes de contrôle (`controle.js`), quiz (`quiz*.js`), vidéo (`video.js`), carte de Normandie (`carte-normandie.js`), pictogrammes (`pictogrammes.js`). |
+| `js/vues/` | Rendu DOM mince (≤ 300 lignes par fichier) : en-tête à 8 onglets (`entete.js` : menu repliable ≤ 1386 px, Région/CCI ≥ 1755 px, logo 40 px ≤ 1599 px), pied (`pied-page.js`, sans « Où trouver de l'aide »), orchestrateur (`mise-en-page.js`), sommaire (`sommaire*.js`), route (`route*.js`), accueil (`accueil-*.js`), page La modularisation (`modularisation-*.js`), gabarit et étapes de phase (`phase-*.js`), schémas propres (`schema-*.js`, dont `schema-exemple.js`), vue d'ensemble (`vue-ensemble.js`), liste du kit et carrousel des mails (`carrousel-kit.js`), postes de contrôle (`controle.js`), quiz (`quiz*.js`), vidéo (`video.js`), carte de Normandie (`carte-normandie.js`), pictogrammes (`pictogrammes.js`). |
 | `js/animations/` | Animations GSAP uniques au défilement ou à l'action (`accueil*.js`, `modularisation-parcours.js`, `route.js`, `phase*.js`, `vue-ensemble.js`, `reussite*.js`), respectant `prefers-reduced-motion` et l'interrupteur d'en-tête. |
 | `css/` | `variables.css` (palette, phases 1–5, échelle de texte, espacements), `fonts.css`, `base.css`, `animations.css` et 30 modules dans `css/composants/` (≤ 400 lignes chacun), chargés dans un ordre explicite. |
 | `vendor/` et `fonts/` | Dépendances locales exactes (`gsap` 3.15.1, `splide` 4.1.4) et polices `.woff2` (Source Sans 3, Source Serif 4) avec leurs licences. |
@@ -26,6 +26,10 @@ Pour un rôle sélectionné, `js/logique/fiche-role.js` croise les profils, port
 
 Sur les pages de phase, `js/logique/logigramme.js` associe à chaque étape les porteurs et le livrable de la précédente, ainsi que la validation issue de `responsabilites.js`. Le relais final est distinct des transitions internes du logigramme. `js/vues/phase-etapes.js` assemble les fiches (`etape-pieces.js`) et les relais (`phase-relais.js`), y compris le lien vers la phase suivante lorsque le porteur reste le même.
 
+Le parcours principal mène de l’accueil à La modularisation, puis à `#route-et-role`. Le départ en fin de page mène à Cadrer. `js/vues/phase-structure.js` ordonne l’entrée, la vidéo éventuelle, le logigramme, les fiches, l’explication, le principe, le kit, le quiz et la navigation. Intégrer ajoute l’exemple après l’explication et « Et ensuite ? » après le quiz. Le sommaire reprend les titres dans l’ordre du DOM.
+
+`js/logique/fiches.js` sélectionne toutes les pièces du kit de chaque phase, y compris la rubrique des modèles de mails. `js/vues/carrousel-kit.js` affiche leur liste et réserve Splide aux mails à copier. Sans mail, seule la liste apparaît. `tests/parcours-allege.test.js` vérifie les accès, le kit, l’ordre des sections et leurs fonds avec et sans vidéo.
+
 ## Comment faire évoluer le site
 
 ### Ajouter ou modifier une étape
@@ -38,7 +42,7 @@ Sur les pages de phase, `js/logique/logigramme.js` associe à chaque étape les 
 2. Lancer `node --test` : `tests/donnees.test.js` et `tests/quiz.test.js` vérifient le format, les liens d'étapes et le mélange des propositions.
 
 ### Ajouter une vidéo
-1. Renseigner `src`, `sousTitres` et `transcription` dans `donnees/medias.js` pour la phase concernée. Tant que `src` vaut `null`, le gabarit omet la section et le sommaire omet son titre. Avec un fichier local, la section réapparaît entre les pièces du kit et le principe à retenir.
+1. Renseigner `src`, `sousTitres` et `transcription` dans `donnees/medias.js` pour la phase concernée. Tant que `src` vaut `null`, le gabarit omet la section et le sommaire omet son titre. Avec un fichier local, la section réapparaît entre l’entrée de phase et le logigramme.
 2. Si la vidéo est hébergée sur un domaine externe, ouvrir explicitement `frame-src` dans la meta CSP des huit pages HTML et documenter l'exception.
 
 ### Ajouter une section
