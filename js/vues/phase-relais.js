@@ -1,6 +1,6 @@
 /** Connecteur de relais entre deux étapes, dans une phase ou entre deux phases. */
-import { echapperHtml } from './accueil-roles-rendu.js?v=9.9';
-import { rendreBadgesPorteurs } from './etape-pieces.js?v=9.9';
+import { echapperHtml } from './accueil-roles-rendu.js?v=9.10';
+import { rendreBadgesPorteurs } from './etape-pieces.js?v=9.10';
 
 /**
  * Entre phases, conserver le relais même si le porteur reste le même.

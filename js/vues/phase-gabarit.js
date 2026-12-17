@@ -14,122 +14,22 @@ import {
   phasePrecedente,
   phaseSuivante
 } from '../logique/navigation.js';
-import {
-  listerRoles,
-  resumerRole,
-  lireRoleChoisi,
-  enregistrerRoleChoisi
-} from '../logique/roles.js';
-import { monterRoute, surlignerEtapesRoute } from './route.js?v=9.9';
+import { monterSuiviRole } from './suivi-role.js?v=9.10';
+import { monterRoute, surlignerEtapesRoute } from './route.js?v=9.10';
 import {
   monterLogigramme,
   marquerEtapeCouranteLogigramme,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.9';
+} from './logigramme.js?v=9.10';
 import {
   monterEtapesEclatees,
   surlignerRoleEtapesEclatees,
   ouvrirEtapeMobile
-} from './phase-etapes.js?v=9.9';
-import { monterCarrouselKit } from './carrousel-kit.js?v=9.9';
-import { monterQuiz } from './quiz.js?v=9.9';
-import { construireStructurePagePhase } from './phase-structure.js?v=9.9';
-import { initialiserAnimationsPhase } from '../animations/phase.js?v=9.9';
-
-/**
- * Échappe les caractères spéciaux HTML.
- *
- * @param {string} texte Chaîne source.
- * @returns {string} Chaîne sûre.
- */
-function echapperHtml(texte) {
-  return String(texte)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
-}
-
-/**
- * Construit le bandeau de rôle actif (et le sélecteur pour changer de rôle)
- * en haut de la page de phase.
- *
- * @param {HTMLElement|null} conteneur Élément hôte.
- * @param {string} idPhase Phase courante.
- * @param {(resume: object|null) => void} surChangement Callback déclenché à chaque changement.
- */
-function monterBandeauRolePhase(conteneur, idPhase, surChangement) {
-  if (!conteneur) {
-    return;
-  }
-
-  const roles = listerRoles();
-  const optionsHtml = roles
-    .map(
-      (r) => `<option value="${echapperHtml(r.id)}">${echapperHtml(r.libelle)}</option>`
-    )
-    .join('');
-
-  const rendre = (idRole) => {
-    const resume = idRole ? resumerRole(idRole) : null;
-    const etapesDansCettePhase = resume
-      ? resume.etapesPrincipales.filter((e) => e.phaseId === idPhase)
-      : [];
-
-    const infoRoleHtml = resume
-      ? `
-        <span class="badge-role" style="background-color: ${echapperHtml(resume.role.couleur)};">
-          ${echapperHtml(resume.role.libelle)}
-        </span>
-        <span class="bandeau-role-info">
-          ${
-            etapesDansCettePhase.length > 0
-              ? `Vos étapes dans cette phase (${etapesDansCettePhase.map((e) => e.numero).join(', ')}) sont surlignées.`
-              : "Vous n'êtes pas porteur d'étape dans cette phase."
-          }
-        </span>`
-      : `
-        <span class="bandeau-role-info">
-          Aucun rôle sélectionné : choisissez votre rôle pour surligner vos étapes.
-        </span>`;
-
-    conteneur.innerHTML = `
-      <div class="bandeau-role-phase">
-        <div class="bandeau-role-gauche">
-          ${infoRoleHtml}
-        </div>
-        <div class="bandeau-role-droite">
-          <label class="sr-seulement" for="selecteur-role-phase">Changer de rôle</label>
-          <select id="selecteur-role-phase" class="selecteur-role-phase" aria-label="Changer de rôle">
-            <option value="">Tous les rôles</option>
-            ${optionsHtml}
-          </select>
-        </div>
-      </div>
-    `;
-
-    const selecteur = conteneur.querySelector('#selecteur-role-phase');
-    if (selecteur) {
-      selecteur.value = resume ? resume.role.id : '';
-      selecteur.addEventListener('change', () => {
-        const nouveau = selecteur.value || null;
-        enregistrerRoleChoisi(nouveau);
-        rendre(nouveau);
-      });
-    }
-
-    surChangement(resume);
-  };
-
-  rendre(lireRoleChoisi());
-  window.addEventListener('pageshow', (evenement) => {
-    if (evenement.persisted) rendre(lireRoleChoisi());
-  });
-
-  window.addEventListener('gps:progression-effacee', () => {
-    rendre(null);
-  });
-}
+} from './phase-etapes.js?v=9.10';
+import { monterCarrouselKit } from './carrousel-kit.js?v=9.10';
+import { monterQuiz } from './quiz.js?v=9.10';
+import { construireStructurePagePhase } from './phase-structure.js?v=9.10';
+import { initialiserAnimationsPhase } from '../animations/phase.js?v=9.10';
 
 /**
  * Monte l'ensemble du gabarit d'une page de phase.
@@ -194,6 +94,12 @@ export function monterPagePhase({
   };
   hoteLogi?.addEventListener('click', surClicCaseEtape);
   hoteSommaire?.addEventListener('click', surClicCaseEtape);
+  hoteRole.addEventListener('click', evenement => {
+    const lien = evenement.target.closest('a');
+    if (lien?.pathname === location.pathname && lien.hash.startsWith('#etape-')) {
+      ouvrirEtapeMobile(hoteEtapes, Number(lien.hash.slice('#etape-'.length)));
+    }
+  });
   monterCarrouselKit(hoteKit, phase.id);
 
   if (monterSectionSpecifique && hoteSpecifique) {
@@ -217,7 +123,7 @@ export function monterPagePhase({
   }
 
   // Synchronisation du rôle suivi dans l'onglet sur la route, le logigramme, le sommaire et les étapes
-  monterBandeauRolePhase(hoteRole, phase.id, (resume) => {
+  monterSuiviRole(hoteRole, phase.id, (resume) => {
     const numeros = resume ? resume.numerosPrincipaux : [];
     const role = resume ? resume.role : null;
     surlignerEtapesRoute(hoteRoute, numeros, role);

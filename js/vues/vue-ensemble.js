@@ -4,18 +4,19 @@
  * ============================================================================
  *  Monte la page Vue d'ensemble :
  *  1. Entrée sombre courte faisant le lien avec la phase 5 (Intégrer) ;
- *  2. Le logigramme complet des cinq phases (surligné si un rôle est suivi) ;
+ *  2. Le suivi de rôle, le logigramme complet et la fiche du rôle suivi ;
  *  3. Le quiz de toute la route (`toute-la-route`) ;
  *  4. Navigation de fin vers Intégrer et l'accueil.
  */
 
 import { phasesPrincipales } from '../logique/navigation.js';
-import { lireRoleChoisi, resumerRole } from '../logique/roles.js';
+import { construireFicheRole } from '../logique/fiche-role.js?v=9.10';
+import { rendreFicheRoleHtml } from './fiche-role.js?v=9.10';
 import {
   monterLogigrammeComplet,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.9';
-import { monterQuiz } from './quiz.js?v=9.9';
+} from './logigramme.js?v=9.10';
+import { monterQuiz } from './quiz.js?v=9.10';
 
 /**
  * Construit le mini-schéma SVG synoptique des cinq phases et six losanges de
@@ -123,7 +124,9 @@ export function monterPageVueEnsemble(conteneur) {
         <p class="chapeau section-chapeau">
           Les cinq rangées réunies au même endroit : cliquez sur n'importe quelle case pour ouvrir directement l'étape correspondante.
         </p>
+        <div id="bandeau-role-ensemble"></div>
         <div id="hote-logigramme-complet"></div>
+        <div id="fiche-role-ensemble" class="role-synthese"></div>
       </div>
     </section>
 
@@ -170,19 +173,31 @@ export function monterPageVueEnsemble(conteneur) {
     titre: 'Quiz de toute la route — Les 5 phases',
     phaseNumero: 5
   });
+}
 
-  // Surligne automatiquement les étapes du rôle suivi dans l'onglet s'il existe déjà
-  const synchroniserRoleSuivi = () => {
-    const idRole = lireRoleChoisi();
-    const resume = idRole ? resumerRole(idRole) : null;
-    surlignerRoleLogigramme(
-      hoteLogiComplet,
-      resume ? resume.numerosPrincipaux : []
-    );
-  };
-  synchroniserRoleSuivi();
-  window.addEventListener('pageshow', (evenement) => {
-    if (evenement.persisted) synchroniserRoleSuivi();
+/**
+ * Identifie les interventions par leur texte et affiche la fiche sous le logigramme.
+ * @param {HTMLElement} conteneur Racine de Vue d'ensemble.
+ * @param {object|null} resume Résumé du rôle suivi ou null à l'état neutre.
+ * @returns {void}
+ */
+export function actualiserRoleVueEnsemble(conteneur, resume) {
+  const logigramme = conteneur.querySelector('#hote-logigramme-complet');
+  const fiche = conteneur.querySelector('#fiche-role-ensemble');
+  surlignerRoleLogigramme(logigramme, resume?.numerosPrincipaux ?? []);
+  logigramme.querySelectorAll('.suivi-repere').forEach(repere => repere.remove());
+  if (!resume) {
+    fiche.innerHTML = `<a href="#selecteur-role-phase">Choisissez un rôle dans le bandeau</a> pour consulter sa fiche.`;
+    return;
+  }
+
+  logigramme.querySelectorAll('.est-etape-du-role .logi-case-entete').forEach(entete => {
+    const repere = document.createElement('span');
+    repere.className = 'suivi-repere';
+    repere.textContent = 'Votre étape';
+    entete.append(repere);
   });
-  window.addEventListener('gps:progression-effacee', synchroniserRoleSuivi);
+  fiche.innerHTML = rendreFicheRoleHtml(construireFicheRole(resume.role.id));
+  // Le suivi est déjà actif et se pilote depuis le bandeau.
+  fiche.querySelector('.fiche-suivi').remove();
 }
