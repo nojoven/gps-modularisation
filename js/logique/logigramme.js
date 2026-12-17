@@ -20,6 +20,9 @@ import {
 import { QUI_FAIT_QUOI, STATUTS_DE_VALIDATION } from '../../donnees/kit.js';
 import { phaseParId, etapesDeLaPhase, roleParId } from './navigation.js';
 
+/** Destinations de reprise par poste, à renseigner après arbitrage. */
+const ETAPES_RETOUR_SI_REFUS = Object.freeze({});
+
 /** Postes de contrôle explicitement cités par la revue de validation du kit (§ 6). */
 const POSTES_AVEC_REVUE_KIT = Object.freeze([5, 8, 11, 15, 20]);
 
@@ -111,7 +114,7 @@ export function construireRangeeLogigramme(
       critereSortie: complement ? complement.critereSortie : '',
       relais: complement ? complement.passeLaMainA : '',
       destinataires,
-      etapeRetourSiRefus: estControle && etape.numero > 1 ? etape.numero - 1 : null
+      etapeRetourSiRefus: ETAPES_RETOUR_SI_REFUS[etape.numero] ?? null
     };
   });
 
@@ -130,7 +133,7 @@ export function construireRangeeLogigramme(
         idsCourants !== idsSuivants,
       livrableTransmis: courante.livrable,
       roleSource: courante.porteurs[0] ?? null,
-      roleCible: suivante.porteurs[0] ?? null
+      rolesCibles: suivante.porteurs
     });
   }
 
@@ -151,8 +154,7 @@ export function construireRangeeLogigramme(
 /**
  * Construit le modèle des trois réponses officielles d'un poste de contrôle
  * (revue de validation du kit § 4 règle 5 et § 6).
- * Un refus déclenche toujours un demi-tour vers l'étape précédente à corriger
- * et ne contourne jamais le poste de contrôle.
+ * Après reprise, le travail repasse par le même poste de contrôle.
  *
  * @param {number} numeroEtape Numéro du poste de contrôle (5, 8, 11, 15, 18 ou 20).
  * @param {Array<object>} [statuts=STATUTS_DE_VALIDATION] Statuts officiels du kit.
@@ -162,8 +164,7 @@ export function statutsPosteDeControle(
   numeroEtape,
   statuts = STATUTS_DE_VALIDATION
 ) {
-  const num = Number(numeroEtape);
-  const etapeRetour = Number.isInteger(num) && num > 1 ? num - 1 : 1;
+  const etapeRetour = ETAPES_RETOUR_SI_REFUS[numeroEtape] ?? null;
 
   return statuts.map((item) => {
     const estRefus = item.statut.toLowerCase().includes('refus');
@@ -178,7 +179,7 @@ export function statutsPosteDeControle(
       etapeRetour: estRefus ? etapeRetour : null,
       contourneControle: false,
       consequence: estRefus
-        ? `Demi-tour obligatoire vers l'étape ${etapeRetour} pour reprise, puis nouveau passage par le poste de contrôle ${num}.`
+        ? "Refusé : le motif et le délai de reprise sont écrits. Après reprise, le travail repasse par ce poste de contrôle."
         : estReserves
           ? 'Validé avec réserves : les réserves sont listées par écrit.'
           : 'Passage validé par écrit dans la grille de qualité : la route continue.'

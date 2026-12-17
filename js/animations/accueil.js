@@ -8,7 +8,7 @@
  */
 
 import { gsap } from '../../vendor/gsap/index.js';
-import { obtenirRecetteAnimation } from './accueil-recettes.js?v=9.5';
+import { obtenirRecetteAnimation } from './accueil-recettes.js?v=9.6';
 
 /**
  * Indique si les animations sont réduites (interrupteur global ou système).

@@ -20,22 +20,22 @@ import {
   lireRoleChoisi,
   enregistrerRoleChoisi
 } from '../logique/roles.js';
-import { monterRoute, surlignerEtapesRoute } from './route.js?v=9.5';
+import { monterRoute, surlignerEtapesRoute } from './route.js?v=9.6';
 import {
   monterLogigramme,
   marquerEtapeCouranteLogigramme,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.5';
+} from './logigramme.js?v=9.6';
 import {
   monterEtapesEclatees,
   surlignerRoleEtapesEclatees,
   ouvrirEtapeMobile
-} from './phase-etapes.js?v=9.5';
-import { monterCarrouselKit } from './carrousel-kit.js?v=9.5';
-import { monterVideo } from './video.js?v=9.5';
-import { monterQuiz } from './quiz.js?v=9.5';
-import { construireStructurePagePhase } from './phase-structure.js?v=9.5';
-import { initialiserAnimationsPhase } from '../animations/phase.js?v=9.5';
+} from './phase-etapes.js?v=9.6';
+import { monterCarrouselKit } from './carrousel-kit.js?v=9.6';
+import { monterVideo } from './video.js?v=9.6';
+import { monterQuiz } from './quiz.js?v=9.6';
+import { construireStructurePagePhase } from './phase-structure.js?v=9.6';
+import { initialiserAnimationsPhase } from '../animations/phase.js?v=9.6';
 
 /**
  * Échappe les caractères spéciaux HTML.

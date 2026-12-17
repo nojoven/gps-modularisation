@@ -32,7 +32,10 @@ export function rendreRelaisEntreEtapes(transition) {
     return '';
   }
   const source = transition.roleSource;
-  const cible = transition.roleCible;
+  const ciblesHtml = transition.rolesCibles.map((role) => `
+    <span class="badge-role" style="background-color: ${echapperHtml(role.couleur)};">
+      ${echapperHtml(role.libelle)}
+    </span>`).join('');
 
   return `
     <div class="relais-bloc" data-relais-transition="${transition.de}-${transition.vers}">
@@ -52,9 +55,7 @@ export function rendreRelaisEntreEtapes(transition) {
       </div>
 
       <div class="relais-extremite">
-        <span class="badge-role" style="background-color: ${echapperHtml(cible?.couleur ?? '#EFEFFE')};">
-          ${echapperHtml(cible?.libelle ?? '')}
-        </span>
+        ${ciblesHtml}
       </div>
     </div>
   `;

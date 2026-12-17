@@ -137,7 +137,7 @@ describe('Postes de contrôle — trois réponses et demi-tour sur refus', () =>
       'Validé avec réserves : les réserves sont listées par écrit.'
     );
     assert.equal(refuse.declencheDemiTour, true);
-    assert.equal(refuse.etapeRetour, 4);
+    assert.equal(refuse.etapeRetour, null);
 
     // Aucun statut ne contourne jamais le poste de contrôle
     for (const s of statuts) {
