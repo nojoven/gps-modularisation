@@ -22,6 +22,8 @@ Sur La modularisation, `route-puces.js` rend les boutons et `accueil-roles.js` r
 
 Pour un rôle sélectionné, `js/logique/fiche-role.js` croise les profils, porteurs et destinataires du processus avec les livrables du kit et les responsabilités sourcées. `js/vues/fiche-role.js` et `css/composants/fiche-role.css` présentent six rubriques et le suivi. Les valeurs nulles et les sources restent invisibles. `tests/fiche-role.test.js` vérifie les citations, les relais et les liens.
 
+Sur les pages de phase, `js/logique/logigramme.js` associe à chaque étape les porteurs et le livrable de la précédente, ainsi que la validation issue de `responsabilites.js`. Le relais final est distinct des transitions internes du logigramme. `js/vues/phase-etapes.js` assemble les fiches (`etape-pieces.js`) et les relais (`phase-relais.js`), y compris le lien vers la phase suivante lorsque le porteur reste le même.
+
 ## Comment faire évoluer le site
 
 ### Ajouter ou modifier une étape

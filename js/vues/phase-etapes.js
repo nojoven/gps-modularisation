@@ -1,56 +1,17 @@
-/**
- * ============================================================================
- *  VUE DES ÉTAPES EN VUE ÉCLATÉE — GPS DE LA MODULARISATION INNOPIA
- * ============================================================================
- *  Rend, pour chaque étape de la phase, une vue éclatée structurée en six
- *  pièces : porteur (couleur et nom), actions, moyens, livrable, critère de
- *  sortie et relais. Intercale le connecteur de relais (`phase-relais.js`) et
- *  monte le poste de contrôle en losange sur les étapes concernées.
- */
-
-import { monterPosteDeControle } from './controle.js?v=9.7';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.7';
-import { rendreRelaisEntreEtapes } from './phase-relais.js?v=9.7';
+/** Fiches d'étape, relais et ouverture des détails sur les pages de phase. */
+import { echapperHtml } from './accueil-roles-rendu.js?v=9.8';
+import { rendreBadgesPorteurs, rendrePiecesEtape } from './etape-pieces.js?v=9.8';
+import { monterPosteDeControle } from './controle.js?v=9.8';
+import { rendreRelaisEntreEtapes } from './phase-relais.js?v=9.8';
 
 /**
- * Échappe les caractères spéciaux HTML.
- *
- * @param {string} texte Chaîne source.
- * @returns {string} Chaîne sûre.
- */
-function echapperHtml(texte) {
-  return String(texte)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
-}
-
-/**
- * Rend une carte d'étape complète en vue éclatée (6 pièces reliées).
+ * Rend une carte d'étape complète en vue éclatée.
  *
  * @param {object} item Case construite par `construireRangeeLogigramme`.
  * @param {number} phaseNumero Numéro de la phase courante (1 à 5).
  * @returns {string} HTML de l'article d'étape.
  */
 function rendreCarteEtapeEclatee(item, phaseNumero) {
-  const badgesPorteurs = item.porteurs
-    .map(
-      (role) => `
-      <span class="badge-role" style="background-color: ${echapperHtml(role.couleur)};">
-        ${echapperHtml(role.libelle)}
-      </span>`
-    )
-    .join('');
-
-  const actionsHtml = item.actions
-    .map((action) => `<li>${echapperHtml(action)}</li>`)
-    .join('');
-
-  const moyensHtml = item.moyens
-    .map((moyen) => `<li>${echapperHtml(moyen)}</li>`)
-    .join('');
-
   const badgeControle = item.estPointDeControle
     ? `<span class="badge-controle"><span class="losange" aria-hidden="true"></span>Poste de contrôle</span>`
     : '';
@@ -80,7 +41,7 @@ function rendreCarteEtapeEclatee(item, phaseNumero) {
         </div>
         <h3 class="etape-eclatee-titre">${echapperHtml(item.intitule)}</h3>
         <div class="etape-mobile-barre">
-          <div class="etape-mobile-porteur">${badgesPorteurs}</div>
+          <div class="etape-mobile-porteur">${rendreBadgesPorteurs(item.porteurs)}</div>
           <button
             type="button"
             class="etape-eclatee-toggle"
@@ -95,60 +56,25 @@ function rendreCarteEtapeEclatee(item, phaseNumero) {
       </header>
 
       <div id="etape-corps-${item.numero}" class="etape-eclatee-corps">
-        <div class="etape-pieces-grille">
-        <div class="etape-piece etape-piece-porteur" data-etape-piece>
-          <span class="etape-piece-titre">
-            ${pictogrammeSvg('role', { taille: 17 })}
-            <span>Porteur</span>
-          </span>
-          <div class="etape-piece-badges">${badgesPorteurs}</div>
-        </div>
-
-        <div class="etape-piece etape-piece-actions" data-etape-piece>
-          <span class="etape-piece-titre">
-            ${pictogrammeSvg('phase-1', { taille: 17 })}
-            <span>Actions</span>
-          </span>
-          <ul class="etape-liste-puces">${actionsHtml}</ul>
-        </div>
-
-        <div class="etape-piece etape-piece-moyens" data-etape-piece>
-          <span class="etape-piece-titre">
-            ${pictogrammeSvg('phase-3', { taille: 17 })}
-            <span>Moyens</span>
-          </span>
-          <ul class="etape-liste-puces">${moyensHtml}</ul>
-        </div>
-
-        <div class="etape-piece etape-piece-livrable" data-etape-piece>
-          <span class="etape-piece-titre">
-            ${pictogrammeSvg('guide', { taille: 17 })}
-            <span>Livrable</span>
-          </span>
-          <p class="etape-piece-texte">${echapperHtml(item.livrable)}</p>
-        </div>
-
-        <div class="etape-piece etape-piece-critere" data-etape-piece>
-          <span class="etape-piece-titre">
-            ${pictogrammeSvg('humain', { taille: 17 })}
-            <span>Critère de sortie</span>
-          </span>
-          <p class="etape-piece-texte">${echapperHtml(item.critereSortie)}</p>
-        </div>
-
-        <div class="etape-piece etape-piece-relais" data-etape-piece>
-          <span class="etape-piece-titre">
-            ${pictogrammeSvg('phase-5', { taille: 17 })}
-            <span>Passe la main à</span>
-          </span>
-          <p class="etape-piece-texte"><strong>${echapperHtml(item.relais)}</strong></p>
-        </div>
-      </div>
-
-      ${zoneControle}
+        ${rendrePiecesEtape(item)}
+        ${zoneControle}
       </div>
     </article>
   `;
+}
+
+/**
+ * Construit la section complète, relais vers la phase suivante compris.
+ * @param {object} modele Rangée du logigramme de la phase.
+ * @returns {string} HTML des fiches et des relais dans l'ordre de la route.
+ */
+export function rendreEtapesEclatees(modele) {
+  const fiches = modele.cases.map((item, index) => {
+    const carte = rendreCarteEtapeEclatee(item, modele.phase.numero);
+    const passage = index === modele.cases.length - 1 ? modele.relaisFinal : modele.transitions[index];
+    return carte + rendreRelaisEntreEtapes(passage);
+  });
+  return `<div class="etapes-eclatees-flux">${fiches.join('')}</div>`;
 }
 
 /**
@@ -163,16 +89,7 @@ export function monterEtapesEclatees(conteneur, modele) {
     return;
   }
 
-  const fragments = modele.cases.map((item, idx) => {
-    const carte = rendreCarteEtapeEclatee(item, modele.phase.numero);
-    const relais =
-      idx < modele.transitions.length
-        ? rendreRelaisEntreEtapes(modele.transitions[idx])
-        : '';
-    return `${carte}${relais}`;
-  });
-
-  conteneur.innerHTML = `<div class="etapes-eclatees-flux">${fragments.join('')}</div>`;
+  conteneur.innerHTML = rendreEtapesEclatees(modele);
 
   // Monte les postes de contrôle interactifs sur chaque étape en losange
   conteneur.querySelectorAll('[data-controle-hote]').forEach((hote) => {

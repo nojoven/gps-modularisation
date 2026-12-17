@@ -131,7 +131,31 @@
   line-height: 1.5;
 }
 
-/* Connecteur de relais du livrable entre deux rôles différents */
+/* Avec deux pièces sur la dernière rangée, la réception occupe la place libre. */
+@media (min-width: 1025px) {
+  .etape-piece-reception:has(+ .etape-piece-relais) {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .etape-piece-reception + .etape-piece-relais {
+    grid-column: 1 / -1;
+  }
+}
+
+.etape-piece-reception .etape-piece-texte,
+.etape-piece-validation .etape-piece-texte {
+  font-size: var(--taille-petit);
+  line-height: 1.35;
+}
+
+.etape-piece-reception .badge-role {
+  padding: 0 var(--espace-s);
+  margin-bottom: var(--espace-xs);
+}
+
+/* Connecteur de relais du livrable */
 .relais-bloc {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -194,4 +218,45 @@
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--couleur-indigo-fonce);
+}
+
+/* Le départ et l'arrivée restent lisibles même pour deux porteurs ou sans animation. */
+.relais-final .relais-extremite {
+  display: grid;
+  justify-items: center;
+  gap: var(--espace-xs);
+  font-size: var(--taille-petit);
+}
+
+.relais-final .relais-livrable-nom {
+  font-size: var(--taille-petit);
+}
+
+.relais-lien-phase {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: var(--espace-xs);
+  scroll-margin-block: var(--marge-defilement-section);
+}
+
+@media (max-width: 1024px) {
+  .relais-final .relais-piste {
+    flex-direction: column;
+    gap: var(--espace-xs);
+  }
+
+  .relais-final .relais-ligne {
+    display: none;
+  }
+
+  .relais-final .relais-livrable-mobile {
+    justify-content: center;
+    border-radius: var(--rayon-m);
+  }
+
+  .relais-final .relais-fleche-bout {
+    margin: 0;
+    line-height: 1;
+    transform: rotate(90deg);
+  }
 }

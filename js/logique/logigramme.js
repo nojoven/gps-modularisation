@@ -18,7 +18,10 @@ import {
   DESTINATAIRES_COLLECTIFS
 } from '../../donnees/processus.js';
 import { QUI_FAIT_QUOI, STATUTS_DE_VALIDATION } from '../../donnees/kit.js';
-import { phaseParId, etapesDeLaPhase, roleParId } from './navigation.js';
+import { VALIDATION_PAR_ETAPE } from '../../donnees/responsabilites.js';
+import {
+  phaseParId, etapesDeLaPhase, etapeParNumero, phaseSuivante, roleParId, urlDeLaPhase
+} from './navigation.js';
 
 /** Destinations de reprise par poste, à renseigner après arbitrage. */
 const ETAPES_RETOUR_SI_REFUS = Object.freeze({});
@@ -82,14 +85,28 @@ export function construireRangeeLogigramme(
   const etapesPhase = etapesDeLaPhase(phase.id, etapes, phases);
   const kitParEtape = new Map(quiFaitQuoi.map((ligne) => [ligne.etape, ligne]));
 
-  const cases = etapesPhase.map((etape) => {
-    const porteurs = (etape.porteurs ?? [])
-      .map((id) => roleParId(id, roles, collectifs))
-      .filter(Boolean);
+  function resoudreRoles(ids = []) {
+    return ids.map((id) => roleParId(id, roles, collectifs)).filter(Boolean);
+  }
 
-    const destinataires = (etape.destinataires ?? [])
-      .map((id) => roleParId(id, roles, collectifs))
-      .filter(Boolean);
+  // Les porteurs des deux étapes font foi, y compris à la frontière des phases.
+  // Le destinataire indiqué par le kit reste propre à « Passe la main à ».
+  function passage(depart, arrivee) {
+    if (!depart || !arrivee) return null;
+    return {
+      de: depart.numero,
+      vers: arrivee.numero,
+      changementDeRole: depart.porteurs.join(',') !== arrivee.porteurs.join(','),
+      livrableTransmis: kitParEtape.get(depart.numero)?.livrable ?? '',
+      rolesSources: resoudreRoles(depart.porteurs),
+      rolesCibles: resoudreRoles(arrivee.porteurs)
+    };
+  }
+
+  const cases = etapesPhase.map((etape, index) => {
+    const precedente = etapesPhase[index - 1] ?? etapeParNumero(etape.numero - 1, etapes);
+    const porteurs = resoudreRoles(etape.porteurs);
+    const destinataires = resoudreRoles(etape.destinataires);
 
     const complement = kitParEtape.get(etape.numero) ?? null;
     const idRoleCouleur = COULEUR_ROLE_LOGIGRAMME_PAR_ETAPE[etape.numero];
@@ -113,28 +130,21 @@ export function construireRangeeLogigramme(
       livrable: complement ? complement.livrable : '',
       critereSortie: complement ? complement.critereSortie : '',
       relais: complement ? complement.passeLaMainA : '',
+      reception: passage(precedente, etape),
+      validation: VALIDATION_PAR_ETAPE[etape.numero]?.texte ?? null,
       destinataires,
       etapeRetourSiRefus: ETAPES_RETOUR_SI_REFUS[etape.numero] ?? null
     };
   });
 
-  const transitions = [];
-  for (let i = 0; i < cases.length - 1; i += 1) {
-    const courante = cases[i];
-    const suivante = cases[i + 1];
-    const idsCourants = courante.porteurs.map((p) => p.id).join(',');
-    const idsSuivants = suivante.porteurs.map((p) => p.id).join(',');
-
-    transitions.push({
-      de: courante.numero,
-      vers: suivante.numero,
-      changementDeRole:
-        courante.couleurPrincipale !== suivante.couleurPrincipale ||
-        idsCourants !== idsSuivants,
-      livrableTransmis: courante.livrable,
-      roleSource: courante.porteurs[0] ?? null,
-      rolesCibles: suivante.porteurs
-    });
+  // Le logigramme ne trace que les transitions internes à sa rangée.
+  const transitions = cases.slice(1).map((item) => item.reception);
+  const suivante = phaseSuivante(phase.id, phases);
+  const arrivee = suivante && etapesDeLaPhase(suivante.id, etapes, phases)[0];
+  const relaisFinal = passage(etapesPhase.at(-1), arrivee);
+  if (relaisFinal) {
+    relaisFinal.phaseCible = suivante.nom;
+    relaisFinal.url = urlDeLaPhase(suivante.id, arrivee.numero);
   }
 
   return {
@@ -147,6 +157,7 @@ export function construireRangeeLogigramme(
     },
     cases,
     transitions,
+    relaisFinal,
     nombreControles: cases.filter((c) => c.estPointDeControle).length
   };
 }

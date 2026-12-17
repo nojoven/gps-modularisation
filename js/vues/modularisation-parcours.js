@@ -13,8 +13,8 @@
  */
 
 import { PARCOURS_ADAPTE } from '../../donnees/page-modularisation.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.7';
-import { illustrationParcoursHeroSvg } from './modularisation-illustrations.js?v=9.7';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.8';
+import { illustrationParcoursHeroSvg } from './modularisation-illustrations.js?v=9.8';
 
 /**
  * Échappe les caractères spéciaux HTML.
