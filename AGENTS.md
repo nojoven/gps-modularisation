@@ -120,8 +120,11 @@ phase-4-produire.html            Étapes 13 à 17
 phase-5-integrer.html            Étapes 18 à 20, l'exemple concret (formation importée fictive),
                                  mention sur le déploiement commercial hors modularisation
                                  (`DEPLOIEMENT`), puis départ vers Vue d'ensemble
-vue-ensemble.html                Vue d'ensemble : entrée sombre, logigramme complet des cinq phases
-                                 et quiz de toute la route
+vue-ensemble.html                Vue d'ensemble : entrée sombre, bandeau de suivi, logigramme complet
+                                 avec les mentions « Votre étape », fiche du rôle suivi et quiz de toute la route
+Le même bandeau sur les cinq phases et Vue d'ensemble permet de choisir, changer ou arrêter
+le suivi dans l'onglet. Les liens précédent et suivant parcourent les interventions du rôle
+entre les phases, puis mènent à Vue d'ensemble après sa dernière étape.
 Il n'y a PAS de page séparée pour les rôles ou la boîte à outils :
 ces contenus sont des sections des huit pages. Le site ne présente plus « Où trouver de l'aide »
 ni « Supports d'appropriation » (`ACCOMPAGNEMENT` reste conservé dans `donnees/innopia.js`).
