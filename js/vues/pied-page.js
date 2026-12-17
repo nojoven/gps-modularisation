@@ -11,9 +11,9 @@
  */
 
 import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js';
-import { effacerProgression } from '../logique/stockage.js';
+import { CLES_STOCKAGE, effacerProgression, supprimerCle } from '../logique/stockage.js';
 import { EN_BREF_PIED, REGLE_IA } from '../../donnees/innopia.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.4';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.5';
 
 /**
  * Branche le dialogue modal accessible de confirmation « Effacer ma progression ».
@@ -50,7 +50,7 @@ function brancherDialogueEffacement() {
     fermerDialogue();
     if (retourEffacer) {
       retourEffacer.textContent =
-        'Votre progression, vos scores et votre rôle choisi ont été effacés de ce navigateur.';
+        'Votre progression et vos scores ont été effacés. Le suivi du rôle est arrêté.';
       retourEffacer.hidden = false;
     }
     window.dispatchEvent(new CustomEvent('gps:progression-effacee'));
@@ -83,6 +83,8 @@ function brancherDialogueEffacement() {
  * @param {{pageCourante: string}} options `'accueil'`, `'modularisation'`, `'vue-ensemble'` ou identifiant de phase.
  */
 export function monterPiedDePage({ pageCourante }) {
+  // Point commun aux huit pages pour retirer le rôle des anciennes visites.
+  supprimerCle(CLES_STOCKAGE.roleChoisi);
   const conteneurPied = document.getElementById('pied-page');
   if (!conteneurPied) {
     return;
@@ -232,8 +234,8 @@ export function monterPiedDePage({ pageCourante }) {
           Effacer votre progression ?
         </h2>
         <p id="dialogue-effacer-desc" class="dialogue-confirmation-texte">
-          Vos meilleurs scores aux quiz et le rôle choisi seront effacés de ce
-          navigateur. Votre réglage d'animations est conservé.
+          Vos scores aux quiz seront effacés et le suivi du rôle s'arrêtera.
+          Votre réglage d'animations est conservé.
         </p>
         <div class="dialogue-confirmation-actions">
           <button

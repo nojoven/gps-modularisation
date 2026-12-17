@@ -29,33 +29,19 @@ const redirigerSiAncreDeplacee = () => {
 const redirectionEnCours = redirigerSiAncreDeplacee();
 window.addEventListener('hashchange', redirigerSiAncreDeplacee);
 
-import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.4';
-import { monterRoute, surlignerEtapesRoute } from '../vues/route.js?v=9.4';
+import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.5';
+import { monterRoute } from '../vues/route.js?v=9.5';
 import {
   monterSectionsInnopia,
   monterAppelModularisation
-} from '../vues/accueil-innopia.js?v=9.4';
-import { initialiserAnimationsAccueil } from '../animations/accueil.js?v=9.4';
-import { lireRoleChoisi, resumerRole } from '../logique/roles.js';
+} from '../vues/accueil-innopia.js?v=9.5';
+import { initialiserAnimationsAccueil } from '../animations/accueil.js?v=9.5';
 
 if (!redirectionEnCours) {
   const routeHero = document.getElementById('route-hero');
 
   initialiserMiseEnPage({ pageCourante: 'accueil' });
   monterRoute(routeHero, { variante: 'hero', animer: true });
-
-  // Si un rôle a déjà été mémorisé, ses étapes s'allument sur la route du haut de page
-  const synchroniserRoleHero = () => {
-    const idRole = lireRoleChoisi();
-    const resume = idRole ? resumerRole(idRole) : null;
-    surlignerEtapesRoute(
-      routeHero,
-      resume ? resume.numerosPrincipaux : [],
-      resume ? resume.role : null
-    );
-  };
-  synchroniserRoleHero();
-  window.addEventListener('gps:progression-effacee', synchroniserRoleHero);
 
   monterSectionsInnopia(document.getElementById('accueil-innopia'));
   monterAppelModularisation(document.getElementById('accueil-vers-modularisation'));

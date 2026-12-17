@@ -3,7 +3,7 @@
  *  GABARIT RÉUTILISABLE DES PAGES DE PHASE — GPS INNOPIA
  * ============================================================================
  *  Orchestre les composants interactifs d'une page de phase (1 à 5) :
- *  route d'entrée, bandeau de rôle mémorisé, logigramme épinglé, étapes
+ *  route d'entrée, bandeau de rôle suivi dans l'onglet, logigramme épinglé, étapes
  *  éclatées, carrousel du kit, vidéo, section propre à la phase, quiz,
  *  suivi de l'étape active et animations uniques au défilement.
  *  Le balisage HTML global est produit par `js/vues/phase-structure.js`.
@@ -20,22 +20,22 @@ import {
   lireRoleChoisi,
   enregistrerRoleChoisi
 } from '../logique/roles.js';
-import { monterRoute, surlignerEtapesRoute } from './route.js?v=9.4';
+import { monterRoute, surlignerEtapesRoute } from './route.js?v=9.5';
 import {
   monterLogigramme,
   marquerEtapeCouranteLogigramme,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.4';
+} from './logigramme.js?v=9.5';
 import {
   monterEtapesEclatees,
   surlignerRoleEtapesEclatees,
   ouvrirEtapeMobile
-} from './phase-etapes.js?v=9.4';
-import { monterCarrouselKit } from './carrousel-kit.js?v=9.4';
-import { monterVideo } from './video.js?v=9.4';
-import { monterQuiz } from './quiz.js?v=9.4';
-import { construireStructurePagePhase } from './phase-structure.js?v=9.4';
-import { initialiserAnimationsPhase } from '../animations/phase.js?v=9.4';
+} from './phase-etapes.js?v=9.5';
+import { monterCarrouselKit } from './carrousel-kit.js?v=9.5';
+import { monterVideo } from './video.js?v=9.5';
+import { monterQuiz } from './quiz.js?v=9.5';
+import { construireStructurePagePhase } from './phase-structure.js?v=9.5';
+import { initialiserAnimationsPhase } from '../animations/phase.js?v=9.5';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -123,6 +123,9 @@ function monterBandeauRolePhase(conteneur, idPhase, surChangement) {
   };
 
   rendre(lireRoleChoisi());
+  window.addEventListener('pageshow', (evenement) => {
+    if (evenement.persisted) rendre(lireRoleChoisi());
+  });
 
   window.addEventListener('gps:progression-effacee', () => {
     rendre(null);
@@ -216,7 +219,7 @@ export function monterPagePhase({
     monterSuiteFin(hoteSuiteFin);
   }
 
-  // Synchronisation du rôle mémorisé sur la route, le logigramme, le sommaire et les étapes
+  // Synchronisation du rôle suivi dans l'onglet sur la route, le logigramme, le sommaire et les étapes
   monterBandeauRolePhase(hoteRole, phase.id, (resume) => {
     const numeros = resume ? resume.numerosPrincipaux : [];
     const role = resume ? resume.role : null;

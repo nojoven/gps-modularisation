@@ -1,13 +1,13 @@
 /**
  * ============================================================================
- *  LOGIQUE DE STOCKAGE LOCAL — GPS DE LA MODULARISATION INNOPIA
+ *  STOCKAGE LOCAL ET SUIVI DANS L’ONGLET — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
- *  Encapsule tout accès à `localStorage` dans un `try/catch` et permet
+ *  Encapsule les accès à `localStorage` et `sessionStorage` dans un `try/catch` et permet
  *  d'injecter un stockage en mémoire dans les tests unitaires sans navigateur.
  *  Aucune donnée personnelle n'est jamais enregistrée.
  */
 
-/** Clés utilisées dans le stockage local du navigateur. */
+/** Clés du navigateur. Seul le rôle suivi utilise le stockage de session. */
 export const CLES_STOCKAGE = Object.freeze({
   animationsReduites: 'gps-innopia:animations-reduites',
   roleChoisi: 'gps-innopia:role-choisi',
@@ -53,6 +53,18 @@ function supportParDefaut() {
     return null;
   }
   return null;
+}
+
+/**
+ * Accède au stockage propre à l'onglet, même si le navigateur en interdit l'accès.
+ * @returns {Storage|null} Support de session ou null en cas de refus.
+ */
+export function stockageOnglet() {
+  try {
+    return globalThis.sessionStorage ?? null;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -172,11 +184,13 @@ export function ecrireSommaireAncreOuvert(ouvert, support = supportParDefaut()) 
  * à la préférence d'accessibilité « Réduire les animations »).
  *
  * @param {object|null} [support=supportParDefaut()] Stockage cible.
+ * @param {object|null} [session=stockageOnglet()] Stockage de l'onglet.
  * @returns {boolean} `true` si toutes les suppressions ont réussi.
  */
-export function effacerProgression(support = supportParDefaut()) {
+export function effacerProgression(support = supportParDefaut(), session = stockageOnglet()) {
   const r1 = supprimerCle(CLES_STOCKAGE.progression, support);
   const r2 = supprimerCle(CLES_STOCKAGE.meilleursScores, support);
   const r3 = supprimerCle(CLES_STOCKAGE.roleChoisi, support);
-  return r1 && r2 && r3;
+  const suiviEfface = supprimerCle(CLES_STOCKAGE.roleChoisi, session);
+  return r1 && r2 && r3 && suiviEfface;
 }

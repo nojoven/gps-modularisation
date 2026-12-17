@@ -177,7 +177,6 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;
-  opacity: 0.9;
 }
 
 .route-arret-nom {
@@ -232,54 +231,62 @@
   font-weight: 600;
 }
 
-/* Pastilles d'étapes bien séparées (jamais collées) */
+/* La cible reste carrée, y compris pour les contrôles en losange. */
 .route-arret-etapes {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
+  gap: var(--espace-s);
+  margin-block: auto var(--espace-m);
+  padding-top: var(--espace-s);
 }
 
 .route-puce-item {
-  display: inline-flex;
+  display: flex;
 }
 
-.route-puce-etape {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: var(--rayon-pilule);
-  border: 2px solid var(--couleur-bordure-forte);
-  background: var(--couleur-surface);
-  font-size: 0.8rem;
-  font-weight: 700;
+.route-puce {
+  position: relative;
+  isolation: isolate;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font: 700 var(--taille-badge)/1 var(--police-texte);
   color: var(--couleur-encre);
 }
 
-.route-puce-controle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.55rem;
-  height: 1.55rem;
-  margin-inline: 0.18rem;
-  background: var(--couleur-orange-picto);
-  border-radius: 3px;
-  transform: rotate(45deg);
+.route-puce::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--couleur-surface);
+  border: 2px solid var(--couleur-troncon);
+  border-radius: var(--rayon-pilule);
 }
 
-.route-puce-controle-num {
-  transform: rotate(-45deg);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--couleur-surface);
+.route-puce-controle::before {
+  inset: 14%;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  background: var(--couleur-orange-picto);
+  border-color: var(--couleur-orange-texte);
+}
+
+.route-puce:hover::before {
+  border-color: var(--couleur-encre);
+}
+
+@media (max-width: 640px) {
+  .route-puce {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }
 
 .route-arret-pied {
-  margin-top: auto;
   padding-top: var(--espace-s);
   border-top: 1px solid var(--couleur-bordure);
 }

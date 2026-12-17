@@ -9,11 +9,12 @@
 
 import { construireModeleRoute } from '../logique/route.js';
 import { rolesDeLaPhase } from '../logique/roles.js';
+import { rendrePucesEtapes } from './route-puces.js?v=9.5';
 import { DESCRIPTIONS_PHASES } from '../../donnees/page-modularisation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.4';
-import { illustrationPhaseSvg } from './modularisation-illustrations.js?v=9.4';
-import { animerRouteSvg } from '../animations/route.js?v=9.4';
-import { rendreVarianteHero, rendreVarianteEntreePhase } from './route-svg.js?v=9.4';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.5';
+import { illustrationPhaseSvg } from './modularisation-illustrations.js?v=9.5';
+import { animerRouteSvg } from '../animations/route.js?v=9.5';
+import { rendreVarianteHero, rendreVarianteEntreePhase } from './route-svg.js?v=9.5';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -42,8 +43,7 @@ function definirOuvertureArretMobile(arret, ouvert) {
     bouton.setAttribute('aria-expanded', String(Boolean(ouvert)));
     const texte = bouton.querySelector('.route-arret-toggle-texte');
     if (texte) {
-      const nb = arret.querySelectorAll('[data-etape]').length;
-      texte.textContent = ouvert ? 'Replier' : `Voir les ${nb} étapes`;
+      texte.textContent = ouvert ? 'Replier' : 'Détails';
     }
   }
 }
@@ -62,18 +62,11 @@ function rendreVarianteComplete(conteneur, modele, { surClicRolesPhase = null } 
       const nbEtapes = etapesTroncon.length;
       const numeroGrand = String(troncon.numero).padStart(2, '0');
       const rolesPhase = rolesDeLaPhase(troncon.id);
-      const nomsRolesTexte = rolesPhase.map((r) => echapperHtml(r.libelle)).join(', ');
+      const nomsRolesTexte = rolesPhase.map((role) => echapperHtml(role.libelle)).join(', ');
       const descriptionPhase = DESCRIPTIONS_PHASES[troncon.id] ?? '';
       const visuelPhase = illustrationPhaseSvg(troncon.id);
 
-      const pastillesEtapes = etapesTroncon
-        .map((pt) => {
-          if (pt.estPointDeControle) {
-            return `<li class="route-puce-item"><span class="route-puce-controle" data-etape="${pt.numero}" title="Étape ${pt.numero} — Poste de contrôle : ${echapperHtml(pt.intitule)}"><span class="route-puce-controle-num">${pt.numero}</span></span></li>`;
-          }
-          return `<li class="route-puce-item"><span class="route-puce-etape" data-etape="${pt.numero}" style="border-color: ${troncon.couleurs.couleur};" title="Étape ${pt.numero} : ${echapperHtml(pt.intitule)}">${pt.numero}</span></li>`;
-        })
-        .join('');
+      const pastillesEtapes = rendrePucesEtapes(etapesTroncon, troncon.couleurs.couleur);
 
       const infoControles =
         troncon.nbControles > 0
@@ -99,7 +92,7 @@ function rendreVarianteComplete(conteneur, modele, { surClicRolesPhase = null } 
             <div class="route-arret-titre-barre">
               <h3 class="route-arret-nom"><span class="sr-seulement">Phase ${troncon.numero} : </span>${echapperHtml(troncon.nom)}</h3>
               <button type="button" class="route-arret-toggle" data-route-toggle="${troncon.id}" aria-expanded="false" aria-controls="route-arret-corps-${troncon.numero}">
-                <span class="route-arret-toggle-texte">Voir les ${nbEtapes} étapes</span>
+                <span class="route-arret-toggle-texte">Détails</span>
                 <span class="route-arret-toggle-chevron" aria-hidden="true">▾</span>
               </button>
             </div>
@@ -113,23 +106,22 @@ function rendreVarianteComplete(conteneur, modele, { surClicRolesPhase = null } 
               <div class="route-arret-badge-ligne">
                 ${infoControles}
               </div>
-
-              <ul class="route-arret-etapes" aria-label="Numéros des étapes de la phase ${echapperHtml(troncon.nom)}">
-                ${pastillesEtapes}
-              </ul>
-
               <p class="route-arret-roles-mobile">
                 <strong>Rôles concernés (${rolesPhase.length}) :</strong> ${nomsRolesTexte}
               </p>
+            </div>
 
-              <div class="route-arret-pied">
-                <button type="button" class="route-arret-roles-btn" data-phase-roles="${troncon.id}" aria-pressed="false">
-                  ${pictogrammeSvg('role', { taille: 16 })}<span>Rôles concernés</span>
-                </button>
-                <a class="route-arret-action" href="${troncon.href}"${ariaCourant}>
-                  <span>Voir la phase</span><span class="route-arret-fleche" aria-hidden="true">→</span>
-                </a>
-              </div>
+            <ul class="route-arret-etapes" aria-label="Numéros des étapes de la phase ${echapperHtml(troncon.nom)}">
+              ${pastillesEtapes}
+            </ul>
+
+            <div class="route-arret-pied">
+              <button type="button" class="route-arret-roles-btn" data-phase-roles="${troncon.id}" aria-pressed="false">
+                ${pictogrammeSvg('role', { taille: 16 })}<span>Rôles concernés</span>
+              </button>
+              <a class="route-arret-action" href="${troncon.href}"${ariaCourant}>
+                <span>Voir la phase</span><span class="route-arret-fleche" aria-hidden="true">→</span>
+              </a>
             </div>
           </article>
         </li>`;
@@ -138,8 +130,6 @@ function rendreVarianteComplete(conteneur, modele, { surClicRolesPhase = null } 
 
   conteneur.innerHTML = `
     <div class="route-composant">
-      <div class="route-bandeau-filtre" data-route-filtre hidden></div>
-
       <ol class="route-arrets" aria-label="Les cinq phases du processus de modularisation">
         ${arretsHtml}
       </ol>
@@ -228,26 +218,7 @@ export function surlignerEtapesRoute(conteneur, numerosEtapes = [], role = null)
       (el) => ensemble.has(Number(el.dataset.etape))
     );
     carte.classList.toggle('est-concernee', actif && aUneEtape);
-    definirOuvertureArretMobile(carte, actif && aUneEtape);
   });
-
-  const bandeau = conteneur.querySelector('[data-route-filtre]');
-  if (bandeau) {
-    if (actif) {
-      bandeau.hidden = false;
-      bandeau.innerHTML = `
-        <span class="badge-role" style="background-color: ${echapperHtml(role.couleur)};">
-          ${echapperHtml(role.libelle)}
-        </span>
-        <span class="route-filtre-texte">
-          Vos étapes sont allumées sur l'itinéraire ci-dessous.
-        </span>
-      `;
-    } else {
-      bandeau.hidden = true;
-      bandeau.innerHTML = '';
-    }
-  }
 }
 
 /**
