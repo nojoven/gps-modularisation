@@ -19,12 +19,12 @@ import {
 import {
   construireBalisageSommaire,
   construireListeSommaireHtml
-} from './sommaire-gabarit.js?v=9.3';
-import { brancherAccesDirectEtape } from './sommaire-acces-etape.js?v=9.3';
+} from './sommaire-gabarit.js?v=9.4';
+import { brancherAccesDirectEtape } from './sommaire-acces-etape.js?v=9.4';
 import {
   calculerHauteursFixes,
   appliquerModeSommaire
-} from './sommaire-mode.js?v=9.3';
+} from './sommaire-mode.js?v=9.4';
 
 const SELECTEUR_FOCUSABLES =
   'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';

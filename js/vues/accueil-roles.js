@@ -25,13 +25,13 @@ import {
   monterRoute,
   surlignerEtapesRoute,
   marquerPhaseRolesActive
-} from './route.js?v=9.3';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.3';
+} from './route.js?v=9.4';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.4';
 import {
   echapperHtml,
   rendreCartesRolesHtml,
   rendreResumeRoleHtml
-} from './accueil-roles-rendu.js?v=9.3';
+} from './accueil-roles-rendu.js?v=9.4';
 
 /**
  * Monte la section fusionnée (« La route des cinq phases » au-dessus des

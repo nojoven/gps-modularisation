@@ -29,13 +29,13 @@ const redirigerSiAncreDeplacee = () => {
 const redirectionEnCours = redirigerSiAncreDeplacee();
 window.addEventListener('hashchange', redirigerSiAncreDeplacee);
 
-import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.3';
-import { monterRoute, surlignerEtapesRoute } from '../vues/route.js?v=9.3';
+import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.4';
+import { monterRoute, surlignerEtapesRoute } from '../vues/route.js?v=9.4';
 import {
   monterSectionsInnopia,
   monterAppelModularisation
-} from '../vues/accueil-innopia.js?v=9.3';
-import { initialiserAnimationsAccueil } from '../animations/accueil.js?v=9.3';
+} from '../vues/accueil-innopia.js?v=9.4';
+import { initialiserAnimationsAccueil } from '../animations/accueil.js?v=9.4';
 import { lireRoleChoisi, resumerRole } from '../logique/roles.js';
 
 if (!redirectionEnCours) {

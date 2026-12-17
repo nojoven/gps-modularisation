@@ -114,6 +114,7 @@
 
   /* Mise en page */
   --largeur-conteneur: 75rem; /* 1200 px sous 1600 px */
+  --hauteur-min-accueil-bureau: 80dvh;
 }
 
 /* Grands écrans (≥ 1600 px) : conteneur commun élargi jusqu'à 1760 px avec marges ≥ 64 px */
