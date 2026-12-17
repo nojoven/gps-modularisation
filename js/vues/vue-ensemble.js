@@ -9,14 +9,13 @@
  *  4. Navigation de fin vers Intégrer et l'accueil.
  */
 
-import { phasesPrincipales } from '../logique/navigation.js';
-import { construireFicheRole } from '../logique/fiche-role.js?v=9.10';
-import { rendreFicheRoleHtml } from './fiche-role.js?v=9.10';
+import { construireFicheRole } from '../logique/fiche-role.js?v=9.11';
+import { rendreFicheRoleHtml } from './fiche-role.js?v=9.11';
 import {
   monterLogigrammeComplet,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.10';
-import { monterQuiz } from './quiz.js?v=9.10';
+} from './logigramme.js?v=9.11';
+import { monterQuiz } from './quiz.js?v=9.11';
 
 /**
  * Construit le mini-schéma SVG synoptique des cinq phases et six losanges de
@@ -74,10 +73,6 @@ export function monterPageVueEnsemble(conteneur) {
     return;
   }
 
-  const nomsPhases = phasesPrincipales()
-    .map((p) => p.nom)
-    .join(', ');
-
   conteneur.innerHTML = `
     <!-- 1. Entrée sombre : lien avec la phase 5 (Intégrer) -->
     <section
@@ -89,7 +84,7 @@ export function monterPageVueEnsemble(conteneur) {
           <p class="section-surtitre section-surtitre-sombre">Après la phase 5 : Intégrer</p>
           <h1 id="titre-vue-ensemble" class="entree-vue-ensemble-titre">Vue d'ensemble</h1>
           <p class="chapeau entree-vue-ensemble-chapeau">
-            Les cinq phases (${nomsPhases}), leurs vingt étapes et leurs six postes de contrôle réunis au même endroit, suivis du quiz de toute la route.
+            Toute la route réunie au même endroit, phase par phase, suivie du quiz de toute la route.
           </p>
           <div class="entree-vue-ensemble-actions">
             <a class="bouton bouton-principal" href="#logigramme-complet">
