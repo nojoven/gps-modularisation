@@ -6,10 +6,11 @@
  *  en respectant le rythme alterné des fonds (`AGENTS.md § 2`).
  */
 
-import { VIDEOS } from '../../donnees/medias.js?v=9.11';
-import { rendreVideo } from './video.js?v=9.11';
+import { VIDEOS } from '../../donnees/medias.js?v=9.12';
+import { rendreVideo } from './video.js?v=9.12';
+import { mailsPourPhase } from '../logique/fiches.js?v=9.12';
 import { urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.11';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.12';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -46,6 +47,9 @@ export function construireStructurePagePhase({
 }) {
   const debut = phase.etapes[0];
   const fin = phase.etapes[phase.etapes.length - 1];
+  const debutChapeauKit = mailsPourPhase(phase.id).length
+    ? 'Les modèles de mails prêts à copier, et la liste'
+    : 'La liste';
 
   const sectionSpecifiqueHtml = aSectionSpecifique
     ? `
@@ -185,7 +189,7 @@ export function construireStructurePagePhase({
         <p class="section-surtitre">Boîte à outils de la phase</p>
         <h2 id="titre-kit-phase">Les pièces du kit pour cette phase</h2>
         <p class="chapeau section-chapeau">
-          Les modèles de mails prêts à copier, et la liste des pièces du kit de lancement qui outillent les étapes ${debut} à ${fin}.
+          ${debutChapeauKit} des pièces du kit de lancement qui outillent les étapes ${debut} à ${fin}.
         </p>
         <div id="hote-carrousel-kit"></div>
       </div>

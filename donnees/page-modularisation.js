@@ -24,7 +24,7 @@ export const ENTREE_MODULARISATION = Object.freeze({
   }),
   actionSecondaire: Object.freeze({
     libelle: 'Explorer le processus',
-    href: '#route-et-role'
+    href: 'vue-ensemble.html'
   }),
   ficheRoute: Object.freeze({
     titre: 'Fiche de route',

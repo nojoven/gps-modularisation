@@ -12,13 +12,13 @@ import {
   ENTREE_MODULARISATION,
   QUATRE_RAISONS,
   MISSION_MODULARISATION
-} from '../../donnees/page-modularisation.js?v=9.11';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.11';
+} from '../../donnees/page-modularisation.js?v=9.12';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.12';
 import {
   illustrationEntreeRouteSvg,
   illustrationCarteFormationSvg,
   illustrationCarteParcoursSvg
-} from './modularisation-illustrations.js?v=9.11';
+} from './modularisation-illustrations.js?v=9.12';
 
 /**
  * Échappe les caractères spéciaux HTML.
