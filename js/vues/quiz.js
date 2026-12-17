@@ -21,12 +21,12 @@ import {
   lireMeilleurScore,
   enregistrerMeilleurScore
 } from '../logique/quiz.js';
-import { creerControleurRouteQuiz } from '../animations/reussite.js?v=9.6';
+import { creerControleurRouteQuiz } from '../animations/reussite.js?v=9.7';
 import {
   construireCoquilleQuiz,
   rendreQuestionHtml,
   rendreBilanHtml
-} from './quiz-rendu.js?v=9.6';
+} from './quiz-rendu.js?v=9.7';
 
 /**
  * Monte un quiz complet dans un conteneur HTML donné.

@@ -1,0 +1,196 @@
+/** Fiche des neuf rôles. Les colonnes se lisent de haut en bas, puis de gauche à droite. */
+.role-synthese:has(.fiche-role) {
+  padding: 0;
+  background: var(--couleur-surface);
+  box-shadow: var(--ombre-carte);
+}
+
+.fiche-role {
+  font-size: var(--taille-petit);
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+}
+
+.fiche-role,
+.fiche-role :is(a, button) {
+  scroll-margin-top: calc(var(--marge-defilement-section) + var(--hauteur-reponse, 5rem));
+}
+
+.fiche-role :is(a, button) {
+  scroll-margin-bottom: 8rem;
+}
+
+.fiche-role a:not(.role-etape-lien) {
+  white-space: nowrap;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.fiche-role .role-synthese-entete {
+  align-items: center;
+  margin-bottom: var(--espace-s);
+  padding: var(--espace-s) var(--espace-m);
+  border-radius: var(--rayon-l) var(--rayon-l) 0 0;
+  gap: var(--espace-xs) var(--espace-m);
+}
+
+.fiche-role .role-synthese-compteur {
+  margin: 0;
+}
+
+.fiche-colonnes {
+  display: grid;
+  grid-template-columns: 39fr 29fr 32fr;
+  padding-inline: var(--espace-m);
+}
+
+.fiche-colonnes > div {
+  min-width: 0;
+}
+
+.fiche-colonnes > div:not(:last-child) {
+  padding-right: var(--espace-m);
+  border-right: 1px solid var(--couleur-bordure);
+}
+
+.fiche-colonnes > div + div {
+  padding-left: var(--espace-m);
+}
+
+.fiche-colonnes section + section {
+  margin-top: var(--espace-m);
+}
+
+.fiche-colonnes h4 {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-s);
+  margin-bottom: var(--espace-s);
+  font-size: var(--taille-h3);
+}
+
+.fiche-colonnes h4 svg {
+  color: var(--couleur-indigo);
+  flex-shrink: 0;
+}
+
+.fiche-colonnes p,
+.fiche-colonnes .role-etapes-liste {
+  margin: 0;
+}
+
+.fiche-colonnes ul {
+  display: grid;
+  gap: var(--espace-xs);
+}
+
+.fiche-colonnes .fiche-decisions {
+  gap: var(--espace-s);
+  padding-left: var(--espace-m);
+  list-style: disc;
+}
+
+.fiche-decisions li::marker {
+  color: var(--couleur-indigo);
+}
+
+.fiche-role .role-etape-lien {
+  display: block;
+  padding: var(--espace-xs) var(--espace-s);
+  background: var(--couleur-fond-page);
+}
+
+.fiche-role .role-etape-num {
+  font-size: inherit;
+  padding: 0 var(--espace-xs);
+}
+
+.fiche-role .role-etape-intitule {
+  line-height: inherit;
+  font-weight: 700;
+}
+
+.fiche-livrable {
+  display: block;
+  color: var(--couleur-texte-secondaire);
+}
+
+.fiche-role a:hover {
+  background: var(--couleur-indigo-survol);
+}
+
+.fiche-role .badge-role {
+  display: inline-block;
+  max-width: calc(100% - 5rem);
+  vertical-align: top;
+  text-wrap: balance;
+  padding: 0 var(--espace-xs);
+  line-height: 1.25;
+  font-size: inherit;
+  border-radius: var(--rayon-s);
+}
+
+.fiche-suivi {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin-top: var(--espace-s);
+  padding: var(--espace-s);
+  border-top: 1px solid var(--couleur-bordure);
+  gap: var(--espace-s) var(--espace-m);
+  text-align: center;
+}
+
+@media (max-width: 1050px) {
+  .fiche-role {
+    line-height: 1.25;
+  }
+
+  .fiche-colonnes {
+    grid-template-columns: 1fr;
+    gap: var(--espace-m);
+    padding-inline: var(--espace-s);
+  }
+
+  .fiche-colonnes > div:not(:last-child) {
+    padding-right: 0;
+    border-right: none;
+  }
+
+  .fiche-colonnes > div + div {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .route-reponse:has([href="#fiche-role"]) a {
+    white-space: nowrap;
+  }
+
+  [href="#fiche-role"] span {
+    display: none;
+  }
+
+  [href="#fiche-role"]::first-letter {
+    text-transform: uppercase;
+  }
+
+  .route-reponse:has([href="#fiche-role"]) {
+    gap: var(--espace-xs);
+  }
+
+  .route-reponse:has([href="#fiche-role"]) .route-reponse-liens {
+    gap: var(--espace-s);
+    flex: auto;
+  }
+
+  .route-reponse:has([href="#fiche-role"]) [data-effacer] {
+    padding-inline: var(--espace-s);
+  }
+
+  .route-reponse:has([href="#fiche-role"]) .route-reponse-contenu {
+    display: contents;
+  }
+}

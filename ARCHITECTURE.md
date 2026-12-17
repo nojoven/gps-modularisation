@@ -7,12 +7,12 @@ Site pédagogique statique en HTML, CSS et JavaScript ES natifs (sans framework 
 | Emplacement | Rôle |
 |---|---|
 | `index.html`, `modularisation.html`, `phase-1-cadrer.html` … `phase-5-integrer.html`, `vue-ensemble.html` | Les **huit pages** du site (coquilles HTML légères, zéro script en ligne). |
-| `donnees/` | **Source de vérité unique** : `processus.js` (phases, 20 étapes, 9 rôles), `kit.js` (livrables, métadonnées des mails, fiches), `mails.js` (corps complets M1–M9), `innopia.js` (présentation, centres, `DEPLOIEMENT`), `page-modularisation.js` (contenus validés de `modularisation.html`), `rotations.js`, `quiz.js`, `medias.js`. |
+| `donnees/` | **Source de vérité unique** : `processus.js` (phases, 20 étapes, 9 rôles), `responsabilites.js` (décisions et validations sourcées), `kit.js` (livrables, métadonnées des mails, fiches), `mails.js` (corps complets M1–M9), `innopia.js` (présentation, centres, `DEPLOIEMENT`), `page-modularisation.js` (contenus validés de `modularisation.html`), `rotations.js`, `quiz.js`, `medias.js`. |
 | `js/pages/` | Points d'entrée des pages : `accueil.js`, `modularisation.js`, `phase.js` et `vue-ensemble.js`. |
-| `js/logique/` | Fonctions **pures**, sans DOM, toutes couvertes par `node --test` (`navigation.js`, `roles.js`, `selection-route.js`, `logigramme.js`, `quiz.js`, `route.js`, `retard.js`, `fiches.js`, `sommaire.js`, `stockage.js`, `contraste.js`). |
+| `js/logique/` | Fonctions **pures**, sans DOM, toutes couvertes par `node --test` (`navigation.js`, `roles.js`, `fiche-role.js`, `selection-route.js`, `logigramme.js`, `quiz.js`, `route.js`, `retard.js`, `fiches.js`, `sommaire.js`, `stockage.js`, `contraste.js`). |
 | `js/vues/` | Rendu DOM mince (≤ 300 lignes par fichier) : en-tête à 8 onglets (`entete.js` : menu repliable ≤ 1386 px, Région/CCI ≥ 1755 px, logo 40 px ≤ 1599 px), pied (`pied-page.js`, sans « Où trouver de l'aide »), orchestrateur (`mise-en-page.js`), sommaire (`sommaire*.js`), route (`route*.js`), accueil (`accueil-*.js`), page La modularisation (`modularisation-*.js`), gabarit et étapes de phase (`phase-*.js`), schémas propres (`schema-*.js`, dont `schema-exemple.js`), vue d'ensemble (`vue-ensemble.js`), carrousel kit (`carrousel-kit.js`), postes de contrôle (`controle.js`), quiz (`quiz*.js`), vidéo (`video.js`), carte de Normandie (`carte-normandie.js`), pictogrammes (`pictogrammes.js`). |
 | `js/animations/` | Animations GSAP uniques au défilement ou à l'action (`accueil*.js`, `modularisation-parcours.js`, `route.js`, `phase*.js`, `vue-ensemble.js`, `reussite*.js`), respectant `prefers-reduced-motion` et l'interrupteur d'en-tête. |
-| `css/` | `variables.css` (palette, phases 1–5, échelle de texte, espacements), `fonts.css`, `base.css`, `animations.css` et 28 modules dans `css/composants/` (≤ 400 lignes chacun), chargés dans un ordre explicite. |
+| `css/` | `variables.css` (palette, phases 1–5, échelle de texte, espacements), `fonts.css`, `base.css`, `animations.css` et 29 modules dans `css/composants/` (≤ 400 lignes chacun), chargés dans un ordre explicite. |
 | `vendor/` et `fonts/` | Dépendances locales exactes (`gsap` 3.15.1, `splide` 4.1.4) et polices `.woff2` (Source Sans 3, Source Serif 4) avec leurs licences. |
 | `images/logos/` | Favicons PNG/ICO, logos SVG INNOPIA, logos institutionnels Région / CCI et badge `label-ia.png`. |
 | `outils/` | `serveur.mjs` (serveur de prévisualisation local sur `127.0.0.1`) et `version.mjs` (source unique des `?v=`). |
@@ -20,10 +20,12 @@ Site pédagogique statique en HTML, CSS et JavaScript ES natifs (sans framework 
 
 Sur La modularisation, `route-puces.js` rend les boutons et `accueil-roles.js` relie les étapes aux rôles porteurs. La sélection est vierge à chaque arrivée. Seul le suivi explicite passe dans `sessionStorage` pour les phases et la vue d’ensemble. Le pied commun supprime l’ancien rôle local et arrête le suivi lors de l’effacement de la progression.
 
+Pour un rôle sélectionné, `js/logique/fiche-role.js` croise les profils, porteurs et destinataires du processus avec les livrables du kit et les responsabilités sourcées. `js/vues/fiche-role.js` et `css/composants/fiche-role.css` présentent six rubriques et le suivi. Les valeurs nulles et les sources restent invisibles. `tests/fiche-role.test.js` vérifie les citations, les relais et les liens.
+
 ## Comment faire évoluer le site
 
 ### Ajouter ou modifier une étape
-1. Mettre à jour `ETAPES` dans `donnees/processus.js` et la fiche correspondante dans `donnees/kit.js` (uniquement sur décision validée du consortium).
+1. Mettre à jour `ETAPES` dans `donnees/processus.js` et les entrées correspondantes dans `donnees/kit.js` et `donnees/responsabilites.js` (uniquement sur décision validée du consortium).
 2. Vérifier les plages dans `PHASES` (`donnees/processus.js`) ; les vues (`logigramme.js`, `phase-etapes.js`, `route.js`, `roles.js`, `sommaire.js`) s'adaptent automatiquement.
 3. Lancer `node --test` pour vérifier la cohérence complète.
 

@@ -1,18 +1,20 @@
 /** Consultation croisée des étapes, phases et rôles, sans persistance du choix. */
+import { construireFicheRole } from '../logique/fiche-role.js?v=9.7';
+import { rendreFicheRoleHtml } from './fiche-role.js?v=9.7';
 import { basculerSelection } from '../logique/selection-route.js';
 import { listerRoles, enregistrerRoleChoisi } from '../logique/roles.js';
 import {
   monterRoute,
   surlignerEtapesRoute,
   marquerPhaseRolesActive
-} from './route.js?v=9.6';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.6';
+} from './route.js?v=9.7';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.7';
 import {
   echapperHtml,
   rendreCartesRolesHtml,
   rendreReponseHtml,
-  rendreResumeRoleHtml
-} from './accueil-roles-rendu.js?v=9.6';
+  rendreInvitationRoleHtml
+} from './accueil-roles-rendu.js?v=9.7';
 
 /**
  * Monte la route et les cartes. Seul le bouton de suivi enregistre un rôle.
@@ -77,7 +79,7 @@ export function monterSectionRouteEtRole(conteneur) {
         </div>
 
         <div class="role-synthese" data-role-synthese>
-          ${rendreResumeRoleHtml(null)}
+          ${rendreInvitationRoleHtml()}
         </div>
       </div>
     </section>
@@ -141,7 +143,9 @@ export function monterSectionRouteEtRole(conteneur) {
 
     reponse.hidden = !choix;
     contenu.innerHTML = choix ? rendreReponseHtml(choix) : '';
-    zoneSynthese.innerHTML = rendreResumeRoleHtml(resume);
+    zoneSynthese.innerHTML = resume
+      ? rendreFicheRoleHtml(construireFicheRole(resume.role.id))
+      : rendreInvitationRoleHtml();
     // Attendre que le navigateur ait compensé le changement de hauteur des cartes.
     if (choix) {
       requestAnimationFrame(() => degagerBouton(conteneur.querySelector('[aria-pressed="true"]')));
@@ -150,8 +154,9 @@ export function monterSectionRouteEtRole(conteneur) {
 
   function effacer() {
     // Si la commande disparaît, restituer le focus au bouton qui a ouvert la réponse.
-    if (reponse.contains(document.activeElement)) {
-      conteneur.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    const depuisFiche = zoneSynthese.contains(document.activeElement);
+    if (reponse.contains(document.activeElement) || depuisFiche) {
+      conteneur.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: !depuisFiche });
     }
     afficher(null);
   }
@@ -171,17 +176,34 @@ export function monterSectionRouteEtRole(conteneur) {
     });
   });
 
-  conteneur.addEventListener('focusin', (evenement) => {
-    if (evenement.target.matches(':focus-visible')) degagerBouton(evenement.target);
+  // Laisser la place à la barre multiligne en haut et aux commandes flottantes en bas.
+  function preparerLectureFiche() {
+    reponse.classList.remove('en-haut', 'en-bas');
+    zoneSynthese.style.setProperty('--hauteur-reponse', `${reponse.offsetHeight}px`);
+  }
+
+  conteneur.addEventListener('focusin', ({ target }) => {
+    if (!target.matches(':focus-visible')) return;
+    if (zoneSynthese.contains(target)) {
+      preparerLectureFiche();
+      if (target.matches('a, button')) {
+        target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      }
+    } else {
+      degagerBouton(target);
+    }
   });
   reponse.querySelector('[data-effacer]').addEventListener('click', effacer);
   contenu.addEventListener('click', (evenement) => {
+    if (evenement.target.closest('[href="#fiche-role"]')) preparerLectureFiche();
+  });
+  zoneSynthese.addEventListener('click', (evenement) => {
     if (!evenement.target.closest('[data-suivre]')) return;
     if (enregistrerRoleChoisi(selection.id)) {
       window.location.assign(selection.resume.etapesPrincipales[0].url);
     } else {
-      contenu.querySelector('[data-note]').textContent =
-        "Le stockage de l'onglet est indisponible. Vous pouvez ouvrir les étapes dans la liste ci-dessous.";
+      zoneSynthese.querySelector('[data-note]').textContent =
+        "Le stockage de l'onglet est indisponible. Vous pouvez ouvrir les étapes dans la fiche ci-dessus.";
     }
   });
   window.addEventListener('keydown', (evenement) => {
