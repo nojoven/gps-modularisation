@@ -65,8 +65,7 @@ test('preparerPartie filtre par phase et compose correctement le quiz de toute l
   assert.ok(partieCadrer.questions.every((q) => q.phase === 'cadrer'));
 
   const partieComplete = preparerPartie('toute-la-route', { alea });
-  const nbGenerales = QUESTIONS.filter((q) => q.phase === 'general').length;
-  assert.equal(partieComplete.questions.length, nbGenerales + 5 * 2);
+  assert.equal(partieComplete.questions.length, 13);
 });
 
 test('estReussi applique strictement le seuil de 80 % : 79 % échoue, 80 % réussit', () => {

@@ -8,7 +8,7 @@
  *  le meilleur score.
  */
 
-import { QUESTIONS } from '../../donnees/quiz.js';
+import { QUESTIONS, QUIZ_TOUTE_LA_ROUTE } from '../../donnees/quiz.js?v=9.13';
 import {
   phasesPrincipales,
   phaseParId,
@@ -120,7 +120,7 @@ export function preparerQuestion(question, alea = Math.random) {
 
 /**
  * Prépare une partie complète pour une phase donnée (ou pour toute la route :
- * toutes les questions `'general'` + 2 questions par phase principale).
+ * les questions générales prévues par la composition et un tirage par phase).
  *
  * @param {string} identifiantQuiz Id de phase (`cadrer`, etc.) ou `'toute-la-route'`.
  * @param {object} [options={}] Paramètres optionnels pour les tests.
@@ -138,12 +138,16 @@ export function preparerPartie(identifiantQuiz, options = {}) {
 
   let selection = [];
   if (identifiantQuiz === 'toute-la-route') {
+    const { toujours, generalesATirer, nombreGeneralesTirees, nombreParPhase } = QUIZ_TOUTE_LA_ROUTE;
     const generales = questions.filter((q) => q.phase === 'general');
+    const obligatoires = generales.filter((q) => toujours.includes(q.id));
+    const candidatesGenerales = generales.filter((q) => generalesATirer.includes(q.id));
+    const tirees = melanger(candidatesGenerales, alea).slice(0, nombreGeneralesTirees);
     const parPhases = phasesPrincipales().flatMap((phase) => {
       const candidates = questions.filter((q) => q.phase === phase.id);
-      return melanger(candidates, alea).slice(0, 2);
+      return melanger(candidates, alea).slice(0, nombreParPhase);
     });
-    selection = [...generales, ...parPhases];
+    selection = [...obligatoires, ...tirees, ...parPhases];
   } else {
     selection = questions.filter((q) => q.phase === identifiantQuiz);
   }
