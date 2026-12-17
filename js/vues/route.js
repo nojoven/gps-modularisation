@@ -9,12 +9,12 @@
 
 import { construireModeleRoute } from '../logique/route.js';
 import { rolesDeLaPhase } from '../logique/roles.js';
-import { rendrePucesEtapes } from './route-puces.js?v=9.6';
+import { rendrePucesEtapes } from './route-puces.js?v=9.7';
 import { DESCRIPTIONS_PHASES } from '../../donnees/page-modularisation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.6';
-import { illustrationPhaseSvg } from './modularisation-illustrations.js?v=9.6';
-import { animerRouteSvg } from '../animations/route.js?v=9.6';
-import { rendreVarianteHero, rendreVarianteEntreePhase } from './route-svg.js?v=9.6';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.7';
+import { illustrationPhaseSvg } from './modularisation-illustrations.js?v=9.7';
+import { animerRouteSvg } from '../animations/route.js?v=9.7';
+import { rendreVarianteHero, rendreVarianteEntreePhase } from './route-svg.js?v=9.7';
 
 /**
  * Échappe les caractères spéciaux HTML.

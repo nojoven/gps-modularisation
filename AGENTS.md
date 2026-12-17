@@ -111,7 +111,7 @@ modularisation.html              La modularisation : entrée (« Votre destinati
                                  quatre raisons de transformer une formation, « Du même parcours
                                  pour tous au parcours de chacun », ce qui change pour vous (section
                                  sombre), la route des 5 phases et « Où suis-je ? » (sélection temporaire
-                                 d'une étape, d'un rôle ou d'une phase, suivi explicite du rôle
+                                 d'une étape, d'un rôle ou d'une phase, fiche de rôle et suivi explicite
                                  dans les phases et la vue d'ensemble), votre mission, puis départ vers Cadrer
 phase-1-cadrer.html              Étapes 1 à 3, avec la section sur les délais
 phase-2-concevoir.html           Étapes 4 à 8
@@ -131,6 +131,7 @@ où ils servent (carrousel « Les pièces du kit pour cette phase »).
 LES AUTRES FICHIERS
 donnees/processus.js             Étapes, rôles, phases (tiré de l'Excel — NE PAS MODIFIER sans accord)
 donnees/kit.js                   Livrables, critères, métadonnées des mails, risques (tiré du kit — idem)
+donnees/responsabilites.js       Décisions, responsabilités et validations sourcées des fiches de rôle
 donnees/mails.js                 Corps complets des mails M1 à M9 (mot pour mot depuis le kit — idem)
 donnees/quiz.js                  Banque de questions sourcées
 donnees/rotations.js             La définition de la rotation (conservée en référence)

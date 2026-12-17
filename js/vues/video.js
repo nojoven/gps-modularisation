@@ -10,7 +10,7 @@
  */
 
 import { VIDEOS } from '../../donnees/medias.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.6';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.7';
 
 /**
  * Échappe les caractères spéciaux HTML.
