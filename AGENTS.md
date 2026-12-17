@@ -95,7 +95,7 @@ Les couleurs relevées sur les captures de l'équipe sont un point de départ, �
   - `content-visibility: auto` sur les longues sections ; images en `loading="lazy"` avec dimensions déclarées ;
   - des fichiers CSS modulaires par composant ou section dans `css/composants/` (400 lignes au plus chacun), chargés dans un ordre explicite, aucune règle dupliquée, aucun `!important`.
 - **Huit pages HTML, pas une de plus** : l'accueil, La modularisation (`modularisation.html`), une page par phase et Vue d'ensemble (`vue-ensemble.html`), reliées par des liens classiques. Cela fonctionne tel quel sur GitHub Pages. Ne crée aucune autre page sans mon accord écrit.
-- Stockage : `localStorage` seulement (progression, scores, rôle choisi, préférences), toujours dans un `try/catch`, avec une phrase indiquant que rien n'est synchronisé entre appareils.
+- Stockage : `localStorage` pour la progression, les scores et les préférences, `sessionStorage` pour le rôle suivi dans l'onglet, toujours dans un `try/catch`, avec une phrase indiquant que rien n'est synchronisé entre appareils.
 - Aucune donnée personnelle, aucun compte, aucune API payante, aucun traceur.
 
 ---
@@ -110,9 +110,9 @@ index.html                       Accueil : haut de page, INNOPIA en bref, sectio
 modularisation.html              La modularisation : entrée (« Votre destination » + Fiche de route),
                                  quatre raisons de transformer une formation, « Du même parcours
                                  pour tous au parcours de chacun », ce qui change pour vous (section
-                                 sombre), la route des 5 phases et « Où suis-je ? » (choix du rôle
-                                 qui surligne « vos étapes » partout + bouton « Rôles concernés »
-                                 par phase), votre mission, puis départ vers Cadrer
+                                 sombre), la route des 5 phases et « Où suis-je ? » (sélection temporaire
+                                 d'une étape, d'un rôle ou d'une phase, suivi explicite du rôle
+                                 dans les phases et la vue d'ensemble), votre mission, puis départ vers Cadrer
 phase-1-cadrer.html              Étapes 1 à 3, avec la section sur les délais
 phase-2-concevoir.html           Étapes 4 à 8
 phase-3-identifier.html          Étapes 9 à 12

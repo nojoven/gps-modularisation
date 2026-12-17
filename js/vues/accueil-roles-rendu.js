@@ -4,12 +4,12 @@
  * ============================================================================
  *  Fonctions pures de génération HTML utilisées par `js/vues/accueil-roles.js` :
  *  - cartes des neuf rôles officiels avec emplacement pour le repère textuel
- *    et graphique d'une phase consultée ;
+ *    et graphique de la sélection ;
  *  - synthèse détaillée « Vous intervenez à N étapes » avec liens directs.
  */
 
 import { resumerRole } from '../logique/roles.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.4';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.5';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -27,8 +27,7 @@ export function echapperHtml(texte) {
 
 /**
  * Construit le balisage des neuf cartes de rôles officiels (aux couleurs du
- * logigramme), prêtes à afficher simultanément la sélection mémorisée du rôle
- * et la mise en évidence par une phase consultée.
+ * logigramme), avec les repères liés à la sélection courante.
  *
  * @param {Array<object>} roles Liste des neuf rôles officiels.
  * @returns {string} HTML des boutons de rôle.
@@ -59,7 +58,7 @@ export function rendreCartesRolesHtml(roles) {
             <span class="role-carte-etiquettes">
               <span class="role-carte-votre-badge" data-role-votre-badge hidden>
                 ${pictogrammeSvg('marqueur', { taille: 14 })}
-                <span>Votre rôle</span>
+                <span>Rôle sélectionné</span>
               </span>
               <span class="role-carte-phase-badge" data-role-phase-badge hidden></span>
             </span>
@@ -126,20 +125,60 @@ export function rendreResumeRoleHtml(resume) {
             Sur l'itinéraire complet (étapes 1 à 20)${detailControles}.
           </p>
         </div>
-        <div class="role-synthese-actions">
-          <button type="button" class="bouton bouton-secondaire" data-action="effacer-role">
-            Tout afficher
-          </button>
-        </div>
       </div>
 
       <ul class="role-etapes-liste">
         ${listeEtapesHtml}
       </ul>
-
-      <p class="role-synthese-note">
-        Votre choix est mémorisé uniquement sur cet appareil pour surligner vos étapes.
-      </p>
     </div>
   `;
+}
+
+const NOMBRES = [
+  'zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix',
+  'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf', 'vingt'
+];
+
+/**
+ * Rend la réponse commune aux trois types de sélection.
+ * @param {object} choix Sélection active sur la route.
+ * @returns {string} Résumé et actions disponibles.
+ */
+export function rendreReponseHtml(choix) {
+  const { resume, etape, phase } = choix;
+  if (resume) {
+    const numeros = resume.numerosPrincipaux.map((numero) => NOMBRES[numero]);
+    const liste = new Intl.ListFormat('fr').format(numeros);
+    return `
+      <div>
+        <span class="badge-role" style="background-color: ${echapperHtml(resume.role.couleur)}">
+          ${echapperHtml(resume.role.libelle)}
+        </span>
+        ${numeros.length > 1 ? 'Étapes' : 'Étape'} ${echapperHtml(liste)}.
+        <a href="#route-complete">Voir sur la route ↑</a>
+      </div>
+      <div>
+        <button type="button" class="bouton bouton-principal bouton-petit" data-suivre>
+          Suivre ce rôle dans les phases →
+        </button>
+        <p class="role-synthese-note" data-note>Le suivi s'arrête quand vous fermez l'onglet.</p>
+      </div>`;
+  }
+
+  const badges = choix.roles.map((role) => `
+    <span class="badge-role" style="background-color: ${echapperHtml(role.couleur)}">
+      ${echapperHtml(role.libelle)}
+    </span>`).join(' ');
+  const titre = etape
+    ? `Étape ${etape.numero}, ${etape.intitule.split('\n')[0].trim()}${etape.estPointDeControle ? ', poste de contrôle' : ''}`
+    : `Phase ${phase.numero}, ${phase.nom}`;
+  return `
+    <div>
+      <strong>${echapperHtml(titre)}.</strong>
+      ${choix.roles.length > 1 ? 'Interviennent' : 'Intervient'} : ${badges}
+    </div>
+    <div class="route-reponse-liens">
+      ${etape ? `<a href="${echapperHtml(choix.url)}">Ouvrir l'étape →</a>` : ''}
+      <a href="#ou-suis-je">Voir les rôles ↓</a>
+    </div>`;
 }

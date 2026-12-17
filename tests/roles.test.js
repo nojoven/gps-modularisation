@@ -99,7 +99,17 @@ describe('Logique des rôles — étapes, rôles partagés et rôle inconnu', ()
   });
 });
 
-describe('Logique des rôles — mémorisation protégée', () => {
+describe('Logique des rôles — suivi dans l’onglet', () => {
+  it('isole le suivi de chaque onglet et tolère le refus de stockage', () => {
+    const onglet = creerStockageMemoire();
+    const autreOnglet = creerStockageMemoire();
+    assert.equal(enregistrerRoleChoisi('pilote', onglet), true);
+    assert.equal(lireRoleChoisi(autreOnglet), null);
+    assert.equal(enregistrerRoleChoisi('pilote', null), false);
+    assert.equal(lireRoleChoisi(null), null);
+    assert.equal(lireRoleChoisi(onglet), 'pilote');
+  });
+
   it('enregistre, relit et efface un rôle officiel valide', () => {
     const stockage = creerStockageMemoire();
     assert.equal(lireRoleChoisi(stockage), null);

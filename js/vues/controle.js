@@ -10,7 +10,7 @@
  */
 
 import { statutsPosteDeControle } from '../logique/logigramme.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.4';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.5';
 
 /**
  * Échappe les caractères spéciaux HTML.

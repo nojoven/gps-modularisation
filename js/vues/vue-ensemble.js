@@ -4,7 +4,7 @@
  * ============================================================================
  *  Monte la page Vue d'ensemble :
  *  1. Entrée sombre courte faisant le lien avec la phase 5 (Intégrer) ;
- *  2. Le logigramme complet des cinq phases (surligné si un rôle est mémorisé) ;
+ *  2. Le logigramme complet des cinq phases (surligné si un rôle est suivi) ;
  *  3. Le quiz de toute la route (`toute-la-route`) ;
  *  4. Navigation de fin vers Intégrer et l'accueil.
  */
@@ -14,8 +14,8 @@ import { lireRoleChoisi, resumerRole } from '../logique/roles.js';
 import {
   monterLogigrammeComplet,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.4';
-import { monterQuiz } from './quiz.js?v=9.4';
+} from './logigramme.js?v=9.5';
+import { monterQuiz } from './quiz.js?v=9.5';
 
 /**
  * Construit le mini-schéma SVG synoptique des cinq phases et six losanges de
@@ -171,8 +171,8 @@ export function monterPageVueEnsemble(conteneur) {
     phaseNumero: 5
   });
 
-  // Surligne automatiquement les étapes du rôle mémorisé s'il existe déjà
-  const synchroniserRoleMemorise = () => {
+  // Surligne automatiquement les étapes du rôle suivi dans l'onglet s'il existe déjà
+  const synchroniserRoleSuivi = () => {
     const idRole = lireRoleChoisi();
     const resume = idRole ? resumerRole(idRole) : null;
     surlignerRoleLogigramme(
@@ -180,6 +180,9 @@ export function monterPageVueEnsemble(conteneur) {
       resume ? resume.numerosPrincipaux : []
     );
   };
-  synchroniserRoleMemorise();
-  window.addEventListener('gps:progression-effacee', synchroniserRoleMemorise);
+  synchroniserRoleSuivi();
+  window.addEventListener('pageshow', (evenement) => {
+    if (evenement.persisted) synchroniserRoleSuivi();
+  });
+  window.addEventListener('gps:progression-effacee', synchroniserRoleSuivi);
 }
