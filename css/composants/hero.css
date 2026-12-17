@@ -161,3 +161,29 @@
   background: var(--couleur-surface);
   text-decoration: none;
 }
+
+/* Le SVG garde la taille de la colonne, y compris pendant le chargement. */
+.hero-route-colonne {
+  position: relative;
+}
+
+.route-hero-zone[inert] {
+  visibility: hidden;
+}
+
+.route-3d-phase {
+  padding: var(--espace-xs) var(--espace-m) var(--espace-xs) var(--espace-xs);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translate(-50%, -50%);
+}
+
+.route-3d-phase span {
+  display: grid;
+  place-items: center;
+  width: var(--espace-l);
+  height: var(--espace-l);
+  border-radius: 50%;
+  color: var(--couleur-surface);
+  background: var(--accent);
+}

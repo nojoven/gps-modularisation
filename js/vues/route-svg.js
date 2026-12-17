@@ -9,7 +9,7 @@
  *    pages de phase.
  */
 
-import { pictogrammeSvg } from './pictogrammes.js?v=9.13';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.14';
 
 /**
  * Échappe les caractères spéciaux HTML.

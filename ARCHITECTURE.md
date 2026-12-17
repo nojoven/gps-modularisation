@@ -13,10 +13,14 @@ Site pédagogique statique en HTML, CSS et JavaScript ES natifs (sans framework 
 | `js/vues/` | Rendu DOM mince (≤ 300 lignes par fichier) : en-tête à 8 onglets (`entete.js` : menu repliable ≤ 1386 px, Région/CCI ≥ 1755 px, logo 40 px ≤ 1599 px), pied (`pied-page.js`, sans « Où trouver de l'aide »), orchestrateur (`mise-en-page.js`), sommaire (`sommaire*.js`), route (`route*.js`), accueil (`accueil-*.js`), page La modularisation (`modularisation-*.js`), gabarit et étapes de phase (`phase-*.js`), schémas propres (`schema-*.js`, dont `schema-exemple.js`), vue d'ensemble (`vue-ensemble.js`), liste du kit et carrousel des mails (`carrousel-kit.js`), postes de contrôle (`controle.js`), quiz (`quiz*.js`), vidéo (`video.js`), carte de Normandie (`carte-normandie.js`), pictogrammes (`pictogrammes.js`). |
 | `js/animations/` | Animations GSAP uniques au défilement ou à l'action (`accueil*.js`, `modularisation-parcours.js`, `route.js`, `phase*.js`, `vue-ensemble.js`, `reussite*.js`), respectant `prefers-reduced-motion` et l'interrupteur d'en-tête. |
 | `css/` | `variables.css` (palette, phases 1–5, échelle de texte, espacements), `fonts.css`, `base.css`, `animations.css` et 30 modules dans `css/composants/` (≤ 400 lignes chacun), chargés dans un ordre explicite. |
-| `vendor/` et `fonts/` | Dépendances locales exactes (`gsap` 3.15.1, `splide` 4.1.4) et polices `.woff2` (Source Sans 3, Source Serif 4) avec leurs licences. |
+| `vendor/` et `fonts/` | Dépendances locales exactes (`gsap` 3.15.1, `splide` 4.1.4, `three` 0.187.0) et polices `.woff2` (Source Sans 3, Source Serif 4) avec leurs licences. |
 | `images/logos/` | Favicons PNG/ICO, logos SVG INNOPIA, logos institutionnels Région / CCI et badge `label-ia.png`. |
 | `outils/` | `serveur.mjs` (serveur de prévisualisation local sur `127.0.0.1`) et `version.mjs` (source unique des `?v=`). |
 | `tests/` | Suite `node:test` (données, logique pure, contrastes WCAG, sécurité/CSP, version unique, qualité/tailles). |
+
+Sur l’accueil, `js/pages/accueil.js` conserve le SVG comme repli et repère de taille. `js/animations/route-3d.js` construit le survol et les cinq liens HTML à partir du modèle de route. `css/composants/hero.css` positionne les liens et masque le SVG pendant le survol.
+
+Le socle `js/animations/scene-3d.js` gère une seule scène, la visibilité, la pause, le redimensionnement et la libération des ressources. `css/animations.css` habille le canevas et sa commande. Seul l’accueil charge `vendor/three/three.module.js` et sa dépendance `three.core.js`, à l’écran avec WebGL 2, dès 1 024 px et hors animations réduites. `vendor/three/README.md` et `LICENSE` documentent la copie npm. `tests/scene-3d.test.js` vérifie les conditions, le nettoyage, les imports et les empreintes des fichiers locaux.
 
 Sur La modularisation, `route-puces.js` rend les boutons et `accueil-roles.js` relie les étapes aux rôles porteurs. La sélection est vierge à chaque arrivée. Seul le suivi explicite passe dans `sessionStorage` pour les phases et la vue d’ensemble. Le pied commun supprime l’ancien rôle local et arrête le suivi lors de l’effacement de la progression.
 

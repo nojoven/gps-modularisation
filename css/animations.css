@@ -60,3 +60,57 @@ html.animations-reduites *::after {
   animation-iteration-count: 1;
   transition-duration: 0.01ms;
 }
+
+/* Commande et canevas communs aux scènes 3D superposées au repli. */
+.scene-3d {
+  position: absolute;
+  inset: 0;
+}
+
+.scene-3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(var(--ombre-scene));
+}
+
+.scene-3d-commande {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-s);
+  position: absolute;
+  border: 2px solid var(--teinte, var(--couleur-bordure-forte));
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-surface);
+  color: var(--couleur-encre);
+  font-size: var(--taille-petit);
+  white-space: nowrap;
+  box-shadow: var(--ombre-carte);
+}
+
+.scene-3d-pause {
+  top: 0;
+  left: 0;
+  padding: var(--espace-xs) var(--espace-s);
+  font-family: var(--police-texte);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.scene-3d-pause::before {
+  content: "";
+  width: var(--espace-s);
+  height: var(--espace-m);
+  border-inline: 3px solid var(--couleur-indigo);
+}
+
+.scene-3d-pause[aria-pressed="true"]::before {
+  border: 0;
+  background: var(--couleur-indigo);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.scene-3d-commande:is(:hover, :focus-visible) {
+  background: var(--couleur-indigo-survol);
+  box-shadow: var(--ombre-survol);
+}

@@ -84,7 +84,7 @@ Les couleurs relevées sur les captures de l'équipe sont un point de départ, �
 - **HTML, CSS et JavaScript vanille** en modules ES (`<script type="module">`). Aucun framework, aucune compilation, aucun TypeScript, aucun `npm install` pour faire tourner le site.
 - Bibliothèques **hébergées localement**, avec un **numéro de version exact** (jamais `latest`), importées par chemin relatif (aucune importmap, aucun CDN, aucun serveur tiers) :
   - **GSAP** `3.15.1` dans `vendor/gsap/`, avec ScrollTrigger, MotionPathPlugin et DrawSVGPlugin (Flip si utile, copié de la même version) : vues éclatées au défilement, route qui se dessine, marqueur qui avance, relais d'un livrable.
-  - **Three.js** : **en bonus seulement, une fois le site terminé et en ligne**, copié lui aussi dans `vendor/`. Deux scènes au plus : la route en survol (accueil) et le tableau de modularisation en couches qui s'écartent (Concevoir). D'ici là, ces deux scènes sont des animations SVG et GSAP de même intention. Chargement différé (`import()` dynamique) quand la scène approche de l'écran, rendu suspendu hors de l'écran, repli SVG si WebGL manque.
+  - **Three.js** `0.187.0` dans `vendor/three/` fait partie du chantier. Une seule scène par page. Le socle `js/animations/scene-3d.js` diffère l'import local jusqu'à l'entrée à l'écran, avec WebGL 2, au moins 1 024 px de largeur et les animations autorisées par le site et le système. Conserve le repli SVG tant que la 3D n'est pas prête ou si une condition manque. Suspends le rendu hors écran et quand l'onglet est masqué. Libère les ressources à l'arrêt et à la sortie de page.
   - **Splide** `4.1.4` dans `vendor/splide/` : carrousels accessibles.
   - **Polices** Source Sans 3 et Source Serif 4 en `.woff2` dans `fonts/` (avec leur licence `OFL.txt`), déclarées par `@font-face` locaux dans `css/fonts.css` (`font-display: swap`).
 - **Pas de htmx, pas de jQuery, pas d'autre bibliothèque** sans mon accord écrit. Pour charger un fichier : `fetch()` natif.
@@ -239,7 +239,7 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
   - Données officielles : `donnees/` (ne jamais modifier sans accord explicite, ne jamais supprimer une donnée pour faire passer un test).
   - Logique métier pure et testable sans DOM : `js/logique/`.
   - Rendu DOM et interactions : `js/vues/`.
-  - Séquences GSAP (ou Three.js bonus) : `js/animations/`.
+  - Séquences GSAP ou Three.js : `js/animations/`.
   - Points d'entrée de page : `js/pages/`.
   - Styles partagés et modules par composant : `css/` et `css/composants/`.
   - Fichiers temporaires, scripts d'audit et captures : **toujours hors du dossier du site**.
