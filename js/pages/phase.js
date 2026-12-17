@@ -7,17 +7,17 @@
  *  que la vue éclatée et les sections spécifiques correspondantes.
  */
 
-import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.5';
-import { monterPagePhase } from '../vues/phase-gabarit.js?v=9.5';
-import { monterAvantDePrendreLaRoute } from '../vues/avant-depart.js?v=9.5';
-import { monterSchemaConcevoir } from '../vues/schema-concevoir.js?v=9.5';
-import { monterSchemaIdentifier } from '../vues/schema-identifier.js?v=9.5';
-import { monterSchemaProduire } from '../vues/schema-produire.js?v=9.5';
+import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.6';
+import { monterPagePhase } from '../vues/phase-gabarit.js?v=9.6';
+import { monterAvantDePrendreLaRoute } from '../vues/avant-depart.js?v=9.6';
+import { monterSchemaConcevoir } from '../vues/schema-concevoir.js?v=9.6';
+import { monterSchemaIdentifier } from '../vues/schema-identifier.js?v=9.6';
+import { monterSchemaProduire } from '../vues/schema-produire.js?v=9.6';
 import {
   monterSchemaIntegrer,
   monterSuiteIntegrer
-} from '../vues/schema-integrer.js?v=9.5';
-import { monterSchemaExemple } from '../vues/schema-exemple.js?v=9.5';
+} from '../vues/schema-integrer.js?v=9.6';
+import { monterSchemaExemple } from '../vues/schema-exemple.js?v=9.6';
 
 /** Configurations éditoriales des cinq pages de phase. */
 const CONFIGS_PHASES = Object.freeze({
@@ -84,12 +84,12 @@ const CONFIGS_PHASES = Object.freeze({
   integrer: {
     idPhase: 'integrer',
     chapeau:
-      "La dernière ligne droite jusqu'à la mise en exploitation : clôture de l'ingénierie (étape 18), import dans l'application INNOPIA (étape 19) et vérification finale de l'alignement des codes et des ressources (étape 20).",
+      "La dernière ligne droite jusqu'à la mise en exploitation : clôture de l'ingénierie (étape 18), import dans l'espace INNOPIA (étape 19) et vérification finale de l'alignement des codes et des ressources (étape 20).",
     principeARetenir: {
       titre:
         'Un seul code partagé entre le tableau, la feuille 6 et le LMS, et chaque ligne reliée à une ressource publiée.',
       texte:
-        "La mise en exploitation n'est annoncée au consortium (mail M9) qu'une fois le rendu POSI et Formation vérifié dans l'application INNOPIA et la codification confirmée sans erreur."
+        "La mise en exploitation n'est annoncée au consortium (mail M9) qu'une fois le rendu POSI et Formation vérifié dans l'espace INNOPIA et la codification confirmée sans erreur."
     },
     surtitreSectionSpecifique: "Vue éclatée de l'intégration",
     titreSectionSpecifique: 'Alignement de la codification unique et arrivée',

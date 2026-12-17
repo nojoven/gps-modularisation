@@ -12,9 +12,9 @@
 
 import { GESTE_PROFESSIONNEL, MODULARISATION } from '../../donnees/innopia.js';
 import { urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.5';
-import { rendreSectionEnBref } from './accueil-en-bref.js?v=9.5';
-import { rendreSectionPourquoi } from './accueil-pourquoi.js?v=9.5';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.6';
+import { rendreSectionEnBref } from './accueil-en-bref.js?v=9.6';
+import { rendreSectionPourquoi } from './accueil-pourquoi.js?v=9.6';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -238,7 +238,7 @@ function rendreAppelModularisation() {
               Concrètement, comment fonctionne la modularisation et quel est votre rôle ?
             </h2>
             <p class="depart-texte">
-              Découvrez comment une formation se découpe en briques, parcourez la route des cinq phases
+              Découvrez comment une formation se découpe en blocs et en modules, parcourez la route des cinq phases
               et situez immédiatement les étapes qui relèvent de votre responsabilité.
             </p>
           </div>

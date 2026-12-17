@@ -8,7 +8,7 @@
  */
 
 import { ROLES } from '../../donnees/processus.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.5';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.6';
 
 /**
  * Retourne la couleur officielle d'un rôle.
@@ -84,10 +84,10 @@ export function monterSchemaProduire(conteneur) {
                 stroke-width="3"
                 stroke-linecap="round"
               />
-              <!-- Arc de reprise 15 → 16 → retour 14 si des ajustements sont demandés -->
+              <!-- Arc de reprise du recettage (15) vers l’ajustement (16) -->
               <path
                 class="schema-trace-svg boucle-produire-arc"
-                d="M 620 48 C 560 8, 300 8, 220 48"
+                d="M 330 48 C 380 8, 500 8, 550 48"
                 fill="none"
                 stroke="#B4500F"
                 stroke-width="3"
@@ -95,7 +95,7 @@ export function monterSchemaProduire(conteneur) {
                 stroke-linecap="round"
               />
               <polyline
-                points="232 39 218 49 235 52"
+                points="536 50 550 48 545 36"
                 fill="none"
                 stroke="#B4500F"
                 stroke-width="3"

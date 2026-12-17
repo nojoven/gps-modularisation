@@ -10,7 +10,7 @@
  */
 
 import { DEPLOIEMENT } from '../../donnees/innopia.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.5';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.6';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -70,7 +70,7 @@ export function monterSchemaIntegrer(conteneur) {
             </div>
             <div class="alignement-code-bloc" data-code-jeton>
               <span class="alignement-code-puce">Code module · OP</span>
-              <span class="alignement-code-etat">Injecté dans l'application INNOPIA</span>
+              <span class="alignement-code-etat">Injecté dans l'espace INNOPIA</span>
             </div>
           </div>
 

@@ -5,14 +5,14 @@ import {
   monterRoute,
   surlignerEtapesRoute,
   marquerPhaseRolesActive
-} from './route.js?v=9.5';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.5';
+} from './route.js?v=9.6';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.6';
 import {
   echapperHtml,
   rendreCartesRolesHtml,
   rendreReponseHtml,
   rendreResumeRoleHtml
-} from './accueil-roles-rendu.js?v=9.5';
+} from './accueil-roles-rendu.js?v=9.6';
 
 /**
  * Monte la route et les cartes. Seul le bouton de suivi enregistre un rôle.
@@ -66,8 +66,7 @@ export function monterSectionRouteEtRole(conteneur) {
                 <strong>Repère important :</strong> être responsable de filière n'équivaut
                 pas automatiquement à occuper un rôle précis. Selon la formation et
                 l'organisation de votre centre, vous pouvez assurer l'un ou plusieurs de ces
-                neuf rôles (par exemple <em>Pilote de programme</em>, <em>Expert métier</em>
-                ou <em>Contrôleur qualité pédagogique</em>).
+                neuf rôles (par exemple <em>Pilote de programme</em> ou <em>Expert métier</em>).
               </p>
             </aside>
           </div>

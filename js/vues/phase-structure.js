@@ -7,7 +7,7 @@
  */
 
 import { urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.5';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.6';
 
 /**
  * Échappe les caractères spéciaux HTML.
