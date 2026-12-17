@@ -19,7 +19,7 @@ import {
   RAISON_D_ETRE,
   AMBITION
 } from '../../donnees/innopia.js';
-import { CARTE_NORMANDIE_SVG } from './carte-normandie.js?v=9.8';
+import { CARTE_NORMANDIE_SVG } from './carte-normandie.js?v=9.9';
 
 /**
  * Échappe les caractères spéciaux HTML.

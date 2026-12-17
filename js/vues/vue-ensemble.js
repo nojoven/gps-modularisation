@@ -14,8 +14,8 @@ import { lireRoleChoisi, resumerRole } from '../logique/roles.js';
 import {
   monterLogigrammeComplet,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.8';
-import { monterQuiz } from './quiz.js?v=9.8';
+} from './logigramme.js?v=9.9';
+import { monterQuiz } from './quiz.js?v=9.9';
 
 /**
  * Construit le mini-schéma SVG synoptique des cinq phases et six losanges de

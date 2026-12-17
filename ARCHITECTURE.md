@@ -36,7 +36,7 @@ Sur les pages de phase, `js/logique/logigramme.js` associe à chaque étape les 
 2. Lancer `node --test` : `tests/donnees.test.js` et `tests/quiz.test.js` vérifient le format, les liens d'étapes et le mélange des propositions.
 
 ### Ajouter une vidéo
-1. Déposer le fichier local (ou renseigner l'adresse validée) et la transcription complète dans `donnees/medias.js` pour la phase concernée.
+1. Renseigner `src`, `sousTitres` et `transcription` dans `donnees/medias.js` pour la phase concernée. Tant que `src` vaut `null`, le gabarit omet la section et le sommaire omet son titre. Avec un fichier local, la section réapparaît entre les pièces du kit et le principe à retenir.
 2. Si la vidéo est hébergée sur un domaine externe, ouvrir explicitement `frame-src` dans la meta CSP des huit pages HTML et documenter l'exception.
 
 ### Ajouter une section

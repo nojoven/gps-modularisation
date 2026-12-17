@@ -2,15 +2,9 @@
  * ============================================================================
  *  VUE COMPOSANT VIDÉO RÉUTILISABLE — GPS INNOPIA (AGENTS.md § 9)
  * ============================================================================
- *  Lit sa déclaration dans `donnees/medias.js`. Accepte un fichier `.mp4`
- *  local (avec sous-titres `.vtt`) ou une adresse intégrée (`embed`), et
- *  propose une transcription dépliable. Tant que la vidéo n'existe pas
- *  (`src: null`), affiche l'emplacement « Vidéo explicative — bientôt
- *  disponible » accompagné de ce qu'elle montrera.
+ *  Rend un lecteur MP4 local (avec sous-titres VTT) ou une vidéo intégrée,
+ *  accompagné d'une transcription dépliable.
  */
-
-import { VIDEOS } from '../../donnees/medias.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.8';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -55,25 +49,15 @@ function estUrlMediaSure(url, autoriserHttps) {
 }
 
 /**
- * Monte l'emplacement ou le lecteur vidéo correspondant à `cleMedia` dans
- * `conteneur`.
- *
- * @param {HTMLElement|null} conteneur Élément hôte.
- * @param {string} cleMedia Clé dans `VIDEOS` (`cadrer`, `concevoir`…).
+ * Produit le lecteur et sa transcription si la déclaration contient une source valide.
+ * @param {object|undefined} media Déclaration de la vidéo.
+ * @returns {string} HTML du lecteur ou chaîne vide.
  */
-export function monterVideo(conteneur, cleMedia) {
-  if (!conteneur) {
-    return;
-  }
-
-  const media = VIDEOS[cleMedia];
-  if (!media) {
-    conteneur.innerHTML = '';
-    return;
-  }
+export function rendreVideo(media) {
+  if (!media?.src) return '';
 
   let lecteurHtml = '';
-  if (media.src && media.type === 'embed' && estUrlMediaSure(media.src, true)) {
+  if (media.type === 'embed' && estUrlMediaSure(media.src, true)) {
     lecteurHtml = `
       <div class="video-cadre-lecteur">
         <iframe
@@ -86,7 +70,7 @@ export function monterVideo(conteneur, cleMedia) {
         ></iframe>
       </div>
     `;
-  } else if (media.src && estUrlMediaSure(media.src, false)) {
+  } else if (estUrlMediaSure(media.src, false)) {
     const piste =
       media.sousTitres && estUrlMediaSure(media.sousTitres, false)
         ? `<track kind="subtitles" srclang="fr" label="Français" src="${echapperHtml(media.sousTitres)}" default>`
@@ -105,18 +89,10 @@ export function monterVideo(conteneur, cleMedia) {
       </div>
     `;
   } else {
-    lecteurHtml = `
-      <div class="video-attente" role="region" aria-label="${echapperHtml(media.titre)}">
-        <span class="video-attente-icone" aria-hidden="true">
-          ${pictogrammeSvg('lecture', { taille: 26 })}
-        </span>
-        <span class="video-attente-badge">Vidéo explicative — bientôt disponible</span>
-        <p class="video-attente-desc">${echapperHtml(media.description)}</p>
-      </div>
-    `;
+    return '';
   }
 
-  conteneur.innerHTML = `
+  return `
     <div class="video-bloc">
       ${lecteurHtml}
       <details class="video-transcription">

@@ -257,47 +257,6 @@
   gap: var(--espace-m);
 }
 
-.video-attente {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: var(--espace-s);
-  padding: var(--espace-xxl) var(--espace-xl);
-  border-radius: var(--rayon-l);
-  background: var(--couleur-fond-sombre);
-  color: var(--couleur-texte-sur-sombre);
-  box-shadow: var(--ombre-elevee);
-}
-
-.video-attente-icone {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 4rem;
-  height: 4rem;
-  border-radius: var(--rayon-pilule);
-  background: var(--couleur-indigo);
-  color: var(--couleur-surface);
-}
-
-.video-attente-badge {
-  padding: 0.25rem 0.85rem;
-  border-radius: var(--rayon-pilule);
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid var(--couleur-bordure-sombre);
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--couleur-lien-sur-sombre);
-}
-
-.video-attente-desc {
-  margin: 0;
-  max-width: 60ch;
-  color: var(--couleur-texte-secondaire-sombre);
-}
-
 .video-cadre-lecteur video,
 .video-cadre-lecteur iframe {
   display: block;
