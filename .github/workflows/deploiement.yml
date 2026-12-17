@@ -1,11 +1,14 @@
-# Joue les tests à chaque envoi sur GitHub, puis publie le site sur
-# GitHub Pages SEULEMENT si tous les tests passent.
-# Prérequis (une seule fois) : Settings > Pages > Source : « GitHub Actions ».
+# Joue les tests a chaque envoi, puis publie sur GitHub Pages :
+# - la branche main a la racine du site ;
+# - la branche dev dans le sous-dossier /dev/ (version de travail).
+# Chaque envoi sur main ou sur dev republie les deux, apres tests.
+# Prerequis : Settings > Pages > Source : "GitHub Actions" ;
+# Settings > Environments > github-pages : branches main et dev autorisees.
 name: Tests et publication
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
   workflow_dispatch:
 
@@ -31,16 +34,34 @@ jobs:
 
   publication:
     needs: tests
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deploiement.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Copie de main (racine du site)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests de main (avant l'ajout de dev, pour ne pas les melanger)
+        working-directory: site
+        run: node --test
+      - name: Copie de dev (sous-dossier /dev/)
+        uses: actions/checkout@v4
+        with:
+          ref: dev
+          path: site/dev
+      - name: Tests de dev
+        working-directory: site/dev
+        run: node --test
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: site
       - id: deploiement
         uses: actions/deploy-pages@v4
