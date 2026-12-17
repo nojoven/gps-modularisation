@@ -1,14 +1,15 @@
 # Joue les tests a chaque envoi, puis publie sur GitHub Pages :
 # - la branche main a la racine du site ;
-# - la branche dev dans le sous-dossier /dev/ (version de travail).
-# Chaque envoi sur main ou sur dev republie les deux, apres tests.
+# - la branche dev dans le sous-dossier /dev/ (version de travail) ;
+# - la branche three dans le sous-dossier /three/ (essais Three.js).
+# Chaque envoi sur main, dev ou three republie les trois, apres tests.
 # Prerequis : Settings > Pages > Source : "GitHub Actions" ;
-# Settings > Environments > github-pages : branches main et dev autorisees.
+# Settings > Environments > github-pages : branches main, dev et three autorisees.
 name: Tests et publication
 
 on:
   push:
-    branches: [main, dev]
+    branches: [main, dev, three]
   pull_request:
   workflow_dispatch:
 
@@ -34,7 +35,7 @@ jobs:
 
   publication:
     needs: tests
-    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/three')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -58,6 +59,14 @@ jobs:
           path: site/dev
       - name: Tests de dev
         working-directory: site/dev
+        run: node --test
+      - name: Copie de three (sous-dossier /three/)
+        uses: actions/checkout@v4
+        with:
+          ref: three
+          path: site/three
+      - name: Tests de three
+        working-directory: site/three
         run: node --test
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
