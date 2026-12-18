@@ -206,9 +206,9 @@ select:focus-visible {
 /* Repères communs aux huit pages */
 h4 { font-size: var(--taille-h4); }
 .hero-relief { stroke: var(--couleur-encre); }
-main :is(h1, h2, h3, h4, .logi-case-titre, .role-carte-nom) {
-  overflow-wrap: anywhere;
-  hyphens: auto;
+/* Garder « modularisation » en entier dans les rangées de cinq cases. */
+@media (min-width: 1025px) {
+  .logi-complet-ligne .logi-case { padding-inline: var(--espace-xs); }
 }
 
 main p a:not(.bouton), main li > a:not(.bouton, .logi-case, .logi-sommaire-lien),

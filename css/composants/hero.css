@@ -114,7 +114,7 @@
 
 .hero-chiffre-valeur-phases { color: var(--phase-1-texte); }
 .hero-chiffre-valeur-etapes { color: var(--phase-2-texte); }
-.hero-chiffre-valeur-controles { width: fit-content; color: var(--couleur-orange-texte); background-color: var(--couleur-orange-fond); }
+.hero-chiffre-valeur-controles { color: var(--couleur-encre); }
 
 .hero-chiffre-libelle {
   margin: 0;
