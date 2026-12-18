@@ -43,9 +43,9 @@
 .couloir-plan .couloir-moi { display: none; }
 .couloir-plan .choisi .couloir-moi { display: block; font-size: 15px; }
 .couloir-plan .choisi text:first-of-type { transform: translateY(-9px); }
-.couloir-plan .choisi rect { stroke: var(--couleur-indigo); stroke-width: 3; }
-.couloir-plan .recoit rect { stroke: var(--couleur-indigo-fonce); stroke-width: 4; stroke-dasharray: 9 4; }
-.couloir-reception { display: none; fill: none; stroke: var(--couleur-indigo); stroke-width: 4; }
+.couloir-plan .choisi rect { stroke: var(--couleur-encre); stroke-width: 3; }
+.couloir-plan .recoit rect { stroke: var(--couleur-encre); stroke-width: 4; stroke-dasharray: 9 4; }
+.couloir-reception { display: none; fill: none; stroke: var(--couleur-encre); stroke-width: 4; }
 .recoit .couloir-reception { display: block; }
 
 .couloir-axe,
@@ -56,7 +56,7 @@
 }
 
 .couloir-traces .choisi {
-  stroke: var(--couleur-indigo);
+  stroke: var(--couleur-encre);
   stroke-width: 4;
 }
 
@@ -69,14 +69,15 @@
 .couloir-controle {
   fill: var(--couleur-orange-fond);
   stroke: var(--couleur-orange-texte);
+  stroke-linejoin: round;
   stroke-width: 2;
 }
 
 .couloir-plan .actif .couloir-controle { fill: var(--couleur-orange-picto); }
-.couloir-dossier { stroke: var(--couleur-indigo); stroke-width: 2; fill: var(--couleur-indigo); stroke-linejoin: round; }
+.couloir-dossier { stroke: var(--couleur-surface); stroke-width: 1.5; fill: var(--couleur-indigo); stroke-linejoin: round; }
 
-.couloir-plan .actif rect { transform: scale(0.9, 0.8); stroke: none; }
-.couloir-plan .actif .couloir-controle { transform: scale(0.88); }
+.couloir-plan .actif rect,
+.couloir-plan .actif .couloir-controle { stroke-width: 4; }
 .couloir-arrivee {
   color: var(--couleur-surface);
   background: var(--couleur-indigo);
@@ -112,6 +113,15 @@
 
 .couloir-suivi { font-weight: 700; color: var(--couleur-indigo-fonce); }
 .couloir-liste { display: none; }
+
+@media (min-width: 1024px) {
+  .couloir-suivi,
+  .couloir-fiche > strong:first-child { color: var(--couleur-encre); }
+  #couloirs .badge-role.choisi,
+  .couloir-fiche { border-color: var(--couleur-encre); }
+  .couloir-fiche { background: var(--couleur-fond-page); }
+  .couloir-arrivee { background: var(--couleur-encre); }
+}
 
 @media (max-width: 1023px) {
   .couloir-plan { display: none; }

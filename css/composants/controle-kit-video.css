@@ -316,8 +316,7 @@
   gap: var(--espace-m);
 }
 
-.video-cadre-lecteur video,
-.video-cadre-lecteur iframe {
+.video-cadre-lecteur video {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
