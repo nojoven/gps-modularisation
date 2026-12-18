@@ -16,11 +16,11 @@ import {
   evaluerBarriereDemarrage,
   PHRASE_TEMPS_LIBERE
 } from '../logique/fiches.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.15';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.16';
 import {
   rendreAlerteTraficHtml,
   brancherAlerteTrafic
-} from './alerte-trafic.js?v=9.15';
+} from './alerte-trafic.js?v=9.16';
 
 /**
  * Échappe les caractères spéciaux HTML.

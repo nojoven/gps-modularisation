@@ -70,7 +70,7 @@ describe('Logique des rôles — étapes, rôles partagés et rôle inconnu', ()
     assert.deepEqual(etape17.porteurs, ['controleur', 'lms']);
   });
 
-  it('ne compte que les étapes 1 à 20 pour chaque rôle (ex. Administrateur pédagogique INNOP’IA)', () => {
+  it('ne compte que les étapes 1 à 20 pour chaque rôle (ex. Administrateur pédagogique INNOPIA)', () => {
     const etapesAdmin = etapesDuRole('admin').map((e) => e.numero);
     assert.deepEqual(etapesAdmin, [19]);
     const resumeAdmin = resumerRole('admin');

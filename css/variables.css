@@ -43,6 +43,9 @@
   --couleur-erreur-texte: #991B1B;
   --couleur-erreur-fond: #FEF2F2;
 
+  --itineraire-1: #4F46E5;
+  --itineraire-2: #1E293B;
+  --itineraire-3: #718096;
   /* Cinq teintes de phases (franches, distinctes entre elles, des pastels et de l'orange) */
   --phase-1: #4F46E5;
   --phase-1-texte: #3730A3;

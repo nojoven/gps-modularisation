@@ -7,17 +7,17 @@
  *  que la vue éclatée et les sections spécifiques correspondantes.
  */
 
-import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.15';
-import { monterPagePhase } from '../vues/phase-gabarit.js?v=9.15';
-import { monterAvantDePrendreLaRoute } from '../vues/avant-depart.js?v=9.15';
-import { monterSchemaConcevoir } from '../vues/schema-concevoir.js?v=9.15';
-import { monterSchemaIdentifier } from '../vues/schema-identifier.js?v=9.15';
-import { monterSchemaProduire } from '../vues/schema-produire.js?v=9.15';
+import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.16';
+import { monterPagePhase } from '../vues/phase-gabarit.js?v=9.16';
+import { monterAvantDePrendreLaRoute } from '../vues/avant-depart.js?v=9.16';
+import { monterSchemaConcevoir } from '../vues/schema-concevoir.js?v=9.16';
+import { monterSchemaIdentifier } from '../vues/schema-identifier.js?v=9.16';
+import { monterSchemaProduire } from '../vues/schema-produire.js?v=9.16';
 import {
   monterSchemaIntegrer,
   monterSuiteIntegrer
-} from '../vues/schema-integrer.js?v=9.15';
-import { monterSchemaExemple } from '../vues/schema-exemple.js?v=9.15';
+} from '../vues/schema-integrer.js?v=9.16';
+import { monterSchemaExemple } from '../vues/schema-exemple.js?v=9.16';
 
 /** Configurations éditoriales des cinq pages de phase. */
 const CONFIGS_PHASES = Object.freeze({
@@ -57,9 +57,9 @@ const CONFIGS_PHASES = Object.freeze({
       "Avant de produire quoi que ce soit de nouveau, on recense, on range et on contrôle ce qui existe déjà : quatre étapes et un poste de contrôle (étape 11) pour ne commander que l'indispensable.",
     principeARetenir: {
       titre:
-        'On réutilise tout ce qui est conforme avant de commander une seule ressource à produire.',
+        "L'existant conforme est réutilisé ; la commande porte sur les ressources à produire des feuilles modules.",
       texte:
-        "Un dossier RESSOURCES bien rangé par BC, Modules et OP et un tri rigoureux à l'étape 11 (grille de conformité) évitent de surcharger l'équipe de conception pédagogique régionale."
+        "Un dossier RESSOURCES bien rangé par BC, Modules et OP et un tri rigoureux à l'étape 11 (grille de conformité) permettent de mesurer la part de l'existant réutilisée, et donc de dimensionner la production."
     },
     surtitreSectionSpecifique: 'Vue éclatée du recensement',
     titreSectionSpecifique: 'Le dossier RESSOURCES et le tri avant commande',

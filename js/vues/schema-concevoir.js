@@ -9,7 +9,7 @@
  */
 
 import { ROLES } from '../../donnees/processus.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.15';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.16';
 
 /**
  * Retourne la couleur officielle d'un rôle depuis `donnees/processus.js`.
@@ -65,7 +65,7 @@ const FEUILLES_TABLEAU = Object.freeze([
     roleId: 'ingenieur',
     controle: false,
     nom: '2. Synoptique · 3. Croisé compétences · 4. Ordonnancement du parcours',
-    detail: 'Renseignées à partir du référentiel avec les prompts Modularisation et Ordonnancement.'
+    detail: 'Le prompt Modularisation part du référentiel ; le prompt Ordonnancement part du synoptique.'
   },
   {
     etapes: 'Étape 5 · Poste de contrôle',
@@ -80,7 +80,7 @@ const FEUILLES_TABLEAU = Object.freeze([
     etapeNum: 6,
     roleId: 'equipe',
     controle: false,
-    nom: '1 feuille par module · 1 feuille Synthèse Prérequis · 1 feuille POSI par module · 1 feuille EVAL par module',
+    nom: '1 feuille par module · 5. Synthèse Prérequis · 1 feuille POSI par module · 1 feuille EVAL par module',
     detail: 'Modalité, contenus associés, ressources (existantes ou à produire), questions POSI et EVAL.'
   },
   {
@@ -210,11 +210,11 @@ export function monterSchemaConcevoir(conteneur) {
           </span>
           <div>
             <h3>Le tableau de modularisation, feuille par feuille</h3>
-            <p>Un seul fichier dans le dossier MOD : chaque étape complète ou valide des feuilles précises, dans l'ordre.</p>
+            <p>Un seul fichier dans le dossier MOD : voici, dans l'ordre, les étapes qui complètent ou valident ses feuilles.</p>
           </div>
         </div>
 
-        <ol class="tableau-feuilles-liste" aria-label="Feuilles du tableau de modularisation et étapes qui les remplissent">
+        <ol class="tableau-feuilles-liste" aria-label="Feuilles du tableau de modularisation et étapes qui les remplissent ou les valident">
           ${feuillesHtml}
         </ol>
       </div>

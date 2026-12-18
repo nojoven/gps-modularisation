@@ -56,7 +56,7 @@ function dalle(T, largeur, profondeur, hauteur, rayon) {
 
 function construireReseau(T, scene, couleur, modele) {
   const matiere = nom => new T.MeshLambertMaterial({ color: couleur(nom) });
-  const palette = ['--couleur-surface', '--couleur-lien-sur-sombre', '--couleur-indigo-sur-sombre', '--phase-1-texte'];
+  const palette = ['--couleur-surface', '--couleur-lien-sur-sombre', '--couleur-indigo-sur-sombre', '--couleur-indigo-fonce'];
   const couches = parcours.couchesModule.map((nom, i) => matiere(palette[i]));
   // Une enveloppe continue, puis deux demi-blocs, masquent les jointures avant la séparation.
   const ensemble = surface => {
@@ -116,7 +116,7 @@ function ajouterBalises(T, scene, couleur, arrivee) {
   forme.absarc(0, 35, 21, Math.PI, 0, true);
   forme.bezierCurveTo(21, 21, 3, 7, 0, 0);
   const repere = new T.Mesh(new T.ExtrudeGeometry(forme, { depth: 6, bevelSize: 2 }),
-    new T.MeshPhongMaterial({ color: couleur('--phase-5-texte') }));
+    new T.MeshPhongMaterial({ color: couleur('--couleur-succes-texte') }));
   const coeur = new T.Mesh(new T.CircleGeometry(10, 32), blanc);
   coeur.position.set(0, 35, 14);
   repere.add(coeur);
@@ -185,7 +185,7 @@ export function construireParcours(T, scene, couche, choix) {
   const voies = [0, 3, 4].map(temps => {
     const plan = modeleParcours(temps);
     return plan.itineraires.map((trajet, i) => {
-      const teinte = couleur(['--phase-1', '--phase-2', '--phase-4'][i]);
+      const teinte = couleur(['--itineraire-1', '--itineraire-2', '--itineraire-3'][i]);
       const voie = construireVoie(T, trajet, plan.pointilles, teinte, i);
       scene.add(voie.groupe);
       return voie;

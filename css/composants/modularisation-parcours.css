@@ -121,9 +121,9 @@
   align-items: center;
 }
 
-.parcours-ligne[data-parcours-ligne="0"] { --voie: var(--phase-1); }
-.parcours-ligne[data-parcours-ligne="1"] { --voie: var(--phase-2); }
-.parcours-ligne[data-parcours-ligne="2"] { --voie: var(--phase-4); }
+.parcours-ligne[data-parcours-ligne="0"] { --voie: var(--itineraire-1); }
+.parcours-ligne[data-parcours-ligne="1"] { --voie: var(--itineraire-2); }
+.parcours-ligne[data-parcours-ligne="2"] { --voie: var(--itineraire-3); }
 .parcours-scene .parcours-apprenant {
   color: var(--couleur-encre);
   border-color: var(--voie);
