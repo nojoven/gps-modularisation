@@ -79,7 +79,7 @@ html.animations-reduites *::after {
   align-items: center;
   gap: var(--espace-s);
   position: absolute;
-  border: 2px solid var(--teinte, var(--couleur-bordure-forte));
+  border: 2px solid var(--couleur-bordure-forte);
   border-radius: var(--rayon-pilule);
   background: var(--couleur-surface);
   color: var(--couleur-encre);

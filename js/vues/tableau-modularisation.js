@@ -1,8 +1,8 @@
 /** Présentation du fichier MOD et de ses interventions successives. */
-import { TEXTES_MOD as t } from '../../donnees/tableau-modularisation.js?v=9.22';
-import { colonnesTableau, couchesTableau, etatCouche } from '../logique/tableau-modularisation.js?v=9.22';
-import { echapperHtml as h } from './accueil-roles-rendu.js?v=9.22';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.22';
+import { TEXTES_MOD as t } from '../../donnees/tableau-modularisation.js?v=9.23';
+import { colonnesTableau, couchesTableau, etatCouche } from '../logique/tableau-modularisation.js?v=9.23';
+import { echapperHtml as h } from './accueil-roles-rendu.js?v=9.23';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.23';
 
 const colonnes = colonnesTableau();
 const couches = couchesTableau(colonnes);
@@ -11,7 +11,7 @@ const actuelle = `<small class="mod-actuelle">${h(t.actuelle)}</small>`;
 const losange = '<i class="losange" aria-hidden="true"></i>';
 
 function badge(role) {
-  return `<span class="badge-role" style="background-color:${h(role.couleur)}">${h(role.libelle)}</span>`;
+  return `<span class="badge-role" data-teinte="${h(role.id)}">${h(role.libelle)}</span>`;
 }
 
 function entete(c) {
@@ -37,7 +37,7 @@ function grilleTableau() {
     <tbody>${couches.map(f => `<tr><th scope="row">${h(f.nom)}</th>
       ${colonnes.map(c => {
         const action = f.cases[c.numero] ?? '';
-        const fond = action && c !== f.depot ? ` style="background-color:${h(c.role.couleur)}"` : '';
+        const fond = action && c !== f.depot ? ` data-teinte="${h(c.role.id)}"` : '';
         return `<td ${attributs(c)}${fond}>${h(action)}</td>`;
       }).join('')}
     </tr>`).join('')}</tbody>
@@ -66,14 +66,14 @@ function pile() {
       </g>
     </defs>
     ${couches.map((f, i) => `<g data-plan="${i}" transform="translate(550 ${150 + i * 17})"
-      style="--mod-role:${h(f.auteur.role.couleur)}">
+      data-teinte="${h(f.auteur.role.id)}">
       <use href="#mod-feuille" class="${f.auteur.numero === 1 ? 'mod-remplie' : ''}"/>
     </g>`).reverse().join('')}
   </svg>`;
 }
 
 function ligne(f) {
-  return `<div class="mod-couche" ${roles(f)} style="--mod-role:${h(f.auteur.role.couleur)}">
+  return `<div class="mod-couche" ${roles(f)} data-teinte="${h(f.auteur.role.id)}">
     <strong>${h(f.nom)}</strong>
     <span class="mod-auteur">${badge(f.auteur.role)}</span>
     ${colonnes.filter(c => c.controle).map(c => f.validations.includes(c)

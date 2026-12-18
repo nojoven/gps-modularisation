@@ -9,7 +9,7 @@
  */
 
 import { resumerRole } from '../logique/roles.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.22';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.23';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -45,9 +45,8 @@ export function rendreCartesRolesHtml(roles) {
           class="role-carte"
           data-role-id="${echapperHtml(role.id)}"
           aria-pressed="false"
-          style="--couleur-pastille-role: ${echapperHtml(role.couleur)};"
         >
-          <span class="role-carte-bandeau" style="background-color: ${echapperHtml(role.couleur)};">
+          <span class="role-carte-bandeau" data-teinte="${echapperHtml(role.id)}">
             <span class="role-carte-picto" aria-hidden="true">
               ${pictogrammeSvg('role', { taille: 17 })}
             </span>
@@ -104,7 +103,7 @@ export function rendreReponseHtml(choix) {
     const liste = new Intl.ListFormat('fr').format(numeros);
     return `
       <div>
-        <span class="badge-role" style="background-color: ${echapperHtml(resume.role.couleur)}">
+        <span class="badge-role" data-teinte="${echapperHtml(resume.role.id)}">
           ${echapperHtml(resume.role.libelle)}
         </span>
         ${numeros.length > 1 ? 'Étapes' : 'Étape'} ${liste}.
@@ -116,7 +115,7 @@ export function rendreReponseHtml(choix) {
   }
 
   const badges = choix.roles.map((role) => `
-    <span class="badge-role" style="background-color: ${echapperHtml(role.couleur)}">
+    <span class="badge-role" data-teinte="${echapperHtml(role.id)}">
       ${echapperHtml(role.libelle)}
     </span>`).join(' ');
   const titre = etape

@@ -9,12 +9,12 @@
 
 import { construireModeleRoute } from '../logique/route.js';
 import { rolesDeLaPhase } from '../logique/roles.js';
-import { rendrePucesEtapes } from './route-puces.js?v=9.22';
+import { rendrePucesEtapes } from './route-puces.js?v=9.23';
 import { DESCRIPTIONS_PHASES } from '../../donnees/page-modularisation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.22';
-import { illustrationPhaseSvg } from './modularisation-illustrations.js?v=9.22';
-import { animerRouteSvg } from '../animations/route.js?v=9.22';
-import { rendreVarianteHero, rendreVarianteEntreePhase } from './route-svg.js?v=9.22';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.23';
+import { illustrationPhaseSvg } from './modularisation-illustrations.js?v=9.23';
+import { animerRouteSvg } from '../animations/route.js?v=9.23';
+import { rendreVarianteHero, rendreVarianteEntreePhase } from './route-svg.js?v=9.23';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -66,7 +66,7 @@ function rendreVarianteComplete(conteneur, modele, { surClicRolesPhase = null } 
       const descriptionPhase = DESCRIPTIONS_PHASES[troncon.id] ?? '';
       const visuelPhase = illustrationPhaseSvg(troncon.id);
 
-      const pastillesEtapes = rendrePucesEtapes(etapesTroncon, troncon.couleurs.couleur);
+      const pastillesEtapes = rendrePucesEtapes(etapesTroncon);
 
       const infoControles =
         troncon.nbControles > 0
@@ -81,10 +81,10 @@ function rendreVarianteComplete(conteneur, modele, { surClicRolesPhase = null } 
           <span class="route-noeud" aria-hidden="true"></span>
           <article class="route-arret-carte">
             <div class="route-arret-entete">
-              <span class="route-arret-picto" style="color: ${troncon.couleurs.texte}; background-color: ${troncon.couleurs.fond};">
+              <span class="route-arret-picto">
                 ${pictogrammeSvg(pictoDeLaPhase(troncon.numero), { taille: 22 })}
               </span>
-              <span class="route-arret-numero-grand" style="color: ${troncon.couleurs.texte};" aria-hidden="true">
+              <span class="route-arret-numero-grand" aria-hidden="true">
                 ${numeroGrand}
               </span>
             </div>
@@ -202,11 +202,8 @@ export function surlignerEtapesRoute(conteneur, numerosEtapes = [], role = null)
   const actif = Boolean(role) && ensemble.size > 0;
   conteneur.classList.toggle('route-filtree', actif);
 
-  if (actif && role.couleur) {
-    conteneur.style.setProperty('--couleur-role-actif', role.couleur);
-  } else {
-    conteneur.style.removeProperty('--couleur-role-actif');
-  }
+  if (actif) conteneur.dataset.teinte = role.id;
+  else delete conteneur.dataset.teinte;
 
   conteneur.querySelectorAll('[data-etape]').forEach((element) => {
     const numero = Number(element.dataset.etape);

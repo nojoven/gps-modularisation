@@ -4,10 +4,8 @@
 .quiz-cadre {
   background: var(--couleur-surface);
   border: 1px solid var(--couleur-bordure);
-  border-top: 5px solid var(--couleur-indigo);
   border-radius: var(--rayon-l);
   padding: var(--espace-xl);
-  box-shadow: var(--ombre-carte);
 }
 
 .quiz-phase-1 { border-top-color: var(--phase-1); }
@@ -88,8 +86,8 @@
 
 .quiz-compteur {
   font-weight: 700;
-  color: var(--couleur-indigo-fonce);
-  background: var(--couleur-indigo-survol);
+  color: var(--couleur-encre);
+  background: var(--couleur-surface-teintee);
   padding: 0.25rem 0.75rem;
   border-radius: var(--rayon-pilule);
   font-size: 0.92rem;
@@ -97,12 +95,12 @@
 
 .quiz-badge-situation {
   font-weight: 700;
-  color: var(--couleur-indigo-fonce);
-  background: var(--couleur-indigo-survol);
-  border: 1px solid var(--couleur-indigo);
+  color: var(--couleur-encre);
+  background: var(--couleur-surface-teintee);
+  border: 1px solid var(--couleur-encre);
   padding: 0.2rem 0.7rem;
   border-radius: var(--rayon-pilule);
-  font-size: 0.88rem;
+  font-size: var(--taille-badge);
 }
 
 .quiz-fieldset {
@@ -134,9 +132,7 @@
   border-radius: var(--rayon-m);
   background: var(--couleur-surface);
   cursor: pointer;
-  transition: transform var(--duree-rapide) var(--courbe-standard),
-              border-color var(--duree-rapide) var(--courbe-standard),
-              background-color var(--duree-rapide) var(--courbe-standard);
+  transition: transform var(--duree-rapide) var(--courbe-standard);
 }
 
 .quiz-option:hover,
@@ -196,7 +192,7 @@
   align-items: center;
   gap: var(--espace-s);
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: var(--taille-h4);
   margin-top: 0;
 }
 
@@ -252,7 +248,7 @@
 }
 
 .quiz-bilan.est-reussi .quiz-bilan-badge { color: var(--couleur-succes-texte); }
-.quiz-bilan.est-a-revoir .quiz-bilan-badge { color: var(--couleur-orange-texte); }
+.quiz-bilan.est-a-revoir .quiz-bilan-badge { color: var(--couleur-orange-texte); background-color: var(--couleur-orange-fond); }
 
 .quiz-bilan-score {
   font-size: 1.2rem;

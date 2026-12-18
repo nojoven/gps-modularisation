@@ -113,7 +113,7 @@ export function construireRangeeLogigramme(
     const roleCouleur = idRoleCouleur
       ? roleParId(idRoleCouleur, roles, collectifs)
       : porteurs[0];
-    const couleurPrincipale = roleCouleur?.couleur ?? '#EFEFFE';
+    const couleurPrincipale = roleCouleur?.couleur ?? 'var(--couleur-surface-teintee)';
     const estControle = Boolean(etape.estPointDeControle);
 
     return {
@@ -125,6 +125,7 @@ export function construireRangeeLogigramme(
         estControle && POSTES_AVEC_REVUE_KIT.includes(etape.numero),
       porteurs,
       couleurPrincipale,
+      rolePrincipal: roleCouleur?.id ?? '',
       actions: (etape.actions ?? []).map((a) => nettoyerTexteEtape(a, etape.numero)),
       moyens: [...(etape.moyens ?? [])],
       livrable: complement ? complement.livrable : '',

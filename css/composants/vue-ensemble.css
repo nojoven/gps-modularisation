@@ -29,25 +29,12 @@
   gap: var(--espace-s);
 }
 
-.bouton-secondaire-sombre {
-  background: var(--couleur-surface-sombre);
-  color: var(--couleur-texte-sur-sombre);
-  border-color: var(--couleur-indigo-sur-sombre);
-}
-
-.bouton-secondaire-sombre:hover {
-  background: #2E2B61;
-  color: var(--couleur-surface);
-  border-color: var(--couleur-lien-sur-sombre);
-  text-decoration: none;
-}
-
 .entree-vue-ensemble-repere {
   padding: 1.2rem 1.35rem;
   border-radius: var(--rayon-l);
   background: var(--couleur-surface-sombre);
   border: 1px solid var(--couleur-bordure-sombre);
-  border-left: 5px solid var(--couleur-indigo-sur-sombre);
+  border-left: 5px solid var(--couleur-texte-secondaire-sombre);
 }
 
 .entree-vue-ensemble-svg {
@@ -59,7 +46,7 @@
 
 .entree-vue-ensemble-repere-titre {
   margin: 0 0 var(--espace-s);
-  font-size: var(--taille-badge);
+  font-size: var(--taille-h4);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;

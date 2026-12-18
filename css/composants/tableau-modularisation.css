@@ -23,7 +23,7 @@
 }
 
 .mod-commandes button:disabled {
-  opacity: 0.62;
+  opacity: 1;
   cursor: default;
 }
 
@@ -48,7 +48,7 @@
   stroke-linejoin: round;
 }
 
-.mod-pile use.mod-remplie { fill: var(--mod-role); }
+.mod-pile use.mod-remplie { fill: var(--couleur-case-role); stroke: var(--trait-role); stroke-width: 2; }
 .mod-lignes { stroke-opacity: 0.25; }
 
 .mod-tableau:not([data-rang="-1"]) .mod-pile {
@@ -72,11 +72,11 @@
   padding: var(--espace-xs) var(--espace-s);
   margin-block: 3px;
   border-radius: var(--rayon-s);
-  border: 1px solid var(--couleur-bordure-forte);
+  border: 2px solid var(--couleur-bordure-forte);
   background: var(--couleur-surface);
 }
 
-.mod-couche.mod-remplie { background: var(--mod-role); }
+.mod-couche.mod-remplie { background: var(--couleur-case-role); border: 2px solid var(--trait-role); }
 .mod-depot { border: 2px dashed var(--couleur-texte-secondaire); }
 .mod-reajuste strong { text-decoration: underline 3px; text-underline-offset: 3px; }
 .mod-couche > :nth-child(2) { grid-column: 2; }
@@ -160,7 +160,7 @@
 
   .mod-couche strong { width: 100%; }
   .mod-cartes article {
-    border: 1px solid var(--couleur-bordure-forte);
+    border: 2px solid var(--couleur-bordure-forte);
     border-radius: var(--rayon-m);
     overflow: hidden;
   }

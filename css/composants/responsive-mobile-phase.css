@@ -61,7 +61,7 @@
     min-height: 44px;
     padding: 0.45rem 0.85rem;
     border-radius: var(--rayon-s);
-    border: 1px solid var(--couleur-bordure-forte);
+    border: 2px solid var(--couleur-bordure-forte);
     background: var(--couleur-fond-page);
     color: var(--couleur-indigo-fonce);
     font-family: var(--police-texte);

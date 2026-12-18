@@ -15,8 +15,6 @@
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--couleur-bordure);
-  transition: box-shadow var(--duree-normale) var(--courbe-standard),
-              background-color var(--duree-normale) var(--courbe-standard);
 }
 
 .entete.est-defilee {
@@ -126,7 +124,7 @@
   gap: 0.4rem;
   padding: 0.32rem 0.48rem 0.32rem 0.58rem;
   border-radius: var(--rayon-pilule);
-  border: 1px solid var(--couleur-bordure-forte);
+  border: 2px solid var(--couleur-bordure-forte);
   background: var(--couleur-surface);
   color: var(--couleur-encre);
   font: inherit;
@@ -135,9 +133,6 @@
   white-space: nowrap;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color var(--duree-rapide) var(--courbe-standard),
-              border-color var(--duree-rapide) var(--courbe-standard),
-              box-shadow var(--duree-rapide) var(--courbe-standard);
 }
 
 .interrupteur-animations:hover {
@@ -162,7 +157,7 @@
   padding: 2px;
   border-radius: var(--rayon-pilule);
   background: var(--couleur-bordure-forte);
-  transition: background-color var(--duree-rapide) var(--courbe-standard);
+
   flex-shrink: 0;
 }
 
@@ -197,9 +192,6 @@
   font-size: 1rem;
   white-space: nowrap;
   border-bottom: 2px solid transparent;
-  transition: background-color var(--duree-rapide) var(--courbe-standard),
-              color var(--duree-rapide) var(--courbe-standard),
-              border-color var(--duree-rapide) var(--courbe-standard);
 }
 
 .navigation-onglet:hover {
@@ -209,6 +201,7 @@
 }
 
 .navigation-pastille {
+  background: var(--couleur-encre);
   width: 0.48rem;
   height: 0.48rem;
   border-radius: var(--rayon-pilule);
@@ -220,38 +213,15 @@
 }
 
 .navigation-onglet[aria-current="page"] {
-  background: var(--couleur-surface);
+  background: var(--couleur-indigo-survol);
   color: var(--couleur-indigo-fonce);
   border-bottom-color: var(--couleur-indigo);
   box-shadow: 0 1px 3px rgba(25, 25, 41, 0.08);
 }
 
-.navigation-phase-1[aria-current="page"] {
-  background: var(--phase-1-fond);
-  color: var(--phase-1-texte);
-  border-bottom-color: var(--phase-1);
+.navigation-onglet[aria-current="page"]::before {
+  content: "●";
+  font-size: var(--taille-badge);
 }
 
-.navigation-phase-2[aria-current="page"] {
-  background: var(--phase-2-fond);
-  color: var(--phase-2-texte);
-  border-bottom-color: var(--phase-2);
-}
-
-.navigation-phase-3[aria-current="page"] {
-  background: var(--phase-3-fond);
-  color: var(--phase-3-texte);
-  border-bottom-color: var(--phase-3);
-}
-
-.navigation-phase-4[aria-current="page"] {
-  background: var(--phase-4-fond);
-  color: var(--phase-4-texte);
-  border-bottom-color: var(--phase-4);
-}
-
-.navigation-phase-5[aria-current="page"] {
-  background: var(--phase-5-fond);
-  color: var(--phase-5-texte);
-  border-bottom-color: var(--phase-5);
-}
+.navigation-onglet[aria-current="page"] .navigation-pastille { display: none; }

@@ -34,9 +34,9 @@
   width: 0.9rem;
   height: 0.9rem;
   border-radius: var(--rayon-pilule);
-  background: var(--couleur-indigo);
+  background: var(--couleur-encre);
   border: 3px solid var(--couleur-surface);
-  box-shadow: 0 0 0 2px var(--couleur-indigo);
+  box-shadow: 0 0 0 2px var(--couleur-encre);
 }
 
 .frise-carte {
@@ -45,7 +45,6 @@
   border: 1px solid var(--couleur-bordure);
   border-radius: var(--rayon-m);
   padding: var(--espace-m);
-  box-shadow: var(--ombre-carte);
 }
 
 .frise-periode {
@@ -53,7 +52,7 @@
   font-family: var(--police-titre);
   font-weight: 700;
   font-size: 1.05rem;
-  color: var(--couleur-indigo-fonce);
+  color: var(--couleur-encre);
 }
 
 .frise-etape {
@@ -72,9 +71,8 @@
   padding: var(--espace-m);
   border-radius: var(--rayon-m);
   background: var(--couleur-surface);
-  border: 1px solid var(--couleur-bordure-forte);
+  border: 2px solid var(--couleur-bordure-forte);
   border-left: 5px solid var(--phase-3);
-  box-shadow: var(--ombre-carte);
 }
 
 .lecon-icone {
@@ -91,7 +89,7 @@
 
 .lecon-titre {
   margin: 0 0 var(--espace-xs);
-  font-size: var(--taille-titre-carte);
+  font-size: var(--taille-h4);
   font-weight: 700;
   line-height: 1.28;
   color: var(--phase-3-texte);

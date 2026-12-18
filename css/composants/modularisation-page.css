@@ -12,12 +12,7 @@
   position: relative;
   overflow: hidden;
   padding-block: 2.25rem 2.5rem;
-  background-color: #F4F5FB;
-  background-image:
-    radial-gradient(ellipse 52% 62% at 10% 80%, rgba(79, 70, 229, 0.12), transparent 72%),
-    radial-gradient(ellipse 44% 56% at 88% 22%, rgba(13, 148, 136, 0.11), transparent 70%),
-    radial-gradient(ellipse 36% 42% at 92% 76%, rgba(22, 163, 74, 0.09), transparent 68%);
-  border-bottom: 1px solid var(--couleur-bordure);
+  background-color: var(--couleur-surface-teintee);
 }
 
 .entree-mod-paysage-svg {
@@ -46,7 +41,7 @@
 }
 
 .entree-mod-titre {
-  font-size: var(--taille-hero);
+  font-size: var(--taille-h1-page);
   line-height: 1.09;
   margin: 0 0 var(--espace-m);
 }
@@ -67,7 +62,6 @@
   border-radius: var(--rayon-l);
   background: var(--couleur-surface);
   border: 1px solid var(--couleur-bordure);
-  box-shadow: var(--ombre-elevee);
   overflow: hidden;
 }
 
@@ -87,11 +81,11 @@
 
 .fiche-route-titre {
   margin: 0 0 0.85rem;
-  font-size: var(--taille-badge);
+  font-size: var(--taille-h4);
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--couleur-indigo-fonce);
+  color: var(--couleur-encre);
 }
 
 .fiche-route-liste {
@@ -196,21 +190,7 @@
   padding: 1.25rem 1.35rem;
   border-radius: var(--rayon-m);
   background: var(--couleur-fond-page);
-  border: 1px solid var(--couleur-bordure);
-  border-top: 4px solid var(--phase-1);
-  transition: transform var(--duree-normale) var(--courbe-standard),
-              box-shadow var(--duree-normale) var(--courbe-standard);
 }
-
-.raison-carte:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--ombre-carte);
-}
-
-.raison-carte-teinte-1 { border-top-color: var(--phase-1); }
-.raison-carte-teinte-2 { border-top-color: var(--phase-2); }
-.raison-carte-teinte-3 { border-top-color: var(--phase-3); }
-.raison-carte-teinte-4 { border-top-color: var(--phase-4); }
 
 .raison-carte-icone {
   display: inline-flex;
@@ -233,7 +213,7 @@
 
 .raison-carte-titre {
   margin: 0 0 0.35rem;
-  font-size: var(--taille-titre-carte);
+  font-size: var(--taille-h3);
   color: var(--couleur-encre);
 }
 
@@ -267,8 +247,8 @@
   padding: 0.95rem 1.15rem;
   margin: 0 0 1.25rem;
   border-radius: var(--rayon-m);
-  background: var(--couleur-indigo-survol);
-  border-left: 4px solid var(--couleur-indigo);
+  background: var(--couleur-surface-teintee);
+  border-left: 4px solid var(--couleur-encre);
 }
 
 .mission-encart-icone {
@@ -279,7 +259,7 @@
   height: 2.15rem;
   border-radius: var(--rayon-pilule);
   background: var(--couleur-surface);
-  color: var(--couleur-indigo-fonce);
+  color: var(--couleur-encre);
   flex-shrink: 0;
 }
 
@@ -310,7 +290,6 @@
   border-radius: var(--rayon-l);
   background: var(--couleur-surface);
   border: 1px solid var(--couleur-bordure);
-  box-shadow: var(--ombre-carte);
 }
 
 .mission-visuel-cadre {
@@ -332,7 +311,7 @@
 
 .mission-visuel-titre {
   font-family: var(--police-titre);
-  font-size: 1.18rem;
+  font-size: var(--taille-h4);
   color: var(--couleur-encre);
 }
 

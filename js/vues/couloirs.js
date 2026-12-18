@@ -1,8 +1,8 @@
 /** Vue commune aux couloirs SVG, à la fiche annoncée et à la liste mobile. */
 import { PHASES } from '../../donnees/processus.js';
-import { TEXTES_COULOIRS as t } from '../../donnees/couloirs.js?v=9.22';
-import { construireCouloirs } from '../logique/couloirs.js?v=9.22';
-import { echapperHtml as h } from './accueil-roles-rendu.js?v=9.22';
+import { TEXTES_COULOIRS as t } from '../../donnees/couloirs.js?v=9.23';
+import { construireCouloirs } from '../logique/couloirs.js?v=9.23';
+import { echapperHtml as h } from './accueil-roles-rendu.js?v=9.23';
 
 const { roles, relais } = construireCouloirs();
 const x = n => 325 + (n - 1) * 43;
@@ -11,7 +11,7 @@ const positions = e => e.porteurs.map(r => y(r.id));
 
 function ligne(role) {
   return `<g data-ligne="${h(role.id)}" transform="translate(0 ${y(role.id)})">
-    <rect x="3" y="-20" width="1194" height="40" rx="8" fill="${h(role.couleur)}" />
+    <rect x="3" y="-20" width="1194" height="40" rx="8" fill="${h(role.couleur)}" stroke="${h(role.trait)}" stroke-width="2" />
     <text x="15" y="6">${h(role.libelle)}</text>
     <text class="couloir-moi" x="15" y="15">${h(t.votre)}</text>
     <path class="couloir-reception" d="M288 -7l8 7-8 7"/>
@@ -79,7 +79,7 @@ function schema() {
 
 function badges(e) {
   return e.porteurs.map(r => `<span class="badge-role" data-porteur="${h(r.id)}"
-    style="background-color:${h(r.couleur)}">${h(r.libelle)}</span>`).join(', ');
+    data-teinte="${h(r.id)}">${h(r.libelle)}</span>`).join(', ');
 }
 
 function details(e) {

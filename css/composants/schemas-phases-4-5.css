@@ -10,13 +10,13 @@
   padding: var(--espace-m) var(--espace-l);
   border-radius: var(--rayon-m);
   background: var(--phase-4-fond);
-  border: 1.5px solid rgba(147, 51, 234, 0.3);
+  border: 1.5px solid rgba(25, 25, 41, 0.3);
 }
 
 .boucle-produire-entree h4,
 .boucle-noeud h4 {
   margin: var(--espace-xs) 0;
-  font-size: 1.15rem;
+  font-size: var(--taille-h4);
 }
 
 .boucle-produire-entree p,
@@ -69,7 +69,6 @@
   border-radius: var(--rayon-m);
   background: var(--couleur-case-role, var(--couleur-fond-page));
   border: 2px solid rgba(25, 25, 41, 0.16);
-  box-shadow: var(--ombre-carte);
 }
 
 .boucle-noeud.est-controle {
@@ -170,7 +169,7 @@
 
 .alignement-arrivee h4 {
   margin: 0 0 0.25rem;
-  font-size: 1.2rem;
+  font-size: var(--taille-h4);
 }
 
 .alignement-arrivee p {
@@ -184,3 +183,8 @@
   margin: 0;
   color: var(--couleur-encre);
 }
+
+/* Les deux badges de sortie suivent l’ordre des porteurs de l’étape 17. */
+.boucle-porteurs .badge-role:first-child { border: 2px solid var(--role-controleur-trait); }
+.boucle-porteurs .badge-role:last-child { border: 2px solid var(--role-lms-trait); }
+.boucle-noeud[data-teinte] { border: 2px solid var(--trait-role); }

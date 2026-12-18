@@ -97,8 +97,7 @@ a {
   color: var(--couleur-indigo-fonce);
   text-decoration: none;
   border-radius: 3px;
-  transition: color var(--duree-rapide) var(--courbe-standard),
-              background-color var(--duree-rapide) var(--courbe-standard);
+
 }
 
 a:hover {
@@ -130,7 +129,7 @@ select:focus-visible {
 }
 
 .section-fond-page {
-  background-color: var(--couleur-fond-page);
+  background-color: var(--couleur-surface-teintee);
 }
 
 .section-fond-teinte {
@@ -162,12 +161,7 @@ select:focus-visible {
 
 .section-sombre a:focus-visible,
 .section-sombre button:focus-visible {
-  outline-color: var(--couleur-lien-sur-sombre);
-}
-
-.section-longue {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 480px;
+  outline-color: var(--couleur-indigo-sur-sombre);
 }
 
 .texte-secondaire {
@@ -207,4 +201,164 @@ select:focus-visible {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Repères communs aux huit pages */
+h4 { font-size: var(--taille-h4); }
+.hero-relief { stroke: var(--couleur-encre); }
+/* Garder « modularisation » en entier dans les rangées de cinq cases. */
+@media (min-width: 1025px) {
+  .logi-complet-ligne .logi-case { padding-inline: var(--espace-xs); }
+}
+
+main p a:not(.bouton), main li > a:not(.bouton, .logi-case, .logi-sommaire-lien),
+footer a:not(.bouton), .route-arret-pied a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+main a.logi-case:hover, main button.role-carte:hover { box-shadow: var(--ombre-survol); }
+.logi-case-titre::after, .role-carte-nom::after { content: " →"; }
+.logi-case.est-courante .logi-case-num::before,
+.controle-choix.est-actif .controle-choix-statut::before,
+.route-arret-roles-btn[aria-pressed="true"]::before { content: "● "; }
+
+body { --cible: 24px; }
+body :is(a[href], button, select, summary, label:has(input), [role="button"]) {
+  min-width: var(--cible);
+  min-height: var(--cible);
+}
+body a:not([class]), main p a:not(.bouton) { display: inline-block; }
+body :is(button, a, summary, select):focus-visible {
+  outline: 3px solid var(--couleur-indigo);
+  outline-offset: 3px;
+}
+body button:enabled:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+body :is(button:enabled, .bouton):active { box-shadow: inset 0 0 0 3px currentColor; }
+body :is(button:disabled, button[aria-disabled="true"], .bouton[aria-disabled="true"]) {
+  opacity: 1;
+  cursor: not-allowed;
+  border: 2px dashed var(--couleur-bordure-forte);
+  background: var(--couleur-surface-teintee);
+  color: var(--couleur-texte-secondaire);
+  box-shadow: none;
+}
+body :is(.bouton-secondaire, .bouton-icone, .bouton-menu-mobile, .interrupteur-animations,
+  .route-arret-roles-btn, .bouton-flottant-rond, .bouton-sommaire-flottant,
+  .onglet-sommaire-ancre, .scene-3d-commande, .splide__arrow, .controle-choix):not(:disabled, [aria-pressed="true"]) {
+  background: var(--couleur-surface);
+  border: 2px solid var(--couleur-bordure-forte);
+  color: var(--couleur-indigo-fonce);
+}
+body :is(.bouton-secondaire, .bouton-icone, .bouton-menu-mobile, .interrupteur-animations,
+  .route-arret-roles-btn, .bouton-flottant-rond, .bouton-sommaire-flottant,
+  .onglet-sommaire-ancre, .scene-3d-commande, .splide__arrow, .controle-choix):enabled:hover,
+body a.bouton-secondaire:hover {
+  background: var(--couleur-indigo-survol);
+  box-shadow: var(--ombre-survol);
+}
+.section-sombre a.bouton-principal { color: var(--couleur-surface); }
+
+.kit-carrousel .kit-position {
+  margin: 0 auto;
+  padding: 0.6rem 3rem;
+  min-height: 44px;
+  text-align: center;
+  font-weight: 700;
+}
+.kit-carrousel .splide__pagination__page {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  background: transparent;
+  opacity: 1;
+  transform: none;
+}
+.kit-carrousel .splide__pagination__page::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--couleur-bordure-forte);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.kit-carrousel .splide__pagination__page:is(.is-active, :hover)::before {
+  background: var(--couleur-indigo);
+  border-color: var(--couleur-indigo);
+}
+.kit-carrousel .splide__pagination__page.is-active::before {
+  width: 20px;
+  border-radius: var(--rayon-pilule);
+}
+
+@media (max-width: 600px) {
+  body { --cible: 44px; }
+  body { --marge-defilement-section: 9rem; }
+  body .entete { padding-bottom: 52px; }
+  body .bouton-sommaire-flottant, body .nav-defilement-flottante {
+    top: 66px;
+    bottom: auto;
+    z-index: 101;
+    flex-direction: row;
+  }
+  body .bouton-sommaire-flottant { height: 44px; }
+  body .entete-barre { min-height: 64px; }
+  body .entete-marque { display: inline-flex; align-items: center; }
+}
+
+/* Les entrées impaires commencent sur blanc. Inverser les bandes
+   jusqu’au prochain fond sombre, y compris si une vidéo est publiée. */
+main :is(.phase-fond-1, .phase-fond-3, .phase-fond-5):not(:has(+ #video-phase))
+  ~ :is(#logigramme-phase, #section-specifique-phase),
+main :is(.phase-fond-2, .phase-fond-4):has(+ #video-phase)
+  ~ :is(#logigramme-phase, #section-specifique-phase),
+main :is(.phase-fond-1, .phase-fond-3, .phase-fond-5) + #video-phase,
+main #hote-suite-fin + section {
+  background: var(--couleur-surface-teintee);
+}
+
+main :is(.phase-fond-1, .phase-fond-3, .phase-fond-5):not(:has(+ #video-phase))
+  ~ :is(#etapes-phase, #exemple-concret),
+main :is(.phase-fond-2, .phase-fond-4):has(+ #video-phase)
+  ~ :is(#etapes-phase, #exemple-concret),
+main :is(.phase-fond-2, .phase-fond-4) + #video-phase,
+main :is(#commencer-itineraire, #deploiement-commercial, #quiz-toute-la-route) {
+  background: var(--couleur-surface);
+}
+
+main section:not(.section-sombre, .section-entree-phase, .hero-accueil,
+  .section-entree-modularisation, #pieces-du-kit, #vers-modularisation, #votre-mission, #logigramme-complet) {
+  border-top: 1px solid var(--couleur-bordure-forte);
+}
+/* Réserver la hauteur de la barre d’outils, y compris pendant la lecture. */
+@media (max-width: 600px) {
+  body .entete, body .entete.est-defilee { background: var(--couleur-surface); }
+  body:has(.navigation-principale.est-ouverte) :is(.bouton-sommaire-flottant, .nav-defilement-flottante) {
+    visibility: hidden;
+  }
+  body .entete:has(.navigation-principale.est-ouverte) {
+    padding-bottom: 0;
+    max-height: 100dvh;
+    overflow-y: auto;
+  }
+  body .logi-sommaire-hote { top: 117px; }
+  body.page-phase { --marge-defilement-section: 12rem; }
+}
+@media (max-width: 600px) and (min-height: 32rem) {
+  body .suivi-en-lecture .suivi-commandes { top: 181px; }
+}
+
+main .suivi-etape[aria-current]::before,
+main .logi-sommaire-lien.est-courante::before { content: "● "; }
+main .suivi-direction:not([data-suivante]) { border-width: 2px; }
+main .role-etape-intitule::after { content: "→"; }
+
+main .roles-grille:has(.est-selectionne) .role-carte:not(.est-selectionne) .role-carte-bandeau,
+main .mod-tableau:has(.mod-suivi) :is(td[data-teinte], .mod-remplie):not(.mod-suivi),
+main .mod-tableau:has(.mod-suivi) [data-colonne]:not(.mod-suivi) .badge-role,
+main #couloirs:has(.choisi) .badge-role:not(.choisi) {
+  background: var(--couleur-surface-teintee);
+  border-color: var(--couleur-bordure-forte);
+}
+.couloir-plan:has([data-ligne].choisi) [data-ligne]:not(.choisi) rect {
+  fill: var(--couleur-surface-teintee);
 }

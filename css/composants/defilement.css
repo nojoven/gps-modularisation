@@ -21,7 +21,7 @@
   height: 44px;
   padding: 0;
   border-radius: var(--rayon-pilule);
-  border: 1px solid var(--couleur-bordure-forte);
+  border: 2px solid var(--couleur-bordure-forte);
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
   color: var(--couleur-encre);
@@ -31,10 +31,7 @@
   opacity: 1;
   transform: translateY(0) scale(1);
   transition: opacity var(--duree-rapide) var(--courbe-standard),
-              transform var(--duree-rapide) var(--courbe-standard),
-              background-color var(--duree-rapide) var(--courbe-standard),
-              border-color var(--duree-rapide) var(--courbe-standard),
-              color var(--duree-rapide) var(--courbe-standard);
+              transform var(--duree-rapide) var(--courbe-standard);
 }
 
 .bouton-flottant-rond:hover {

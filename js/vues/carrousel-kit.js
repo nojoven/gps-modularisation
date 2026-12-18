@@ -1,8 +1,8 @@
 /** Modèles de mails à copier dans Splide et liste compacte des pièces de la phase. */
 
 import Splide from '../../vendor/splide/splide.esm.js';
-import { piecesDuKitPourPhase, mailsPourPhase } from '../logique/fiches.js?v=9.22';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.22';
+import { piecesDuKitPourPhase, mailsPourPhase } from '../logique/fiches.js?v=9.23';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.23';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -137,6 +137,7 @@ export function rendreKitPhase(idPhase, mails = mailsPourPhase(idPhase)) {
   return `
     <div class="kit-avec-mails">
       <div class="splide kit-carrousel" aria-label="Modèles de mails de cette phase">
+        <p class="kit-position" role="status" aria-live="polite" aria-atomic="true">Modèle 1 sur ${mails.length}</p>
         <div class="splide__track">
           <ul class="splide__list">${mails.map(rendreSlideMail).join('')}</ul>
         </div>
@@ -200,6 +201,10 @@ export function monterCarrouselKit(conteneur, idPhase) {
       carousel: 'Carrousel des modèles de mails',
       slideLabel: '%s sur %s'
     }
+  });
+  const position = racineSplide.querySelector('.kit-position');
+  splide.on('moved', (index) => {
+    position.textContent = `Modèle ${index + 1} sur ${mails.length}`;
   });
   splide.mount();
 

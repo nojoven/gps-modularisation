@@ -9,7 +9,7 @@
  *    pages de phase.
  */
 
-import { pictogrammeSvg } from './pictogrammes.js?v=9.22';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.23';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -38,7 +38,7 @@ const POSITIONS_ETIQUETTES_HERO = Object.freeze([
 ]);
 
 /**
- * Génère le SVG interne commun (tronçons colorés, 20 points, 6 losanges, marqueur GPS).
+ * Génère le SVG interne commun (tronçons neutres, 20 points, 6 losanges, marqueur GPS).
  *
  * @param {object} modele Modèle renvoyé par `construireModeleRoute`.
  * @returns {string} Fragments SVG internes.
@@ -92,8 +92,8 @@ function rendreSvgRouteInterne(modele) {
   const marqueurHtml = `
     <g class="route-marqueur-gps" transform="translate(${mx}, ${my})">
       <title>${echapperHtml(modele.marqueur.libelle)}</title>
-      <circle class="route-marqueur-onde" cx="0" cy="-18" r="14" fill="rgba(79, 70, 229, 0.18)" />
-      <path d="M0 -4 C-8.5 -13 -12 -18 -12 -23 A12 12 0 1 1 12 -23 C12 -18 8.5 -13 0 -4 Z" fill="var(--couleur-encre)" stroke="#FFFFFF" stroke-width="2.2" />
+      <circle class="route-marqueur-onde" cx="0" cy="-18" r="14" fill="rgba(25, 25, 41, 0.18)" />
+      <path d="M0 -4 C-8.5 -13 -12 -18 -12 -23 A12 12 0 1 1 12 -23 C12 -18 8.5 -13 0 -4 Z" fill="var(--couleur-indigo)" stroke="#FFFFFF" stroke-width="2.2" />
       <circle cx="0" cy="-23" r="4.2" fill="#FFFFFF" />
     </g>
   `;
@@ -142,6 +142,7 @@ export function rendreVarianteHero(conteneur, modele) {
             aria-label="Phase ${troncon.numero} : ${echapperHtml(troncon.nom)} (étapes ${troncon.debut} à ${troncon.fin})"
           >
             <g transform="translate(${pos.x}, ${pos.y})">
+              <rect class="route-cible" x="0" y="-35" width="${pos.largeur}" height="70" fill="transparent" />
               <rect
                 x="0"
                 y="-16"
@@ -163,7 +164,7 @@ export function rendreVarianteHero(conteneur, modele) {
 
   conteneur.innerHTML = `
     <div class="route-hero-zone">
-      <svg class="route-svg-hero" viewBox="${modele.viewBox}" role="img" aria-label="Route des cinq phases du processus INNOPIA : 20 étapes numérotées et 6 postes de contrôle en losange">
+      <svg class="route-svg-hero" viewBox="${modele.viewBox}" role="group" aria-label="Route des cinq phases du processus INNOPIA : 20 étapes numérotées et 6 postes de contrôle en losange">
         ${rendreSvgRouteInterne(modele)}
         <g class="route-etiquettes-groupe">${etiquettesHtml}</g>
       </svg>
@@ -239,27 +240,29 @@ export function rendreVarianteEntreePhase(conteneur, modele) {
       <a
         href="${troncon.href}"
         class="route-entree-etiquette${troncon.estActive ? ' est-phase-active' : ''}"
-        data-entree-etiquette="${troncon.numero}"
+        data-entree-etiquette="${troncon.numero}"${troncon.estActive ? ' aria-current="page"' : ''}
         aria-label="Phase ${troncon.numero} : ${echapperHtml(troncon.nom)}"
       >
         <g transform="translate(${troncon.ancre.x}, 148)">
+          <rect class="route-cible" x="-60" y="-26" width="120" height="52" fill="transparent" />
           <rect
             x="-58"
             y="-14"
             width="116"
             height="28"
             rx="14"
-            fill="${troncon.estActive ? troncon.couleurs.texte : '#FFFFFF'}"
+            fill="${troncon.estActive ? 'var(--couleur-indigo-survol)' : '#FFFFFF'}"
             stroke="${troncon.couleurs.couleur}"
             stroke-width="${troncon.estActive ? 2.2 : 1.5}"
           />
+          ${troncon.estActive ? '<circle cx="-49" cy="0" r="4" fill="var(--couleur-indigo)" />' : ''}
           <text
             x="0"
             y="4.5"
             text-anchor="middle"
             font-size="12"
             font-weight="700"
-            fill="${troncon.estActive ? '#FFFFFF' : '#191929'}"
+            fill="var(--couleur-encre)"
           >${troncon.numero}. ${echapperHtml(troncon.nom)}</text>
         </g>
       </a>`
@@ -271,12 +274,12 @@ export function rendreVarianteEntreePhase(conteneur, modele) {
 
   conteneur.innerHTML = `
     <div class="route-entree-cadre">
-      <svg class="route-entree-svg" viewBox="0 28 1160 150" role="img" aria-label="Route des cinq phases : vous êtes sur la phase sélectionnée">
+      <svg class="route-entree-svg" viewBox="0 28 1160 150" role="group" aria-label="Route des cinq phases : vous êtes sur la phase sélectionnée">
         <path class="route-entree-chemin-global" d="${modele.cheminGlobal}" fill="none" stroke="var(--couleur-bordure-forte)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
         <g>${tronconsHtml}</g>
         <g>${pointsHtml}</g>
         <g class="route-entree-marqueur" data-cible-x="${mx}" data-cible-y="${my}" transform="translate(${mx}, ${my})">
-          <path d="M0 -4 C-8 -13 -11 -17 -11 -22 A11 11 0 1 1 11 -22 C11 -17 8 -13 0 -4 Z" fill="var(--couleur-encre)" stroke="#FFFFFF" stroke-width="2" />
+          <path d="M0 -4 C-8 -13 -11 -17 -11 -22 A11 11 0 1 1 11 -22 C11 -17 8 -13 0 -4 Z" fill="var(--couleur-indigo)" stroke="#FFFFFF" stroke-width="2" />
           <circle cx="0" cy="-22" r="3.8" fill="#FFFFFF" />
         </g>
         <g>${etiquettesHtml}</g>

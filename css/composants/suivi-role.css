@@ -4,7 +4,6 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--espace-s) var(--espace-l);
   padding: var(--espace-m) var(--espace-l);
-  box-shadow: var(--ombre-carte);
 }
 
 .suivi-role [hidden] {
@@ -75,7 +74,7 @@
   justify-content: center;
   align-items: center;
   padding: var(--espace-s) var(--espace-m);
-  border: 1px solid var(--couleur-bordure-forte);
+  border: 2px solid var(--couleur-bordure-forte);
   border-radius: var(--rayon-s);
   background: var(--couleur-surface);
   font: inherit;

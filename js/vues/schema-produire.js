@@ -9,7 +9,7 @@
 
 import { ROLES } from '../../donnees/processus.js';
 import { etapeParNumero } from '../logique/navigation.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.22';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.23';
 
 /**
  * Retourne la couleur officielle d'un rôle.
@@ -18,7 +18,7 @@ import { pictogrammeSvg } from './pictogrammes.js?v=9.22';
  * @returns {string} Couleur hexadécimale.
  */
 function couleurRole(idRole) {
-  return ROLES.find((r) => r.id === idRole)?.couleur ?? '#EFEFFE';
+  return ROLES.find((r) => r.id === idRole)?.couleur ?? '#EDEFF5';
 }
 
 /** Retourne le libellé officiel d'un rôle du processus. */
@@ -101,7 +101,7 @@ export function monterSchemaProduire(conteneur) {
                 class="schema-trace-svg boucle-produire-arc"
                 d="M 330 48 C 380 8, 500 8, 550 48"
                 fill="none"
-                stroke="#B4500F"
+                stroke="var(--couleur-orange-texte)"
                 stroke-width="3"
                 stroke-dasharray="7 6"
                 stroke-linecap="round"
@@ -109,7 +109,7 @@ export function monterSchemaProduire(conteneur) {
               <polyline
                 points="536 50 550 48 545 36"
                 fill="none"
-                stroke="#B4500F"
+                stroke="var(--couleur-orange-texte)"
                 stroke-width="3"
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -120,19 +120,19 @@ export function monterSchemaProduire(conteneur) {
             </p>
 
             <div class="boucle-produire-grille">
-              <div class="boucle-noeud" data-schema-element style="--couleur-case-role: ${echapperHtml(couleurRole('lms'))};">
+              <div class="boucle-noeud" data-schema-element data-teinte="lms">
                 <span class="boucle-etape-badge">Étape 14</span>
                 <h4>Bac à sable</h4>
                 <p>1ère publication en brouillon sur le LMS avec zone de commentaires ouverte et mail M7.</p>
               </div>
 
-              <div class="boucle-noeud est-controle" data-schema-element style="--couleur-case-role: ${echapperHtml(couleurRole('equipe'))};">
+              <div class="boucle-noeud est-controle" data-schema-element data-teinte="equipe">
                 <span class="badge-controle"><span class="losange" aria-hidden="true"></span>Étape 15 · Contrôle</span>
                 <h4>Recettage</h4>
                 <p>Relecture par l'équipe pédagogique, feuille 04 de la grille qualité et commentaires dans le LMS.</p>
               </div>
 
-              <div class="boucle-noeud" data-schema-element style="--couleur-case-role: ${echapperHtml(couleurRole('concepteur'))};">
+              <div class="boucle-noeud" data-schema-element data-teinte="concepteur">
                 <span class="boucle-etape-badge">Étape 16</span>
                 <h4>Ajustement</h4>
                 <p>Réajustement des CAPSULES et NON CAPSULES jusqu'à ce que chaque commentaire soit traité.</p>

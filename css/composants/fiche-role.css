@@ -2,7 +2,6 @@
 .role-synthese:has(.fiche-role) {
   padding: 0;
   background: var(--couleur-surface);
-  box-shadow: var(--ombre-carte);
 }
 
 .fiche-role {
@@ -67,11 +66,11 @@
   align-items: center;
   gap: var(--espace-s);
   margin-bottom: var(--espace-s);
-  font-size: var(--taille-h3);
+  font-size: var(--taille-h4);
 }
 
 .fiche-colonnes h4 svg {
-  color: var(--couleur-indigo);
+  color: var(--couleur-encre);
   flex-shrink: 0;
 }
 
@@ -92,7 +91,7 @@
 }
 
 .fiche-decisions li::marker {
-  color: var(--couleur-indigo);
+  color: var(--couleur-encre);
 }
 
 .fiche-role .role-etape-lien {

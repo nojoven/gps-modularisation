@@ -11,7 +11,7 @@ import { gsap } from '../../vendor/gsap/index.js';
 import {
   appliquerStatiqueSchemas,
   animerSchemasPhase
-} from './phase-schemas.js?v=9.22';
+} from './phase-schemas.js?v=9.23';
 
 /**
  * Indique si les animations sont réduites (système ou interrupteur d'en-tête).

@@ -9,7 +9,7 @@
 
 import { phaseDeLEtape, urlDeLaPhase } from '../logique/navigation.js';
 import { statutsPosteDeControle } from '../logique/logigramme.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.22';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.23';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -79,12 +79,12 @@ export function monterPosteDeControle(conteneur, numeroEtape) {
 
       <div class="controle-demi-tour" data-controle-demi-tour hidden>
         <svg viewBox="0 0 520 106" class="controle-demi-tour-svg" role="img" aria-label="Reprise, puis nouveau passage par le poste de contrôle ${numeroEtape}">
-          <rect x="24" y="48" width="136" height="44" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" />
+          <rect x="24" y="48" width="136" height="44" rx="10" fill="#FFFFFF" stroke="var(--couleur-encre)" stroke-width="2" />
           <text x="92" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#191929">Reprise</text>
 
           <line x1="162" y1="70" x2="346" y2="70" stroke="#C7C7DA" stroke-width="3" />
 
-          <polygon points="392,42 424,70 392,98 360,70" fill="#F17127" stroke="#FFFFFF" stroke-width="2.5" />
+          <polygon points="392,42 424,70 392,98 360,70" fill="var(--couleur-orange-picto)" stroke="#FFFFFF" stroke-width="2.5" />
           <text x="392" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">${numeroEtape}</text>
 
           <!-- Flèche de demi-tour entre la reprise et le losange -->
@@ -92,13 +92,13 @@ export function monterPosteDeControle(conteneur, numeroEtape) {
             class="controle-arc-retour"
             d="M372 48 C320 22 196 22 122 46"
             fill="none"
-            stroke="#B4500F"
+            stroke="var(--couleur-orange-texte)"
             stroke-width="3"
             stroke-linecap="round"
             stroke-dasharray="6 5"
           />
-          <polyline points="131 38 120 47 134 50" fill="none" stroke="#B4500F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-          <text x="252" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#B4500F">Recalcul : reprise</text>
+          <polyline points="131 38 120 47 134 50" fill="none" stroke="var(--couleur-orange-texte)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="252" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="var(--couleur-orange-texte)">Recalcul : reprise</text>
         </svg>
         ${lienRetour ? `
           <p class="controle-demi-tour-texte">

@@ -83,7 +83,7 @@ test('urlDeLaPhase construit les URL des phases et les ancres d’étape (site e
 
 test('roleParId retrouve les rôles officiels et les destinataires collectifs', () => {
   assert.equal(roleParId('pilote')?.libelle, 'Pilote de programme');
-  assert.equal(roleParId('pilote')?.couleur, '#CFE4FF');
+  assert.equal(roleParId('pilote')?.couleur, '#D3E2F6');
   assert.equal(roleParId('equipe-projet')?.libelle, 'Équipe projet (au complet)');
   assert.equal(roleParId('inconnu'), null);
 });

@@ -1,9 +1,9 @@
 /** Pièces d'une fiche d'étape et badges communs aux fiches et aux relais. */
-import { echapperHtml } from './accueil-roles-rendu.js?v=9.22';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.22';
+import { echapperHtml } from './accueil-roles-rendu.js?v=9.23';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.23';
 
 function badgePorteur(role) {
-  return `<span class="badge-role" style="background-color: ${echapperHtml(role.couleur)};">${echapperHtml(role.libelle)}</span>`;
+  return `<span class="badge-role" data-teinte="${echapperHtml(role.id)}">${echapperHtml(role.libelle)}</span>`;
 }
 
 /**

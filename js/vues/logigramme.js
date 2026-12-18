@@ -11,9 +11,9 @@
  *    en évidence l'étape en cours et permet de sauter en un clic vers chaque étape.
  */
 
-import { construireRangeeLogigramme } from '../logique/logigramme.js?v=9.22';
+import { construireRangeeLogigramme } from '../logique/logigramme.js?v=9.23';
 import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.22';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.23';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -54,7 +54,7 @@ function rendreCaseLogigramme(item, hrefBase = '') {
       href="${echapperHtml(hrefBase)}#etape-${item.numero}"
       class="${classeForme}"
       data-logi-etape="${item.numero}"
-      style="--couleur-case-role: ${echapperHtml(item.couleurPrincipale)};"
+      data-teinte="${echapperHtml(item.rolePrincipal)}"
     >
       <div class="logi-case-entete">
         <span class="logi-case-num">Étape ${item.numero}</span>
@@ -62,7 +62,7 @@ function rendreCaseLogigramme(item, hrefBase = '') {
       </div>
       <span class="logi-case-titre">${echapperHtml(item.intitule)}</span>
       <span class="logi-case-role">
-        <span class="logi-role-pastille" style="background-color: ${echapperHtml(item.couleurPrincipale)};" aria-hidden="true"></span>
+        <span class="logi-role-pastille" data-teinte="${echapperHtml(item.rolePrincipal)}" aria-hidden="true"></span>
         <span>${echapperHtml(nomsRoles)}</span>
       </span>
     </a>
@@ -130,9 +130,9 @@ export function monterLogigramme(conteneur, idPhase, conteneurSommaire = null) {
           href="#etape-${item.numero}"
           class="logi-sommaire-lien"
           data-sommaire-etape="${item.numero}"
-          style="--couleur-case-role: ${echapperHtml(item.couleurPrincipale)};"
+          data-teinte="${echapperHtml(item.rolePrincipal)}"
         >
-          <span class="logi-sommaire-dot" style="background-color: ${echapperHtml(item.couleurPrincipale)};" aria-hidden="true"></span>
+          <span class="logi-sommaire-dot" data-teinte="${echapperHtml(item.rolePrincipal)}" aria-hidden="true"></span>
           ${item.estPointDeControle ? '<span class="losange" aria-hidden="true"></span>' : ''}
           <span class="logi-sommaire-num">${item.numero}.</span>
           <span class="logi-sommaire-nom">${echapperHtml(item.intitule)}</span>
