@@ -17,11 +17,11 @@ import { ScrollTrigger } from '../../vendor/gsap/ScrollTrigger.js';
 import {
   appliquerStatiqueRouteEntree,
   animerRouteEntree
-} from './phase-entree.js?v=9.20';
+} from './phase-entree.js?v=9.21';
 import {
   appliquerStatiqueSchemas,
   animerSchemasPhase
-} from './phase-schemas.js?v=9.20';
+} from './phase-schemas.js?v=9.21';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -70,7 +70,8 @@ export function initialiserAnimationsPhase(racine, { phaseActiveNumero = 1 } = {
     gsap.set(racine.querySelectorAll('.logi-element, .logi-fleche'), { opacity: 1, y: 0, scale: 1 });
     gsap.set(racine.querySelectorAll('[data-etape-piece]'), { opacity: 1, y: 0 });
     gsap.set(racine.querySelectorAll('[data-relais-livrable]'), { opacity: 1, x: 0 });
-    gsap.set(racine.querySelectorAll('[data-fiche-ligne]'), { opacity: 1, x: 0 });
+    const lignesFiche = racine.querySelectorAll('[data-fiche-ligne]');
+    if (lignesFiche.length > 0) gsap.set(lignesFiche, { opacity: 1, x: 0 });
     appliquerStatiqueSchemas(racine);
   }
 

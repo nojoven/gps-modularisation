@@ -218,7 +218,7 @@ test('les deux sections sombres respectent 7:1 (textes courants et schémas), 4,
 
 test('toutes les couleurs de texte des SVG clairs (briques et exemple concret) atteignent 4,5:1 (WCAG AA)', () => {
   const couplesSvgClairs = [
-    // SVG Briques modulaires (accueil-briques.js)
+    // Contraste des titres, du programme unique, des lettres A à F et de la certification sur leurs fonds.
     ['#4E4E60', '#F8F8FC', 'SVG briques titres et briques pointillées'],
     ['#191929', '#EFEFFE', 'SVG briques programme unique'],
     ['#4E4E60', '#EFEFFE', 'SVG briques sous-texte programme'],

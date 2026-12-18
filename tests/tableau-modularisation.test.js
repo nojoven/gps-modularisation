@@ -59,7 +59,7 @@ test('chaque intervention touche et annonce exactement les feuilles de sa colonn
       assert.equal(f.interventions.includes(c), concernees.includes(f));
       assert.equal(c.annonce.includes(f.nom), concernees.includes(f));
       if (concernees.includes(f)) {
-        assert.ok(c.annonce.includes(`Étape ${c.numero}, ${c.role.libelle} : ${f.cases[c.numero]}`));
+        assert.ok(c.annonce.includes(`Étape ${c.numero}, ${c.role.libelle}, ${f.cases[c.numero]} : `));
       }
     }
   }
