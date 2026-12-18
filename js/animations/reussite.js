@@ -9,8 +9,8 @@
  */
 
 import { gsap } from '../../vendor/gsap/index.js';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.13';
-import { construireMiniRouteSvg } from './reussite-svg.js?v=9.13';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.20';
+import { construireMiniRouteSvg } from './reussite-svg.js?v=9.20';
 
 /**
  * Détermine si les animations doivent être réduites (interrupteur global
@@ -52,7 +52,6 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
   const confettis = conteneur.querySelectorAll('.confetti-role');
   const barreControles = conteneur.querySelector('.quiz-route-controles');
   const boutonPause = conteneur.querySelector('[data-action="pause-animation"]');
-  const boutonRejouer = conteneur.querySelector('[data-action="rejouer-animation"]');
   const boutonPasser = conteneur.querySelector('[data-action="passer-animation"]');
 
   let timelineReussite = null;
@@ -82,19 +81,27 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
     });
   }
 
+  function majBoutonLecture(enLecture) {
+    if (!boutonPause) return;
+    const libelle = enLecture ? "Mettre en pause l'animation" : "Lancer l'animation";
+    boutonPause.setAttribute('aria-label', libelle);
+    boutonPause.setAttribute('title', libelle);
+    boutonPause.setAttribute('data-infobulle', enLecture ? 'Mettre en pause' : 'Lancer');
+    boutonPause.innerHTML = pictogrammeSvg(enLecture ? 'pause' : 'lecture', { taille: 15 });
+  }
+
   /** Applique l'état statique final d'arrivée (mode animations réduites). */
   function appliquerArriveeStatique() {
     if (timelineReussite) {
       timelineReussite.kill();
       timelineReussite = null;
     }
+    gsap.killTweensOf(vehicule);
     gsap.set(vehicule, { x: arriveeX - debutX });
     gsap.set(troncons, { opacity: 1 });
     gsap.set(confettis, { opacity: 0, y: 0 });
     mettreAJourJalons(nb);
-    if (barreControles) {
-      barreControles.hidden = true;
-    }
+    majBoutonLecture(false);
   }
 
   /** Lance la célébration animée GSAP (franchissement, illumination, confettis). */
@@ -102,20 +109,13 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
     if (timelineReussite) {
       timelineReussite.kill();
     }
-    if (barreControles) {
-      barreControles.hidden = false;
-    }
-    if (boutonPause) {
-      boutonPause.setAttribute('aria-label', "Mettre en pause l'animation");
-      boutonPause.setAttribute('title', "Mettre en pause l'animation");
-      boutonPause.setAttribute('data-infobulle', 'Mettre en pause');
-      boutonPause.innerHTML = pictogrammeSvg('pause', { taille: 15 });
-    }
-
+    majBoutonLecture(true);
+    gsap.killTweensOf(vehicule);
+    gsap.set(vehicule, { x: decalagePour(bonnesCourantes) });
     gsap.set(troncons, { opacity: 0.25 });
     gsap.set(confettis, { opacity: 0, y: 0, rotation: 0 });
 
-    const tl = gsap.timeline();
+    const tl = gsap.timeline({ onComplete: () => majBoutonLecture(false) });
     tl.to(vehicule, {
       x: arriveeX - debutX,
       duration: 0.8,
@@ -172,6 +172,7 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
 
   function celebrerReussite() {
     enReussite = true;
+    if (barreControles) barreControles.hidden = false;
     if (estAnimationReduite()) {
       appliquerArriveeStatique();
       return;
@@ -196,30 +197,17 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
   }
 
   boutonPause?.addEventListener('click', () => {
-    if (!timelineReussite) {
-      return;
-    }
-    if (timelineReussite.paused()) {
-      timelineReussite.resume();
-      boutonPause.setAttribute('aria-label', "Mettre en pause l'animation");
-      boutonPause.setAttribute('title', "Mettre en pause l'animation");
-      boutonPause.setAttribute('data-infobulle', 'Mettre en pause');
-      boutonPause.innerHTML = pictogrammeSvg('pause', { taille: 15 });
-    } else {
-      timelineReussite.pause();
-      boutonPause.setAttribute('aria-label', "Reprendre l'animation");
-      boutonPause.setAttribute('title', "Reprendre l'animation");
-      boutonPause.setAttribute('data-infobulle', 'Reprendre');
-      boutonPause.innerHTML = pictogrammeSvg('lecture', { taille: 15 });
-    }
-  });
-
-  boutonRejouer?.addEventListener('click', () => {
     if (estAnimationReduite()) {
       appliquerArriveeStatique();
-      return;
+    } else if (!timelineReussite || timelineReussite.progress() === 1) {
+      jouerCelebrationAnimee();
+    } else if (timelineReussite.paused()) {
+      timelineReussite.resume();
+      majBoutonLecture(true);
+    } else {
+      timelineReussite.pause();
+      majBoutonLecture(false);
     }
-    jouerCelebrationAnimee();
   });
 
   boutonPasser?.addEventListener('click', () => {

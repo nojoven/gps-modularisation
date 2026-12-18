@@ -65,8 +65,6 @@ const TRACES_PICTOGRAMMES = Object.freeze({
     '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',
   lecture:
     '<polygon points="7 5 19 12 7 19 7 5"/>',
-  rejouer:
-    '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/>',
   passer:
     '<polygon points="5 5 14 12 5 19 5 5"/><line x1="18" y1="5" x2="18" y2="19"/>',
   menu:

@@ -16,7 +16,7 @@ import { gsap } from '../../vendor/gsap/index.js';
 import { ScrollTrigger } from '../../vendor/gsap/ScrollTrigger.js';
 import { DrawSVGPlugin } from '../../vendor/gsap/DrawSVGPlugin.js';
 import { MotionPathPlugin } from '../../vendor/gsap/MotionPathPlugin.js';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.13';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.20';
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
 
@@ -38,9 +38,9 @@ function estAnimationReduite() {
 
 /**
  * Met à jour l'icône, l'infobulle, `aria-pressed` et le nom accessible du
- * bouton pause/reprendre.
+ * bouton de lecture.
  *
- * @param {HTMLButtonElement|null} bouton Bouton pause/reprendre.
+ * @param {HTMLButtonElement|null} bouton Bouton de lecture.
  * @param {boolean} enPause `true` si l'animation est en pause.
  */
 function majBoutonPause(bouton, enPause) {
@@ -48,9 +48,9 @@ function majBoutonPause(bouton, enPause) {
     return;
   }
   const libelle = enPause
-    ? "Reprendre l'animation de la route"
-    : "Mettre en pause l'animation de la route";
-  const infobulle = enPause ? 'Reprendre' : 'Mettre en pause';
+    ? "Lancer l'animation"
+    : "Mettre en pause l'animation";
+  const infobulle = enPause ? 'Lancer' : 'Mettre en pause';
   bouton.setAttribute('aria-pressed', String(enPause));
   bouton.setAttribute('aria-label', libelle);
   bouton.setAttribute('title', libelle);
@@ -96,10 +96,15 @@ export function animerRouteSvg(conteneur, { declencheurScroll = false } = {}) {
     }
   }
 
+  function signalerFin() {
+    enPause = true;
+    majBoutonPause(boutonPause, true);
+  }
+
   /** Affiche immédiatement la route complète en mode statique. */
   function appliquerStatique() {
     nettoyerTimelines();
-    enPause = false;
+    signalerFin();
     gsap.set(troncons, { drawSVG: '0% 100%', opacity: 1 });
     gsap.set(points, { opacity: 1, scale: 1, transformOrigin: 'center center' });
     if (etiquettes.length > 0) {
@@ -163,10 +168,11 @@ export function animerRouteSvg(conteneur, { declencheurScroll = false } = {}) {
       ...configTl,
       onComplete() {
         if (!marqueur || !cheminGlobal || estAnimationReduite()) {
+          signalerFin();
           return;
         }
         // Boucle douce du marqueur le long des cinq phases, avec arrêt calme à l'arrivée
-        const boucle = gsap.timeline({ repeat: -1, repeatDelay: 2.6 });
+        const boucle = gsap.timeline({ repeat: -1, repeatDelay: 2.6, onComplete: signalerFin });
         boucle.to(marqueur, {
           duration: 4.8,
           ease: 'power1.inOut',
@@ -242,16 +248,15 @@ export function animerRouteSvg(conteneur, { declencheurScroll = false } = {}) {
     timelineIntro = intro;
   }
 
-  // Unique bouton pause / reprendre
   boutonPause?.addEventListener('click', () => {
-    enPause = !enPause;
-    if (enPause) {
-      timelineIntro?.pause();
-      timelineParcours?.pause();
-    } else {
-      timelineIntro?.resume();
-      timelineParcours?.resume();
+    if (estAnimationReduite()) return;
+    const active = timelineParcours ?? timelineIntro;
+    if (!active || active.totalProgress() === 1) {
+      lancerAnimation(false);
+      return;
     }
+    enPause = !enPause;
+    active.paused(enPause);
     majBoutonPause(boutonPause, enPause);
   });
 

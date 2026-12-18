@@ -5,12 +5,12 @@
  *  1. Construction du dossier RESSOURCES dans Teams (BC / Modules / OP,
  *     PRESENTIEL et DISTANCIEL CAPSULES / NON CAPSULES, sous-dossiers par
  *     discipline) ;
- *  2. Tri à l'étape 11 entre l'existant validé et la commande à produire
- *     (étape 12, mail M6).
+ *  2. Tri des ressources existantes (étape 11) ;
+ *  3. Commande de production à partir des feuilles modules (étape 12, mail M6).
  */
 
 import { ROLES } from '../../donnees/processus.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.13';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.20';
 
 /**
  * Retourne la couleur officielle d'un rôle depuis `donnees/processus.js`.
@@ -119,8 +119,8 @@ export function monterSchemaIdentifier(conteneur) {
             ${pictogrammeSvg('controle', { taille: 22 })}
           </span>
           <div>
-            <h3>Le tri : existant validé ou ressource à commander (étapes 11 et 12)</h3>
-            <p>Le contrôleur qualité vérifie chaque ressource transmise avec la grille de conformité avant toute commande de production.</p>
+            <h3>Le tri des ressources existantes (étape 11)</h3>
+            <p>Le contrôleur qualité vérifie chaque ressource transmise avec la grille de conformité.</p>
           </div>
         </div>
 
@@ -139,23 +139,34 @@ export function monterSchemaIdentifier(conteneur) {
 
           <div class="tri-sorties">
             <div class="tri-issue tri-issue-valide" data-schema-element>
-              <span class="tri-issue-etiquette">Existant validé</span>
-              <h4>Ressource conforme conservée</h4>
-              <p>Réutilisée telle quelle dans le parcours : elle ne part pas en commande de production.</p>
+              <span class="tri-issue-etiquette">Conforme</span>
+              <h4>Ressource conforme</h4>
+              <p>Validée avec la grille de conformité.</p>
             </div>
 
-            <div class="tri-issue tri-issue-commande" data-schema-element>
-              <span class="tri-issue-etiquette">À produire · Étape 12</span>
-              <h4>Commande de production (mail M6)</h4>
-              <p>
-                Le
-                <span class="badge-role" style="background-color: ${echapperHtml(couleurRole('pilote'))};">
-                  ${echapperHtml(libelleRole('pilote'))}
-                </span>
-                envoie la liste des <strong>CAPSULES</strong> et <strong>NON CAPSULES</strong> à produire au
-                <span class="badge-role" style="background-color: ${echapperHtml(couleurRole('concepteur'))};">${echapperHtml(libelleRole('concepteur'))}</span>.
-              </p>
+            <div class="tri-issue tri-issue-rejet" data-schema-element>
+              <span class="tri-issue-etiquette">Rejetée</span>
+              <h4>Ressource rejetée avec motif</h4>
+              <p>Chaque rejet est motivé.</p>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="schema-bloc-carte">
+        <div class="schema-bloc-entete">
+          <span class="schema-bloc-picto phase-picto-3" aria-hidden="true">
+            ${pictogrammeSvg('phase-3', { taille: 22 })}
+          </span>
+          <div>
+            <h3>La commande de production (étape 12)</h3>
+            <p>
+              Le
+              <span class="badge-role" style="background-color: ${echapperHtml(couleurRole('pilote'))};">${echapperHtml(libelleRole('pilote'))}</span>
+              commande au
+              <span class="badge-role" style="background-color: ${echapperHtml(couleurRole('concepteur'))};">${echapperHtml(libelleRole('concepteur'))}</span>
+              les <strong>CAPSULES</strong> et <strong>NON CAPSULES</strong> à produire, identifiées dans les feuilles modules du tableau de modularisation à l'étape 6 (mail M6).
+            </p>
           </div>
         </div>
       </div>

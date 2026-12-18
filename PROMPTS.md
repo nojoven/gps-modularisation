@@ -1,3 +1,5 @@
+> **Archive historique** — Ce fichier retrace la construction initiale du site. Le site compte aujourd’hui huit pages. Three.js fait désormais partie du chantier. Les mentions de « bonus » ci-dessous correspondent au plan initial.
+
 # PROMPTS À DONNER À L'AGENT, UN PAR UN, DANS L'ORDRE
 
 Le site compte **huit pages** : l'accueil, La modularisation, une page par phase et Vue d'ensemble. Il y a **9 prompts**, plus un bonus 3D à faire seulement une fois le site en ligne.
@@ -85,7 +87,7 @@ Complète index.html sous les deux sections du prompt 4. Les textes viennent de 
 3. « Pourquoi INNOPIA » : CONSTAT, puis RAISON_D_ETRE et AMBITION en citations ; une frise HISTORIQUE, de 2022 à 2029, qui se dessine au défilement, conclue par LECON_INNOPIA_1.
 4. « Ce qu'INNOPIA n'est pas » : CE_QUE_CE_N_EST_PAS.
 5. « Ce qui change pour vous » : GESTE_PROFESSIONNEL, les verbes d'avant qui se transforment en verbes d'après ; puis MODULARISATION (avant → après, et le processus commun qui mène de l'un à l'autre).
-6. Le LEGO : une formation monobloc qui s'éclate en briques génériques, puis trois parcours qui assemblent des briques différentes vers la même certification.
+6. Le LEGO : une formation monobloc qui s'éclate en blocs et modules génériques, puis trois parcours qui assemblent des modules différents vers la même certification.
 7. La rotation (donnees/rotations.js) : une rotation s'éclate en une semaine d'école et deux semaines en entreprise, puis se répète le long de la route ; des modules génériques (« Module A », « Module B »…) viennent s'y poser, pour montrer ce que fait l'onglet « 4. ORDONNANCEMENT HORAIRE », où chaque rotation s'appelle un « Stage ». Aucun chiffre d'heures, aucun nombre de rotations, aucune formation réelle.
 8. L'exemple concret, d'après sources/Documentation fonctionnelle.pdf §10 : une fois importée, la formation s'organise dans l'application en Bloc › Module › Objectif › Activité, et un bloc déjà acquis s'éteint pendant que la route le contourne. Exemple fictif, sans chiffres, présenté comme tel.
 9. Le rappel de la route (composant du prompt 4) : 5 phases, 20 étapes, 6 postes de contrôle, puis 4 étapes après la mise en exploitation.

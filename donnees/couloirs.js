@@ -1,0 +1,46 @@
+/** Intitulés du kit (§5) et textes de la section des couloirs. */
+export const TITRES_COURTS = [
+  "Décision d'ouverture",
+  "Préparation des travaux",
+  "Lancement",
+  "Ingénierie de modularisation",
+  "Validation métier",
+  "Ingénierie pédagogique",
+  "Finalisation",
+  "Validation qualité et conformité réglementaire",
+  "Commande de recensement",
+  "Transmission des ressources",
+  "Validation des ressources existantes",
+  "Commande de production",
+  "Conception (phase 1)",
+  "Publication en bac à sable",
+  "Relecture et recettage",
+  "Ajustement (phase 2)",
+  "Publication définitive",
+  "Clôture de l'ingénierie",
+  "Administration du parcours",
+  "Validation de l'import"
+];
+
+export const TEXTES_COULOIRS = {
+  "route": "Cinq phases, vingt étapes, six postes de contrôle.",
+  "couloirs": "Chaque étape a un porteur, un livrable et un destinataire fixés par le processus ; le critère de sortie rend le passage de relais vérifiable.",
+  "ordre": "Les couloirs suivent l'ordre où chaque rôle entre dans le processus ; cet ordre ne dit pas qui est au-dessus de qui.",
+  "controle": "Poste de contrôle : le valideur répond par écrit dans la grille de qualité : validé, validé avec réserves (réserves listées) ou refusé (motif et délai de reprise).",
+  "ingenierie": "Valide la finalisation de la phase Ingénierie.",
+  "fin": "Le processus s'arrête à l'étape 20.",
+  "sansRole": "Choisissez votre rôle plus haut pour voir votre couloir.",
+  "titre": "Qui tient le dossier",
+  "votre": "Votre couloir",
+  "lecture": "Lancer l'animation",
+  "pause": "Mettre en pause l'animation",
+  "passer": "Passer l'animation",
+  "avant": "Étape précédente",
+  "apres": "Étape suivante",
+  "tenu": "Tenu par",
+  "livrable": "Livrable",
+  "critere": "Critère de sortie",
+  "passe": "Passe la main à",
+  "etape": "Étape",
+  "poste": "Poste de contrôle"
+};

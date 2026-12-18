@@ -38,7 +38,7 @@ export const ROLES = [
   { id: "controleur",    libelle: "Contrôleur qualité pédagogique",     couleur: "#FCFCCA" },
   { id: "concepteur",    libelle: "Concepteur numérique",               couleur: "#FFDDA6" },
   { id: "lms",           libelle: "Gestionnaire LMS",                   couleur: "#FFD6F5" },
-  { id: "admin",         libelle: "Administrateur pédagogique INNOP'IA", couleur: "#FFD9D9" }
+  { id: "admin",         libelle: "Administrateur pédagogique INNOPIA", couleur: "#FFD9D9" }
 ];
 
 /**

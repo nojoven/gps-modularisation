@@ -6,11 +6,11 @@
  *  en respectant le rythme alterné des fonds (`AGENTS.md § 2`).
  */
 
-import { VIDEOS } from '../../donnees/medias.js?v=9.13';
-import { rendreVideo } from './video.js?v=9.13';
-import { mailsPourPhase } from '../logique/fiches.js?v=9.13';
+import { VIDEOS } from '../../donnees/medias.js?v=9.20';
+import { rendreVideo } from './video.js?v=9.20';
+import { mailsPourPhase } from '../logique/fiches.js?v=9.20';
 import { urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.13';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.20';
 
 /**
  * Échappe les caractères spéciaux HTML.

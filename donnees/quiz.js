@@ -189,7 +189,7 @@ export const QUESTIONS = [
   {
     id: "p-recettage", phase: "produire",
     question: "Qui relit et recette les ressources digitales produites ?",
-    choix: ["L'équipe pédagogique", "Le commanditaire", "L'administrateur pédagogique INNOP'IA", "Le pilote de programme"],
+    choix: ["L'équipe pédagogique", "Le commanditaire", "L'administrateur pédagogique INNOPIA", "Le pilote de programme"],
     bonne: 0,
     explication: "À l'étape 15, poste de contrôle, un référent par discipline vérifie la pertinence pédagogique, remplit la feuille 04 de la grille qualité et laisse ses commentaires dans le LMS.",
     source: "Excel, étape 15"
@@ -208,9 +208,9 @@ export const QUESTIONS = [
   {
     id: "in-admin", phase: "integrer",
     question: "Qui administre le parcours dans l'espace INNOPIA ?",
-    choix: ["L'administrateur pédagogique INNOP'IA", "Le gestionnaire LMS", "Le concepteur numérique", "L'ingénieur modularisation"],
+    choix: ["L'administrateur pédagogique INNOPIA", "Le gestionnaire LMS", "Le concepteur numérique", "L'ingénieur modularisation"],
     bonne: 0,
-    explication: "À l'étape 19, l'administrateur pédagogique INNOP'IA complète la feuille 6, l'importe et saisit le parcours de positionnement.",
+    explication: "À l'étape 19, l'administrateur pédagogique INNOPIA complète la feuille 6, l'importe et saisit le parcours de positionnement.",
     source: "Excel, étape 19"
   },
   {
@@ -385,15 +385,15 @@ export const QUESTIONS = [
     question: "Qui valide la fin de l'ingénierie et demande l'import de la formation dans l'espace INNOPIA ?",
     choix: ["Le pilote de programme", "Le commanditaire", "L'ingénieur modularisation", "Le contrôleur qualité pédagogique"],
     bonne: 0,
-    explication: "À l'étape 18, le pilote de programme valide la finalisation de la phase Ingénierie. Il écrit aussi à l'administrateur pédagogique INNOP'IA pour que la formation puisse être importée.",
+    explication: "À l'étape 18, le pilote de programme valide la finalisation de la phase Ingénierie. Il écrit aussi à l'administrateur pédagogique INNOPIA pour que la formation puisse être importée.",
     source: "Excel, étape 18 ; kit §5, étape 18"
   },
   {
     id: "s-relais-import", phase: "integrer",
-    question: "Mise en situation. Vous êtes administrateur pédagogique INNOP'IA. L'import est terminé sans ligne en erreur et le parcours de positionnement est saisi. À qui passez-vous la main ?",
+    question: "Mise en situation. Vous êtes administrateur pédagogique INNOPIA. L'import est terminé sans ligne en erreur et le parcours de positionnement est saisi. À qui passez-vous la main ?",
     choix: ["Au pilote de programme", "Au commanditaire", "Au gestionnaire LMS", "À l'équipe pédagogique"],
     bonne: 0,
-    explication: "À l'étape 19, l'administrateur pédagogique INNOP'IA passe la main au pilote de programme. Le pilote vérifie alors l'import, à l'étape 20, dernier poste de contrôle du processus.",
+    explication: "À l'étape 19, l'administrateur pédagogique INNOPIA passe la main au pilote de programme. Le pilote vérifie alors l'import, à l'étape 20, dernier poste de contrôle du processus.",
     source: "Excel, étape 19 ; kit §5, étape 19"
   },
   {

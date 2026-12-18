@@ -41,12 +41,12 @@ Ce cadre fixe la destination, pas la quantité de moyens. **Mets des animations,
 - Un recalcul d'itinéraire ne contourne **jamais** un poste de contrôle.
 
 ### La vue éclatée, procédé visuel principal
-Chaque concept, chaque phase et chaque étape importante se présente d'abord **fermé**, sous la forme d'un bloc compact et lisible, puis **s'ouvre au défilement** : les pièces s'écartent, se nomment, se relient par des traits, et l'on comprend de quoi le tout est fait. Le défilement inverse referme le bloc. Ce procédé s'applique par exemple :
+Chaque concept, chaque phase et chaque étape importante se présente d'abord **fermé**, sous la forme d'un bloc compact et lisible, puis **s'ouvre au défilement ou au clic** : les pièces s'écartent, se nomment, se relient par des traits, et l'on comprend de quoi le tout est fait. Ce procédé s'applique par exemple :
 - à une **phase**, qui s'éclate en ses étapes ;
 - à une **étape**, qui s'éclate en porteur, actions, moyens, livrable, critère de sortie et relais ;
 - au **tableau de modularisation**, qui s'éclate en ses feuilles (0 à 6, feuilles modules, POSI, EVAL) ;
-- à la **formation**, qui s'éclate en blocs de compétences, modules, objectifs et activités ;
-- au **dossier RESSOURCES**, qui s'éclate en son arborescence (BC, modules, OP, présentiel, distanciel capsules et non capsules) ;
+- à la **formation**, qui s'éclate en blocs, puis en modules, chaque module s'ouvrant sur ses compétences, ses objectifs, son positionnement et son évaluation ;
+- au **dossier RESSOURCES**, qui s'éclate en son arborescence (BC, modules, OP, présentiel, distanciel capsules et non capsules, puis disciplines) ;
 - à la **codification unique**, dont les trois occurrences (tableau, import, LMS) viennent s'aligner.
 
 ### « Du même parcours pour tous au parcours de chacun », modèle mental de la page La modularisation
@@ -84,7 +84,7 @@ Les couleurs relevées sur les captures de l'équipe sont un point de départ, �
 - **HTML, CSS et JavaScript vanille** en modules ES (`<script type="module">`). Aucun framework, aucune compilation, aucun TypeScript, aucun `npm install` pour faire tourner le site.
 - Bibliothèques **hébergées localement**, avec un **numéro de version exact** (jamais `latest`), importées par chemin relatif (aucune importmap, aucun CDN, aucun serveur tiers) :
   - **GSAP** `3.15.1` dans `vendor/gsap/`, avec ScrollTrigger, MotionPathPlugin et DrawSVGPlugin (Flip si utile, copié de la même version) : vues éclatées au défilement, route qui se dessine, marqueur qui avance, relais d'un livrable.
-  - **Three.js** : **en bonus seulement, une fois le site terminé et en ligne**, copié lui aussi dans `vendor/`. Deux scènes au plus : la route en survol (accueil) et le tableau de modularisation en couches qui s'écartent (Concevoir). D'ici là, ces deux scènes sont des animations SVG et GSAP de même intention. Chargement différé (`import()` dynamique) quand la scène approche de l'écran, rendu suspendu hors de l'écran, repli SVG si WebGL manque.
+  - **Three.js** `0.187.0` dans `vendor/three/` fait partie du chantier. Une seule scène par page. Une scène 3D ne se justifie que si elle fait comprendre ce que le plat montre mal. Le socle `js/animations/scene-3d.js` diffère l'import local jusqu'à l'entrée à l'écran, avec WebGL 2, au moins 1 024 px de largeur et les animations autorisées par le site et le système. Conserve le repli SVG tant que la 3D n'est pas prête ou si une condition manque. Suspends le rendu hors écran et quand l'onglet est masqué. Libère les ressources à l'arrêt et à la sortie de page.
   - **Splide** `4.1.4` dans `vendor/splide/` : carrousels accessibles.
   - **Polices** Source Sans 3 et Source Serif 4 en `.woff2` dans `fonts/` (avec leur licence `OFL.txt`), déclarées par `@font-face` locaux dans `css/fonts.css` (`font-display: swap`).
 - **Pas de htmx, pas de jQuery, pas d'autre bibliothèque** sans mon accord écrit. Pour charger un fichier : `fetch()` natif.
@@ -213,16 +213,20 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 
 ## 8. Animations
 
+- Chaque animation a un seul bouton de lecture. Il porte « Lancer l'animation » à l'arrêt, en pause ou à la fin, et « Mettre en pause l'animation » pendant la lecture.
 - Chaque animation **explique** quelque chose ; si on ne sait pas dire quoi, on la supprime.
 - Elles se déclenchent au défilement (ScrollTrigger) ou à l'action de l'utilisateur, se rejouent, se mettent en pause et respectent `prefers-reduced-motion` ainsi que l'interrupteur global. Utilise `gsap.matchMedia()` pour basculer proprement.
 - Aucune information n'est transmise **seulement** par une animation, une couleur ou une vidéo : il existe toujours un texte équivalent.
 - Fluidité visée : 60 images par seconde sur un ordinateur de bureau ordinaire. Aucune animation ne bloque la lecture.
+- Jamais de défilement détourné (vitesse ou sens du défilement modifiés) ni de parallaxe. Un épinglage reste court, moins d'une hauteur d'écran, et ce qui est apparu au défilement reste affiché.
+- Une animation en plusieurs temps avance au clic ou au clavier, temps par temps ; elle ne s'enchaîne seule qu'après « Lancer l'animation ».
+- On anime ce qui change (un relais, un état) ; ce qui reste stable reste immobile.
 
 ---
 
 ## 9. Vidéos et images
 
-- Un composant réutilisable `js/vues/video.js` accepte un fichier mp4 local (moins de 50 Mo, sous-titres `.vtt`) **ou** une adresse de vidéo intégrée, et affiche une transcription dépliable.
+- Un composant réutilisable `js/vues/video.js` lit un fichier mp4 local (moins de 50 Mo, sous-titres `.vtt`) et affiche une transcription dépliable. Aucune vidéo n'est hébergée ailleurs que sur le site.
 - La section vidéo reste masquée tant que `src` vaut `null`. Pour la faire apparaître, renseigne `src`, `sousTitres` et `transcription` dans `donnees/medias.js`.
 - Toutes les vidéos et images sont déclarées dans `donnees/medias.js`. Pour en ajouter une, je modifie seulement ce fichier.
 
@@ -239,7 +243,7 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
   - Données officielles : `donnees/` (ne jamais modifier sans accord explicite, ne jamais supprimer une donnée pour faire passer un test).
   - Logique métier pure et testable sans DOM : `js/logique/`.
   - Rendu DOM et interactions : `js/vues/`.
-  - Séquences GSAP (ou Three.js bonus) : `js/animations/`.
+  - Séquences GSAP ou Three.js : `js/animations/`.
   - Points d'entrée de page : `js/pages/`.
   - Styles partagés et modules par composant : `css/` et `css/composants/`.
   - Fichiers temporaires, scripts d'audit et captures : **toujours hors du dossier du site**.
@@ -261,22 +265,20 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 
 ## 12. Méthode de travail
 
-1. Avant d'écrire du code, **présente un plan court et attends mon accord.**
-2. Travaille par petits lots. À la fin de chacun :
-   - lance `node --test` ;
-   - lance `node outils/serveur.mjs`, **ouvre http://localhost:8080 dans ton navigateur intégré**, vérifie la page et la console, fais une capture d'écran, **puis arrête toujours le serveur local** ;
-   - corrige toi-même les erreurs que tu vois avant de me rendre la main ;
-   - applique la **liste de nettoyage de fin de lot** :
+1. Une tâche par lot. Chaque lot arrive par une consigne qui nomme la branche de départ, la branche de travail `codex/…` et la branche visée par la pull request.
+2. Lis d'abord ce fichier, puis chaque fichier avant de le modifier. Si une consigne est ambiguë, contradictoire ou impossible, ou si une source manque, signale-le dans la pull request au lieu de contourner ou d'inventer. Si la consigne demande un plan, présente-le avant d'écrire du code.
+3. À la fin de chaque lot :
+   - lance `node --test` et recopie son résultat exact dans la pull request ;
+   - lance `node outils/serveur.mjs`, vérifie les pages touchées et leur console dans un navigateur, fais les captures demandées, puis arrête le serveur ;
+   - applique la liste de nettoyage de fin de lot :
      1. aucun code mort, aucune règle CSS orpheline, aucun export JS inutilisé ;
      2. aucun fichier ni image inutilisé (sauf fichiers conservés volontairement en réserve et signalés dans `ARCHITECTURE.md`) ;
      3. version anti-cache `?v=` alignée partout via `node outils/version.mjs` ;
      4. `ARCHITECTURE.md` à jour (< 100 lignes, sans chemin local ni nom de personne) ;
      5. `tests/qualite.test.js` et `tests/securite.test.js` verts dans `node --test` ;
-   - résume en cinq lignes ce qui a changé.
-3. Si une consigne te paraît contradictoire ou impossible, dis-le au lieu de contourner.
+   - décris dans la pull request les fichiers créés, modifiés et supprimés, avec leur nombre de lignes, et tout point douteux.
 4. Ne crée aucun bouton ou lien qui ne mène nulle part.
-5. **Tiens à jour `JOURNAL.md`** (< 150 lignes ; l'historique détaillé est archivé dans `JOURNAL-archive.md`, exclu de Git) à la fin de chaque lot : date, lot traité, ce qui est fait, ce qui reste, problèmes connus. Un autre agent doit pouvoir reprendre le travail en lisant `PASSATION.md` puis `JOURNAL.md`.
-6. **Git** : n'utilise git que si je t'ai donné le chemin complet de `git.exe`. N'ajoute à Git que des fichiers nommés explicitement (jamais `git add -A`, `git add .` ni `git add -f`), et jamais `JOURNAL.md`, `JOURNAL-archive.md`, `PASSATION.md` ni `sources/`. N'installe jamais rien et ne modifie pas le PATH.
+5. Git : ne pousse jamais sur `main`, `dev` ni `three`, et ne fusionne jamais : la fusion revient au responsable du site, après relecture. N'ajoute à Git que des fichiers nommés explicitement (jamais `git add -A`, `git add .` ni `git add -f`), et jamais `JOURNAL.md`, `JOURNAL-archive.md`, `PASSATION.md` ni `sources/`. Ne modifie `.github/` que si la consigne le demande.
 
 ---
 
@@ -285,6 +287,15 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 À chaque modification, avant tout commit ou compte rendu, assure-toi qu'aucun fichier du dépôt ne contient de code malicieux, problématique ou dangereux pour le site, les utilisateurs, le poste ou l'entreprise :
 - **Aucune exécution dynamique ni injection** : jamais d'`eval`, `new Function`, `document.write`, `javascript:`, gestionnaires HTML inline (`onclick=`, `onerror=`, `onload=`), ni `<script>`/`<foreignObject>` dans les SVG ; toute donnée insérée en HTML passe par `echapperHtml` et toute URL média (`js/vues/video.js`) est validée.
 - **Zéro serveur tiers, zéro traceur, zéro fuite** : aucun `fetch`/`XHR`/`WebSocket`/`sendBeacon` caché, aucun cookie, aucune donnée personnelle, **aucun domaine externe autorisé** dans les fichiers publiés (GSAP, Splide et les polices Source Sans 3 / Source Serif 4 sont hébergés localement dans `vendor/` et `fonts/`), aucun chemin local Windows ni secret/jeton, et `sources/`, `PASSATION.md`, `JOURNAL.md` strictement exclus du dépôt.
-- **CSP stricte sans script en ligne** : les huit pages HTML déclarent `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'` et chargent leurs scripts par `<script type="module" src="...">` (aucun script en ligne ni `importmap`). **Note** : `frame-src 'none'` devra être ouvert (sur le domaine strict de l'hébergeur retenu) le jour où une vidéo hébergée ailleurs sera intégrée dans `donnees/medias.js`.
+- **CSP stricte sans script en ligne** : les huit pages HTML déclarent `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'` et chargent leurs scripts par `<script type="module" src="...">` (aucun script en ligne ni `importmap`).
 - **Outils locaux sûrs** : `outils/serveur.mjs` écoute uniquement sur `127.0.0.1`, interdit la traversée de chemin (`path.relative`) et bloque les fichiers cachés et dossiers internes.
 - **Garde-fou automatisé** : `tests/securite.test.js` est exécuté à chaque `node --test` (en local et dans GitHub Actions avant toute publication) ; ne le contourne ni ne l'affaiblis jamais sans accord explicite.
+
+---
+
+## 14. Performances
+
+- Mesurer avant de corriger : Chrome, onglet Réseau, cache désactivé, 4G lente ; onglet Performance. Penser aux postes modestes et aux autres navigateurs que Chrome.
+- Three.js est chargé seulement sur la page qui s'en sert et seulement à l'entrée à l'écran (WebGL, 1 024 px au moins, animations autorisées) ; une scène par page ; rendu suspendu hors écran et onglet masqué ; ressources libérées ; densité de pixels plafonnée à 1,5.
+- N'animer que transform et opacity ; CSS pour les effets simples, GSAP pour les séquences orchestrées.
+- Images à leur taille d'affichage, chargées en différé sous la première fenêtre ; vidéos sans téléchargement avant le clic.

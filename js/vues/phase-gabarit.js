@@ -14,22 +14,22 @@ import {
   phasePrecedente,
   phaseSuivante
 } from '../logique/navigation.js';
-import { monterSuiviRole } from './suivi-role.js?v=9.13';
-import { monterRoute, surlignerEtapesRoute } from './route.js?v=9.13';
+import { monterSuiviRole } from './suivi-role.js?v=9.20';
+import { monterRoute, surlignerEtapesRoute } from './route.js?v=9.20';
 import {
   monterLogigramme,
   marquerEtapeCouranteLogigramme,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.13';
+} from './logigramme.js?v=9.20';
 import {
   monterEtapesEclatees,
   surlignerRoleEtapesEclatees,
   ouvrirEtapeMobile
-} from './phase-etapes.js?v=9.13';
-import { monterCarrouselKit } from './carrousel-kit.js?v=9.13';
-import { monterQuiz } from './quiz.js?v=9.13';
-import { construireStructurePagePhase } from './phase-structure.js?v=9.13';
-import { initialiserAnimationsPhase } from '../animations/phase.js?v=9.13';
+} from './phase-etapes.js?v=9.20';
+import { monterCarrouselKit } from './carrousel-kit.js?v=9.20';
+import { monterQuiz } from './quiz.js?v=9.20';
+import { construireStructurePagePhase } from './phase-structure.js?v=9.20';
+import { initialiserAnimationsPhase } from '../animations/phase.js?v=9.20';
 
 /**
  * Monte l'ensemble du gabarit d'une page de phase.
@@ -102,8 +102,9 @@ export function monterPagePhase({
   });
   monterCarrouselKit(hoteKit, phase.id);
 
+  let suivreTableau;
   if (monterSectionSpecifique && hoteSpecifique) {
-    monterSectionSpecifique(hoteSpecifique);
+    suivreTableau = monterSectionSpecifique(hoteSpecifique);
   }
 
   const hoteExemple = document.getElementById('hote-exemple-concret');
@@ -126,6 +127,7 @@ export function monterPagePhase({
   monterSuiviRole(hoteRole, phase.id, (resume) => {
     const numeros = resume ? resume.numerosPrincipaux : [];
     const role = resume ? resume.role : null;
+    if (phase.id === 'concevoir') suivreTableau?.(role?.id ?? null);
     surlignerEtapesRoute(hoteRoute, numeros, role);
     surlignerRoleLogigramme(hoteLogi, numeros);
     surlignerRoleLogigramme(hoteSommaire, numeros);

@@ -25,9 +25,9 @@ D'autres boutons du panneau Studio peuvent servir au site, s'ils apparaissent da
 ## Où la mettre
 
 - **Fichier léger (moins de 50 Mo)** : copie-le dans `gps-modularisation/medias/`.
-- **Fichier plus lourd** : mets-le en ligne sur YouTube en **non répertorié**, puis copie l'adresse. YouTube produit aussi des sous-titres, qu'il faut relire.
-- Puis, dans Antigravity : « Ajoute la vidéo [fichier ou adresse] à la phase [X] dans donnees/medias.js, avec cette légende : [une phrase]. »
-- Les vidéos doivent avoir des **sous-titres** ou une **transcription**, que le site affiche sous la vidéo.
+- **Fichier plus lourd** : compresse-le pour qu'il reste sous 50 Mo. Aucune vidéo n'est hébergée ailleurs que sur le site.
+- Puis, dans la consigne du lot suivant : « Ajoute la vidéo [fichier mp4 local] à la phase [X] dans donnees/medias.js, avec cette légende : [une phrase]. »
+- Les vidéos doivent avoir des **sous-titres** `.vtt` et une **transcription**, que le site affiche sous la vidéo.
 
 ## Les consignes, une par vidéo
 
@@ -42,7 +42,7 @@ Ton clair, posé, sans jargon non expliqué. Durée courte.
 
 **V0 — La modularisation en trois minutes (La modularisation)**
 ```
-Explique ce qu'est la modularisation d'une formation : la découper en briques (blocs de compétences, modules, objectifs) que des parcours différents assemblent vers la même certification. Ne cite aucune formation particulière, aucun nombre d'heures, aucune durée. Puis présente la route : cinq phases, vingt étapes et six postes de contrôle jusqu'à la mise en exploitation.
+Explique ce qu'est la modularisation d'une formation : la découper en blocs et modules, en précisant les objectifs de chaque module. Des parcours différents assemblent ces modules vers la même certification. Ne cite aucune formation particulière, aucun nombre d'heures, aucune durée. Puis présente la route : cinq phases, vingt étapes et six postes de contrôle jusqu'à la mise en exploitation.
 ```
 
 **V1 — Cadrer (étapes 1 à 3)**

@@ -9,20 +9,20 @@
  *  neuf rôles, « Votre mission », le départ vers Cadrer et les animations.
  */
 
-import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.13';
+import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.20';
 import {
   monterEntreeModularisation,
   monterQuatreRaisons,
   monterVotreMission
-} from '../vues/modularisation-sections.js?v=9.13';
-import { monterSectionParcoursAdapte } from '../vues/modularisation-parcours.js?v=9.13';
+} from '../vues/modularisation-sections.js?v=9.20';
+import { monterSectionParcoursAdapte } from '../vues/modularisation-parcours.js?v=9.20';
 import {
   monterSectionCeQuiChange,
   monterDepartCadrer
-} from '../vues/accueil-innopia.js?v=9.13';
-import { monterSectionRouteEtRole } from '../vues/accueil-roles.js?v=9.13';
-import { initialiserAnimationsAccueil } from '../animations/accueil.js?v=9.13';
-import { initialiserAnimationParcours } from '../animations/modularisation-parcours.js?v=9.13';
+} from '../vues/accueil-innopia.js?v=9.20';
+import { monterSectionRouteEtRole } from '../vues/accueil-roles.js?v=9.20';
+import { initialiserAnimationsAccueil } from '../animations/accueil.js?v=9.20';
+import { initialiserAnimationParcours } from '../animations/modularisation-parcours.js?v=9.20';
 
 initialiserMiseEnPage({ pageCourante: 'modularisation' });
 
@@ -36,4 +36,12 @@ monterDepartCadrer(document.getElementById('modularisation-depart'));
 
 const principal = document.getElementById('contenu-principal');
 initialiserAnimationsAccueil(principal);
-initialiserAnimationParcours(principal);
+// Réinstaller les observateurs lors du retour depuis le cache de navigation.
+function activerParcours() {
+  const detruire = initialiserAnimationParcours(principal);
+  window.addEventListener('pagehide', detruire, { once: true });
+}
+activerParcours();
+window.addEventListener('pageshow', evenement => {
+  if (evenement.persisted) activerParcours();
+});

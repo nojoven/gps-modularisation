@@ -78,7 +78,14 @@
 }
 
 .boucle-noeud.est-sortie {
-  border-color: var(--phase-4-texte);
+  border-color: var(--couleur-bordure-forte);
+}
+
+.boucle-porteurs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+  margin-top: var(--espace-m);
 }
 
 /* Phase 5 — Intégrer : alignement des 3 codes + arrivée */
@@ -110,10 +117,8 @@
 }
 
 .alignement-code-bloc {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   gap: var(--espace-s);
   padding: 0.65rem var(--espace-l);
   border-radius: var(--rayon-s);
@@ -122,13 +127,32 @@
 }
 
 .alignement-code-puce {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-s);
+  padding: 0.3rem;
+  background: var(--couleur-surface);
+  border-radius: var(--rayon-pilule);
   font-family: var(--police-titre);
-  font-size: 1.08rem;
+  font-size: var(--taille-texte);
   font-weight: 700;
   color: var(--phase-5-texte);
 }
 
+.alignement-code-puce::before {
+  content: "";
+  flex: 0 0 0.8rem;
+  height: 0.8rem;
+  background: currentColor;
+}
+
+.code-bloc::before { border-radius: 0.1rem; }
+.code-module::before { border-radius: 50%; }
+.code-objectif::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
 .alignement-code-etat {
+  grid-column: 1 / -1;
   font-size: var(--taille-texte);
   color: var(--couleur-encre);
 }

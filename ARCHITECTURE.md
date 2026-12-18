@@ -10,13 +10,17 @@ Site pédagogique statique en HTML, CSS et JavaScript ES natifs (sans framework 
 | `donnees/` | **Source de vérité unique** : `processus.js` (phases, 20 étapes, 9 rôles), `responsabilites.js` (décisions et validations sourcées), `kit.js` (livrables, métadonnées des mails, fiches), `mails.js` (corps complets M1–M9), `innopia.js` (présentation, centres, `DEPLOIEMENT`), `page-modularisation.js` (contenus validés de `modularisation.html`), `rotations.js`, `quiz.js`, `medias.js`. |
 | `js/pages/` | Points d'entrée des pages : `accueil.js`, `modularisation.js`, `phase.js` et `vue-ensemble.js`. |
 | `js/logique/` | Fonctions **pures**, sans DOM, toutes couvertes par `node --test` (`navigation.js`, `roles.js`, `fiche-role.js`, `selection-route.js`, `logigramme.js`, `quiz.js`, `route.js`, `retard.js`, `fiches.js`, `sommaire.js`, `stockage.js`, `contraste.js`). |
-| `js/vues/` | Rendu DOM mince (≤ 300 lignes par fichier) : en-tête à 8 onglets (`entete.js` : menu repliable ≤ 1386 px, Région/CCI ≥ 1755 px, logo 40 px ≤ 1599 px), pied (`pied-page.js`, sans « Où trouver de l'aide »), orchestrateur (`mise-en-page.js`), sommaire (`sommaire*.js`), route (`route*.js`), accueil (`accueil-*.js`), page La modularisation (`modularisation-*.js`), gabarit et étapes de phase (`phase-*.js`), schémas propres (`schema-*.js`, dont `schema-exemple.js`), vue d'ensemble (`vue-ensemble.js`), liste du kit et carrousel des mails (`carrousel-kit.js`), postes de contrôle (`controle.js`), quiz (`quiz*.js`), vidéo (`video.js`), carte de Normandie (`carte-normandie.js`), pictogrammes (`pictogrammes.js`). |
-| `js/animations/` | Animations GSAP uniques au défilement ou à l'action (`accueil*.js`, `modularisation-parcours.js`, `route.js`, `phase*.js`, `vue-ensemble.js`, `reussite*.js`), respectant `prefers-reduced-motion` et l'interrupteur d'en-tête. |
+| `js/vues/` | Rendu DOM mince (≤ 300 lignes par fichier) : en-tête à 8 onglets (`entete.js` : menu repliable ≤ 1386 px, Région/CCI ≥ 1755 px, logo 40 px ≤ 1599 px), pied (`pied-page.js`, sans « Où trouver de l'aide »), orchestrateur (`mise-en-page.js`), sommaire (`sommaire*.js`), route (`route*.js`), accueil (`accueil-*.js`), page La modularisation (`modularisation-*.js`), gabarit et étapes de phase (`phase-*.js`), schémas propres (`schema-*.js`, dont `schema-exemple.js`), vue d'ensemble (`vue-ensemble.js`), liste du kit et carrousel des mails (`carrousel-kit.js`), postes de contrôle (`controle.js`), quiz (`quiz*.js`), lecteur MP4 local uniquement (`video.js`), carte de Normandie (`carte-normandie.js`), pictogrammes (`pictogrammes.js`). |
+| `js/animations/` | Animations GSAP au défilement ou à l'action (`accueil*.js`, `modularisation-parcours.js`, `route.js`, `phase*.js`, `vue-ensemble.js`, `reussite*.js`), respectant `prefers-reduced-motion` et l'interrupteur d'en-tête. |
 | `css/` | `variables.css` (palette, phases 1–5, échelle de texte, espacements), `fonts.css`, `base.css`, `animations.css` et 30 modules dans `css/composants/` (≤ 400 lignes chacun), chargés dans un ordre explicite. |
-| `vendor/` et `fonts/` | Dépendances locales exactes (`gsap` 3.15.1, `splide` 4.1.4) et polices `.woff2` (Source Sans 3, Source Serif 4) avec leurs licences. |
+| `vendor/` et `fonts/` | Dépendances locales exactes (`gsap` 3.15.1, `splide` 4.1.4, `three` 0.187.0) et polices `.woff2` (Source Sans 3, Source Serif 4) avec leurs licences. |
 | `images/logos/` | Favicons PNG/ICO, logos SVG INNOPIA, logos institutionnels Région / CCI et badge `label-ia.png`. |
 | `outils/` | `serveur.mjs` (serveur de prévisualisation local sur `127.0.0.1`) et `version.mjs` (source unique des `?v=`). |
 | `tests/` | Suite `node:test` (données, logique pure, contrastes WCAG, sécurité/CSP, version unique, qualité/tailles). |
+
+L’accueil utilise sa route SVG. Seule La modularisation charge `vendor/three/three.module.js` et sa dépendance `three.core.js`. Le socle `js/animations/scene-3d.js` attend l’entrée à l’écran, WebGL 2, au moins 1 024 px et les animations autorisées. Il gère une scène, sa visibilité et la libération de ses ressources. La poignée `demanderRendu()` rafraîchit une scène au repos. `boutonPause: false` laisse les commandes à la section. `tests/scene-3d.test.js` vérifie les conditions, le nettoyage, les imports et les empreintes des fichiers locaux.
+
+Dans `#comprendre-modularisation`, `js/vues/modularisation-parcours.js` fournit les boutons, le repli SVG et les synthèses. `js/animations/modularisation-parcours.js` pilote les cinq temps manuellement ou en lecture sur demande. Le scénario de `PARCOURS_ADAPTE` dans `donnees/page-modularisation.js` alimente les deux représentations. `js/animations/parcours-3d.js` sépare la formation en deux blocs puis six modules. Le positionnement du troisième temps détermine les ponts et les synthèses. `css/composants/modularisation-parcours.css` aligne les états et les modules. `tests/parcours-3d.test.js` vérifie la destination commune, les tracés, la validation, les textes et les commandes.
 
 Sur La modularisation, `route-puces.js` rend les boutons et `accueil-roles.js` relie les étapes aux rôles porteurs. La sélection est vierge à chaque arrivée. Seul le suivi explicite passe dans `sessionStorage` pour les phases et la vue d’ensemble. Le pied commun supprime l’ancien rôle local et arrête le suivi lors de l’effacement de la progression.
 
@@ -29,6 +33,10 @@ Sur les pages de phase, `js/logique/logigramme.js` associe à chaque étape les 
 Le parcours principal mène de l’accueil à La modularisation, puis à `#route-et-role`. Le départ en fin de page mène à Cadrer. `js/vues/phase-structure.js` ordonne l’entrée, la vidéo éventuelle, le logigramme, les fiches, l’explication, le principe, le kit, le quiz et la navigation. Intégrer ajoute l’exemple après l’explication et « Et ensuite ? » après le quiz. Le sommaire reprend les titres dans l’ordre du DOM.
 
 `js/logique/fiches.js` sélectionne toutes les pièces du kit de chaque phase, y compris la rubrique des modèles de mails. `js/vues/carrousel-kit.js` affiche leur liste et réserve Splide aux mails à copier. Sans mail, seule la liste apparaît. `tests/parcours-allege.test.js` vérifie les accès, le kit, l’ordre des sections et leurs fonds avec et sans vidéo.
+
+Sur Vue d’ensemble, « Qui tient le dossier » relie le logigramme au quiz. `donnees/couloirs.js` fournit les intitulés et `js/logique/couloirs.js` croise les porteurs et destinataires du processus avec les livrables et critères du kit. `js/vues/couloirs.js` et `css/composants/couloirs.css` présentent le SVG ou la liste sous 1 024 px. `js/animations/couloirs.js` pilote GSAP et les commandes. Le bandeau fournit le rôle suivi.
+
+Sur Concevoir, `donnees/tableau-modularisation.js` décrit les dix feuilles et les interventions. Les modules homonymes de `js/logique/`, `js/vues/` et `js/animations/` calculent les changements, rendent la pile SVG et la grille HTML (cartes sous 1 024 px), puis pilotent la lecture avec GSAP. Le rappel de suivi du rôle de la phase actualise les trois présentations. La réduction des animations affiche directement la grille.
 
 ## Comment faire évoluer le site
 
@@ -43,7 +51,7 @@ Le parcours principal mène de l’accueil à La modularisation, puis à `#route
 
 ### Ajouter une vidéo
 1. Renseigner `src`, `sousTitres` et `transcription` dans `donnees/medias.js` pour la phase concernée. Tant que `src` vaut `null`, le gabarit omet la section et le sommaire omet son titre. Avec un fichier local, la section réapparaît entre l’entrée de phase et le logigramme.
-2. Si la vidéo est hébergée sur un domaine externe, ouvrir explicitement `frame-src` dans la meta CSP des huit pages HTML et documenter l'exception.
+2. Utiliser uniquement des fichiers locaux pour la vidéo MP4 de moins de 50 Mo et ses sous-titres `.vtt`. Le lecteur affiche la transcription dépliable. La CSP des huit pages conserve `frame-src 'none'`.
 
 ### Ajouter une section
 1. Créer un module de vue dédié dans `js/vues/` (≤ 300 lignes) et, si nécessaire, un module CSS dans `css/composants/` (≤ 400 lignes) référencé dans les pages HTML concernées avec `?v=`.
