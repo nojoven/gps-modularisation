@@ -2,8 +2,8 @@
  * ============================================================================
  *  VUE COMPOSANT VIDÉO RÉUTILISABLE — GPS INNOPIA (AGENTS.md § 9)
  * ============================================================================
- *  Rend un lecteur MP4 local (avec sous-titres VTT) ou une vidéo intégrée,
- *  accompagné d'une transcription dépliable.
+ *  Lit uniquement des fichiers MP4 locaux, avec sous-titres VTT locaux
+ *  et transcription dépliable.
  */
 
 /**
@@ -21,80 +21,48 @@ function echapperHtml(texte) {
 }
 
 /**
- * Vérifie qu'une adresse de média est sûre : `https://` uniquement pour une
- * vidéo intégrée, ou chemin relatif local sans protocole ni remontée `..`
- * pour un fichier local (`.mp4`, `.vtt`, affiche).
- *
- * @param {string|null|undefined} url Adresse à contrôler.
- * @param {boolean} autoriserHttps Autorise `https://` en plus des chemins relatifs.
- * @returns {boolean} `true` si l'adresse est sûre.
+ * Vérifie le chemin relatif d'un fichier du site, sans protocole ni remontée.
+ * @param {string|null|undefined} chemin Chemin de la vidéo, de la piste ou de l'affiche.
+ * @returns {boolean} Vrai si le chemin est local.
  */
-function estUrlMediaSure(url, autoriserHttps) {
-  if (typeof url !== 'string' || url.trim() === '') {
-    return false;
-  }
-  const propre = url.trim();
-  if (/[\x00-\x1F\x7F]/.test(propre)) {
-    return false;
-  }
-  if (autoriserHttps && /^https:\/\/[^\s"'<>]+$/i.test(propre)) {
-    return true;
-  }
-  // Chemin relatif local uniquement (aucun protocole, aucun `//`, aucune remontée `..`)
-  return (
-    !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(propre) &&
-    !propre.startsWith('//') &&
-    !propre.includes('..')
-  );
+function estCheminLocal(chemin) {
+  return typeof chemin === 'string' &&
+    chemin.trim() !== '' &&
+    chemin === chemin.trim() &&
+    !chemin.startsWith('/') &&
+    !chemin.includes('..') &&
+    !/[\x00-\x1F\x7F\\:?#]|%2e|%2f|%5c/i.test(chemin);
 }
 
 /**
- * Produit le lecteur et sa transcription si la déclaration contient une source valide.
- * @param {object|undefined} media Déclaration de la vidéo.
- * @returns {string} HTML du lecteur ou chaîne vide.
+ * Produit le lecteur MP4 local et sa transcription. Une piste déclarée doit
+ * être un fichier VTT local. Le navigateur attend la lecture pour charger la vidéo.
+ * @param {object|undefined} media Déclaration de la vidéo dans donnees/medias.js.
+ * @returns {string} HTML du lecteur ou chaîne vide si la déclaration est invalide.
  */
 export function rendreVideo(media) {
-  if (!media?.src) return '';
+  if (!estCheminLocal(media?.src) || !/\.mp4$/i.test(media.src)) return '';
+  if (media.type != null && media.type !== 'mp4') return '';
+  if (typeof media.transcription !== 'string' || !media.transcription.trim()) return '';
 
-  let lecteurHtml = '';
-  if (media.type === 'embed' && estUrlMediaSure(media.src, true)) {
-    lecteurHtml = `
+  const { sousTitres, affiche } = media;
+  if (sousTitres != null && (!estCheminLocal(sousTitres) || !/\.vtt$/i.test(sousTitres))) {
+    return '';
+  }
+  const piste = sousTitres
+    ? `<track kind="subtitles" srclang="fr" label="Français" src="${echapperHtml(sousTitres)}" default>`
+    : '';
+  const poster = estCheminLocal(affiche) ? ` poster="${echapperHtml(affiche)}"` : '';
+
+  return `
+    <div class="video-bloc">
       <div class="video-cadre-lecteur">
-        <iframe
-          src="${echapperHtml(media.src)}"
-          title="${echapperHtml(media.titre)}"
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"
-          sandbox="allow-scripts allow-same-origin allow-presentation"
-          allowfullscreen
-        ></iframe>
-      </div>
-    `;
-  } else if (estUrlMediaSure(media.src, false)) {
-    const piste =
-      media.sousTitres && estUrlMediaSure(media.sousTitres, false)
-        ? `<track kind="subtitles" srclang="fr" label="Français" src="${echapperHtml(media.sousTitres)}" default>`
-        : '';
-    const affiche =
-      media.affiche && estUrlMediaSure(media.affiche, false)
-        ? ` poster="${echapperHtml(media.affiche)}"`
-        : '';
-    lecteurHtml = `
-      <div class="video-cadre-lecteur">
-        <video controls preload="metadata"${affiche}>
+        <video controls preload="none"${poster}>
           <source src="${echapperHtml(media.src)}" type="video/mp4">
           ${piste}
           Votre navigateur ne lit pas cette vidéo. Consultez la transcription ci-dessous.
         </video>
       </div>
-    `;
-  } else {
-    return '';
-  }
-
-  return `
-    <div class="video-bloc">
-      ${lecteurHtml}
       <details class="video-transcription">
         <summary>Afficher la transcription texte</summary>
         <p>${echapperHtml(media.transcription)}</p>

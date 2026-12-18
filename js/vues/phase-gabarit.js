@@ -14,22 +14,22 @@ import {
   phasePrecedente,
   phaseSuivante
 } from '../logique/navigation.js';
-import { monterSuiviRole } from './suivi-role.js?v=9.16';
-import { monterRoute, surlignerEtapesRoute } from './route.js?v=9.16';
+import { monterSuiviRole } from './suivi-role.js?v=9.17';
+import { monterRoute, surlignerEtapesRoute } from './route.js?v=9.17';
 import {
   monterLogigramme,
   marquerEtapeCouranteLogigramme,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.16';
+} from './logigramme.js?v=9.17';
 import {
   monterEtapesEclatees,
   surlignerRoleEtapesEclatees,
   ouvrirEtapeMobile
-} from './phase-etapes.js?v=9.16';
-import { monterCarrouselKit } from './carrousel-kit.js?v=9.16';
-import { monterQuiz } from './quiz.js?v=9.16';
-import { construireStructurePagePhase } from './phase-structure.js?v=9.16';
-import { initialiserAnimationsPhase } from '../animations/phase.js?v=9.16';
+} from './phase-etapes.js?v=9.17';
+import { monterCarrouselKit } from './carrousel-kit.js?v=9.17';
+import { monterQuiz } from './quiz.js?v=9.17';
+import { construireStructurePagePhase } from './phase-structure.js?v=9.17';
+import { initialiserAnimationsPhase } from '../animations/phase.js?v=9.17';
 
 /**
  * Monte l'ensemble du gabarit d'une page de phase.
