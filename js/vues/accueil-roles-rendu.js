@@ -9,7 +9,7 @@
  */
 
 import { resumerRole } from '../logique/roles.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.17';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.18';
 
 /**
  * Échappe les caractères spéciaux HTML.

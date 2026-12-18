@@ -5,17 +5,20 @@
  *  Monte la page Vue d'ensemble :
  *  1. Entrée sombre courte faisant le lien avec la phase 5 (Intégrer) ;
  *  2. Le suivi de rôle, le logigramme complet et la fiche du rôle suivi ;
- *  3. Le quiz de toute la route (`toute-la-route`) ;
+ *  3. Les couloirs de rôles puis le quiz de toute la route (`toute-la-route`) ;
  *  4. Navigation de fin vers Intégrer et l'accueil.
  */
 
-import { construireFicheRole } from '../logique/fiche-role.js?v=9.17';
-import { rendreFicheRoleHtml } from './fiche-role.js?v=9.17';
+import { rendreCouloirs } from './couloirs.js?v=9.18';
+import { TEXTES_COULOIRS } from '../../donnees/couloirs.js?v=9.18';
+import { echapperHtml } from './accueil-roles-rendu.js?v=9.18';
+import { construireFicheRole } from '../logique/fiche-role.js?v=9.18';
+import { rendreFicheRoleHtml } from './fiche-role.js?v=9.18';
 import {
   monterLogigrammeComplet,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.17';
-import { monterQuiz } from './quiz.js?v=9.17';
+} from './logigramme.js?v=9.18';
+import { monterQuiz } from './quiz.js?v=9.18';
 
 /**
  * Construit le mini-schéma SVG synoptique des cinq phases et six losanges de
@@ -101,6 +104,7 @@ export function monterPageVueEnsemble(conteneur) {
           <p class="entree-vue-ensemble-repere-titre">Sur cette page</p>
           <ol class="entree-vue-ensemble-repere-liste">
             <li><a href="#logigramme-complet">Le logigramme complet des cinq phases</a></li>
+            <li><a href="#couloirs">${echapperHtml(TEXTES_COULOIRS.titre)}</a></li>
             <li><a href="#quiz-toute-la-route">Quiz de toute la route</a></li>
           </ol>
         </aside>
@@ -124,6 +128,8 @@ export function monterPageVueEnsemble(conteneur) {
         <div id="fiche-role-ensemble" class="role-synthese"></div>
       </div>
     </section>
+
+    ${rendreCouloirs()}
 
     <!-- 3. Le quiz de toute la route -->
     <section
