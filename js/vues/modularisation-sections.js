@@ -12,13 +12,13 @@ import {
   ENTREE_MODULARISATION,
   QUATRE_RAISONS,
   MISSION_MODULARISATION
-} from '../../donnees/page-modularisation.js?v=9.21';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.21';
+} from '../../donnees/page-modularisation.js?v=9.22';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.22';
 import {
   illustrationEntreeRouteSvg,
   illustrationCarteFormationSvg,
   illustrationCarteParcoursSvg
-} from './modularisation-illustrations.js?v=9.21';
+} from './modularisation-illustrations.js?v=9.22';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -165,8 +165,7 @@ export function monterQuatreRaisons(conteneur) {
 }
 
 /**
- * Monte la section « Votre mission » (fond blanc, après la route et les rôles,
- * avant le départ vers la phase 1 : Cadrer).
+ * Monte la section « Votre mission » (fond blanc, avant la route et les rôles).
  *
  * @param {HTMLElement|null} conteneur Conteneur hôte `#modularisation-mission`.
  */

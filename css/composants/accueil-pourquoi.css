@@ -1,4 +1,4 @@
-/** Accueil : repères du projet (frise 2022-2029), leçon d'INNOP'IA 1 et idées reçues. */
+/** Accueil : repères du projet (frise 2022-2029), leçon d'INNOP'IA 1. */
 
 .frise-enveloppe {
   margin-bottom: 1.5rem;
@@ -101,72 +101,5 @@
   margin: 0;
   font-size: var(--taille-chapeau);
   line-height: var(--interligne-texte);
-  max-width: var(--largeur-ligne-max);
-}
-
-/* Rangée « Ce qu'INNOPIA n'est pas » : 3 cartes pleine largeur sur grand écran */
-.carte-mythe-icone {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: var(--rayon-m);
-  background: var(--couleur-indigo-survol);
-  color: var(--couleur-indigo-fonce);
-  flex-shrink: 0;
-}
-
-.carte-mythe-icone-1 { background: var(--phase-1-fond); color: var(--phase-1-texte); }
-.carte-mythe-icone-2 { background: var(--phase-2-fond); color: var(--phase-2-texte); }
-.carte-mythe-icone-3 { background: var(--phase-3-fond); color: var(--phase-3-texte); }
-
-.mythes-rangee-bloc {
-  margin-top: var(--espace-xl);
-  padding-top: var(--espace-xl);
-  border-top: 1px solid var(--couleur-bordure-forte);
-}
-
-.mythes-rangee-titre {
-  margin: 0 0 var(--espace-l);
-  font-family: var(--police-titre);
-  font-size: var(--taille-h2);
-  font-weight: 700;
-  line-height: 1.18;
-  color: var(--couleur-encre);
-}
-
-.mythes-rangee-compacte {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
-  margin: 0;
-  padding: 0;
-}
-
-.mythe-compact-item {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espace-s);
-  padding: 1.2rem 1.3rem;
-  border-radius: var(--rayon-m);
-  background: var(--couleur-surface);
-  border: 1px solid var(--couleur-bordure);
-  box-shadow: var(--ombre-carte);
-}
-
-.mythe-compact-titre {
-  margin: 0;
-  font-size: var(--taille-titre-carte);
-  font-weight: 700;
-  line-height: 1.28;
-  color: var(--couleur-encre);
-}
-
-.mythe-compact-texte {
-  margin: 0;
-  font-size: var(--taille-chapeau);
-  line-height: 1.56;
-  color: var(--couleur-texte-secondaire);
   max-width: var(--largeur-ligne-max);
 }

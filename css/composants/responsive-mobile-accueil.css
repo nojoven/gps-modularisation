@@ -51,14 +51,6 @@
     margin-top: 0.4rem;
   }
 
-  .trois-temps-grille {
-    gap: 0.65rem;
-  }
-
-  .panneau-eclate {
-    padding: 0.85rem 0.95rem;
-  }
-
   .bloc-pourquoi-grille {
     gap: 1.15rem;
   }
@@ -79,7 +71,7 @@
     max-height: 175px;
   }
 
-  /* #pourquoi-innopia compact + « Ce qu'INNOPIA n'est pas » empilées en 1 colonne */
+  /* #pourquoi-innopia compact */
   .frise-enveloppe {
     margin-bottom: 1.1rem;
   }
@@ -95,20 +87,6 @@
   .lecon-encart {
     padding: var(--espace-m);
     margin-top: var(--espace-m);
-  }
-
-  .mythes-rangee-bloc {
-    margin-top: var(--espace-l);
-    padding-top: var(--espace-l);
-  }
-
-  .mythes-rangee-compacte {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-  }
-
-  .mythe-compact-item {
-    padding: 0.95rem 1rem;
   }
 
   /* #route-et-role : une seule version verticale compacte avec cartes ouvrables */
@@ -183,7 +161,7 @@
     padding: 0.7rem 0.85rem;
   }
 
-  /* Section « Ce qui change pour vous » compacte sur mobile */
+  /* Section « Nouvelle posture » compacte sur mobile */
   .geste-bloc {
     gap: 0.65rem;
   }

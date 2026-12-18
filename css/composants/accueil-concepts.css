@@ -1,6 +1,6 @@
-/** Page La modularisation : section sombre « Ce qui change pour vous » (geste pro et RNCP). */
+/** Page La modularisation : section sombre « Nouvelle posture » (geste pro et RNCP). */
 
-/* Section « Ce qui change pour vous » (section sombre sur modularisation.html) */
+/* Section « Nouvelle posture » (section sombre sur modularisation.html) */
 .geste-bloc {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.35fr);

@@ -1,25 +1,14 @@
-/**
- * ============================================================================
- *  VUE ACCUEIL — SECTIONS 2 ET 3 : INNOPIA EN BREF & BLOC SOMBRE POURQUOI
- * ============================================================================
- *  Construit deux sections distinctes depuis `donnees/innopia.js` :
- *  - `#innopia-en-bref` (fond blanc) : `EN_BREF`, carte officielle de la
- *    Normandie (`CARTE_NORMANDIE_SVG`), quatre centres (`CENTRES`) et
- *    `TROIS_TEMPS` en trois panneaux éclatés ;
- *  - `#pourquoi-innopia-cap` (section sombre autonome) : surtitre « Origine et
- *    cap », titre `<h2>` « Pourquoi INNOPIA », `CONSTAT`, citations
- *    `RAISON_D_ETRE` et `AMBITION` face au schéma Outil IA → Équipe pédagogique.
- */
+/** Accueil, présentation des centres et section sombre qui suit la frise. */
 
 import {
   EN_BREF,
   CENTRES,
-  TROIS_TEMPS,
+  SCHEMA_IA,
   CONSTAT,
   RAISON_D_ETRE,
   AMBITION
-} from '../../donnees/innopia.js';
-import { CARTE_NORMANDIE_SVG } from './carte-normandie.js?v=9.21';
+} from '../../donnees/innopia.js?v=9.22';
+import { CARTE_NORMANDIE_SVG } from './carte-normandie.js?v=9.22';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -36,11 +25,8 @@ function echapperHtml(texte) {
 }
 
 /**
- * Construit la section « INNOPIA en bref » (fond blanc) suivie de la section
- * sombre autonome « Pourquoi INNOPIA » (constat, raison d'être, ambition et
- * schéma Outil IA → Équipe pédagogique).
- *
- * @returns {string} Fragment HTML des sections 2 et 3.
+ * Présente la démarche et les quatre centres normands.
+ * @returns {string} Section « INNOPIA en bref ».
  */
 export function rendreSectionEnBref() {
   const centresListeHtml = CENTRES.map(
@@ -54,23 +40,12 @@ export function rendreSectionEnBref() {
       </li>`
   ).join('');
 
-  const tempsHtml = TROIS_TEMPS.map(
-    (temps, index) => `
-      <article class="panneau-eclate" data-panneau-eclate="${index + 1}">
-        <div class="panneau-eclate-entete">
-          <span class="panneau-eclate-num" aria-hidden="true">0${index + 1}</span>
-          <h3 class="panneau-eclate-titre">${echapperHtml(temps.titre)}</h3>
-        </div>
-        <p class="panneau-eclate-texte">${echapperHtml(temps.texte)}</p>
-      </article>`
-  ).join('');
-
   return `
     <section
       id="innopia-en-bref"
       class="section-bande section-fond-blanc"
       aria-labelledby="titre-innopia-en-bref"
-      data-anim-section="trois-temps"
+      data-anim-section="centres"
     >
       <div class="conteneur">
         <p class="section-surtitre">La démarche</p>
@@ -91,23 +66,17 @@ export function rendreSectionEnBref() {
             ${centresListeHtml}
           </ul>
         </div>
-
-        <div class="trois-temps-bloc">
-          <div class="trois-temps-connecteur" aria-hidden="true">
-            <svg viewBox="0 0 900 28" preserveAspectRatio="none" class="trois-temps-ligne-svg">
-              <line class="trois-temps-trait" x1="60" y1="14" x2="840" y2="14" stroke="var(--couleur-indigo)" stroke-width="2.5" stroke-dasharray="6 6" />
-              <circle cx="150" cy="14" r="5" fill="var(--phase-1)" />
-              <circle cx="450" cy="14" r="5" fill="var(--phase-2)" />
-              <circle cx="750" cy="14" r="5" fill="var(--phase-5)" />
-            </svg>
-          </div>
-          <div class="trois-temps-grille">
-            ${tempsHtml}
-          </div>
-        </div>
       </div>
     </section>
+  `;
+}
 
+/**
+ * Présente le constat, les citations et le schéma de décision pédagogique.
+ * @returns {string} Section sombre « Pourquoi INNOPIA ».
+ */
+export function rendreSectionPourquoi() {
+  return `
     <section
       id="pourquoi-innopia-cap"
       class="section-bande section-sombre"
@@ -133,7 +102,7 @@ export function rendreSectionEnBref() {
           </div>
 
           <figure class="regle-ia-visuel">
-            <svg viewBox="0 0 380 210" role="img" aria-label="Schéma : l'outil prépare une proposition, l'équipe pédagogique valide, modifie ou refuse" class="schema-svg">
+            <svg viewBox="0 0 380 210" role="img" aria-label="${echapperHtml(SCHEMA_IA.description)}" class="schema-svg">
               <rect x="14" y="42" width="136" height="124" rx="14" fill="rgba(255,255,255,0.05)" stroke="#818CF8" stroke-width="1.6" stroke-dasharray="5 4" />
               <text x="82" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C7D2FE" letter-spacing="0.06em">OUTIL IA</text>
               <text x="82" y="106" text-anchor="middle" font-size="14" font-weight="600" fill="#F8F8FC">Prépare une</text>
@@ -147,7 +116,7 @@ export function rendreSectionEnBref() {
               <polyline points="280 56 285 61 295 51" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
               <text x="287" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#C7D2FE" letter-spacing="0.05em">ÉQUIPE PÉDAGOGIQUE</text>
               <text x="287" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">Décide</text>
-              <text x="287" y="148" text-anchor="middle" font-size="12" fill="#C9C9DF">Valide · Modifie · Refuse</text>
+              <text x="287" y="148" text-anchor="middle" font-size="12" fill="#C9C9DF">${echapperHtml(SCHEMA_IA.actions)}</text>
             </svg>
           </figure>
         </div>

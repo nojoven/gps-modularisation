@@ -4,7 +4,7 @@
  * ============================================================================
  *  Définit, pour chaque zone animée de `index.html` et `modularisation.html`,
  *  son état statique final (animations réduites) et sa timeline GSAP unique
- *  (sans boucle) : `trois-temps`, `frise-historique`, `geste-pro`.
+ *  (sans boucle) : `centres`, `frise-historique`, `geste-pro`.
  */
 
 import { gsap } from '../../vendor/gsap/index.js';
@@ -16,7 +16,7 @@ gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
 /**
  * Fabrique l'état statique et la timeline GSAP pour une zone animée donnée.
  *
- * @param {string} type Identifiant (`trois-temps`, `frise-historique`, `geste-pro`).
+ * @param {string} type Identifiant (`centres`, `frise-historique`, `geste-pro`).
  * @param {HTMLElement} conteneur Élément DOM contenant les pièces à animer.
  * @param {boolean} [avecScrollTrigger=true] Lie la timeline au défilement si vrai, sinon joue immédiatement.
  * @returns {{statique: () => void, construire: () => gsap.core.Timeline}} Recette d'animation.
@@ -32,22 +32,16 @@ export function obtenirRecetteAnimation(type, conteneur, avecScrollTrigger = tru
       }
     : {};
 
-  if (type === 'trois-temps') {
+  if (type === 'centres') {
     const centres = conteneur.querySelectorAll('.carte-normandie__centre');
-    const trait = conteneur.querySelector('.trois-temps-trait');
-    const panneaux = conteneur.querySelectorAll('.panneau-eclate');
     return {
       statique() {
         if (centres.length > 0) gsap.set(centres, { opacity: 1, scale: 1 });
-        if (trait) gsap.set(trait, { drawSVG: '0% 100%', opacity: 1 });
-        gsap.set(panneaux, { opacity: 1, y: 0, scale: 1 });
       },
       construire() {
         if (centres.length > 0) {
           gsap.set(centres, { opacity: 0, scale: 0.85, transformOrigin: 'center center' });
         }
-        if (trait) gsap.set(trait, { drawSVG: '0% 0%', opacity: 1 });
-        gsap.set(panneaux, { opacity: 0, y: 22, scale: 0.96 });
         const tl = gsap.timeline(optionsTimeline);
         if (centres.length > 0) {
           tl.to(centres, {
@@ -58,14 +52,6 @@ export function obtenirRecetteAnimation(type, conteneur, avecScrollTrigger = tru
             ease: 'power2.out'
           });
         }
-        if (trait) {
-          tl.to(trait, { drawSVG: '0% 100%', duration: 0.7, ease: 'power2.out' }, 0.15);
-        }
-        tl.to(
-          panneaux,
-          { opacity: 1, y: 0, scale: 1, duration: 0.45, stagger: 0.22, ease: 'power2.out' },
-          0.2
-        );
         return tl;
       }
     };

@@ -6,9 +6,8 @@
  *  Cadaysi le 12/12/2026.
  *
  *  Centralise mot pour mot l'ensemble des textes propres à `modularisation.html`
- *  (entrée, quatre raisons, animation « Du même parcours pour tous au parcours
- *  de chacun », descriptions des cinq phases sur la route et section « Votre
- *  mission »). Les plages, nombres d'étapes, postes de contrôle et rôles
+ *  avec les corrections de la référente du projet au lot 17.
+ *  Les plages, nombres d'étapes, postes de contrôle et rôles
  *  restent calculés depuis `donnees/processus.js`.
  */
 
@@ -91,20 +90,20 @@ export const QUATRE_RAISONS = Object.freeze({
 
 const LIGNE_INITIALE = Object.freeze(Array(6).fill('a-suivre'));
 
-/** Section « Du même parcours pour tous au parcours de chacun » (`#comprendre-modularisation`). */
+/** Section « Modulariser ne veut pas dire découper des cours » (`#comprendre-modularisation`). */
 export const PARCOURS_ADAPTE = Object.freeze({
   surtitre: 'Comprendre en une animation',
-  titre: 'Du même parcours pour tous au parcours de chacun',
+  titre: 'Modulariser ne veut pas dire découper des cours',
   chapeau:
-    "Modulariser ne veut pas dire découper des cours, produire des vidéos ou raccourcir les formations. C'est organiser la formation pour permettre un parcours adapté, sans jamais renoncer aux exigences de la certification.",
+    "Modulariser consiste à organiser la formation pour permettre un parcours adapté, sans jamais renoncer aux exigences de la certification.",
   legendeVisuel:
-    'Une même formation, des parcours différents vers la même certification.',
+    'Des parcours différents à destination de la même certification.',
   titreAnimation: 'Du parcours unique au parcours adapté',
   badgeInitial: 'Parcours unique · 6 modules obligatoires',
   badgeFictif: 'exemple fictif',
   // Présentation de référence, §5 : "Chaque module a ses compétences, sa durée, sa place dans le parcours, ses objectifs, ses modalités de positionnement et d'évaluation." La durée est omise, car le site n'affiche aucune durée ; la place dans le parcours est montrée par la position du module dans le réseau.
   couchesModule: Object.freeze(['Compétences', 'Objectifs', 'Positionnement', 'Évaluation']),
-  // Source : fin de la troisième entrée de CE_QUE_CE_N_EST_PAS, dans donnees/innopia.js.
+  // Garde-fou du quatrième temps, conservé indépendamment des cartes retirées de l’accueil.
   gardeFou: 'Le contenu change, pas le diplôme.',
   titreItineraires: "Itinéraires validés par l'équipe pédagogique",
   scenario: Object.freeze([
@@ -173,6 +172,10 @@ export const PARCOURS_ADAPTE = Object.freeze({
     "Représentation pédagogique fictive. L'équipe pédagogique valide chaque parcours ; l'allègement d'un module ne dispense jamais des épreuves certificatives, et INNOPIA ne réduit pas la durée des formations."
 });
 
+/** Titres des sections qui entourent « Votre mission ». */
+export const TITRE_POSTURE = 'Nouvelle posture';
+export const TITRE_ROUTE_ET_ROLE = 'Les cinq phases et le rôle que vous jouerez';
+
 /** Descriptions des cinq phases affichées dans les cartes existantes de la route. */
 export const DESCRIPTIONS_PHASES = Object.freeze({
   cadrer:
@@ -187,7 +190,7 @@ export const DESCRIPTIONS_PHASES = Object.freeze({
     "Finaliser l'ingénierie, intégrer la formation dans l'espace INNOPIA et vérifier son fonctionnement avant la mise en exploitation."
 });
 
-/** Section « Votre mission » (après la route et les rôles, avant le départ vers Cadrer). */
+/** Section « Votre mission » (avant la route et les rôles). */
 export const MISSION_MODULARISATION = Object.freeze({
   surtitre: 'Votre mission',
   titre: 'Préparer la transformation de votre formation',
@@ -200,7 +203,7 @@ export const MISSION_MODULARISATION = Object.freeze({
   encartTexte:
     "À l'étape 1, le commanditaire nomme le chef de projet et constitue l'équipe projet.",
   lienRoles: Object.freeze({
-    libelle: 'Trouver mon rôle sur la route ↑',
+    libelle: 'Trouver mon rôle sur la route ↓',
     href: '#route-et-role'
   }),
   visuels: Object.freeze([

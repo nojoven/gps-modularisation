@@ -1,20 +1,21 @@
 /** Consultation croisée des étapes, phases et rôles, sans persistance du choix. */
-import { construireFicheRole } from '../logique/fiche-role.js?v=9.21';
-import { rendreFicheRoleHtml } from './fiche-role.js?v=9.21';
+import { TITRE_ROUTE_ET_ROLE } from '../../donnees/page-modularisation.js?v=9.22';
+import { construireFicheRole } from '../logique/fiche-role.js?v=9.22';
+import { rendreFicheRoleHtml } from './fiche-role.js?v=9.22';
 import { basculerSelection } from '../logique/selection-route.js';
 import { listerRoles, enregistrerRoleChoisi } from '../logique/roles.js';
 import {
   monterRoute,
   surlignerEtapesRoute,
   marquerPhaseRolesActive
-} from './route.js?v=9.21';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.21';
+} from './route.js?v=9.22';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.22';
 import {
   echapperHtml,
   rendreCartesRolesHtml,
   rendreReponseHtml,
   rendreInvitationRoleHtml
-} from './accueil-roles-rendu.js?v=9.21';
+} from './accueil-roles-rendu.js?v=9.22';
 
 /**
  * Monte la route et les cartes. Seul le bouton de suivi enregistre un rôle.
@@ -37,7 +38,7 @@ export function monterSectionRouteEtRole(conteneur) {
       <div class="conteneur">
         <div class="route-section-entete">
           <p class="section-surtitre">L'itinéraire complet · Où suis-je ?</p>
-          <h2 id="titre-route-et-role">La route des cinq phases et votre rôle</h2>
+          <h2 id="titre-route-et-role">${echapperHtml(TITRE_ROUTE_ET_ROLE)}</h2>
           <p class="chapeau roles-chapeau">
             Cliquez sur une étape pour voir qui intervient, ou sur un rôle pour voir ses étapes.
           </p>
