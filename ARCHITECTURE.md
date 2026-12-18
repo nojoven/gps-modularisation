@@ -18,11 +18,11 @@ Site pédagogique statique en HTML, CSS et JavaScript ES natifs (sans framework 
 | `outils/` | `serveur.mjs` (serveur de prévisualisation local sur `127.0.0.1`) et `version.mjs` (source unique des `?v=`). |
 | `tests/` | Suite `node:test` (données, logique pure, contrastes WCAG, sécurité/CSP, version unique, qualité/tailles). |
 
-L’accueil utilise sa route SVG. Seule La modularisation charge `vendor/three/three.module.js` et sa dépendance `three.core.js`. Le socle `js/animations/scene-3d.js` attend l’entrée à l’écran, WebGL 2, au moins 1 024 px et les animations autorisées. Il gère une scène, sa visibilité et la libération de ses ressources. La poignée `demanderRendu()` rafraîchit une scène au repos. `boutonPause: false` laisse les commandes à la section. `tests/scene-3d.test.js` vérifie les conditions, le nettoyage, les imports et les empreintes des fichiers locaux.
+Sur l’accueil, la carte des centres précède la frise et son encadré, puis vient « Pourquoi INNOPIA ». L’accueil utilise sa route SVG. Seule La modularisation charge `vendor/three/three.module.js` et sa dépendance `three.core.js`. Le socle `js/animations/scene-3d.js` attend l’entrée à l’écran, WebGL 2, au moins 1 024 px et les animations autorisées. Il gère une scène, sa visibilité et la libération de ses ressources. La poignée `demanderRendu()` rafraîchit une scène au repos. `boutonPause: false` laisse les commandes à la section. `tests/scene-3d.test.js` vérifie les conditions, le nettoyage, les imports et les empreintes des fichiers locaux.
 
 Dans `#comprendre-modularisation`, `js/vues/modularisation-parcours.js` fournit les boutons, le repli SVG et les synthèses. `js/animations/modularisation-parcours.js` pilote les cinq temps manuellement ou en lecture sur demande. Le scénario de `PARCOURS_ADAPTE` dans `donnees/page-modularisation.js` alimente les deux représentations. `js/animations/parcours-3d.js` sépare la formation en deux blocs puis six modules. Le positionnement du troisième temps détermine les ponts et les synthèses. `css/composants/modularisation-parcours.css` aligne les états et les modules. `tests/parcours-3d.test.js` vérifie la destination commune, les tracés, la validation, les textes et les commandes.
 
-Sur La modularisation, `route-puces.js` rend les boutons et `accueil-roles.js` relie les étapes aux rôles porteurs. La sélection est vierge à chaque arrivée. Seul le suivi explicite passe dans `sessionStorage` pour les phases et la vue d’ensemble. Le pied commun supprime l’ancien rôle local et arrête le suivi lors de l’effacement de la progression.
+Sur La modularisation, « Votre mission » précède les cinq phases et les rôles. `route-puces.js` rend les boutons et `accueil-roles.js` relie les étapes aux rôles porteurs. La sélection est vierge à chaque arrivée. Seul le suivi explicite passe dans `sessionStorage` pour les phases et la vue d’ensemble. Le pied commun supprime l’ancien rôle local et arrête le suivi lors de l’effacement de la progression.
 
 Les cinq phases et Vue d'ensemble partagent le bandeau de `js/vues/suivi-role.js` et `css/composants/suivi-role.css`. Le sélecteur active le suivi dans l'onglet. `js/logique/suivi-role.js` calcule les destinations depuis le résumé du rôle et l'étape ouverte. En entrée de phase, on commence à sa première intervention ou à la prochaine phase concernée. Après la dernière étape, Vue d'ensemble indique « Votre étape » et réutilise la fiche sous le logigramme. `tests/suivi-role.test.js` couvre les neuf parcours.
 
@@ -68,7 +68,7 @@ Sur Concevoir, `donnees/tableau-modularisation.js` décrit les dix feuilles et l
 ## Fichiers et données conservés volontairement
 
 - **`images/logos/innopia-vertical.svg`** : conservé en réserve dans `images/logos/` pour d'éventuels besoins futurs d'affichage vertical.
-- **Exports de `donnees/` gardés pour référence ou évolutions** : `LIGNES_ROUGES`, `REGLES`, `RITUELS`, `RISQUES`, `INDICATEURS`, `POINTS_RESOLUS`, `POINTS_OUVERTS`, `CADRE_GENERAL`, `ROTATION` (`donnees/rotations.js`), `ACCOMPAGNEMENT`, ainsi que `CE_QUE_CE_N_EST_PAS[0]` et `MODULARISATION.{avant, processus, apres}` (`donnees/innopia.js`, conservés sans être affichés).
+- **Exports de `donnees/` gardés pour référence ou évolutions** : `LIGNES_ROUGES`, `REGLES`, `RITUELS`, `RISQUES`, `INDICATEURS`, `POINTS_RESOLUS`, `POINTS_OUVERTS`, `CADRE_GENERAL`, `ROTATION` (`donnees/rotations.js`), `ACCOMPAGNEMENT` et `MODULARISATION.{avant, processus, apres}` (`donnees/innopia.js`, conservés sans être affichés).
 
 ## Commandes de contrôle
 

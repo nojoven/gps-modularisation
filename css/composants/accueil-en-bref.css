@@ -1,7 +1,6 @@
-/** Accueil : INNOPIA en bref, carte de Normandie, trois temps et règle IA. */
+/** Accueil : INNOPIA en bref, carte de Normandie, règle IA. */
 
 /* Optimisation de rendu sur les longues sections statiques de l'accueil */
-#ce-que-ce-nest-pas,
 #ou-suis-je,
 #commencer-itineraire {
   content-visibility: auto;
@@ -98,85 +97,7 @@
   line-height: 1.35;
 }
 
-.trois-temps-bloc {
-  position: relative;
-}
-
-.trois-temps-connecteur {
-  margin-bottom: var(--espace-s);
-}
-
-.trois-temps-ligne-svg {
-  display: block;
-  width: 100%;
-  height: 24px;
-}
-
-.trois-temps-grille {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
-}
-
-.panneau-eclate {
-  background: var(--couleur-fond-page);
-  border: 1px solid var(--couleur-bordure);
-  border-top: 4px solid var(--couleur-indigo);
-  border-radius: var(--rayon-m);
-  padding: 1.15rem 1.25rem;
-  box-shadow: var(--ombre-carte);
-  transition: transform var(--duree-normale) var(--courbe-standard),
-              box-shadow var(--duree-normale) var(--courbe-standard);
-}
-
-.panneau-eclate[data-panneau-eclate="2"] {
-  border-top-color: var(--phase-2);
-}
-
-.panneau-eclate[data-panneau-eclate="3"] {
-  border-top-color: var(--phase-5);
-}
-
-.panneau-eclate:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--ombre-survol);
-}
-
-.panneau-eclate-entete {
-  display: flex;
-  align-items: baseline;
-  gap: 0.7rem;
-  margin-bottom: var(--espace-s);
-}
-
-.panneau-eclate-num {
-  font-family: var(--police-titre);
-  font-size: 1.9rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--couleur-indigo-fonce);
-  opacity: 0.85;
-}
-
-.panneau-eclate[data-panneau-eclate="2"] .panneau-eclate-num {
-  color: var(--phase-2-texte);
-}
-
-.panneau-eclate[data-panneau-eclate="3"] .panneau-eclate-num {
-  color: var(--phase-5-texte);
-}
-
-.panneau-eclate-titre {
-  margin: 0;
-  font-size: 1.18rem;
-}
-
-.panneau-eclate-texte {
-  margin: 0;
-  color: var(--couleur-texte-secondaire);
-}
-
-/* Section 3 : Section sombre autonome « Pourquoi INNOPIA » + schéma IA / Humain */
+/* Section sombre autonome « Pourquoi INNOPIA » + schéma IA / Humain */
 .bloc-pourquoi-grille {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);

@@ -10,7 +10,7 @@
  */
 
 import { DEPLOIEMENT } from '../../donnees/innopia.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.21';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.22';
 
 /**
  * Échappe les caractères spéciaux HTML.

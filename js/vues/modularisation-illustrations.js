@@ -5,7 +5,7 @@
  *  Dessins vectoriels originaux au trait uniforme (stroke-width 1.75–1.9,
  *  extrémités arrondies) dans la palette INNOPIA :
  *  - carte GPS miniature d'en-tête pour la « Fiche de route » ;
- *  - schéma d'ouverture « Du même parcours pour tous au parcours de chacun » ;
+ *  - schéma d'ouverture « Comprendre en une animation » ;
  *  - cinq vignettes de phase pour enrichir les cartes de la route ;
  *  - « Carte de formation » et « Carte de parcours » de « Votre mission ».
  *  L'orange (#F17127) reste strictement réservé aux postes de contrôle.
@@ -50,7 +50,7 @@ export function illustrationEntreeRouteSvg() {
 }
 
 /**
- * Illustration d'ouverture de « Du même parcours pour tous au parcours de chacun » :
+ * Illustration d'ouverture de « Comprendre en une animation » :
  * une même formation, trois itinéraires différenciés vers la même certification.
  *
  * @returns {string} Balisage SVG décoratif.

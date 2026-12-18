@@ -1,20 +1,11 @@
-/**
- * ============================================================================
- *  VUES ÉDITORIALES INNOPIA & TRANSITIONS — ACCUEIL ET LA MODULARISATION
- * ============================================================================
- *  Orchestre les sections éditoriales issues de `donnees/innopia.js` :
- *  - sur `index.html` : INNOPIA en bref (`accueil-en-bref.js`), Pourquoi
- *    INNOPIA (`accueil-pourquoi.js`) et l'appel final vers `modularisation.html` ;
- *  - sur `modularisation.html` : la section sombre « Ce qui change pour vous »
- *    (`GESTE_PROFESSIONNEL`, `MODULARISATION`) suivie de sa section claire de
- *    départ vers la phase 1 : Cadrer.
- */
+/** Assemble les sections de l’accueil et les transitions vers la modularisation et Cadrer. */
 
+import { TITRE_POSTURE } from '../../donnees/page-modularisation.js?v=9.22';
 import { GESTE_PROFESSIONNEL, MODULARISATION } from '../../donnees/innopia.js';
 import { urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.21';
-import { rendreSectionEnBref } from './accueil-en-bref.js?v=9.21';
-import { rendreSectionPourquoi } from './accueil-pourquoi.js?v=9.21';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.22';
+import { rendreSectionEnBref, rendreSectionPourquoi } from './accueil-en-bref.js?v=9.22';
+import { rendreSectionReperes } from './accueil-pourquoi.js?v=9.22';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -114,7 +105,7 @@ function rendreSchemaDecoupageRncp() {
 }
 
 /**
- * Construit la section sombre « Ce qui change pour vous » (`GESTE_PROFESSIONNEL`
+ * Construit la section sombre « Nouvelle posture » (`GESTE_PROFESSIONNEL`
  * et `MODULARISATION.principe` ; les champs `avant`, `processus` et `apres`
  * restent conservés dans `donnees/innopia.js` sans être affichés).
  *
@@ -144,7 +135,7 @@ function rendreSectionCeQuiChange() {
     >
       <div class="conteneur">
         <p class="section-surtitre section-surtitre-sombre">Pratiques et organisation</p>
-        <h2 id="titre-ce-qui-change">Ce qui change pour vous</h2>
+        <h2 id="titre-ce-qui-change">${echapperHtml(TITRE_POSTURE)}</h2>
 
         <div class="geste-bloc">
           <div class="geste-colonne geste-avant">
@@ -177,7 +168,7 @@ function rendreSectionCeQuiChange() {
 
 /**
  * Construit la section claire de départ vers la phase 1 : Cadrer en pied de
- * `modularisation.html` (fond de page, alterné après `#votre-mission` blanc).
+ * `modularisation.html` (fond de page, après `#route-et-role`).
  *
  * @returns {string} Fragment HTML de départ vers Cadrer.
  */
@@ -257,14 +248,13 @@ function rendreAppelModularisation() {
 }
 
 /**
- * Monte les sections « INNOPIA en bref », la section sombre « Pourquoi INNOPIA »
- * et « De 2022 à 2029 : les repères du projet » sur `index.html`.
+ * Monte la présentation, les repères puis la section sombre de l’accueil.
  *
  * @param {HTMLElement|null} conteneur Conteneur hôte sur `index.html`.
  */
 export function monterSectionsInnopia(conteneur) {
   if (!conteneur) return;
-  conteneur.innerHTML = [rendreSectionEnBref(), rendreSectionPourquoi()].join('');
+  conteneur.innerHTML = [rendreSectionEnBref(), rendreSectionReperes(), rendreSectionPourquoi()].join('');
 }
 
 /**
@@ -278,7 +268,7 @@ export function monterAppelModularisation(conteneur) {
 }
 
 /**
- * Monte la section sombre « Ce qui change pour vous » sur `modularisation.html`.
+ * Monte la section sombre « Nouvelle posture » sur `modularisation.html`.
  *
  * @param {HTMLElement|null} conteneur Conteneur hôte sur `modularisation.html`.
  */

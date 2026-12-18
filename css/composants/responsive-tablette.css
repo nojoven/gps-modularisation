@@ -159,12 +159,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .trois-temps-connecteur,
   .frise-rail-svg-wrap {
     display: none;
   }
 
-  .trois-temps-grille,
   .modularisation-bloc {
     grid-template-columns: 1fr;
   }
@@ -217,12 +215,6 @@
 
   .boucle-produire-svg {
     height: 3.4rem;
-  }
-}
-
-@media (max-width: 1024px) {
-  .mythes-rangee-compacte {
-    grid-template-columns: 1fr;
   }
 }
 
