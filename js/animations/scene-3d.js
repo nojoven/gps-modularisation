@@ -43,7 +43,7 @@ export function libererScene(scene, rendu) {
 }
 
 // Les événements de la page survivent aux changements de préférence, ceux du rendu non.
-function observerScene(hote, { construire, actualiser, basculer }) {
+function observerScene(hote, { construire, actualiser, basculer, boutonPause = true }) {
   const ecouteurs = new AbortController();
   const { signal } = ecouteurs;
   const couche = document.createElement('div');
@@ -56,6 +56,7 @@ function observerScene(hote, { construire, actualiser, basculer }) {
 
   let visible = false;
   let pause = false;
+  let imageDemandee = true;
   let contexte;
   let rendu;
   let scene;
@@ -88,8 +89,8 @@ function observerScene(hote, { construire, actualiser, basculer }) {
 
   function dessiner(maintenant) {
     image = undefined;
-    if (signal.aborted || !visible || document.hidden || pause) return;
-    // La lenteur du survol ne nécessite pas de solliciter le GPU à chaque rafraîchissement.
+    if (signal.aborted || !visible || document.hidden || (pause && !imageDemandee)) return;
+    // Limiter la cadence du rendu pour ne pas solliciter le GPU à chaque rafraîchissement.
     if (precedent !== undefined && maintenant - precedent < 1000 / 30 - 1) {
       image = requestAnimationFrame(dessiner);
       return;
@@ -102,13 +103,19 @@ function observerScene(hote, { construire, actualiser, basculer }) {
       }
       temps += (maintenant - (precedent ?? maintenant)) / 1000;
       precedent = maintenant;
-      actualiser(etat, temps, hote);
+      imageDemandee = false;
+      // Une scène peut se mettre au repos dès sa dernière image.
+      if (actualiser(etat, temps, hote) === false) {
+        pause = true;
+        afficherCommande();
+      }
       rendu.render(scene, etat.camera);
       if (!couche.isConnected) {
         basculer(true);
         hote.append(couche);
       }
-      image = requestAnimationFrame(dessiner);
+      if (pause) suspendre();
+      else image = requestAnimationFrame(dessiner);
     } catch (erreur) {
       arreter();
       console.warn('Rendu 3D interrompu', erreur);
@@ -116,7 +123,7 @@ function observerScene(hote, { construire, actualiser, basculer }) {
   }
 
   async function synchroniser() {
-    if (signal.aborted || !visible || document.hidden || pause) {
+    if (signal.aborted || !visible || document.hidden || (pause && !imageDemandee)) {
       suspendre();
       return;
     }
@@ -131,7 +138,7 @@ function observerScene(hote, { construire, actualiser, basculer }) {
         scene = new THREE.Scene();
         rendu = new THREE.WebGLRenderer({ canvas, context: contexte, alpha: true, antialias: true });
         etat = construire(THREE, scene, couche);
-        couche.append(bouton);
+        if (boutonPause) couche.append(bouton);
         synchroniser();
       } catch (erreur) {
         arreter();
@@ -143,7 +150,8 @@ function observerScene(hote, { construire, actualiser, basculer }) {
   }
 
   function afficherCommande() {
-    bouton.textContent = pause ? "Reprendre l’animation" : "Mettre en pause l’animation";
+    if (!boutonPause) return;
+    bouton.textContent = pause ? "Lancer l'animation" : "Mettre en pause l'animation";
     bouton.setAttribute('aria-pressed', String(pause));
   }
   afficherCommande();
@@ -157,13 +165,24 @@ function observerScene(hote, { construire, actualiser, basculer }) {
     visible = entrees.at(-1).isIntersecting;
     synchroniser();
   });
-  const redimensionner = () => { tailleModifiee = true; };
+  function demanderRendu() {
+    imageDemandee = true;
+    // Les commandes externes peuvent démarrer une transition finie.
+    if (!boutonPause) pause = false;
+    synchroniser();
+  }
+
+  function redimensionner() {
+    tailleModifiee = true;
+    imageDemandee = true;
+    synchroniser();
+  }
   const dimensions = new ResizeObserver(redimensionner);
   window.addEventListener('resize', redimensionner, { signal });
   dimensions.observe(hote);
   intersection.observe(hote);
   document.addEventListener('visibilitychange', synchroniser, { signal });
-  return arreter;
+  return { arreter, demanderRendu };
 }
 
 function criteres(webgl) {
@@ -180,26 +199,27 @@ function criteres(webgl) {
  * @param {HTMLElement} hote Conteneur dont le repli fixe les dimensions.
  * @param {object} options construire(THREE, scene, couche) renvoie un état avec caméra,
  * actualiser(etat, secondes, hote) anime la scène et basculer(active) gère le repli.
- * @returns {Function} Arrêt définitif de la scène et de la surveillance.
+ * Passer boutonPause à false pour utiliser les commandes de la section.
+ * @returns {object} arreter() désinstalle la scène. demanderRendu() la rafraîchit même en pause.
  */
 export function monterScene3D(hote, options) {
   arreterSceneActive?.();
   const ecouteurs = new AbortController();
   const { signal } = ecouteurs;
-  let arreter;
+  let controleur;
 
   function verifier(evenement) {
     // Réserver le contexte WebGL à une zone visible qui respecte déjà les autres critères.
     if (evenement?.detail?.reduites || !autoriser3D(criteres(true))) {
-      arreter?.();
-      arreter = null;
+      controleur?.arreter();
+      controleur = null;
     } else {
-      arreter ??= observerScene(hote, options);
+      controleur ??= observerScene(hote, options);
     }
   }
   function quitter(evenement) {
     ecouteurs.abort();
-    arreter?.(evenement);
+    controleur?.arreter(evenement);
     arreterSceneActive = null;
   }
 
@@ -209,5 +229,5 @@ export function monterScene3D(hote, options) {
   window.addEventListener('gps:animations-changees', verifier, { signal });
   window.addEventListener('pagehide', quitter, { signal });
   verifier();
-  return quitter;
+  return { arreter: quitter, demanderRendu: () => controleur?.demanderRendu() };
 }

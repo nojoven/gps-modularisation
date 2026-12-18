@@ -84,7 +84,7 @@ Les couleurs relevées sur les captures de l'équipe sont un point de départ, �
 - **HTML, CSS et JavaScript vanille** en modules ES (`<script type="module">`). Aucun framework, aucune compilation, aucun TypeScript, aucun `npm install` pour faire tourner le site.
 - Bibliothèques **hébergées localement**, avec un **numéro de version exact** (jamais `latest`), importées par chemin relatif (aucune importmap, aucun CDN, aucun serveur tiers) :
   - **GSAP** `3.15.1` dans `vendor/gsap/`, avec ScrollTrigger, MotionPathPlugin et DrawSVGPlugin (Flip si utile, copié de la même version) : vues éclatées au défilement, route qui se dessine, marqueur qui avance, relais d'un livrable.
-  - **Three.js** `0.187.0` dans `vendor/three/` fait partie du chantier. Une seule scène par page. Le socle `js/animations/scene-3d.js` diffère l'import local jusqu'à l'entrée à l'écran, avec WebGL 2, au moins 1 024 px de largeur et les animations autorisées par le site et le système. Conserve le repli SVG tant que la 3D n'est pas prête ou si une condition manque. Suspends le rendu hors écran et quand l'onglet est masqué. Libère les ressources à l'arrêt et à la sortie de page.
+  - **Three.js** `0.187.0` dans `vendor/three/` fait partie du chantier. Une seule scène par page. Une scène 3D ne se justifie que si elle fait comprendre ce que le plat montre mal. Le socle `js/animations/scene-3d.js` diffère l'import local jusqu'à l'entrée à l'écran, avec WebGL 2, au moins 1 024 px de largeur et les animations autorisées par le site et le système. Conserve le repli SVG tant que la 3D n'est pas prête ou si une condition manque. Suspends le rendu hors écran et quand l'onglet est masqué. Libère les ressources à l'arrêt et à la sortie de page.
   - **Splide** `4.1.4` dans `vendor/splide/` : carrousels accessibles.
   - **Polices** Source Sans 3 et Source Serif 4 en `.woff2` dans `fonts/` (avec leur licence `OFL.txt`), déclarées par `@font-face` locaux dans `css/fonts.css` (`font-display: swap`).
 - **Pas de htmx, pas de jQuery, pas d'autre bibliothèque** sans mon accord écrit. Pour charger un fichier : `fetch()` natif.
@@ -213,6 +213,7 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 
 ## 8. Animations
 
+- Chaque animation a un seul bouton de lecture. Il porte « Lancer l'animation » à l'arrêt, en pause ou à la fin, et « Mettre en pause l'animation » pendant la lecture.
 - Chaque animation **explique** quelque chose ; si on ne sait pas dire quoi, on la supprime.
 - Elles se déclenchent au défilement (ScrollTrigger) ou à l'action de l'utilisateur, se rejouent, se mettent en pause et respectent `prefers-reduced-motion` ainsi que l'interrupteur global. Utilise `gsap.matchMedia()` pour basculer proprement.
 - Aucune information n'est transmise **seulement** par une animation, une couleur ou une vidéo : il existe toujours un texte équivalent.

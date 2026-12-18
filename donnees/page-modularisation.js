@@ -89,6 +89,8 @@ export const QUATRE_RAISONS = Object.freeze({
   ])
 });
 
+const LIGNE_INITIALE = Object.freeze(Array(6).fill('a-suivre'));
+
 /** Section « Du même parcours pour tous au parcours de chacun » (`#comprendre-modularisation`). */
 export const PARCOURS_ADAPTE = Object.freeze({
   surtitre: 'Comprendre en une animation',
@@ -98,7 +100,44 @@ export const PARCOURS_ADAPTE = Object.freeze({
   legendeVisuel:
     'Une même formation, des parcours différents vers la même certification.',
   titreAnimation: 'Du parcours unique au parcours adapté',
-  badgeInitial: 'Parcours unique · 6 modules obligatoires (exemple fictif)',
+  badgeInitial: 'Parcours unique · 6 modules obligatoires',
+  badgeFictif: 'exemple fictif',
+  // Présentation de référence, §5 : "Chaque module a ses compétences, sa durée, sa place dans le parcours, ses objectifs, ses modalités de positionnement et d'évaluation." La durée est omise, car le site n'affiche aucune durée ; la place dans le parcours est montrée par la position du module dans le réseau.
+  couchesModule: Object.freeze(['Compétences', 'Objectifs', 'Positionnement', 'Évaluation']),
+  // Source : fin de la troisième entrée de CE_QUE_CE_N_EST_PAS, dans donnees/innopia.js.
+  gardeFou: 'Le contenu change, pas le diplôme.',
+  titreItineraires: "Itinéraires validés par l'équipe pédagogique",
+  scenario: Object.freeze([
+    { propose: false, reseau: false, certification: false, lignes: [LIGNE_INITIALE, LIGNE_INITIALE, LIGNE_INITIALE] },
+    { propose: false, reseau: true, certification: false, lignes: [LIGNE_INITIALE, LIGNE_INITIALE, LIGNE_INITIALE] },
+    {
+      propose: false, reseau: true,
+      certification: false,
+      lignes: [
+        ['acquis-constate', 'acquis-constate', 'a-renforcer', 'a-suivre', 'a-suivre', 'a-suivre'],
+        ['a-suivre', 'a-renforcer', 'a-suivre', 'acquis-constate', 'a-suivre', 'a-renforcer'],
+        ['acquis-constate', 'a-suivre', 'a-suivre', 'acquis-constate', 'acquis-constate', 'a-suivre']
+      ]
+    },
+    {
+      propose: true, reseau: true,
+      certification: false,
+      lignes: [
+        ['acquis-constate', 'acquis-constate', 'a-renforcer', 'a-suivre', 'a-suivre', 'a-suivre'],
+        ['a-suivre', 'a-renforcer', 'a-suivre', 'acquis-constate', 'a-suivre', 'a-renforcer'],
+        ['acquis-constate', 'a-suivre', 'a-suivre', 'acquis-constate', 'acquis-constate', 'a-suivre']
+      ]
+    },
+    {
+      propose: false, reseau: true,
+      certification: true,
+      lignes: [
+        ['non-suivi', 'non-suivi', 'a-renforcer', 'a-suivre', 'a-suivre', 'a-suivre'],
+        ['acquis-constate', 'a-renforcer', 'a-suivre', 'non-suivi', 'a-suivre', 'a-renforcer'],
+        ['non-suivi', 'a-suivre', 'a-suivre', 'non-suivi', 'non-suivi', 'a-suivre']
+      ]
+    }
+  ]),
   apprenants: Object.freeze(['Apprenant 1', 'Apprenant 2', 'Apprenant 3']),
   modules: Object.freeze(['M1', 'M2', 'M3', 'M4', 'M5', 'M6']),
   etats: Object.freeze([

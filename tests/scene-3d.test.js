@@ -63,10 +63,10 @@ function dependDeThree(fichier, visites = new Set()) {
     dependDeThree(join(dirname(fichier), chemin).replaceAll('\\', '/'), visites));
 }
 
-test('des huit pages, seul l’accueil dépend de vendor/three/ et son import est différé', () => {
+test('des huit pages, seule modularisation.html dépend de vendor/three/ et son import est différé', () => {
   const pages = readdirSync('.').filter((nom) => nom.endsWith('.html'));
   assert.equal(pages.length, 8);
-  assert.deepEqual(pages.filter((page) => dependDeThree(page)), ['index.html']);
+  assert.deepEqual(pages.filter((page) => dependDeThree(page)), ['modularisation.html']);
   const socle = readFileSync('js/animations/scene-3d.js', 'utf8');
   assert.match(socle, /await import\('\.\.\/\.\.\/vendor\/three\/three\.module\.js'\)/);
 });
