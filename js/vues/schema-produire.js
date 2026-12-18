@@ -9,7 +9,7 @@
 
 import { ROLES } from '../../donnees/processus.js';
 import { etapeParNumero } from '../logique/navigation.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.19';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.20';
 
 /**
  * Retourne la couleur officielle d'un rôle.

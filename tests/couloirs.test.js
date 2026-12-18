@@ -74,9 +74,9 @@ test('intitulés du kit et textes des temps conformes', () => {
     "Administration du parcours",
     "Validation de l'import",
     "Cinq phases, vingt étapes, six postes de contrôle.",
-    "Chaque étape a un porteur, un livrable et un destinataire ; le critère de sortie rend le passage de relais vérifiable.",
+    "Chaque étape a un porteur, un livrable et un destinataire fixés par le processus ; le critère de sortie rend le passage de relais vérifiable.",
     "Les couloirs suivent l'ordre où chaque rôle entre dans le processus ; cet ordre ne dit pas qui est au-dessus de qui.",
-    "Poste de contrôle : réponse écrite, validé, validé avec réserves ou refusé.",
+    "Poste de contrôle : le valideur répond par écrit dans la grille de qualité : validé, validé avec réserves (réserves listées) ou refusé (motif et délai de reprise).",
     "Valide la finalisation de la phase Ingénierie.",
     "Le processus s'arrête à l'étape 20.",
     "Choisissez votre rôle plus haut pour voir votre couloir."

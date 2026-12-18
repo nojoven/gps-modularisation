@@ -24,9 +24,9 @@ export const TITRES_COURTS = [
 
 export const TEXTES_COULOIRS = {
   "route": "Cinq phases, vingt étapes, six postes de contrôle.",
-  "couloirs": "Chaque étape a un porteur, un livrable et un destinataire ; le critère de sortie rend le passage de relais vérifiable.",
+  "couloirs": "Chaque étape a un porteur, un livrable et un destinataire fixés par le processus ; le critère de sortie rend le passage de relais vérifiable.",
   "ordre": "Les couloirs suivent l'ordre où chaque rôle entre dans le processus ; cet ordre ne dit pas qui est au-dessus de qui.",
-  "controle": "Poste de contrôle : réponse écrite, validé, validé avec réserves ou refusé.",
+  "controle": "Poste de contrôle : le valideur répond par écrit dans la grille de qualité : validé, validé avec réserves (réserves listées) ou refusé (motif et délai de reprise).",
   "ingenierie": "Valide la finalisation de la phase Ingénierie.",
   "fin": "Le processus s'arrête à l'étape 20.",
   "sansRole": "Choisissez votre rôle plus haut pour voir votre couloir.",

@@ -20,7 +20,6 @@ gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
  */
 export function appliquerStatiqueSchemas(racine) {
   const elementsSchema = racine.querySelectorAll('[data-schema-element]');
-  const feuillesSchema = racine.querySelectorAll('[data-schema-feuille]');
   const tracesSchema = racine.querySelectorAll('.schema-trace-svg');
   const jetonsCode = racine.querySelectorAll('[data-code-jeton]');
   const lignesLogiComplet = racine.querySelectorAll('[data-logi-complet-phase]');
@@ -29,7 +28,6 @@ export function appliquerStatiqueSchemas(racine) {
   const contourExemple = racine.querySelectorAll('.exemple-route-contour');
 
   gsap.set(elementsSchema, { opacity: 1, y: 0, x: 0, scale: 1 });
-  gsap.set(feuillesSchema, { opacity: 1, x: 0 });
   gsap.set(tracesSchema, { drawSVG: '0% 100%', opacity: 1 });
   gsap.set(jetonsCode, { opacity: 1, x: 0 });
   gsap.set(lignesLogiComplet, { opacity: 1, y: 0 });
@@ -60,23 +58,6 @@ export function animerSchemasPhase(racine) {
         scrollTrigger: {
           trigger: blocSchema,
           start: 'top 80%',
-          once: true
-        }
-      });
-    }
-
-    const feuilles = blocSchema.querySelectorAll('[data-schema-feuille]');
-    if (feuilles.length > 0) {
-      gsap.set(feuilles, { opacity: 0, x: -22 });
-      gsap.to(feuilles, {
-        opacity: 1,
-        x: 0,
-        duration: 0.34,
-        stagger: 0.09,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: feuilles[0],
-          start: 'top 84%',
           once: true
         }
       });

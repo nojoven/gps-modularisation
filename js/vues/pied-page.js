@@ -13,7 +13,7 @@
 import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js';
 import { CLES_STOCKAGE, effacerProgression, supprimerCle } from '../logique/stockage.js';
 import { EN_BREF_PIED, REGLE_IA } from '../../donnees/innopia.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.19';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.20';
 
 /**
  * Branche le dialogue modal accessible de confirmation « Effacer ma progression ».

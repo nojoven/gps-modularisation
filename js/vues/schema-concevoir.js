@@ -3,33 +3,11 @@
  *  VUE ÉCLATÉE PROPRE À LA PHASE 2 (CONCEVOIR) — GPS INNOPIA
  * ============================================================================
  *  Découpage « Référentiel → Blocs de compétences → Modules → Objectifs »
- *  et ouverture du tableau de modularisation en ses feuilles (exclusivement
- *  les libellés de `donnees/processus.js` et `donnees/kit.js`, sans volume
- *  horaire ni nombre de rotations).
  */
 
-import { ROLES } from '../../donnees/processus.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.19';
-
-/**
- * Retourne la couleur officielle d'un rôle depuis `donnees/processus.js`.
- *
- * @param {string} idRole Identifiant du rôle.
- * @returns {string} Couleur hexadécimale officielle.
- */
-function couleurRole(idRole) {
-  return ROLES.find((r) => r.id === idRole)?.couleur ?? '#EFEFFE';
-}
-
-/**
- * Retourne le libellé officiel d'un rôle depuis `donnees/processus.js`.
- *
- * @param {string} idRole Identifiant du rôle.
- * @returns {string} Libellé officiel.
- */
-function libelleRole(idRole) {
-  return ROLES.find((r) => r.id === idRole)?.libelle ?? '';
-}
+import { rendreTableau } from './tableau-modularisation.js?v=9.20';
+import { initialiserTableau } from '../animations/tableau-modularisation.js?v=9.20';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.20';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -44,70 +22,6 @@ function echapperHtml(texte) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 }
-
-/**
- * Feuilles du tableau de modularisation, reprises strictement telles qu'elles
- * figurent dans `donnees/processus.js` et `donnees/kit.js` (sans aucun chiffre
- * d'heures ni de rotations).
- */
-const FEUILLES_TABLEAU = Object.freeze([
-  {
-    etapes: 'Étape 1 (rappel Cadrer)',
-    etapeNum: 1,
-    roleId: 'commanditaire',
-    controle: false,
-    nom: 'Feuilles 0 (Cadrage parcours) et 1 (Répartition volumes horaires par discipline)',
-    detail: 'Renseignées au cadrage puis déposées dans le dossier MOD Teams (étape 2).'
-  },
-  {
-    etapes: 'Étape 4',
-    etapeNum: 4,
-    roleId: 'ingenieur',
-    controle: false,
-    nom: '2. Synoptique · 3. Croisé compétences · 4. Ordonnancement du parcours',
-    detail: 'Le prompt Modularisation part du référentiel ; le prompt Ordonnancement part du synoptique.'
-  },
-  {
-    etapes: 'Étape 5 · Poste de contrôle',
-    etapeNum: 5,
-    roleId: 'expert',
-    controle: true,
-    nom: 'Validation métier des feuilles 2, 3 et 4',
-    detail: 'Pertinence technique vérifiée et ajustements tracés avant le travail des formateurs.'
-  },
-  {
-    etapes: 'Étape 6',
-    etapeNum: 6,
-    roleId: 'equipe',
-    controle: false,
-    nom: '1 feuille par module · 5. Synthèse Prérequis · 1 feuille POSI par module · 1 feuille EVAL par module',
-    detail: 'Modalité, contenus associés, ressources (existantes ou à produire), questions POSI et EVAL.'
-  },
-  {
-    etapes: 'Étape 7',
-    etapeNum: 7,
-    roleId: 'ingenieur',
-    controle: false,
-    nom: 'Réajustement des feuilles 2 : Synoptique et 4 : Ordonnancement (Tableau complet)',
-    detail: "Cohérence et complétude d'ensemble vérifiées après l'ingénierie pédagogique."
-  },
-  {
-    etapes: 'Étape 8 · Poste de contrôle',
-    etapeNum: 8,
-    roleId: 'pilote',
-    controle: true,
-    nom: 'Tableau validé (toutes les feuilles sauf 6)',
-    detail: 'Validation qualité et conformité règlementaire avant de recenser les ressources.'
-  },
-  {
-    etapes: 'Étape 19 (phase Intégrer)',
-    etapeNum: 19,
-    roleId: 'admin',
-    controle: false,
-    nom: "Feuille 6 : tableau d'import Formation",
-    detail: "Complétée et importée dans l'espace INNOPIA lors de la phase Intégrer."
-  }
-]);
 
 /**
  * Monte la vue éclatée propre à la phase 2 (Concevoir) :
@@ -165,27 +79,6 @@ export function monterSchemaConcevoir(conteneur) {
     )
     .join('');
 
-  const feuillesHtml = FEUILLES_TABLEAU.map(
-    (f) => `
-      <li
-        class="tableau-feuille-item${f.controle ? ' est-controle' : ''}${f.etapeNum === 1 || f.etapeNum === 19 ? ' est-hors-phase' : ''}"
-        data-schema-feuille
-      >
-        <div class="tableau-feuille-onglet">
-          ${f.controle ? '<span class="losange" aria-hidden="true"></span>' : ''}
-          <span class="tableau-feuille-etape">${echapperHtml(f.etapes)}</span>
-          <span class="badge-role" style="background-color: ${echapperHtml(couleurRole(f.roleId))};">
-            ${echapperHtml(libelleRole(f.roleId))}
-          </span>
-        </div>
-        <div class="tableau-feuille-corps">
-          <p class="tableau-feuille-nom">${echapperHtml(f.nom)}</p>
-          <p class="tableau-feuille-detail">${echapperHtml(f.detail)}</p>
-        </div>
-      </li>
-    `
-  ).join('');
-
   conteneur.innerHTML = `
     <div class="schema-phase-pile" data-anim-schema="concevoir">
       <div class="schema-bloc-carte">
@@ -203,21 +96,8 @@ export function monterSchemaConcevoir(conteneur) {
         </div>
       </div>
 
-      <div class="schema-bloc-carte">
-        <div class="schema-bloc-entete">
-          <span class="schema-bloc-picto phase-picto-2" aria-hidden="true">
-            ${pictogrammeSvg('guide', { taille: 22 })}
-          </span>
-          <div>
-            <h3>Le tableau de modularisation, feuille par feuille</h3>
-            <p>Un seul fichier dans le dossier MOD : voici, dans l'ordre, les étapes qui complètent ou valident ses feuilles.</p>
-          </div>
-        </div>
-
-        <ol class="tableau-feuilles-liste" aria-label="Feuilles du tableau de modularisation et étapes qui les remplissent ou les valident">
-          ${feuillesHtml}
-        </ol>
-      </div>
+      ${rendreTableau()}
     </div>
   `;
+  return initialiserTableau(conteneur.querySelector('.mod-tableau'));
 }
