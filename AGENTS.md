@@ -41,7 +41,7 @@ Ce cadre fixe la destination, pas la quantité de moyens. **Mets des animations,
 - Un recalcul d'itinéraire ne contourne **jamais** un poste de contrôle.
 
 ### La vue éclatée, procédé visuel principal
-Chaque concept, chaque phase et chaque étape importante se présente d'abord **fermé**, sous la forme d'un bloc compact et lisible, puis **s'ouvre au défilement ou au clic** : les pièces s'écartent, se nomment, se relient par des traits, et l'on comprend de quoi le tout est fait. Le défilement inverse referme le bloc. Ce procédé s'applique par exemple :
+Chaque concept, chaque phase et chaque étape importante se présente d'abord **fermé**, sous la forme d'un bloc compact et lisible, puis **s'ouvre au défilement ou au clic** : les pièces s'écartent, se nomment, se relient par des traits, et l'on comprend de quoi le tout est fait. Ce procédé s'applique par exemple :
 - à une **phase**, qui s'éclate en ses étapes ;
 - à une **étape**, qui s'éclate en porteur, actions, moyens, livrable, critère de sortie et relais ;
 - au **tableau de modularisation**, qui s'éclate en ses feuilles (0 à 6, feuilles modules, POSI, EVAL) ;

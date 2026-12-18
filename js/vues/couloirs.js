@@ -1,8 +1,8 @@
 /** Vue commune aux couloirs SVG, à la fiche annoncée et à la liste mobile. */
 import { PHASES } from '../../donnees/processus.js';
-import { TEXTES_COULOIRS as t } from '../../donnees/couloirs.js?v=9.18';
-import { construireCouloirs } from '../logique/couloirs.js?v=9.18';
-import { echapperHtml as h } from './accueil-roles-rendu.js?v=9.18';
+import { TEXTES_COULOIRS as t } from '../../donnees/couloirs.js?v=9.19';
+import { construireCouloirs } from '../logique/couloirs.js?v=9.19';
+import { echapperHtml as h } from './accueil-roles-rendu.js?v=9.19';
 
 const { roles, relais } = construireCouloirs();
 const x = n => 325 + (n - 1) * 43;
@@ -31,16 +31,37 @@ function bloc(e) {
 // Une seule liaison verticale entre les deux surfaces partagées, sans arrêt intermédiaire.
 function traces(e) {
   const depart = x(e.numero);
-  const suite = e.suivant ? positions(relais[e.suivant - 1]) : [y(e.cibles[0])];
-  const lignes = positions(e).flatMap(cy => suite.map(fin =>
-    `M${depart} ${cy} L${depart + 43} ${fin}`));
+  const suivante = relais[e.numero];
+  const suite = suivante ? positions(suivante) : [y(e.cibles[0])];
   const hauteurs = positions(e);
-  return `<path data-relais="${e.numero}" d="${lignes.join(' ')}"/>
+  // Arrêter chaque branche au bord de la cible pour laisser sa pointe visible.
+  const lignes = hauteurs.flatMap((cy, i) => suite.map(fin => {
+    const dx = x(e.numero + 1) - depart;
+    const dy = fin - cy;
+    const distance = Math.hypot(dx, dy);
+    const rayon = suivante?.controle
+      ? 19 / (dx + Math.abs(dy))
+      : Math.min(16 / dx, 15 / Math.abs(dy));
+    const retrait = suivante ? rayon + 2 / distance : 15 / distance;
+    // Faire arriver la branche haute de la publication par la gauche, l’autre par le bas.
+    const segment = hauteurs.length > 1 && i === 0
+      ? `Q${depart} ${fin} ${x(e.numero + 1) - 21} ${fin}`
+      : `l${dx * (1 - retrait)} ${dy * (1 - retrait)}`;
+    const chemin = `M${depart} ${cy} ${segment}`;
+    return `<path data-relais="${e.numero}" d="${chemin}" marker-end="url(#pointe-relais)"/>`;
+  }));
+  return `${lignes.join('')}
     ${hauteurs.length > 1 ? `<path d="M${depart} ${hauteurs[0]}V${hauteurs[1]}" stroke-width="1.5"/>` : ''}`;
 }
 
 function schema() {
   return `<svg class="couloir-plan" viewBox="0 0 1200 100" role="img" aria-labelledby="titre-plan description-plan">
+    <defs>
+      <marker id="pointe-relais" orient="auto" markerUnits="userSpaceOnUse"
+        markerWidth="7" markerHeight="11" refX="7" refY="5.5">
+        <path d="M0 0L7 5.5 0 11Z" fill="var(--couleur-encre)"/>
+      </marker>
+    </defs>
     <title id="titre-plan">${h(t.titre)}</title>
     <desc id="description-plan">${h(t.route)} ${h(t.couloirs)} ${h(t.ordre)}</desc>
     ${PHASES.filter(p => p.perimetrePrincipal).map(p => `<g transform="translate(${x(p.etapes[0])-20} 0)">
@@ -51,7 +72,7 @@ function schema() {
       ${roles.map(ligne).join('')}
       <g class="couloir-traces">${relais.map(traces).join('')}</g>
     </g>
-    ${[0,1].map(() => `<path class="couloir-dossier" opacity="0" d="M-20 -19h16l5 5h19v32h-40Z"/>`).join('')}
+    ${[0,1].map(() => `<path class="couloir-dossier" opacity="0" d="M-12 -10h9l4 4h11v16h-24Z"/>`).join('')}
     ${relais.map(bloc).join('')}
   </svg>`;
 }
@@ -129,8 +150,10 @@ export function vueCouloirs(section) {
     lignes.forEach(l => l.classList.toggle('choisi', l.dataset.ligne === role));
     tous('[data-porteur]').forEach(b => b.classList.toggle('choisi', b.dataset.porteur === role));
     const concerne = e => e.cibles.includes(role) || e.porteurs.some(r => r.id === role);
-    tous('[data-relais]').forEach((p,i) => p.classList.toggle('choisi',
-      concerne(relais[i]) || !!relais[i+1]?.porteurs.some(r => r.id === role)));
+    tous('[data-relais]').forEach(p => {
+      const n = Number(p.dataset.relais);
+      p.classList.toggle('choisi', concerne(relais[n-1]) || !!relais[n]?.porteurs.some(r => r.id === role));
+    });
     cartes.forEach((c,i) => c.querySelector('[data-passe]').classList.toggle('choisi', concerne(relais[i])));
     section.querySelector('.couloir-fiche [data-passe]')?.classList.toggle('choisi',
       concerne(relais[Math.min(courant,20)-1]));
@@ -167,6 +190,11 @@ export function vueCouloirs(section) {
   return { tous, afficher, suivre, reception, positionsDossier(n) {
     if (n < 1) return [];
     const ys = n > relais.length ? [y(relais.at(-1).cibles[0])] : positions(relais[n-1]);
-    return ys.map(cy => ({ x: x(n), y: cy }));
+    // Rester dans le couloir du porteur sans couvrir le relais horizontal.
+    return ys.map(cy => {
+      const droiteOccupee = relais[n] && positions(relais[n]).includes(cy);
+      const decalage = droiteOccupee ? -36 : 36;
+      return { x: n > relais.length ? x(n) : x(n) + decalage, y: cy };
+    });
   }};
 }

@@ -26,7 +26,7 @@ D'autres boutons du panneau Studio peuvent servir au site, s'ils apparaissent da
 
 - **Fichier léger (moins de 50 Mo)** : copie-le dans `gps-modularisation/medias/`.
 - **Fichier plus lourd** : compresse-le pour qu'il reste sous 50 Mo. Aucune vidéo n'est hébergée ailleurs que sur le site.
-- Puis, dans Antigravity : « Ajoute la vidéo [fichier mp4 local] à la phase [X] dans donnees/medias.js, avec cette légende : [une phrase]. »
+- Puis, dans la consigne du lot suivant : « Ajoute la vidéo [fichier mp4 local] à la phase [X] dans donnees/medias.js, avec cette légende : [une phrase]. »
 - Les vidéos doivent avoir des **sous-titres** `.vtt` et une **transcription**, que le site affiche sous la vidéo.
 
 ## Les consignes, une par vidéo
