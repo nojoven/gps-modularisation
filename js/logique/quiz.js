@@ -8,7 +8,7 @@
  *  le meilleur score.
  */
 
-import { QUESTIONS, QUIZ_TOUTE_LA_ROUTE } from '../../donnees/quiz.js?v=9.15';
+import { QUESTIONS, QUIZ_TOUTE_LA_ROUTE } from '../../donnees/quiz.js?v=9.16';
 import {
   phasesPrincipales,
   phaseParId,

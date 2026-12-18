@@ -52,8 +52,8 @@ export const QUI_FAIT_QUOI = [
   { etape: 15, porteur: "Équipe pédagogique", livrable: "Commentaires LMS, feuille 04 de la grille qualité", critereSortie: "Chaque ressource recettée", passeLaMainA: "Concepteur numérique" },
   { etape: 16, porteur: "Concepteur numérique", livrable: "Ressources corrigées", critereSortie: "Chaque commentaire traité", passeLaMainA: "Gestionnaire LMS" },
   { etape: 17, porteur: "Contrôleur qualité pédagogique", livrable: "Ressources au catalogue régional, liens placés dans les parcours", critereSortie: "Chaque ressource publiée et reliée", passeLaMainA: "Pilote de programme" },
-  { etape: 18, porteur: "Pilote de programme", livrable: "Mail à l'administrateur pédagogique INNOP'IA", critereSortie: "Phase ingénierie validée", passeLaMainA: "Administrateur pédagogique INNOP'IA" },
-  { etape: 19, porteur: "Administrateur pédagogique INNOP'IA", livrable: "Feuille 6 importée, parcours de positionnement et, s'il est retenu, parcours d'évaluation saisis", critereSortie: "Import sans ligne en erreur", passeLaMainA: "Pilote de programme" },
+  { etape: 18, porteur: "Pilote de programme", livrable: "Mail à l'administrateur pédagogique INNOPIA", critereSortie: "Phase ingénierie validée", passeLaMainA: "Administrateur pédagogique INNOPIA" },
+  { etape: 19, porteur: "Administrateur pédagogique INNOPIA", livrable: "Feuille 6 importée, parcours de positionnement et, s'il est retenu, parcours d'évaluation saisis", critereSortie: "Import sans ligne en erreur", passeLaMainA: "Pilote de programme" },
   { etape: 20, porteur: "Pilote de programme", livrable: "Mail au consortium", critereSortie: "Rendu POSI et Formation conforme ; codification identique ; chaque ligne pointe une ressource publiée", passeLaMainA: "Commanditaire" }
 ];
 
@@ -122,7 +122,7 @@ export const MAILS = [
   { id: "M5", titre: "Commande de recensement des ressources existantes", etapes: [9], de: "pilote", a: "équipe pédagogique" },
   { id: "M6", titre: "Commande de production", etapes: [12], de: "pilote", a: "équipe de conception pédagogique régionale" },
   { id: "M7", titre: "Demande de recettage", etapes: [14], de: "gestionnaire LMS", a: "équipe pédagogique" },
-  { id: "M8", titre: "Clôture de l'ingénierie", etapes: [18], de: "pilote", a: "administrateur pédagogique INNOP'IA" },
+  { id: "M8", titre: "Clôture de l'ingénierie", etapes: [18], de: "pilote", a: "administrateur pédagogique INNOPIA" },
   { id: "M9", titre: "Mise en exploitation", etapes: [20], de: "pilote", a: "consortium, copie commanditaire" }
 ];
 

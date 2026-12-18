@@ -85,6 +85,6 @@ test("les réponses du quiz concordent avec les données de l'Excel", () => {
   assert.match(bonneReponse("c-decision").toLowerCase(), new RegExp(libelleRole(etape(1).porteurs[0]).toLowerCase()));
   assert.match(bonneReponse("co-premier-valideur").toLowerCase(), new RegExp(libelleRole(etape(5).porteurs[0]).toLowerCase()));
   assert.match(bonneReponse("i-controleur").toLowerCase(), new RegExp(libelleRole(etape(11).porteurs[0]).toLowerCase()));
-  assert.match(bonneReponse("in-admin").toLowerCase(), /administrateur pédagogique innop'ia/);
+  assert.match(bonneReponse("in-admin").toLowerCase(), /administrateur pédagogique innopia/);
   assert.deepEqual(etape(19).porteurs, ["admin"]);
 });

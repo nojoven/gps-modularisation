@@ -9,7 +9,7 @@
  *    pages de phase.
  */
 
-import { pictogrammeSvg } from './pictogrammes.js?v=9.15';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.16';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -173,7 +173,7 @@ export function rendreVarianteHero(conteneur, modele) {
         class="bouton-icone route-hero-pause"
         data-action="pause-route"
         aria-pressed="false"
-        aria-label="Mettre en pause l'animation de la route"
+        aria-label="Mettre en pause l'animation"
         title="Mettre en pause l'animation"
         data-infobulle="Mettre en pause"
         hidden

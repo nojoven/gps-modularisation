@@ -25,9 +25,8 @@
 /**
  * Les trois noms et leur usage (§ 1, « Trois noms, trois usages »).
  * Sur le site, la démarche s'écrit INNOPIA, sans apostrophe.
- * Exception : les libellés officiels des rôles et des étapes, repris de
- * l'Excel et du logigramme, restent tels quels (par exemple
- * « Administrateur pédagogique INNOP'IA »).
+ * Les libellés officiels des rôles suivent l'Excel. Le neuvième rôle
+ * s'écrit « Administrateur pédagogique INNOPIA ».
  */
 export const NOMS = {
   demarche: "INNOPIA",

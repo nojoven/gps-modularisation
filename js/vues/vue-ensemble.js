@@ -9,13 +9,13 @@
  *  4. Navigation de fin vers Intégrer et l'accueil.
  */
 
-import { construireFicheRole } from '../logique/fiche-role.js?v=9.15';
-import { rendreFicheRoleHtml } from './fiche-role.js?v=9.15';
+import { construireFicheRole } from '../logique/fiche-role.js?v=9.16';
+import { rendreFicheRoleHtml } from './fiche-role.js?v=9.16';
 import {
   monterLogigrammeComplet,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.15';
-import { monterQuiz } from './quiz.js?v=9.15';
+} from './logigramme.js?v=9.16';
+import { monterQuiz } from './quiz.js?v=9.16';
 
 /**
  * Construit le mini-schéma SVG synoptique des cinq phases et six losanges de

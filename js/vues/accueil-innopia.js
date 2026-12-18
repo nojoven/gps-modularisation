@@ -12,9 +12,9 @@
 
 import { GESTE_PROFESSIONNEL, MODULARISATION } from '../../donnees/innopia.js';
 import { urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.15';
-import { rendreSectionEnBref } from './accueil-en-bref.js?v=9.15';
-import { rendreSectionPourquoi } from './accueil-pourquoi.js?v=9.15';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.16';
+import { rendreSectionEnBref } from './accueil-en-bref.js?v=9.16';
+import { rendreSectionPourquoi } from './accueil-pourquoi.js?v=9.16';
 
 /**
  * Échappe les caractères spéciaux HTML.

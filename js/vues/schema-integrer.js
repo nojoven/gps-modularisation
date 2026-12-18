@@ -10,7 +10,7 @@
  */
 
 import { DEPLOIEMENT } from '../../donnees/innopia.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.15';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.16';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -38,6 +38,12 @@ export function monterSchemaIntegrer(conteneur) {
     return;
   }
 
+  const jetons = `
+    <span class="alignement-code-puce code-bloc">Code de Bloc 1</span>
+    <span class="alignement-code-puce code-module">Code de M1</span>
+    <span class="alignement-code-puce code-objectif">Code d'Objectif 1</span>
+  `;
+
   conteneur.innerHTML = `
     <div class="schema-phase-pile" data-anim-schema="integrer">
       <div class="schema-bloc-carte">
@@ -48,6 +54,7 @@ export function monterSchemaIntegrer(conteneur) {
           <div>
             <h3>La codification unique : trois supports qui doivent s'aligner</h3>
             <p>Avant la mise en exploitation (étape 20), le pilote vérifie que la même codification relie exactement le tableau, l'import et les ressources publiées sur le LMS.</p>
+            <p>Chaque bloc, module et objectif pédagogique reçoit un code, défini par la charte d'indexation des ressources.</p>
           </div>
         </div>
 
@@ -58,8 +65,8 @@ export function monterSchemaIntegrer(conteneur) {
               <strong>Tableau de modularisation</strong>
             </div>
             <div class="alignement-code-bloc" data-code-jeton>
-              <span class="alignement-code-puce">Code module · OP</span>
-              <span class="alignement-code-etat">Défini dès la conception</span>
+              ${jetons}
+              <span class="alignement-code-etat">Appliqué dès l'étape 4</span>
             </div>
           </div>
 
@@ -69,18 +76,17 @@ export function monterSchemaIntegrer(conteneur) {
               <strong>Tableau d'import (feuille 6)</strong>
             </div>
             <div class="alignement-code-bloc" data-code-jeton>
-              <span class="alignement-code-puce">Code module · OP</span>
+              ${jetons}
               <span class="alignement-code-etat">Injecté dans l'espace INNOPIA</span>
             </div>
           </div>
 
           <div class="alignement-rail" data-code-ligne>
             <div class="alignement-support">
-              <span class="alignement-etape">Étape 17</span>
-              <strong>Catalogue LMS</strong>
+              <strong>LMS</strong>
             </div>
             <div class="alignement-code-bloc" data-code-jeton>
-              <span class="alignement-code-puce">Code module · OP</span>
+              ${jetons}
               <span class="alignement-code-etat">Pointe une ressource publiée</span>
             </div>
           </div>

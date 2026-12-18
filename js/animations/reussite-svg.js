@@ -8,7 +8,7 @@
  */
 
 import { ROLES } from '../../donnees/processus.js';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.15';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.16';
 
 /** Les cinq couleurs de phase utilisées pour illuminer la route à l'arrivée. */
 const COULEURS_PHASES = [
@@ -101,16 +101,6 @@ export function construireMiniRouteSvg(nb) {
           data-infobulle="Mettre en pause"
         >
           ${pictogrammeSvg('pause', { taille: 15 })}
-        </button>
-        <button
-          type="button"
-          class="bouton-icone bouton-icone-discret"
-          data-action="rejouer-animation"
-          aria-label="Rejouer l'animation"
-          title="Rejouer l'animation"
-          data-infobulle="Rejouer"
-        >
-          ${pictogrammeSvg('rejouer', { taille: 15 })}
         </button>
         <button
           type="button"
