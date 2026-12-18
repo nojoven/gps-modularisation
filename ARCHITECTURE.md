@@ -36,6 +36,8 @@ Le parcours principal mène de l’accueil à La modularisation, puis à `#route
 
 Sur Vue d’ensemble, « Qui tient le dossier » relie le logigramme au quiz. `donnees/couloirs.js` fournit les intitulés et `js/logique/couloirs.js` croise les porteurs et destinataires du processus avec les livrables et critères du kit. `js/vues/couloirs.js` et `css/composants/couloirs.css` présentent le SVG ou la liste sous 1 024 px. `js/animations/couloirs.js` pilote GSAP et les commandes. Le bandeau fournit le rôle suivi.
 
+Sur Concevoir, `donnees/tableau-modularisation.js` décrit les dix feuilles et les interventions. Les modules homonymes de `js/logique/`, `js/vues/` et `js/animations/` calculent les changements, rendent la pile SVG et la grille HTML (cartes sous 1 024 px), puis pilotent la lecture avec GSAP. Le rappel de suivi du rôle de la phase actualise les trois présentations. La réduction des animations affiche directement la grille.
+
 ## Comment faire évoluer le site
 
 ### Ajouter ou modifier une étape

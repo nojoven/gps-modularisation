@@ -1,8 +1,8 @@
 /** Contenu et commandes HTML partagés entre la matrice SVG et la formation en relief. */
 
 import { PARCOURS_ADAPTE as parcours } from '../../donnees/page-modularisation.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.19';
-import { illustrationParcoursHeroSvg } from './modularisation-illustrations.js?v=9.19';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.20';
+import { illustrationParcoursHeroSvg } from './modularisation-illustrations.js?v=9.20';
 
 function echapperHtml(texte) {
   return String(texte).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
