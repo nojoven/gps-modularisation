@@ -92,7 +92,7 @@
 .logi-case:hover {
   transform: translateY(-3px);
   box-shadow: var(--ombre-survol);
-  border-color: var(--couleur-encre);
+  border-color: var(--couleur-texte-secondaire);
   text-decoration: none;
 }
 
@@ -100,7 +100,7 @@
 
 .logi-case.est-courante,
 .logi-case.est-etape-du-role {
-  box-shadow: 0 0 0 3px var(--couleur-encre);
+  box-shadow: 0 0 0 3px var(--couleur-texte-secondaire);
 }
 
 .logi-role-filtre .logi-case:not(.est-etape-du-role) {
@@ -188,8 +188,8 @@
   text-transform: uppercase;
   padding: 0.1rem 0.45rem;
   border-radius: var(--rayon-pilule);
-  background: var(--couleur-surface-teintee);
-  color: var(--couleur-encre);
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
 }
 
 /* Sommaire fixé en haut sous l'en-tête au défilement */
@@ -249,7 +249,7 @@
 
 .logi-sommaire-lien.est-courante {
   background: var(--couleur-case-role, var(--couleur-indigo-survol));
-  border-color: var(--couleur-encre);
+  border-color: var(--couleur-texte-secondaire);
   color: var(--couleur-encre);
   text-decoration: none;
 }

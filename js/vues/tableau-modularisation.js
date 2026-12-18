@@ -1,8 +1,8 @@
 /** Présentation du fichier MOD et de ses interventions successives. */
-import { TEXTES_MOD as t } from '../../donnees/tableau-modularisation.js?v=9.23';
-import { colonnesTableau, couchesTableau, etatCouche } from '../logique/tableau-modularisation.js?v=9.23';
-import { echapperHtml as h } from './accueil-roles-rendu.js?v=9.23';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.23';
+import { TEXTES_MOD as t } from '../../donnees/tableau-modularisation.js?v=9.24';
+import { colonnesTableau, couchesTableau, etatCouche } from '../logique/tableau-modularisation.js?v=9.24';
+import { echapperHtml as h } from './accueil-roles-rendu.js?v=9.24';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.24';
 
 const colonnes = colonnesTableau();
 const couches = couchesTableau(colonnes);

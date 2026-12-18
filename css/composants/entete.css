@@ -201,7 +201,7 @@
 }
 
 .navigation-pastille {
-  background: var(--couleur-encre);
+  background: var(--trace-phase);
   width: 0.48rem;
   height: 0.48rem;
   border-radius: var(--rayon-pilule);
@@ -213,9 +213,9 @@
 }
 
 .navigation-onglet[aria-current="page"] {
-  background: var(--couleur-indigo-survol);
-  color: var(--couleur-indigo-fonce);
-  border-bottom-color: var(--couleur-indigo);
+  background: var(--fond-phase, var(--couleur-indigo-survol));
+  color: var(--texte-phase, var(--couleur-indigo-fonce));
+  border-bottom-color: var(--trace-phase, var(--couleur-indigo));
   box-shadow: 0 1px 3px rgba(25, 25, 41, 0.08);
 }
 

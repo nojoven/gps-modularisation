@@ -1,8 +1,8 @@
 /** Vue commune aux couloirs SVG, à la fiche annoncée et à la liste mobile. */
 import { PHASES } from '../../donnees/processus.js';
-import { TEXTES_COULOIRS as t } from '../../donnees/couloirs.js?v=9.23';
-import { construireCouloirs } from '../logique/couloirs.js?v=9.23';
-import { echapperHtml as h } from './accueil-roles-rendu.js?v=9.23';
+import { TEXTES_COULOIRS as t } from '../../donnees/couloirs.js?v=9.24';
+import { construireCouloirs } from '../logique/couloirs.js?v=9.24';
+import { echapperHtml as h } from './accueil-roles-rendu.js?v=9.24';
 
 const { roles, relais } = construireCouloirs();
 const x = n => 325 + (n - 1) * 43;
@@ -59,7 +59,7 @@ function schema() {
     <defs>
       <marker id="pointe-relais" orient="auto" markerUnits="userSpaceOnUse"
         markerWidth="7" markerHeight="11" refX="7" refY="5.5">
-        <path d="M0 0L7 5.5 0 11Z" fill="var(--couleur-encre)"/>
+        <path d="M0 0L7 5.5 0 11Z" fill="var(--couleur-texte-secondaire)"/>
       </marker>
     </defs>
     <title id="titre-plan">${h(t.titre)}</title>

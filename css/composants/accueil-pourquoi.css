@@ -34,9 +34,9 @@
   width: 0.9rem;
   height: 0.9rem;
   border-radius: var(--rayon-pilule);
-  background: var(--couleur-encre);
+  background: var(--couleur-indigo);
   border: 3px solid var(--couleur-surface);
-  box-shadow: 0 0 0 2px var(--couleur-encre);
+  box-shadow: 0 0 0 2px var(--couleur-indigo);
 }
 
 .frise-carte {
@@ -52,7 +52,7 @@
   font-family: var(--police-titre);
   font-weight: 700;
   font-size: 1.05rem;
-  color: var(--couleur-encre);
+  color: var(--couleur-indigo-fonce);
 }
 
 .frise-etape {

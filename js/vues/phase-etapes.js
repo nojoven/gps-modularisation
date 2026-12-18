@@ -1,8 +1,8 @@
 /** Fiches d'étape, relais et ouverture des détails sur les pages de phase. */
-import { echapperHtml } from './accueil-roles-rendu.js?v=9.23';
-import { rendreBadgesPorteurs, rendrePiecesEtape } from './etape-pieces.js?v=9.23';
-import { monterPosteDeControle } from './controle.js?v=9.23';
-import { rendreRelaisEntreEtapes } from './phase-relais.js?v=9.23';
+import { echapperHtml } from './accueil-roles-rendu.js?v=9.24';
+import { rendreBadgesPorteurs, rendrePiecesEtape } from './etape-pieces.js?v=9.24';
+import { monterPosteDeControle } from './controle.js?v=9.24';
+import { rendreRelaisEntreEtapes } from './phase-relais.js?v=9.24';
 
 /**
  * Rend une carte d'étape complète en vue éclatée.

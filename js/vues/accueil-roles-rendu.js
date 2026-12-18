@@ -9,7 +9,7 @@
  */
 
 import { resumerRole } from '../logique/roles.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.23';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.24';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -42,11 +42,11 @@ export function rendreCartesRolesHtml(roles) {
       return `
         <button
           type="button"
-          class="role-carte"
+          class="role-carte" data-teinte="${echapperHtml(role.id)}"
           data-role-id="${echapperHtml(role.id)}"
           aria-pressed="false"
         >
-          <span class="role-carte-bandeau" data-teinte="${echapperHtml(role.id)}">
+          <span class="role-carte-bandeau">
             <span class="role-carte-picto" aria-hidden="true">
               ${pictogrammeSvg('role', { taille: 17 })}
             </span>

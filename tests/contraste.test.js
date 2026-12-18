@@ -296,7 +296,9 @@ test('système commun, textes clairs et sombres, traits, cadres et commandes', (
   ];
   for (let i = 1; i <= 5; i++) {
     const trait = v[`--phase-${i}`];
-    paires.push([trait, blanc, 4.5], [trait, teinte, 4.5], [trait, v[`--phase-${i}-fond`], 4.5]);
+    const texte = v[`--phase-${i}-texte`];
+    paires.push([texte, blanc, 4.5], [texte, teinte, 4.5], [texte, v[`--phase-${i}-fond`], 4.5]);
+    paires.push([trait, blanc, 3], [v[`--phase-${i}-sur-sombre`], encre, 8]);
   }
   for (const [nom, trait] of Object.entries(v)) {
     if (!nom.startsWith('--role-') || !nom.endsWith('-trait')) continue;

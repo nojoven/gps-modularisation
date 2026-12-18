@@ -43,9 +43,9 @@
 .couloir-plan .couloir-moi { display: none; }
 .couloir-plan .choisi .couloir-moi { display: block; font-size: 15px; }
 .couloir-plan .choisi text:first-of-type { transform: translateY(-9px); }
-.couloir-plan .choisi rect { stroke: var(--couleur-encre); stroke-width: 3; }
-.couloir-plan .recoit rect { stroke: var(--couleur-encre); stroke-width: 4; stroke-dasharray: 9 4; }
-.couloir-reception { display: none; fill: none; stroke: var(--couleur-encre); stroke-width: 4; }
+.couloir-plan .choisi rect { stroke: var(--couleur-texte-secondaire); stroke-width: 3; }
+.couloir-plan .recoit rect { stroke: var(--couleur-texte-secondaire); stroke-width: 4; stroke-dasharray: 9 4; }
+.couloir-reception { display: none; fill: none; stroke: var(--couleur-texte-secondaire); stroke-width: 4; }
 .recoit .couloir-reception { display: block; }
 
 .couloir-axe,
@@ -62,7 +62,7 @@
 
 .couloir-plan [data-bloc] rect {
   fill: var(--couleur-surface);
-  stroke: var(--couleur-encre);
+  stroke: var(--couleur-texte-secondaire);
   stroke-width: 1.5;
 }
 
@@ -80,17 +80,17 @@
 .couloir-plan .actif .couloir-controle { stroke-width: 4; }
 .couloir-arrivee {
   color: var(--couleur-surface);
-  background: var(--couleur-encre);
+  background: var(--couleur-texte-secondaire);
   padding: 0 var(--espace-s);
   border-radius: var(--rayon-s);
 }
-.couloir-liste .recoit [data-passe] { outline: 2px dashed var(--couleur-encre); }
+.couloir-liste .recoit [data-passe] { outline: 2px dashed var(--couleur-texte-secondaire); }
 
 .couloir-fiche {
   margin-top: var(--espace-s);
   padding: var(--espace-s) var(--espace-m);
   background: var(--couleur-surface-teintee);
-  border-left: 4px solid var(--couleur-encre);
+  border-left: 4px solid var(--couleur-texte-secondaire);
   border-radius: var(--rayon-s);
   display: flex;
   flex-wrap: wrap;
@@ -101,7 +101,7 @@
 .couloir-fiche > strong:first-child { color: var(--couleur-encre); }
 .couloir-note { color: var(--couleur-orange-texte); background-color: var(--couleur-orange-fond); font-weight: 700; }
 .couloir-note .losange { display: inline-block; }
-#couloirs .badge-role.choisi { border: 2px solid var(--couleur-encre); }
+#couloirs .badge-role.choisi { border: 2px solid var(--couleur-texte-secondaire); }
 #couloirs [data-passe].choisi { text-decoration: underline; text-underline-offset: 3px; }
 
 .couloir-ordre,
@@ -115,12 +115,7 @@
 .couloir-liste { display: none; }
 
 @media (min-width: 1024px) {
-  .couloir-suivi,
-  .couloir-fiche > strong:first-child { color: var(--couleur-encre); }
-  #couloirs .badge-role.choisi,
-  .couloir-fiche { border-color: var(--couleur-encre); }
   .couloir-fiche { background: var(--couleur-fond-page); }
-  .couloir-arrivee { background: var(--couleur-encre); }
 }
 
 @media (max-width: 1023px) {

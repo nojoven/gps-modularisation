@@ -23,7 +23,7 @@
   min-height: 360px;
   border-radius: var(--rayon-l);
   overflow: hidden;
-  background: var(--couleur-surface-teintee);
+  background: var(--carte-mer);
   border: 1px solid var(--couleur-bordure);
 }
 
@@ -73,7 +73,7 @@
   width: 0.65rem;
   height: 0.65rem;
   border-radius: var(--rayon-pilule);
-  background: var(--couleur-encre);
+  background: var(--couleur-indigo);
   flex-shrink: 0;
 }
 
@@ -133,11 +133,11 @@
   border-radius: var(--rayon-m);
   background: var(--couleur-surface-sombre);
   border: 1px solid var(--couleur-bordure-sombre);
-  border-left: 5px solid var(--couleur-texte-secondaire-sombre);
+  border-left: 5px solid var(--phase-1-sur-sombre);
 }
 
 .citation-carte-sombre-ambition {
-  border-left-color: var(--couleur-texte-secondaire-sombre);
+  border-left-color: var(--phase-2-sur-sombre);
 }
 
 .citation-etiquette-sombre {
@@ -151,7 +151,7 @@
 }
 
 .citation-carte-sombre-ambition .citation-etiquette-sombre {
-  color: var(--couleur-texte-secondaire-sombre);
+  color: var(--phase-2-sur-sombre);
 }
 
 .citation-texte-sombre {

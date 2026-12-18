@@ -5,6 +5,9 @@
 }
 
 .fiche-role {
+  border: 2px solid var(--trait-role);
+  border-radius: var(--rayon-l);
+  overflow: hidden;
   font-size: var(--taille-petit);
   line-height: 1.22;
   overflow-wrap: anywhere;
@@ -30,7 +33,8 @@
   align-items: center;
   margin-bottom: var(--espace-s);
   padding: var(--espace-s) var(--espace-m);
-  border-radius: var(--rayon-l) var(--rayon-l) 0 0;
+  background: var(--couleur-case-role);
+  border-bottom: 1px solid var(--trait-role);
   gap: var(--espace-xs) var(--espace-m);
 }
 
@@ -70,7 +74,7 @@
 }
 
 .fiche-colonnes h4 svg {
-  color: var(--couleur-encre);
+  color: var(--couleur-indigo);
   flex-shrink: 0;
 }
 
@@ -91,7 +95,7 @@
 }
 
 .fiche-decisions li::marker {
-  color: var(--couleur-encre);
+  color: var(--couleur-indigo);
 }
 
 .fiche-role .role-etape-lien {

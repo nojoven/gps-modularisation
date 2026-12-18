@@ -4,13 +4,13 @@
  * ============================================================================
  *  Pilote l'avancement du marqueur GPS sur la mini-route du quiz (construite
  *  par `reussite-svg.js`) et la célébration de réussite via GSAP (franchissement
- *  de l'arrivée, tracé des cinq tronçons, confettis aux couleurs des rôles).
+ *  de l'arrivée, tracé des cinq tronçons, confettis aux couleurs des phases et des rôles).
  *  Version statique si animations réduites.
  */
 
 import { gsap } from '../../vendor/gsap/index.js';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.23';
-import { construireMiniRouteSvg } from './reussite-svg.js?v=9.23';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.24';
+import { construireMiniRouteSvg } from './reussite-svg.js?v=9.24';
 
 /**
  * Détermine si les animations doivent être réduites (interrupteur global

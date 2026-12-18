@@ -124,7 +124,7 @@
 .parcours-ligne[data-parcours-ligne="2"] { --voie: var(--itineraire-3); }
 .parcours-scene .parcours-apprenant {
   color: var(--couleur-encre);
-  border-color: var(--couleur-bordure-forte);
+  border-color: var(--voie);
   margin-right: var(--espace-xs);
 }
 
@@ -180,11 +180,11 @@
 .parcours-scene:not(.avec-relief) .parcours-module [data-module-etat] { width: 100%; }
 [data-module-picto] { display: inline-flex; }
 .parcours-module.est-explore { outline: 2px solid var(--couleur-indigo); }
-.parcours-scene [data-etat="a-suivre"] { background: var(--couleur-surface-teintee); color: var(--couleur-encre); }
-.parcours-scene [data-etat="acquis-constate"] { background: var(--couleur-succes-fond); color: var(--couleur-succes-texte); }
+.parcours-scene [data-etat="a-suivre"] { background: var(--phase-1-fond); color: var(--phase-1-texte); }
+.parcours-scene [data-etat="acquis-constate"] { background: var(--phase-5-fond); color: var(--phase-5-texte); }
 .parcours-scene [data-etat="a-renforcer"] {
   background: var(--phase-4-fond);
-  color: var(--couleur-texte-secondaire);
+  color: var(--phase-4-texte);
   box-shadow: inset 3px 0 var(--phase-4);
 }
 
@@ -335,7 +335,7 @@
 }
 
 .parcours-temps-liste .est-actif { color: var(--couleur-encre); background: var(--phase-1-fond); }
-.parcours-temps-liste .est-actif span { color: var(--couleur-surface); background: var(--phase-1); }
+.parcours-temps-liste .est-actif span { color: var(--couleur-surface); background: var(--phase-1-texte); }
 .parcours-note {
   margin: 0;
   padding-top: var(--espace-m);

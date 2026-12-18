@@ -5,15 +5,15 @@
   position: absolute;
   top: -0.65rem;
   right: -0.25rem;
-  background: var(--couleur-encre);
+  background: var(--couleur-texte-secondaire);
   color: var(--couleur-surface);
   border-radius: var(--rayon-pilule);
 }
 
 .route-puce[aria-pressed="true"]::before,
 .route-puce.est-surlignee::before {
-  border-color: var(--couleur-encre);
-  box-shadow: 0 0 0 1px var(--couleur-encre);
+  border-color: var(--couleur-texte-secondaire);
+  box-shadow: 0 0 0 1px var(--couleur-texte-secondaire);
   background: var(--couleur-case-role, var(--couleur-indigo-survol));
 }
 
@@ -62,7 +62,7 @@
 }
 
 .route-arret-roles-btn:hover {
-  border-color: var(--couleur-encre);
+  border-color: var(--couleur-texte-secondaire);
   background: var(--couleur-surface);
 }
 

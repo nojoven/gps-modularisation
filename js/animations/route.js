@@ -16,7 +16,7 @@ import { gsap } from '../../vendor/gsap/index.js';
 import { ScrollTrigger } from '../../vendor/gsap/ScrollTrigger.js';
 import { DrawSVGPlugin } from '../../vendor/gsap/DrawSVGPlugin.js';
 import { MotionPathPlugin } from '../../vendor/gsap/MotionPathPlugin.js';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.23';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.24';
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
 

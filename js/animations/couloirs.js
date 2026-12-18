@@ -1,7 +1,7 @@
 /** Lecture sur demande. -1 = route, 0 = couloirs, 1 à 20 = étapes, 21 = arrivée. */
 import { gsap } from '../../vendor/gsap/index.js';
-import { TEXTES_COULOIRS as t } from '../../donnees/couloirs.js?v=9.23';
-import { vueCouloirs } from '../vues/couloirs.js?v=9.23';
+import { TEXTES_COULOIRS as t } from '../../donnees/couloirs.js?v=9.24';
+import { vueCouloirs } from '../vues/couloirs.js?v=9.24';
 
 /** Initialise les commandes et renvoie le rappel de suivi du rôle. */
 export function initialiserCouloirs(section) {

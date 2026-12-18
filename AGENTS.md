@@ -57,7 +57,7 @@ Les sites de l'équipe (« INNOP'IA · Prise en main », première version du GP
 
 ### Un site vivant, jamais fade (règles vérifiables)
 La première version de l'accueil était **fade** : texte à gauche et moitié droite vide, une grille de cartes blanches identiques, une seule couleur, aucun visuel, aucune trace de la route. Ces règles l'interdisent :
-1. **Phases neutres.** La route se trace en encre. Le numéro en pastille, le nom et la position identifient chaque phase. Les bandes et les en-têtes alternent blanc et gris clair. Réserve l’indigo aux actions et aux repères actifs, l’orange aux alertes et aux postes de contrôle.
+1. **Une couleur par phase.** Dans l’ordre tracé, texte, fond et sur sombre, Cadrer utilise #2563EB / #1D4ED8 / #E8EFFE / #93B4FB, Concevoir utilise #047857 / #047857 / #E3F6EE / #6EE7B7, Identifier utilise #C026D3 / #A21CAF / #FAE8FC / #F0ABFC, Produire utilise #E11D48 / #BE123C / #FDE8EC / #FDA4AF, Intégrer utilise #65A30D / #3F6212 / #EEF5E0 / #BEF264. Le numéro et le nom accompagnent la couleur. Réserve l’indigo aux actions et aux repères actifs, l’orange aux alertes et aux postes de contrôle.
 2. **Les phases ne sont jamais une grille de cartes.** Elles forment une **route** : horizontale sur grand écran, verticale sur mobile, avec cinq arrêts numérotés, les postes de contrôle en losange à leur vraie place, et le marqueur GPS.
 3. **Chaque section a un visuel** qui explique : schéma SVG animé, illustration, pictogrammes. Aucune section faite de texte seul.
 4. **Du rythme.** Deux sections voisines n'ont jamais le même fond : blanc, fond de page, teinte de phase claire, et **une section sombre** (encre `#191929`, texte clair) par page pour le message essentiel.
@@ -205,7 +205,7 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 - Deux formes de questions : la question directe (« Qui valide en premier… ? ») et la **mise en situation** sur la route (« Vous êtes à l'étape 5. L'expert métier ne répond pas depuis huit jours. Que faites-vous ? »). Les mises en situation sont écrites dans `donnees/quiz.js`, avec leur source.
 - Déroulé d'une question : l'utilisateur choisit, peut changer d'avis, puis clique sur « Valider ma réponse » ; le site affiche aussitôt si c'est juste, la bonne réponse, l'explication, la source et un lien vers l'étape.
 - **Recommencer le quiz en un clic**, toujours visible, avec un bandeau « Annuler » de 8 secondes.
-- **Animation de réussite** : à chaque bonne réponse, le marqueur avance d'un point de passage sur une mini-route. Quand le quiz est réussi (seuil réglable en un seul endroit du code, 80 % par défaut), le véhicule franchit la ligne d'arrivée, la route se trace en indigo, tronçon par tronçon, et des confettis aux couleurs des traits des rôles retombent. Avec les animations réduites, un message et une icône statiques remplacent l'animation.
+- **Animation de réussite** : à chaque bonne réponse, le marqueur avance d'un point de passage sur une mini-route. Quand le quiz est réussi (seuil réglable en un seul endroit du code, 80 % par défaut), le véhicule franchit la ligne d'arrivée, la route s'illumine aux couleurs des cinq phases et des confettis mêlant ces couleurs aux traits des rôles retombent. Avec les animations réduites, un message et une icône statiques remplacent l'animation.
 - En dessous du seuil : le score, la liste des questions à revoir avec un lien vers chaque étape, et « Recommencer ».
 - Le meilleur score de chaque quiz est mémorisé. Aucun classement, aucune certification.
 

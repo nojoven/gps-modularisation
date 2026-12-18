@@ -139,13 +139,12 @@
 }
 
 .pied-lien[aria-current="page"] {
-  background: rgba(25, 25, 41, 0.16);
+  background: rgba(199, 210, 254, 0.16);
   border-color: var(--couleur-lien-sur-sombre);
   color: var(--couleur-surface);
 }
 
 .pied-num-pastille {
-  background: var(--couleur-encre);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -160,7 +159,7 @@
 }
 
 .pied-num-accueil {
-  background: var(--couleur-encre);
+  background: var(--couleur-indigo);
 }
 
 .pied-lien-picto {
@@ -295,3 +294,9 @@
   border-color: var(--couleur-indigo-fonce);
   color: var(--couleur-surface);
 }
+
+.pied-lien-phase-1 .pied-num-pastille { background: var(--phase-1-texte); }
+.pied-lien-phase-2 .pied-num-pastille { background: var(--phase-2-texte); }
+.pied-lien-phase-3 .pied-num-pastille { background: var(--phase-3-texte); }
+.pied-lien-phase-4 .pied-num-pastille { background: var(--phase-4-texte); }
+.pied-lien-phase-5 .pied-num-pastille { background: var(--phase-5-texte); }
