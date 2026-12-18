@@ -46,7 +46,7 @@ describe('Logique des rôles — catalogue et recherche', () => {
     const pilote = roleOfficielParId('  PILOTE  ');
     assert.ok(pilote);
     assert.equal(pilote.id, 'pilote');
-    assert.equal(pilote.couleur, '#CFE4FF');
+    assert.equal(pilote.couleur, '#D3E2F6');
   });
 });
 

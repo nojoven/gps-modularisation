@@ -5,7 +5,6 @@
   padding: 1.15rem 1.25rem;
   border-radius: var(--rayon-l);
   background: var(--couleur-surface);
-  box-shadow: var(--ombre-carte);
 }
 
 .section-fond-blanc .schema-cadre {

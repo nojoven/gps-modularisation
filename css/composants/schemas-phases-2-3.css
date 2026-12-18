@@ -14,7 +14,6 @@
   border: 1px solid var(--couleur-bordure);
   border-radius: var(--rayon-l);
   padding: var(--espace-xl);
-  box-shadow: var(--ombre-carte);
 }
 
 .schema-bloc-entete {
@@ -58,7 +57,7 @@
   padding: var(--espace-m);
   border-radius: var(--rayon-m);
   background: var(--phase-2-fond);
-  border: 1.5px solid rgba(13, 148, 136, 0.25);
+  border: 1.5px solid rgba(25, 25, 41, 0.25);
 }
 
 .schema-niveau-rang {
@@ -71,7 +70,7 @@
 
 .schema-niveau-titre {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: var(--taille-h4);
   color: var(--couleur-encre);
 }
 
@@ -102,12 +101,12 @@
   border-radius: var(--rayon-m);
   text-align: center;
   background: var(--phase-3-fond);
-  border: 1.5px solid rgba(2, 132, 199, 0.3);
+  border: 1.5px solid rgba(25, 25, 41, 0.3);
 }
 
 .arbo-racine {
-  background: var(--couleur-indigo-survol);
-  border-color: var(--couleur-indigo);
+  background: var(--couleur-surface-teintee);
+  border-color: var(--couleur-encre);
 }
 
 .arbo-etiquette {
@@ -153,7 +152,7 @@
 }
 
 .arbo-branche-distanciel {
-  border-color: rgba(2, 132, 199, 0.4);
+  border-color: rgba(25, 25, 41, 0.4);
   background: var(--phase-3-fond);
 }
 
@@ -180,7 +179,7 @@
   padding: var(--espace-s) var(--espace-m);
   border-radius: var(--rayon-s);
   background: var(--couleur-surface);
-  border: 1px solid var(--couleur-bordure-forte);
+  border: 2px solid var(--couleur-bordure-forte);
 }
 
 .arbo-feuille strong {
@@ -209,7 +208,7 @@
 .tri-entree h4,
 .tri-issue h4 {
   margin: var(--espace-xs) 0;
-  font-size: 1.18rem;
+  font-size: var(--taille-h4);
 }
 
 .tri-entree p,
@@ -233,12 +232,12 @@
 
 .tri-issue-valide {
   background: var(--phase-5-fond);
-  border-color: rgba(22, 163, 74, 0.35);
+  border-color: rgba(25, 25, 41, 0.35);
 }
 
 .tri-issue-rejet {
   background: var(--phase-3-fond);
-  border-color: rgba(2, 132, 199, 0.35);
+  border-color: rgba(25, 25, 41, 0.35);
 }
 
 .tri-issue-etiquette {

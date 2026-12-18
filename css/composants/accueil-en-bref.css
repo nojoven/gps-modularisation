@@ -23,9 +23,8 @@
   min-height: 360px;
   border-radius: var(--rayon-l);
   overflow: hidden;
-  background: #DCEBF5;
+  background: var(--couleur-surface-teintee);
   border: 1px solid var(--couleur-bordure);
-  box-shadow: var(--ombre-carte);
 }
 
 .carte-normandie-svg-wrap {
@@ -74,7 +73,7 @@
   width: 0.65rem;
   height: 0.65rem;
   border-radius: var(--rayon-pilule);
-  background: var(--couleur-indigo);
+  background: var(--couleur-encre);
   flex-shrink: 0;
 }
 
@@ -134,11 +133,11 @@
   border-radius: var(--rayon-m);
   background: var(--couleur-surface-sombre);
   border: 1px solid var(--couleur-bordure-sombre);
-  border-left: 5px solid var(--couleur-indigo-sur-sombre);
+  border-left: 5px solid var(--couleur-texte-secondaire-sombre);
 }
 
 .citation-carte-sombre-ambition {
-  border-left-color: var(--couleur-phase-2-sur-sombre);
+  border-left-color: var(--couleur-texte-secondaire-sombre);
 }
 
 .citation-etiquette-sombre {
@@ -152,7 +151,7 @@
 }
 
 .citation-carte-sombre-ambition .citation-etiquette-sombre {
-  color: var(--couleur-phase-2-texte-sombre);
+  color: var(--couleur-texte-secondaire-sombre);
 }
 
 .citation-texte-sombre {

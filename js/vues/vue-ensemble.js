@@ -9,16 +9,16 @@
  *  4. Navigation de fin vers Intégrer et l'accueil.
  */
 
-import { rendreCouloirs } from './couloirs.js?v=9.22';
-import { TEXTES_COULOIRS } from '../../donnees/couloirs.js?v=9.22';
-import { echapperHtml } from './accueil-roles-rendu.js?v=9.22';
-import { construireFicheRole } from '../logique/fiche-role.js?v=9.22';
-import { rendreFicheRoleHtml } from './fiche-role.js?v=9.22';
+import { rendreCouloirs } from './couloirs.js?v=9.23';
+import { TEXTES_COULOIRS } from '../../donnees/couloirs.js?v=9.23';
+import { echapperHtml } from './accueil-roles-rendu.js?v=9.23';
+import { construireFicheRole } from '../logique/fiche-role.js?v=9.23';
+import { rendreFicheRoleHtml } from './fiche-role.js?v=9.23';
 import {
   monterLogigrammeComplet,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.22';
-import { monterQuiz } from './quiz.js?v=9.22';
+} from './logigramme.js?v=9.23';
+import { monterQuiz } from './quiz.js?v=9.23';
 
 /**
  * Construit le mini-schéma SVG synoptique des cinq phases et six losanges de
@@ -34,18 +34,18 @@ function rendreSchemaEntreeSvg() {
       role="img"
       aria-label="Cinq phases de Cadrer à Intégrer et six postes de contrôle en losange aux étapes 5, 8, 11, 15, 18 et 20"
     >
-      <rect x="8" y="24" width="66" height="8" rx="4" fill="#818CF8" />
-      <rect x="82" y="24" width="84" height="8" rx="4" fill="#2DD4BF" />
-      <rect x="174" y="24" width="76" height="8" rx="4" fill="#38BDF8" />
-      <rect x="258" y="24" width="84" height="8" rx="4" fill="#C084FC" />
-      <rect x="350" y="24" width="62" height="8" rx="4" fill="#4ADE80" />
+      <rect x="8" y="24" width="66" height="8" rx="4" fill="var(--couleur-texte-secondaire-sombre)" />
+      <rect x="82" y="24" width="84" height="8" rx="4" fill="var(--couleur-texte-secondaire-sombre)" />
+      <rect x="174" y="24" width="76" height="8" rx="4" fill="var(--couleur-texte-secondaire-sombre)" />
+      <rect x="258" y="24" width="84" height="8" rx="4" fill="var(--couleur-texte-secondaire-sombre)" />
+      <rect x="350" y="24" width="62" height="8" rx="4" fill="var(--couleur-texte-secondaire-sombre)" />
 
-      <g transform="translate(116,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#F17127" /></g>
-      <g transform="translate(158,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#F17127" /></g>
-      <g transform="translate(220,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#F17127" /></g>
-      <g transform="translate(300,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#F17127" /></g>
-      <g transform="translate(362,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#F17127" /></g>
-      <g transform="translate(402,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#F17127" /></g>
+      <g transform="translate(116,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="var(--couleur-orange-picto)" /></g>
+      <g transform="translate(158,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="var(--couleur-orange-picto)" /></g>
+      <g transform="translate(220,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="var(--couleur-orange-picto)" /></g>
+      <g transform="translate(300,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="var(--couleur-orange-picto)" /></g>
+      <g transform="translate(362,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="var(--couleur-orange-picto)" /></g>
+      <g transform="translate(402,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="var(--couleur-orange-picto)" /></g>
 
       <g font-family="Source Sans 3, system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8F8FC" text-anchor="middle">
         <text x="41" y="58">1</text>
@@ -54,7 +54,7 @@ function rendreSchemaEntreeSvg() {
         <text x="300" y="58">4</text>
         <text x="381" y="58">5</text>
       </g>
-      <g font-family="Source Sans 3, system-ui, sans-serif" font-size="11" font-weight="700" fill="#C7D2FE" text-anchor="middle">
+      <g font-family="Source Sans 3, system-ui, sans-serif" font-size="11" font-weight="700" fill="var(--couleur-texte-secondaire-sombre)" text-anchor="middle">
         <text x="116" y="13">5</text>
         <text x="158" y="13">8</text>
         <text x="220" y="13">11</text>
@@ -93,7 +93,7 @@ export function monterPageVueEnsemble(conteneur) {
             <a class="bouton bouton-principal" href="#logigramme-complet">
               Voir le logigramme complet ↓
             </a>
-            <a class="bouton bouton-secondaire bouton-secondaire-sombre" href="#quiz-toute-la-route">
+            <a class="bouton bouton-secondaire" href="#quiz-toute-la-route">
               Accéder au quiz de toute la route ↓
             </a>
           </div>

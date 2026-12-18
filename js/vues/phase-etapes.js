@@ -1,8 +1,8 @@
 /** Fiches d'étape, relais et ouverture des détails sur les pages de phase. */
-import { echapperHtml } from './accueil-roles-rendu.js?v=9.22';
-import { rendreBadgesPorteurs, rendrePiecesEtape } from './etape-pieces.js?v=9.22';
-import { monterPosteDeControle } from './controle.js?v=9.22';
-import { rendreRelaisEntreEtapes } from './phase-relais.js?v=9.22';
+import { echapperHtml } from './accueil-roles-rendu.js?v=9.23';
+import { rendreBadgesPorteurs, rendrePiecesEtape } from './etape-pieces.js?v=9.23';
+import { monterPosteDeControle } from './controle.js?v=9.23';
+import { rendreRelaisEntreEtapes } from './phase-relais.js?v=9.23';
 
 /**
  * Rend une carte d'étape complète en vue éclatée.
@@ -29,7 +29,7 @@ function rendreCarteEtapeEclatee(item, phaseNumero) {
       class="etape-eclatee"
       data-etape-section="${item.numero}"
       data-mobile-ouvert="false"
-      style="--couleur-case-role: ${echapperHtml(item.couleurPrincipale)};"
+      data-teinte="${echapperHtml(item.rolePrincipal)}"
     >
       <header class="etape-eclatee-entete">
         <div class="etape-eclatee-titres">

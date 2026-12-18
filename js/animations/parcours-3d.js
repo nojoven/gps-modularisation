@@ -56,7 +56,7 @@ function dalle(T, largeur, profondeur, hauteur, rayon) {
 
 function construireReseau(T, scene, couleur, modele) {
   const matiere = nom => new T.MeshLambertMaterial({ color: couleur(nom) });
-  const palette = ['--couleur-surface', '--couleur-lien-sur-sombre', '--couleur-indigo-sur-sombre', '--couleur-indigo-fonce'];
+  const palette = ['--couleur-surface', '--couleur-texte-secondaire-sombre', '--couleur-bordure-forte', '--couleur-encre'];
   const couches = parcours.couchesModule.map((nom, i) => matiere(palette[i]));
   // Une enveloppe continue, puis deux demi-blocs, masquent les jointures avant la séparation.
   const ensemble = surface => {
@@ -89,7 +89,7 @@ function construireReseau(T, scene, couleur, modele) {
     reseau.add(traverse);
   }
   for (const x of [-225, 225]) {
-    const base = new T.Mesh(dalle(T, 436, 250, 7, 18), matiere('--couleur-indigo-survol'));
+    const base = new T.Mesh(dalle(T, 436, 250, 7, 18), matiere('--couleur-surface-teintee'));
     base.position.set(x, -47, 0);
     reseau.add(base);
   }

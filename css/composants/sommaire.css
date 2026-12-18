@@ -12,7 +12,7 @@
   min-height: 44px;
   padding: 0.55rem 0.95rem;
   border-radius: var(--rayon-pilule);
-  border: 1px solid var(--couleur-bordure-forte);
+  border: 2px solid var(--couleur-bordure-forte);
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
   color: var(--couleur-encre);
@@ -21,10 +21,7 @@
   font-weight: 700;
   box-shadow: var(--ombre-carte);
   cursor: pointer;
-  transition: transform var(--duree-rapide) var(--courbe-standard),
-              background-color var(--duree-rapide) var(--courbe-standard),
-              border-color var(--duree-rapide) var(--courbe-standard),
-              color var(--duree-rapide) var(--courbe-standard);
+  transition: transform var(--duree-rapide) var(--courbe-standard);
 }
 
 .bouton-sommaire-flottant[hidden] {
@@ -103,13 +100,13 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--couleur-indigo-fonce);
+  color: var(--couleur-encre);
 }
 
 .sommaire-tiroir-titre {
   margin: 0;
   font-family: var(--police-titre);
-  font-size: 1.12rem;
+  font-size: var(--taille-h4);
   font-weight: 700;
   line-height: 1.25;
   color: var(--couleur-encre);
@@ -138,9 +135,6 @@
   font-weight: 600;
   line-height: 1.35;
   text-decoration: none;
-  transition: background-color var(--duree-rapide) var(--courbe-standard),
-              border-color var(--duree-rapide) var(--courbe-standard),
-              color var(--duree-rapide) var(--courbe-standard);
 }
 
 .sommaire-tiroir-lien:hover {
@@ -194,7 +188,7 @@
   min-width: 0;
   min-height: 44px;
   padding: 0.45rem 0.7rem;
-  border: 1px solid var(--couleur-bordure-forte);
+  border: 2px solid var(--couleur-bordure-forte);
   border-radius: var(--rayon-s);
   background: var(--couleur-surface);
   color: var(--couleur-encre);
@@ -223,6 +217,7 @@
   font-size: var(--taille-petit);
   font-weight: 600;
   color: var(--couleur-orange-texte);
+  background-color: var(--couleur-orange-fond);
 }
 
 /* ============================================================================
@@ -248,7 +243,7 @@
 }
 
 .sommaire-tiroir.est-ancre .sommaire-tiroir-titre {
-  font-size: 1.0625rem;
+  font-size: var(--taille-h4);
 }
 
 .sommaire-tiroir.est-ancre .sommaire-acces-etape {
@@ -277,19 +272,19 @@
   line-height: 1.3;
 }
 
-/* Onglet vertical replié en marge gauche (zone cliquable ≥ 44 px, contraste ≥ 10:1) */
+/* Onglet horizontal replié en marge gauche (zone cliquable ≥ 44 px, contraste ≥ 10:1) */
 .onglet-sommaire-ancre {
   position: fixed;
   top: var(--sommaire-ancre-top, 78px);
   left: 0;
   z-index: 75;
   display: inline-flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
+  gap: 0.2rem;
   min-width: 44px;
-  min-height: 132px;
+  min-height: 44px;
   padding: 0.85rem 0.5rem;
   border: 1px solid var(--couleur-indigo);
   border-left: 0;
@@ -301,9 +296,7 @@
   font-weight: 700;
   box-shadow: var(--ombre-carte);
   cursor: pointer;
-  transition: background-color var(--duree-rapide) var(--courbe-standard),
-              color var(--duree-rapide) var(--courbe-standard),
-              transform var(--duree-rapide) var(--courbe-standard);
+  transition: transform var(--duree-rapide) var(--courbe-standard);
 }
 
 .onglet-sommaire-ancre[hidden] {
@@ -321,8 +314,7 @@
 }
 
 .onglet-sommaire-ancre-libelle {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
+  writing-mode: horizontal-tb;
   letter-spacing: 0.03em;
   line-height: 1;
 }

@@ -2,22 +2,13 @@
  * ============================================================================
  *  GABARIT SVG DE LA MINI-ROUTE DU QUIZ — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
- *  Construit le balisage SVG de la mini-route du quiz (cinq tronçons colorés,
+ *  Construit le balisage SVG de la mini-route du quiz (cinq tronçons indigo,
  *  points de passage numérotés, véhicule GPS, drapeau d'arrivée, confettis aux
  *  couleurs des neuf rôles) et sa barre de commandes d'animation.
  */
 
 import { ROLES } from '../../donnees/processus.js';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.22';
-
-/** Les cinq couleurs de phase utilisées pour illuminer la route à l'arrivée. */
-const COULEURS_PHASES = [
-  'var(--phase-1, #4F46E5)',
-  'var(--phase-2, #0D9488)',
-  'var(--phase-3, #0284C7)',
-  'var(--phase-4, #9333EA)',
-  'var(--phase-5, #16A34A)'
-];
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.23';
 
 /**
  * Construit le fragment HTML/SVG de la mini-route du quiz et retourne les
@@ -33,10 +24,10 @@ export function construireMiniRouteSvg(nb) {
   const routeY = 76;
   const largeurTroncon = (finX - debutX) / 5;
 
-  const tronconsHtml = COULEURS_PHASES.map((couleur, index) => {
+  const tronconsHtml = Array.from({ length: 5 }, (_, index) => {
     const x1 = debutX + index * largeurTroncon;
     const x2 = x1 + largeurTroncon;
-    return `<line class="route-troncon" data-phase="${index + 1}" x1="${x1}" y1="${routeY}" x2="${x2}" y2="${routeY}" stroke="${couleur}" stroke-width="8" stroke-linecap="round" opacity="0.22" />`;
+    return `<line class="route-troncon" data-phase="${index + 1}" x1="${x1}" y1="${routeY}" x2="${x2}" y2="${routeY}" stroke="var(--couleur-indigo)" stroke-width="8" stroke-linecap="round" opacity="0.22" />`;
   }).join('');
 
   const jalons = [];
@@ -58,7 +49,7 @@ export function construireMiniRouteSvg(nb) {
     const role = ROLES[idx % ROLES.length];
     const x = 60 + ((idx * 19) % 480);
     const taille = 7 + (idx % 4) * 2;
-    return `<rect class="confetti-role" x="${x}" y="-14" width="${taille}" height="${Math.round(taille * 0.65)}" rx="2" fill="${role.couleur}" stroke="#191929" stroke-opacity="0.2" stroke-width="0.6" opacity="0" />`;
+    return `<rect class="confetti-role" x="${x}" y="-14" width="${taille}" height="${Math.round(taille * 0.65)}" rx="2" fill="${role.trait}" stroke="#191929" stroke-opacity="0.2" stroke-width="0.6" opacity="0" />`;
   }).join('');
 
   const html = `
@@ -71,7 +62,7 @@ export function construireMiniRouteSvg(nb) {
         <!-- Drapeau d'arrivée -->
         <g class="route-arrivee" transform="translate(${arriveeX}, ${routeY})">
           <line x1="0" y1="-26" x2="0" y2="14" stroke="#191929" stroke-width="2.5" stroke-linecap="round" />
-          <path d="M0 -26 L22 -19 L0 -12 Z" fill="var(--phase-5, #16A34A)" />
+          <path d="M0 -26 L22 -19 L0 -12 Z" fill="var(--couleur-encre)" />
           <circle cx="0" cy="0" r="6" fill="#191929" />
         </g>
 
@@ -80,8 +71,8 @@ export function construireMiniRouteSvg(nb) {
 
         <!-- Véhicule / marqueur GPS -->
         <g class="route-vehicule" transform="translate(${debutX}, ${routeY - 26})">
-          <rect x="-15" y="-6" width="30" height="16" rx="6" fill="#4F46E5" />
-          <rect x="-8" y="-12" width="16" height="8" rx="3" fill="#3730A3" />
+          <rect x="-15" y="-6" width="30" height="16" rx="6" fill="var(--couleur-indigo)" />
+          <rect x="-8" y="-12" width="16" height="8" rx="3" fill="var(--couleur-indigo-fonce)" />
           <circle cx="-8" cy="11" r="4" fill="#191929" />
           <circle cx="8" cy="11" r="4" fill="#191929" />
           <circle cx="9" cy="1" r="2.2" fill="#FFFFFF" />

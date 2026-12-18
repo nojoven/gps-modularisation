@@ -17,7 +17,7 @@ import {
   lireAnimationsReduites,
   ecrireAnimationsReduites
 } from '../logique/stockage.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.22';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.23';
 
 /**
  * Détermine l'état initial de la préférence « Réduire les animations » :
@@ -92,7 +92,7 @@ export function monterEnteteEtAriane({ pageCourante }) {
               class="navigation-onglet navigation-phase-${phase.numero}"
               href="${urlDeLaPhase(phase.id)}"${courant}
             >
-              <span class="navigation-pastille" style="background-color: var(--phase-${phase.numero});" aria-hidden="true"></span>
+              <span class="navigation-pastille" aria-hidden="true"></span>
               <span class="navigation-numero">${phase.numero}.</span>
               <span>${phase.nom}</span>
             </a>

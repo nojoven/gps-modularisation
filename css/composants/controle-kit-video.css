@@ -37,6 +37,7 @@
   margin: 0 0 0.2rem;
   font-weight: 700;
   color: var(--couleur-orange-texte);
+  background-color: var(--couleur-orange-fond);
 }
 
 .controle-intro {
@@ -59,13 +60,12 @@
   padding: 0.7rem var(--espace-m);
   border-radius: var(--rayon-s);
   background: var(--couleur-surface);
-  border: 1.5px solid var(--couleur-bordure-forte);
+  border: 2px solid var(--couleur-bordure-forte);
   color: var(--couleur-encre);
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: transform var(--duree-rapide) var(--courbe-standard),
-              border-color var(--duree-rapide) var(--courbe-standard);
+  transition: transform var(--duree-rapide) var(--courbe-standard);
 }
 
 .controle-choix:hover {
@@ -74,8 +74,8 @@
 }
 
 .controle-choix.est-actif {
-  border-color: var(--couleur-encre);
-  box-shadow: var(--ombre-carte);
+  background: var(--couleur-indigo-survol);
+  box-shadow: inset 0 -4px var(--couleur-indigo);
 }
 
 .controle-choix-statut {
@@ -103,7 +103,7 @@
 }
 
 .controle-retour-valide { border-color: var(--couleur-succes-texte); color: var(--couleur-succes-texte); background: var(--couleur-succes-fond); }
-.controle-retour-reserves { border-color: var(--couleur-indigo); color: var(--couleur-indigo-fonce); background: var(--couleur-indigo-survol); }
+.controle-retour-reserves { border-color: var(--couleur-encre); color: var(--couleur-encre); background: var(--couleur-surface-teintee); }
 .controle-retour-refuse { border-color: var(--couleur-orange-picto); color: var(--couleur-orange-texte); background: var(--couleur-surface); }
 
 .controle-demi-tour {
@@ -170,7 +170,7 @@
 
 .kit-utilisateur svg {
   flex-shrink: 0;
-  color: var(--couleur-indigo);
+  color: var(--couleur-encre);
 }
 
 .kit-avec-mails .kit-pieces li {
@@ -190,17 +190,21 @@
 /* Les commandes restent visibles au-dessus des mails, même les plus longs. */
 .splide.kit-carrousel {
   padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.kit-carrousel .splide__track {
+  order: 1;
+  padding: 0;
 }
 
 .kit-carrousel .splide__arrows {
-  height: 3.25rem;
+  height: 0;
 }
 
 .kit-carrousel .splide__pagination {
-  top: 0;
-  bottom: auto;
-  height: 2.75rem;
-  inset-inline: 3.25rem;
+  position: static;
+  padding: 0;
 }
 
 .kit-carrousel .splide__arrow {
@@ -208,7 +212,7 @@
   width: 2.5rem;
   height: 2.5rem;
   background: var(--couleur-surface);
-  border: 1.5px solid var(--couleur-bordure-forte);
+  border: 2px solid var(--couleur-bordure-forte);
   opacity: 1;
   box-shadow: var(--ombre-carte);
 }
@@ -217,7 +221,7 @@
 .kit-carrousel .splide__arrow--next { right: 0; }
 
 .kit-carrousel .splide__arrow:disabled {
-  opacity: 0.45;
+  opacity: 1;
 }
 
 .kit-carrousel button {
@@ -229,19 +233,13 @@
   border-color: var(--couleur-indigo);
 }
 
-.kit-carrousel .splide__pagination__page.is-active {
-  background: var(--couleur-indigo);
-}
-
 .kit-carte {
   display: flex;
   flex-direction: column;
   padding: var(--espace-m);
   border-radius: var(--rayon-m);
   border: 1px solid var(--couleur-bordure);
-  box-shadow: var(--ombre-carte);
   background: var(--couleur-surface);
-  border-top: 4px solid var(--couleur-indigo);
 }
 
 .kit-carte-entete {
@@ -257,9 +255,9 @@
   display: inline-block;
   padding: 0.18rem 0.65rem;
   border-radius: var(--rayon-pilule);
-  background: var(--couleur-indigo-survol);
-  color: var(--couleur-indigo-fonce);
-  font-size: 0.82rem;
+  background: var(--couleur-surface-teintee);
+  color: var(--couleur-encre);
+  font-size: var(--taille-badge);
   font-weight: 700;
 }
 
@@ -277,7 +275,7 @@
 
 .kit-carte-titre {
   margin: 0 0 var(--espace-s);
-  font-size: 1.18rem;
+  font-size: var(--taille-h3);
 }
 
 .kit-mail-corps {
@@ -352,7 +350,7 @@
 }
 
 .principe-titre {
-  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+  font-size: var(--taille-h2);
   line-height: 1.2;
   color: var(--couleur-texte-sur-sombre);
   margin-bottom: var(--espace-m);
@@ -378,7 +376,7 @@
   width: 12.5rem;
   height: 12.5rem;
   border-radius: var(--rayon-pilule);
-  background: rgba(79, 70, 229, 0.2);
+  background: rgba(25, 25, 41, 0.2);
   border: 2px solid var(--couleur-lien-sur-sombre);
   color: var(--couleur-texte-sur-sombre);
 }

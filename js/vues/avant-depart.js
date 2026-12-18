@@ -16,11 +16,11 @@ import {
   evaluerBarriereDemarrage,
   PHRASE_TEMPS_LIBERE
 } from '../logique/fiches.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.22';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.23';
 import {
   rendreAlerteTraficHtml,
   brancherAlerteTrafic
-} from './alerte-trafic.js?v=9.22';
+} from './alerte-trafic.js?v=9.23';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -122,7 +122,7 @@ export function monterAvantDePrendreLaRoute(conteneur) {
             <rect x="292" y="62" width="12" height="28" rx="3" fill="#626274" />
             <!-- Bras mobile de la barrière (pivote autour de 53, 52) -->
             <g class="barriere-bras" data-barriere-bras>
-              <rect x="52" y="46" width="248" height="12" rx="6" fill="#F17127" />
+              <rect x="52" y="46" width="248" height="12" rx="6" fill="var(--couleur-orange-picto)" />
               <rect x="92" y="46" width="28" height="12" fill="#FFFFFF" />
               <rect x="152" y="46" width="28" height="12" fill="#FFFFFF" />
               <rect x="212" y="46" width="28" height="12" fill="#FFFFFF" />

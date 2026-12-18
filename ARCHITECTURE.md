@@ -12,7 +12,7 @@ Site pédagogique statique en HTML, CSS et JavaScript ES natifs (sans framework 
 | `js/logique/` | Fonctions **pures**, sans DOM, toutes couvertes par `node --test` (`navigation.js`, `roles.js`, `fiche-role.js`, `selection-route.js`, `logigramme.js`, `quiz.js`, `route.js`, `retard.js`, `fiches.js`, `sommaire.js`, `stockage.js`, `contraste.js`). |
 | `js/vues/` | Rendu DOM mince (≤ 300 lignes par fichier) : en-tête à 8 onglets (`entete.js` : menu repliable ≤ 1386 px, Région/CCI ≥ 1755 px, logo 40 px ≤ 1599 px), pied (`pied-page.js`, sans « Où trouver de l'aide »), orchestrateur (`mise-en-page.js`), sommaire (`sommaire*.js`), route (`route*.js`), accueil (`accueil-*.js`), page La modularisation (`modularisation-*.js`), gabarit et étapes de phase (`phase-*.js`), schémas propres (`schema-*.js`, dont `schema-exemple.js`), vue d'ensemble (`vue-ensemble.js`), liste du kit et carrousel des mails (`carrousel-kit.js`), postes de contrôle (`controle.js`), quiz (`quiz*.js`), lecteur MP4 local uniquement (`video.js`), carte de Normandie (`carte-normandie.js`), pictogrammes (`pictogrammes.js`). |
 | `js/animations/` | Animations GSAP au défilement ou à l'action (`accueil*.js`, `modularisation-parcours.js`, `route.js`, `phase*.js`, `vue-ensemble.js`, `reussite*.js`), respectant `prefers-reduced-motion` et l'interrupteur d'en-tête. |
-| `css/` | `variables.css` (palette, phases 1–5, échelle de texte, espacements), `fonts.css`, `base.css`, `animations.css` et 30 modules dans `css/composants/` (≤ 400 lignes chacun), chargés dans un ordre explicite. |
+| `css/` | `variables.css` (phases neutres, fonds et traits des rôles, cinq calibres de titres, espacements), `fonts.css`, `base.css`, `animations.css` et 30 modules dans `css/composants/` (≤ 400 lignes chacun), chargés dans un ordre explicite. |
 | `vendor/` et `fonts/` | Dépendances locales exactes (`gsap` 3.15.1, `splide` 4.1.4, `three` 0.187.0) et polices `.woff2` (Source Sans 3, Source Serif 4) avec leurs licences. |
 | `images/logos/` | Favicons PNG/ICO, logos SVG INNOPIA, logos institutionnels Région / CCI et badge `label-ia.png`. |
 | `outils/` | `serveur.mjs` (serveur de prévisualisation local sur `127.0.0.1`) et `version.mjs` (source unique des `?v=`). |
@@ -75,3 +75,11 @@ Sur Concevoir, `donnees/tableau-modularisation.js` décrit les dix feuilles et l
 - Vérifier tous les tests : `node --test`
 - Vérifier ou incrémenter la version `?v=` : `node outils/version.mjs` ou `node outils/version.mjs <version>`
 - Prévisualiser localement : `node outils/serveur.mjs` (arrêter le serveur après vérification)
+
+## Système visuel commun
+
+Les cinq phases se lisent par leur numéro, leur position et leur nom. La route est en encre et les en-têtes alternent blanc et gris. Les postes de contrôle et les alertes gardent l’orange. L’indigo identifie les actions et les repères actifs. Lors de la réussite du quiz, les cinq tronçons se tracent successivement en indigo. Les confettis reprennent les traits des rôles.
+
+Chaque rôle de `donnees/processus.js` possède un fond `couleur` et un `trait`. Les sélecteurs `data-teinte` de `css/variables.css` appliquent leurs équivalents CSS aux badges, aux fiches, au logigramme et au tableau. Le nom accompagne la couleur. `tests/lot-18.test.js` contrôle la concordance des deux sources, les contrastes et les écarts CIEDE2000.
+
+Les deux H1, les H2, H3 et H4 utilisent les cinq variables `--taille-h…`. Les libellés de navigation du pied sont des paragraphes. `css/base.css` regroupe les règles des boutons principaux, secondaires et liens, du focus et des cibles. Sur mobile, une ligne réservée sous la barre de navigation accueille le sommaire et les flèches. Le carrousel annonce sa position au changement de modèle.

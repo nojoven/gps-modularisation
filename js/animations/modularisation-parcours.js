@@ -2,9 +2,9 @@
 
 import { gsap } from '../../vendor/gsap/index.js';
 import { PARCOURS_ADAPTE as parcours } from '../../donnees/page-modularisation.js';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.22';
-import { monterScene3D } from './scene-3d.js?v=9.22';
-import { construireParcours, actualiserParcours } from './parcours-3d.js?v=9.22';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.23';
+import { monterScene3D } from './scene-3d.js?v=9.23';
+import { construireParcours, actualiserParcours } from './parcours-3d.js?v=9.23';
 
 const etats = new Map(parcours.etats.map(etat => [etat.id, etat]));
 const dernier = parcours.scenario.length - 1;

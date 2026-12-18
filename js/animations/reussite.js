@@ -4,13 +4,13 @@
  * ============================================================================
  *  Pilote l'avancement du marqueur GPS sur la mini-route du quiz (construite
  *  par `reussite-svg.js`) et la célébration de réussite via GSAP (franchissement
- *  de l'arrivée, illumination des cinq phases, confettis aux couleurs des rôles).
+ *  de l'arrivée, tracé des cinq tronçons, confettis aux couleurs des rôles).
  *  Version statique si animations réduites.
  */
 
 import { gsap } from '../../vendor/gsap/index.js';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.22';
-import { construireMiniRouteSvg } from './reussite-svg.js?v=9.22';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.23';
+import { construireMiniRouteSvg } from './reussite-svg.js?v=9.23';
 
 /**
  * Détermine si les animations doivent être réduites (interrupteur global
@@ -72,8 +72,8 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
       const texte = groupe.querySelector('text');
       const atteint = idx <= bonnes;
       if (cercle) {
-        cercle.setAttribute('fill', atteint ? '#4F46E5' : '#FFFFFF');
-        cercle.setAttribute('stroke', atteint ? '#3730A3' : '#C7C7DA');
+        cercle.setAttribute('fill', atteint ? 'var(--couleur-indigo)' : '#FFFFFF');
+        cercle.setAttribute('stroke', atteint ? 'var(--couleur-indigo-fonce)' : '#C7C7DA');
       }
       if (texte) {
         texte.setAttribute('fill', atteint ? '#FFFFFF' : '#626274');
@@ -98,7 +98,7 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
     }
     gsap.killTweensOf(vehicule);
     gsap.set(vehicule, { x: arriveeX - debutX });
-    gsap.set(troncons, { opacity: 1 });
+    gsap.set(troncons, { opacity: 1, scaleX: 1 });
     gsap.set(confettis, { opacity: 0, y: 0 });
     mettreAJourJalons(nb);
     majBoutonLecture(false);
@@ -112,7 +112,7 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
     majBoutonLecture(true);
     gsap.killTweensOf(vehicule);
     gsap.set(vehicule, { x: decalagePour(bonnesCourantes) });
-    gsap.set(troncons, { opacity: 0.25 });
+    gsap.set(troncons, { opacity: 0, scaleX: 0, transformOrigin: 'left center' });
     gsap.set(confettis, { opacity: 0, y: 0, rotation: 0 });
 
     const tl = gsap.timeline({ onComplete: () => majBoutonLecture(false) });
@@ -124,6 +124,7 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
     tl.to(
       troncons,
       {
+        scaleX: 1,
         opacity: 1,
         duration: 0.35,
         stagger: 0.1,
@@ -188,7 +189,7 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
       timelineReussite = null;
     }
     gsap.set(vehicule, { x: 0 });
-    gsap.set(troncons, { opacity: 0.22 });
+    gsap.set(troncons, { opacity: 0.22, scaleX: 1 });
     gsap.set(confettis, { opacity: 0, y: 0, rotation: 0 });
     mettreAJourJalons(0);
     if (barreControles) {
