@@ -7,6 +7,12 @@
   width: 100%;
   padding-block: 1.75rem 1.1rem;
   background-color: var(--couleur-surface-teintee);
+  background-image:
+    radial-gradient(ellipse 52% 58% at 10% 82%, color-mix(in srgb, var(--phase-1) 14%, transparent), transparent 72%),
+    radial-gradient(ellipse 46% 52% at 48% 68%, color-mix(in srgb, var(--phase-2) 12%, transparent), transparent 70%),
+    radial-gradient(ellipse 44% 48% at 72% 45%, color-mix(in srgb, var(--phase-3) 12%, transparent), transparent 68%),
+    radial-gradient(ellipse 42% 46% at 88% 22%, color-mix(in srgb, var(--phase-4) 10%, transparent), transparent 68%),
+    radial-gradient(ellipse 38% 42% at 94% 12%, color-mix(in srgb, var(--phase-5) 12%, transparent), transparent 66%);
 }
 
 /* Sur deux colonnes, répartir l'espace ajouté autour du contenu. */
@@ -46,8 +52,8 @@
   padding: 0.3rem 0.85rem;
   border-radius: var(--rayon-pilule);
   background: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(25, 25, 41, 0.22);
-  color: var(--couleur-encre);
+  border: 1px solid color-mix(in srgb, var(--phase-1) 22%, transparent);
+  color: var(--couleur-indigo-fonce);
   font-weight: 700;
   font-size: var(--taille-badge);
   margin-bottom: var(--espace-m);
@@ -72,12 +78,23 @@
 
 /* Trois chiffres clés graphiques sous les boutons */
 .hero-chiffres {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--espace-m);
   margin: 1.25rem 0 0;
   padding-top: 1rem;
   border-top: 1px solid rgba(25, 25, 41, 0.1);
+}
+
+/* Éclaircir le décor sous les trois chiffres sans masquer les courbes alentour. */
+.hero-chiffres::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10%;
+  z-index: -1;
+  background: radial-gradient(ellipse 50% 50%, rgba(255, 255, 255, 0.8) 62%, transparent);
 }
 
 .hero-chiffre {
@@ -101,9 +118,9 @@
   border: 1px solid var(--couleur-bordure);
 }
 
-.hero-chiffre-picto-phases { color: var(--phase-1-texte); border-color: rgba(25, 25, 41, 0.25); }
-.hero-chiffre-picto-etapes { color: var(--phase-2-texte); border-color: rgba(25, 25, 41, 0.25); }
-.hero-chiffre-picto-controles { color: var(--couleur-orange-picto); background: var(--couleur-orange-fond); border-color: rgba(25, 25, 41, 0.35); }
+.hero-chiffre-picto-phases { color: var(--phase-1-texte); border-color: color-mix(in srgb, var(--phase-1) 25%, transparent); }
+.hero-chiffre-picto-etapes { color: var(--phase-2-texte); border-color: color-mix(in srgb, var(--phase-2) 25%, transparent); }
+.hero-chiffre-picto-controles { color: var(--couleur-orange-picto); background: var(--couleur-orange-fond); border-color: color-mix(in srgb, var(--couleur-orange-picto) 35%, transparent); }
 
 .hero-chiffre-valeur {
   font-family: var(--police-titre);

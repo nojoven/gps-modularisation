@@ -3,7 +3,7 @@
  *  VARIABLES CSS — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
  *  Centralise toutes les valeurs de design : palette WCAG AA vérifiée par
- *  test, phases neutres, fonds et traits des rôles, échelle typographique affirmée, ombres en couches,
+ *  test, cinq couleurs de phase, fonds et traits des rôles, échelle typographique affirmée, ombres en couches,
  *  fonds de section alternés et durées d'animation.
  */
 
@@ -40,29 +40,44 @@
   --couleur-erreur-texte: #991B1B;
   --couleur-erreur-fond: #FEF2F2;
 
-  --itineraire-1: #404050;
-  --itineraire-2: #191929;
-  --itineraire-3: #737382;
-  /* Phases neutres, alternance blanc et gris. */
-  --phase-1: #191929;
-  --phase-1-texte: #191929;
-  --phase-1-fond: #FFFFFF;
+  --itineraire-1: #4F46E5;
+  --itineraire-2: #1E293B;
+  --itineraire-3: #718096;
 
-  --phase-2: #191929;
-  --phase-2-texte: #191929;
-  --phase-2-fond: #EDEFF5;
+  /* Tracé, texte sur fond clair, aplat et tracé sur fond sombre. */
+  --phase-1: #2563EB;
+  --phase-1-texte: #1D4ED8;
+  --phase-1-fond: #E8EFFE;
+  --phase-1-sur-sombre: #93B4FB;
+  --phase-2: #047857;
+  --phase-2-texte: #047857;
+  --phase-2-fond: #E3F6EE;
+  --phase-2-sur-sombre: #6EE7B7;
+  --phase-3: #C026D3;
+  --phase-3-texte: #A21CAF;
+  --phase-3-fond: #FAE8FC;
+  --phase-3-sur-sombre: #F0ABFC;
+  --phase-4: #E11D48;
+  --phase-4-texte: #BE123C;
+  --phase-4-fond: #FDE8EC;
+  --phase-4-sur-sombre: #FDA4AF;
+  --phase-5: #65A30D;
+  --phase-5-texte: #3F6212;
+  --phase-5-fond: #EEF5E0;
+  --phase-5-sur-sombre: #BEF264;
 
-  --phase-3: #191929;
-  --phase-3-texte: #191929;
-  --phase-3-fond: #FFFFFF;
-
-  --phase-4: #191929;
-  --phase-4-texte: #191929;
-  --phase-4-fond: #EDEFF5;
-
-  --phase-5: #191929;
-  --phase-5-texte: #191929;
-  --phase-5-fond: #FFFFFF;
+  /* Carte de Normandie et illustrations. */
+  --carte-mer: #DCEBF5;
+  --carte-vagues: #BCD6EA;
+  --carte-terre: #F1E9D8;
+  --carte-contour: #D3C4A3;
+  --carte-limites: #A39B8C;
+  --carte-seine: #6FA6D2;
+  --schema-pointilles: #94A3B8;
+  --schema-formation: #262547;
+  --schema-blocs: color-mix(in srgb, var(--phase-2) 24%, var(--couleur-fond-sombre));
+  --schema-modules: color-mix(in srgb, var(--phase-3) 18%, var(--couleur-fond-sombre));
+  --schema-module: color-mix(in srgb, var(--phase-2-texte) 70%, black); /* Libellé de l’exemple concret, contraste de 7:1. */
 
   /* Couleurs des 9 rôles (issues du logigramme officiel) */
   --role-commanditaire: #DCE1E8;
@@ -134,6 +149,32 @@
   }
 }
 
+.navigation-phase-1, .route-arret-phase-1 {
+  --trace-phase: var(--phase-1);
+  --texte-phase: var(--phase-1-texte);
+  --fond-phase: var(--phase-1-fond);
+}
+.navigation-phase-2, .route-arret-phase-2 {
+  --trace-phase: var(--phase-2);
+  --texte-phase: var(--phase-2-texte);
+  --fond-phase: var(--phase-2-fond);
+}
+.navigation-phase-3, .route-arret-phase-3 {
+  --trace-phase: var(--phase-3);
+  --texte-phase: var(--phase-3-texte);
+  --fond-phase: var(--phase-3-fond);
+}
+.navigation-phase-4, .route-arret-phase-4 {
+  --trace-phase: var(--phase-4);
+  --texte-phase: var(--phase-4-texte);
+  --fond-phase: var(--phase-4-fond);
+}
+.navigation-phase-5, .route-arret-phase-5 {
+  --trace-phase: var(--phase-5);
+  --texte-phase: var(--phase-5-texte);
+  --fond-phase: var(--phase-5-fond);
+}
+
 /* Une même paire de couleurs dans les badges, tableaux, fiches et SVG. */
 [data-teinte="commanditaire"] {
   --couleur-case-role: var(--role-commanditaire);
@@ -172,8 +213,7 @@
   --trait-role: var(--role-admin-trait);
 }
 
-.badge-role[data-teinte], .role-synthese-entete[data-teinte],
-.role-carte-bandeau[data-teinte], .mod-grille td[data-teinte] {
+.badge-role[data-teinte], .mod-grille td[data-teinte] {
   background: var(--couleur-case-role, var(--couleur-surface));
   color: var(--couleur-encre);
   border: 2px solid var(--trait-role, var(--couleur-bordure-forte));

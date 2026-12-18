@@ -11,13 +11,13 @@
   scroll-margin-top: var(--marge-defilement-section);
   background: var(--couleur-surface);
   border: 1px solid var(--couleur-bordure);
-  border-left: 2px solid var(--trait-role, var(--couleur-encre));
+  border-left: 2px solid var(--trait-role, var(--couleur-texte-secondaire));
   border-radius: var(--rayon-l);
   padding: var(--espace-xl);
 }
 
 .etape-eclatee.est-etape-du-role {
-  border-color: var(--couleur-encre);
+  border-color: var(--couleur-texte-secondaire);
   box-shadow: 0 0 0 3px var(--couleur-indigo-survol), var(--ombre-elevee);
 }
 
@@ -40,7 +40,7 @@
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--couleur-surface);
-  background: var(--couleur-encre);
+  background: var(--couleur-indigo);
 }
 
 .etape-num-phase-1 { background: var(--phase-1-texte); }
@@ -93,7 +93,7 @@
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--couleur-encre);
+  color: var(--couleur-indigo-fonce);
   margin-bottom: var(--espace-s);
 }
 
@@ -122,7 +122,7 @@
   width: 0.38rem;
   height: 0.38rem;
   border-radius: var(--rayon-pilule);
-  background: var(--couleur-encre);
+  background: var(--couleur-indigo);
 }
 
 .etape-piece-texte {
@@ -163,7 +163,7 @@
   padding: var(--espace-m) var(--espace-l);
   border-radius: var(--rayon-m);
   background: var(--couleur-surface);
-  border: 1px dashed var(--couleur-encre);
+  border: 1px dashed var(--couleur-indigo);
 }
 
 .relais-piste {
@@ -180,7 +180,7 @@
   right: 1.4rem;
   top: 50%;
   height: 2px;
-  background: var(--couleur-encre);
+  background: var(--couleur-indigo);
   opacity: 0.4;
 }
 
@@ -193,8 +193,8 @@
   gap: 0.45rem;
   padding: 0.4rem 0.9rem;
   border-radius: var(--rayon-pilule);
-  background: var(--couleur-surface-teintee);
-  border: 1.5px solid var(--couleur-encre);
+  background: var(--couleur-indigo-survol);
+  border: 1.5px solid var(--couleur-indigo);
   color: var(--couleur-encre);
   font-size: 0.9rem;
 }
@@ -203,7 +203,7 @@
   font-size: var(--taille-badge);
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--couleur-encre);
+  color: var(--couleur-indigo-fonce);
 }
 
 .relais-livrable-nom {
@@ -216,7 +216,7 @@
   margin-left: auto;
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--couleur-encre);
+  color: var(--couleur-indigo-fonce);
 }
 
 /* Le départ et l'arrivée restent lisibles même pour deux porteurs ou sans animation. */

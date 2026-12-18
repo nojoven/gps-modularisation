@@ -205,7 +205,7 @@ select:focus-visible {
 
 /* Repères communs aux huit pages */
 h4 { font-size: var(--taille-h4); }
-.hero-relief { stroke: var(--couleur-encre); }
+
 /* Garder « modularisation » en entier dans les rangées de cinq cases. */
 @media (min-width: 1025px) {
   .logi-complet-ligne .logi-case { padding-inline: var(--espace-xs); }
@@ -352,7 +352,11 @@ main .logi-sommaire-lien.est-courante::before { content: "● "; }
 main .suivi-direction:not([data-suivante]) { border-width: 2px; }
 main .role-etape-intitule::after { content: "→"; }
 
-main .roles-grille:has(.est-selectionne) .role-carte:not(.est-selectionne) .role-carte-bandeau,
+main .roles-grille:has(.est-selectionne) .role-carte:not(.est-selectionne) {
+  --trait-role: var(--couleur-bordure-forte);
+  --couleur-case-role: var(--couleur-surface-teintee);
+}
+
 main .mod-tableau:has(.mod-suivi) :is(td[data-teinte], .mod-remplie):not(.mod-suivi),
 main .mod-tableau:has(.mod-suivi) [data-colonne]:not(.mod-suivi) .badge-role,
 main #couloirs:has(.choisi) .badge-role:not(.choisi) {

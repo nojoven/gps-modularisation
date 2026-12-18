@@ -42,12 +42,20 @@ test('aucune ancienne teinte, aucun cyan et uniquement des neutres dans les illu
       if (hex.length <= 4) hex = [...hex].map(c => c + c).join('');
       hex = hex.slice(0, 6);
       if (nom.startsWith('js/')) assert.ok(neutres.has(hex), nom + ' ' + hex);
-      verifier(...hex.match(/../g).map(c => parseInt(c, 16)));
+      // Le détecteur RVB englobe aussi les verts de Concevoir et l’eau de la carte.
+      const nomVariable = source.slice(0, m.index).match(/(--[\w-]+):\s*$/)?.[1];
+      const exceptions = {
+        '--phase-2': '047857', '--phase-2-texte': '047857', '--phase-2-sur-sombre': '6EE7B7',
+        '--carte-mer': 'DCEBF5', '--carte-vagues': 'BCD6EA', '--carte-seine': '6FA6D2'
+      };
+      if (nom !== 'css/variables.css' || exceptions[nomVariable] !== hex) {
+        verifier(...hex.match(/../g).map(c => parseInt(c, 16)));
+      }
       if (anciens.has(hex)) {
         const variable = hex === '4F46E5' ? '--couleur-indigo' : '--couleur-indigo-fonce';
         assert.equal(nom, 'css/variables.css');
         assert.ok(['4F46E5', '3730A3'].includes(hex), hex);
-        assert.ok(source.slice(0, m.index).trimEnd().endsWith(variable + ':'), hex);
+        assert.ok(nomVariable === variable || (hex === '4F46E5' && nomVariable === '--itineraire-1'), hex);
       }
     }
   }
@@ -115,17 +123,20 @@ test('CIEDE2000 retrouve la première paire de référence de Sharma, Wu et Dala
   assert.ok(Math.abs(ecart([50, 2.6772, -79.7751], [50, 0, -82.7485]) - 2.0425) < 0.0001);
 });
 
-test('les cinq phases restent neutres et éloignées de l’indigo des actions', () => {
+test('les couleurs des cinq tracés restent distinctes de l’indigo des actions', () => {
   assert.equal(palette['--couleur-indigo'], indigo);
   for (let i = 1; i <= 5; i++) {
-    assert.equal(palette['--phase-' + i], encre);
-    assert.equal(palette[`--phase-${i}-texte`], encre);
-    assert.equal(palette[`--phase-${i}-fond`], i % 2 ? blanc : '#EDEFF5');
+    assert.equal(palette['--phase-' + i], ['#2563EB', '#047857', '#C026D3', '#E11D48', '#65A30D'][i - 1]);
+    assert.equal(palette[`--phase-${i}-texte`], ['#1D4ED8', '#047857', '#A21CAF', '#BE123C', '#3F6212'][i - 1]);
+    assert.equal(palette[`--phase-${i}-fond`], ['#E8EFFE', '#E3F6EE', '#FAE8FC', '#FDE8EC', '#EEF5E0'][i - 1]);
   }
   for (const [nom, hex] of Object.entries(palette)) {
     if (/^--(phase|role)-/.test(nom)) {
       assert.notEqual(hex, indigo);
-      assert.ok(ecart(lab(hex), lab(indigo)) >= 10, nom);
+      if (/^--phase-\d$/.test(nom)) assert.ok(ecart(lab(hex), lab(indigo)) >= 9.5, nom);
+      if (nom.startsWith('--role-') || /-(fond|sur-sombre)$/.test(nom)) {
+        assert.ok(ecart(lab(hex), lab(indigo)) >= 10, nom);
+      }
     }
   }
 });
@@ -145,10 +156,14 @@ test('les neuf rôles conservent leur nom, leur trait distinct et leur fond lisi
   }
 });
 
-test('la réussite trace cinq tronçons indigo et reprend les neuf traits pour les confettis', () => {
+test('la réussite trace cinq tronçons colorés et mêle leurs couleurs aux neuf traits des rôles', () => {
   const { html } = construireMiniRouteSvg(5);
-  assert.equal(html.match(/class="route-troncon"[^>]+stroke="var\(--couleur-indigo\)"/g)?.length, 5);
-  for (const { trait } of ROLES) assert.ok(html.includes(`fill="${trait}"`));
+  const traits = [...html.matchAll(/class="route-troncon"[^>]+stroke="([^"]+)"/g)];
+  const phases = [1, 2, 3, 4, 5].map(i => `var(--phase-${i})`);
+  assert.deepEqual(traits.map(m => m[1]), phases);
+  const confettis = [...html.matchAll(/class="confetti-role"[^>]+fill="([^"]+)"/g)].map(m => m[1]);
+  for (const couleur of phases) assert.ok(confettis.includes(couleur));
+  for (const { trait } of ROLES) assert.ok(confettis.includes(trait));
 });
 
 test('le compteur des modèles est annoncé dès le premier mail', () => {

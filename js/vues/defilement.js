@@ -9,7 +9,7 @@
  *  Défilement doux en mode normal, instantané si les animations sont réduites.
  */
 
-import { pictogrammeSvg } from './pictogrammes.js?v=9.23';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.24';
 
 /**
  * Indique si les animations sont réduites (interrupteur global ou système).

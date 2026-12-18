@@ -40,8 +40,8 @@
   width: 2.6rem;
   height: 2.6rem;
   border-radius: var(--rayon-s);
-  background: var(--couleur-surface-teintee);
-  color: var(--couleur-encre);
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
   flex-shrink: 0;
 }
 
@@ -184,7 +184,7 @@
   width: 1.15rem;
   height: 1.15rem;
   margin-top: 0.2rem;
-  accent-color: var(--couleur-encre);
+  accent-color: var(--couleur-indigo);
   flex-shrink: 0;
 }
 
@@ -227,7 +227,7 @@
 
 .domino-etape.est-en-retard {
   background: var(--couleur-orange-picto);
-  border-color: var(--couleur-encre);
+  border-color: var(--couleur-texte-secondaire);
   color: var(--couleur-surface);
   transform: scale(1.06);
 }

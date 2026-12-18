@@ -10,7 +10,7 @@
   padding: var(--espace-m) var(--espace-l);
   border-radius: var(--rayon-m);
   background: var(--phase-4-fond);
-  border: 1.5px solid rgba(25, 25, 41, 0.3);
+  border: 1.5px solid color-mix(in srgb, var(--phase-4) 30%, transparent);
 }
 
 .boucle-produire-entree h4,

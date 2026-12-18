@@ -17,8 +17,8 @@
 }
 
 .geste-apres {
-  background: var(--couleur-surface-sombre);
-  border-color: var(--couleur-texte-secondaire-sombre);
+  background: var(--schema-formation);
+  border-color: var(--phase-1-sur-sombre);
 }
 
 .geste-etiquette {
@@ -63,7 +63,7 @@
 }
 
 .geste-puce-apres {
-  background: var(--couleur-surface-sombre);
+  background: var(--couleur-indigo-fonce);
   color: var(--couleur-surface);
 }
 
@@ -80,7 +80,7 @@
   width: 2.8rem;
   height: 2.8rem;
   border-radius: var(--rayon-pilule);
-  background: var(--couleur-surface-sombre);
+  background: var(--couleur-indigo-fonce);
   color: var(--couleur-surface);
   font-size: 1.35rem;
   font-weight: 700;
@@ -94,7 +94,7 @@
   align-items: start;
   background: var(--couleur-surface-sombre);
   border: 1px solid var(--couleur-bordure-sombre);
-  border-left: 5px solid var(--couleur-texte-secondaire-sombre);
+  border-left: 5px solid var(--phase-1-sur-sombre);
   border-radius: var(--rayon-l);
   padding: 1.25rem 1.5rem;
 }

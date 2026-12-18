@@ -9,7 +9,7 @@
 
 import { phaseDeLEtape, urlDeLaPhase } from '../logique/navigation.js';
 import { statutsPosteDeControle } from '../logique/logigramme.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.23';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.24';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -79,7 +79,7 @@ export function monterPosteDeControle(conteneur, numeroEtape) {
 
       <div class="controle-demi-tour" data-controle-demi-tour hidden>
         <svg viewBox="0 0 520 106" class="controle-demi-tour-svg" role="img" aria-label="Reprise, puis nouveau passage par le poste de contrôle ${numeroEtape}">
-          <rect x="24" y="48" width="136" height="44" rx="10" fill="#FFFFFF" stroke="var(--couleur-encre)" stroke-width="2" />
+          <rect x="24" y="48" width="136" height="44" rx="10" fill="#FFFFFF" stroke="var(--phase-1)" stroke-width="2" />
           <text x="92" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#191929">Reprise</text>
 
           <line x1="162" y1="70" x2="346" y2="70" stroke="#C7C7DA" stroke-width="3" />

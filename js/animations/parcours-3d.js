@@ -56,7 +56,7 @@ function dalle(T, largeur, profondeur, hauteur, rayon) {
 
 function construireReseau(T, scene, couleur, modele) {
   const matiere = nom => new T.MeshLambertMaterial({ color: couleur(nom) });
-  const palette = ['--couleur-surface', '--couleur-texte-secondaire-sombre', '--couleur-bordure-forte', '--couleur-encre'];
+  const palette = ['--couleur-surface', '--couleur-lien-sur-sombre', '--couleur-indigo-sur-sombre', '--couleur-indigo-fonce'];
   const couches = parcours.couchesModule.map((nom, i) => matiere(palette[i]));
   // Une enveloppe continue, puis deux demi-blocs, masquent les jointures avant la séparation.
   const ensemble = surface => {
@@ -89,21 +89,21 @@ function construireReseau(T, scene, couleur, modele) {
     reseau.add(traverse);
   }
   for (const x of [-225, 225]) {
-    const base = new T.Mesh(dalle(T, 436, 250, 7, 18), matiere('--couleur-surface-teintee'));
+    const base = new T.Mesh(dalle(T, 436, 250, 7, 18), matiere('--couleur-indigo-survol'));
     base.position.set(x, -47, 0);
     reseau.add(base);
   }
-  const route = new T.Mesh(dalle(T, 1120, 232, 15, 25), matiere('--couleur-encre'));
+  const route = new T.Mesh(dalle(T, 1120, 232, 15, 25), matiere('--couleur-texte-secondaire'));
   route.position.y = -46;
   scene.add(route);
   return { modules, reseau, route, monolithe, blocs };
 }
 
 function ajouterBalises(T, scene, couleur, arrivee) {
-  const encre = new T.MeshLambertMaterial({ color: couleur('--couleur-encre') });
+  const graphite = new T.MeshLambertMaterial({ color: couleur('--couleur-texte-secondaire') });
   const blanc = new T.MeshBasicMaterial({ color: couleur('--couleur-surface') });
   for (const x of [DEPART, arrivee.x]) {
-    const borne = new T.Mesh(new T.CylinderGeometry(26, 29, 48, 48), encre);
+    const borne = new T.Mesh(new T.CylinderGeometry(26, 29, 48, 48), graphite);
     borne.position.set(x, -18, 0);
     const cible = new T.Mesh(new T.TorusGeometry(18, 3, 10, 48), blanc);
     cible.rotation.x = Math.PI / 2;

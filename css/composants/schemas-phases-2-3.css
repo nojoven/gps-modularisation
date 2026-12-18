@@ -57,7 +57,7 @@
   padding: var(--espace-m);
   border-radius: var(--rayon-m);
   background: var(--phase-2-fond);
-  border: 1.5px solid rgba(25, 25, 41, 0.25);
+  border: 1.5px solid color-mix(in srgb, var(--phase-2) 25%, transparent);
 }
 
 .schema-niveau-rang {
@@ -101,12 +101,12 @@
   border-radius: var(--rayon-m);
   text-align: center;
   background: var(--phase-3-fond);
-  border: 1.5px solid rgba(25, 25, 41, 0.3);
+  border: 1.5px solid color-mix(in srgb, var(--phase-3) 30%, transparent);
 }
 
 .arbo-racine {
-  background: var(--couleur-surface-teintee);
-  border-color: var(--couleur-encre);
+  background: var(--couleur-indigo-survol);
+  border-color: var(--couleur-indigo);
 }
 
 .arbo-etiquette {
@@ -152,7 +152,7 @@
 }
 
 .arbo-branche-distanciel {
-  border-color: rgba(25, 25, 41, 0.4);
+  border-color: color-mix(in srgb, var(--phase-3) 40%, transparent);
   background: var(--phase-3-fond);
 }
 
@@ -232,12 +232,12 @@
 
 .tri-issue-valide {
   background: var(--phase-5-fond);
-  border-color: rgba(25, 25, 41, 0.35);
+  border-color: color-mix(in srgb, var(--phase-5) 35%, transparent);
 }
 
 .tri-issue-rejet {
   background: var(--phase-3-fond);
-  border-color: rgba(25, 25, 41, 0.35);
+  border-color: color-mix(in srgb, var(--phase-3) 35%, transparent);
 }
 
 .tri-issue-etiquette {

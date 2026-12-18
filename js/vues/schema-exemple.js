@@ -57,35 +57,35 @@ export function monterSchemaExemple(conteneur) {
 
           <g transform="translate(24, 40)">
             <g class="exemple-niveau" data-niveau="1">
-              <rect x="0" y="0" width="194" height="58" rx="12" fill="var(--couleur-surface-teintee)" stroke="var(--couleur-encre)" stroke-width="2" />
-              <text x="97" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--couleur-encre)">Bloc de compétences</text>
+              <rect x="0" y="0" width="194" height="58" rx="12" fill="var(--phase-1-fond)" stroke="var(--phase-1)" stroke-width="2" />
+              <text x="97" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--phase-1-texte)">Bloc de compétences</text>
               <text x="97" y="44" text-anchor="middle" font-size="11.5" fill="#191929">Ex. fictif : Bloc B</text>
             </g>
           </g>
-          <text x="235" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="var(--couleur-encre)">›</text>
+          <text x="235" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="var(--phase-1-texte)">›</text>
 
           <g transform="translate(252, 40)">
             <g class="exemple-niveau" data-niveau="2">
-              <rect x="0" y="0" width="194" height="58" rx="12" fill="var(--couleur-surface-teintee)" stroke="var(--couleur-encre)" stroke-width="2" />
-              <text x="97" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--couleur-encre)">Module</text>
+              <rect x="0" y="0" width="194" height="58" rx="12" fill="var(--phase-2-fond)" stroke="var(--phase-2)" stroke-width="2" />
+              <text x="97" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--schema-module)">Module</text>
               <text x="97" y="44" text-anchor="middle" font-size="11.5" fill="#191929">Ex. fictif : Module B1</text>
             </g>
           </g>
-          <text x="463" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="var(--couleur-encre)">›</text>
+          <text x="463" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="var(--phase-2-texte)">›</text>
 
           <g transform="translate(480, 40)">
             <g class="exemple-niveau" data-niveau="3">
-              <rect x="0" y="0" width="194" height="58" rx="12" fill="var(--couleur-surface-teintee)" stroke="var(--couleur-encre)" stroke-width="2" />
-              <text x="97" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--couleur-encre)">Objectif</text>
+              <rect x="0" y="0" width="194" height="58" rx="12" fill="var(--phase-3-fond)" stroke="var(--phase-3)" stroke-width="2" />
+              <text x="97" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--phase-3-texte)">Objectif</text>
               <text x="97" y="44" text-anchor="middle" font-size="11.5" fill="#191929">Objectif pédagogique</text>
             </g>
           </g>
-          <text x="691" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="var(--couleur-encre)">›</text>
+          <text x="691" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="var(--phase-3-texte)">›</text>
 
           <g transform="translate(708, 40)">
             <g class="exemple-niveau" data-niveau="4">
-              <rect x="0" y="0" width="228" height="58" rx="12" fill="var(--couleur-surface-teintee)" stroke="var(--couleur-texte-secondaire)" stroke-width="2" />
-              <text x="114" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--couleur-texte-secondaire)">Activité</text>
+              <rect x="0" y="0" width="228" height="58" rx="12" fill="var(--phase-4-fond)" stroke="var(--phase-4)" stroke-width="2" />
+              <text x="114" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--phase-4-texte)">Activité</text>
               <text x="114" y="44" text-anchor="middle" font-size="11.5" fill="#191929">Présentiel ou distanciel</text>
             </g>
           </g>
@@ -97,37 +97,37 @@ export function monterSchemaExemple(conteneur) {
             class="exemple-route-contour"
             d="M56 218 C115 218 145 154 270 154 C395 154 420 218 480 218 L890 218"
             fill="none"
-            stroke="var(--couleur-encre)"
+            stroke="var(--phase-5)"
             stroke-width="5"
             stroke-linecap="round"
           />
 
-          <circle cx="56" cy="218" r="10" fill="#191929" />
+          <circle cx="56" cy="218" r="10" fill="var(--couleur-texte-secondaire)" />
           <text x="56" y="246" text-anchor="middle" font-size="11.5" font-weight="700" fill="#191929">Départ</text>
 
           <g transform="translate(174, 184)">
             <g class="exemple-bloc-acquis">
-              <rect x="0" y="0" width="192" height="68" rx="12" fill="#F8F8FC" stroke="var(--couleur-texte-secondaire)" stroke-width="2" stroke-dasharray="5 4" />
+              <rect x="0" y="0" width="192" height="68" rx="12" fill="#F8F8FC" stroke="var(--schema-pointilles)" stroke-width="2" stroke-dasharray="5 4" />
               <text x="96" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#4E4E60">Bloc A · déjà acquis</text>
               <text x="96" y="49" text-anchor="middle" font-size="11.5" fill="#4E4E60">Contourné (non refait)</text>
             </g>
           </g>
 
           <g transform="translate(474, 184)">
-            <rect x="0" y="0" width="176" height="68" rx="12" fill="#FFFFFF" stroke="var(--couleur-encre)" stroke-width="2.2" />
+            <rect x="0" y="0" width="176" height="68" rx="12" fill="#FFFFFF" stroke="var(--phase-1)" stroke-width="2.2" />
             <text x="88" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#191929">Bloc B</text>
-            <text x="88" y="49" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--couleur-encre)">À travailler</text>
+            <text x="88" y="49" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--phase-1-texte)">À travailler</text>
           </g>
 
           <g transform="translate(678, 184)">
-            <rect x="0" y="0" width="176" height="68" rx="12" fill="#FFFFFF" stroke="var(--couleur-encre)" stroke-width="2.2" />
+            <rect x="0" y="0" width="176" height="68" rx="12" fill="#FFFFFF" stroke="var(--phase-2)" stroke-width="2.2" />
             <text x="88" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#191929">Bloc C</text>
-            <text x="88" y="49" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--couleur-encre)">À travailler</text>
+            <text x="88" y="49" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--schema-module)">À travailler</text>
           </g>
 
-          <circle cx="894" cy="218" r="11" fill="var(--couleur-succes-texte)" />
+          <circle cx="894" cy="218" r="11" fill="var(--phase-5-texte)" />
           <polyline points="889 218 893 222 900 214" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          <text x="894" y="246" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--couleur-succes-texte)">Diplôme</text>
+          <text x="894" y="246" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--phase-5-texte)">Diplôme</text>
         </svg>
         <figcaption class="schema-legende">
           Exemple fictif illustrant le fonctionnement de l'${echapperHtml(NOMS.applicationApprenants)} : un bloc déjà maîtrisé est éteint et contourné après validation humaine.

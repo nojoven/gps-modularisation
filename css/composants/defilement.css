@@ -59,7 +59,7 @@
   transform: translateY(-50%) translateX(4px);
   padding: 0.28rem 0.6rem;
   border-radius: var(--rayon-s);
-  background: var(--couleur-encre);
+  background: var(--couleur-surface-sombre);
   color: var(--couleur-texte-sur-sombre);
   font-family: var(--police-texte);
   font-size: 0.8rem;

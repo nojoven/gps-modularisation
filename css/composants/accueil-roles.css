@@ -42,8 +42,8 @@
   padding: 0.9rem 1.15rem;
   margin: 0;
   border-radius: var(--rayon-m);
-  background: var(--couleur-surface-teintee);
-  border: 1px solid var(--couleur-encre);
+  background: var(--couleur-indigo-survol);
+  border: 1px solid var(--couleur-indigo);
 }
 
 .role-rappel-filiere p {
@@ -60,7 +60,7 @@
   height: 2.2rem;
   border-radius: var(--rayon-pilule);
   background: var(--couleur-surface);
-  color: var(--couleur-encre);
+  color: var(--couleur-indigo-fonce);
   flex-shrink: 0;
 }
 
@@ -80,7 +80,7 @@
   padding: 0;
   border-radius: var(--rayon-m);
   background: var(--couleur-surface);
-  border: 2px solid var(--couleur-bordure);
+  border: 2px solid var(--trait-role);
   overflow: hidden;
   cursor: pointer;
   box-shadow: var(--ombre-carte);
@@ -90,7 +90,6 @@
 .role-carte:hover {
   transform: translateY(-2px);
   box-shadow: var(--ombre-survol);
-  border-color: var(--couleur-encre);
 }
 
 .role-carte:active {
@@ -100,20 +99,18 @@
 .role-carte.est-concerne-etape,
 .role-carte.est-selectionne {
   background: var(--couleur-indigo-survol);
-  border-color: var(--couleur-encre);
   box-shadow: 0 0 0 3px var(--couleur-indigo-survol), var(--ombre-elevee);
 }
 
 .role-carte.est-concerne-phase {
-  border-width: 2.5px;
   box-shadow: var(--ombre-elevee);
 }
 
-.role-carte.est-concerne-phase-1 { border-color: var(--phase-1-texte); box-shadow: 0 0 0 3px var(--phase-1-fond), var(--ombre-carte); }
-.role-carte.est-concerne-phase-2 { border-color: var(--phase-2-texte); box-shadow: 0 0 0 3px var(--phase-2-fond), var(--ombre-carte); }
-.role-carte.est-concerne-phase-3 { border-color: var(--phase-3-texte); box-shadow: 0 0 0 3px var(--phase-3-fond), var(--ombre-carte); }
-.role-carte.est-concerne-phase-4 { border-color: var(--phase-4-texte); box-shadow: 0 0 0 3px var(--phase-4-fond), var(--ombre-carte); }
-.role-carte.est-concerne-phase-5 { border-color: var(--phase-5-texte); box-shadow: 0 0 0 3px var(--phase-5-fond), var(--ombre-carte); }
+.role-carte.est-concerne-phase-1 { box-shadow: 0 0 0 3px var(--phase-1-fond), var(--ombre-carte); }
+.role-carte.est-concerne-phase-2 { box-shadow: 0 0 0 3px var(--phase-2-fond), var(--ombre-carte); }
+.role-carte.est-concerne-phase-3 { box-shadow: 0 0 0 3px var(--phase-3-fond), var(--ombre-carte); }
+.role-carte.est-concerne-phase-4 { box-shadow: 0 0 0 3px var(--phase-4-fond), var(--ombre-carte); }
+.role-carte.est-concerne-phase-5 { box-shadow: 0 0 0 3px var(--phase-5-fond), var(--ombre-carte); }
 
 .role-carte-corps {
   display: flex;
@@ -169,7 +166,7 @@
   padding: var(--espace-m);
   border-radius: var(--rayon-m);
   background: var(--couleur-surface);
-  border: 2px solid var(--couleur-encre);
+  border: 2px solid var(--couleur-indigo);
   box-shadow: var(--ombre-elevee);
   color: var(--couleur-encre);
   font-size: var(--taille-petit);
@@ -231,7 +228,8 @@
   justify-content: space-between;
   padding: 0.55rem 0.9rem;
   color: var(--couleur-encre);
-  border-bottom: 1px solid rgba(25, 25, 41, 0.1);
+  background: var(--couleur-case-role);
+  border-bottom: 1px solid var(--trait-role);
 }
 
 .role-carte-picto {
@@ -274,8 +272,8 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: var(--rayon-pilule);
-  background: var(--couleur-surface-teintee);
-  color: var(--couleur-encre);
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
   flex-shrink: 0;
 }
 

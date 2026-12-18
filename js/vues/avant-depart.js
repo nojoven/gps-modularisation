@@ -16,11 +16,11 @@ import {
   evaluerBarriereDemarrage,
   PHRASE_TEMPS_LIBERE
 } from '../logique/fiches.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.23';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.24';
 import {
   rendreAlerteTraficHtml,
   brancherAlerteTrafic
-} from './alerte-trafic.js?v=9.23';
+} from './alerte-trafic.js?v=9.24';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -117,7 +117,7 @@ export function monterAvantDePrendreLaRoute(conteneur) {
             <!-- Route -->
             <rect x="14" y="82" width="332" height="16" rx="8" fill="#E2E2EE" />
             <!-- Poteau gauche -->
-            <rect x="44" y="42" width="18" height="48" rx="4" fill="#191929" />
+            <rect x="44" y="42" width="18" height="48" rx="4" fill="var(--couleur-texte-secondaire)" />
             <!-- Support droit -->
             <rect x="292" y="62" width="12" height="28" rx="3" fill="#626274" />
             <!-- Bras mobile de la barrière (pivote autour de 53, 52) -->
@@ -128,7 +128,7 @@ export function monterAvantDePrendreLaRoute(conteneur) {
               <rect x="212" y="46" width="28" height="12" fill="#FFFFFF" />
               <rect x="272" y="46" width="18" height="12" fill="#FFFFFF" />
             </g>
-            <circle cx="53" cy="52" r="7" fill="#FFFFFF" stroke="#191929" stroke-width="3" />
+            <circle cx="53" cy="52" r="7" fill="#FFFFFF" stroke="var(--couleur-texte-secondaire)" stroke-width="3" />
           </svg>
           <p class="barriere-statut" data-barriere-statut aria-live="polite">
             Barrière fermée : encore 3 conditions à réunir avant le lancement.

@@ -9,16 +9,16 @@
  *  4. Navigation de fin vers Intégrer et l'accueil.
  */
 
-import { rendreCouloirs } from './couloirs.js?v=9.23';
-import { TEXTES_COULOIRS } from '../../donnees/couloirs.js?v=9.23';
-import { echapperHtml } from './accueil-roles-rendu.js?v=9.23';
-import { construireFicheRole } from '../logique/fiche-role.js?v=9.23';
-import { rendreFicheRoleHtml } from './fiche-role.js?v=9.23';
+import { rendreCouloirs } from './couloirs.js?v=9.24';
+import { TEXTES_COULOIRS } from '../../donnees/couloirs.js?v=9.24';
+import { echapperHtml } from './accueil-roles-rendu.js?v=9.24';
+import { construireFicheRole } from '../logique/fiche-role.js?v=9.24';
+import { rendreFicheRoleHtml } from './fiche-role.js?v=9.24';
 import {
   monterLogigrammeComplet,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.23';
-import { monterQuiz } from './quiz.js?v=9.23';
+} from './logigramme.js?v=9.24';
+import { monterQuiz } from './quiz.js?v=9.24';
 
 /**
  * Construit le mini-schéma SVG synoptique des cinq phases et six losanges de
@@ -34,11 +34,11 @@ function rendreSchemaEntreeSvg() {
       role="img"
       aria-label="Cinq phases de Cadrer à Intégrer et six postes de contrôle en losange aux étapes 5, 8, 11, 15, 18 et 20"
     >
-      <rect x="8" y="24" width="66" height="8" rx="4" fill="var(--couleur-texte-secondaire-sombre)" />
-      <rect x="82" y="24" width="84" height="8" rx="4" fill="var(--couleur-texte-secondaire-sombre)" />
-      <rect x="174" y="24" width="76" height="8" rx="4" fill="var(--couleur-texte-secondaire-sombre)" />
-      <rect x="258" y="24" width="84" height="8" rx="4" fill="var(--couleur-texte-secondaire-sombre)" />
-      <rect x="350" y="24" width="62" height="8" rx="4" fill="var(--couleur-texte-secondaire-sombre)" />
+      <rect x="8" y="24" width="66" height="8" rx="4" fill="var(--phase-1-sur-sombre)" />
+      <rect x="82" y="24" width="84" height="8" rx="4" fill="var(--phase-2-sur-sombre)" />
+      <rect x="174" y="24" width="76" height="8" rx="4" fill="var(--phase-3-sur-sombre)" />
+      <rect x="258" y="24" width="84" height="8" rx="4" fill="var(--phase-4-sur-sombre)" />
+      <rect x="350" y="24" width="62" height="8" rx="4" fill="var(--phase-5-sur-sombre)" />
 
       <g transform="translate(116,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="var(--couleur-orange-picto)" /></g>
       <g transform="translate(158,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="var(--couleur-orange-picto)" /></g>
@@ -54,7 +54,7 @@ function rendreSchemaEntreeSvg() {
         <text x="300" y="58">4</text>
         <text x="381" y="58">5</text>
       </g>
-      <g font-family="Source Sans 3, system-ui, sans-serif" font-size="11" font-weight="700" fill="var(--couleur-texte-secondaire-sombre)" text-anchor="middle">
+      <g font-family="Source Sans 3, system-ui, sans-serif" font-size="11" font-weight="700" fill="var(--couleur-lien-sur-sombre)" text-anchor="middle">
         <text x="116" y="13">5</text>
         <text x="158" y="13">8</text>
         <text x="220" y="13">11</text>

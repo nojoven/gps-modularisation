@@ -4,6 +4,7 @@
 .quiz-cadre {
   background: var(--couleur-surface);
   border: 1px solid var(--couleur-bordure);
+  border-top: 5px solid var(--couleur-indigo);
   border-radius: var(--rayon-l);
   padding: var(--espace-xl);
 }
@@ -86,8 +87,8 @@
 
 .quiz-compteur {
   font-weight: 700;
-  color: var(--couleur-encre);
-  background: var(--couleur-surface-teintee);
+  color: var(--couleur-indigo-fonce);
+  background: var(--couleur-indigo-survol);
   padding: 0.25rem 0.75rem;
   border-radius: var(--rayon-pilule);
   font-size: 0.92rem;
@@ -95,9 +96,9 @@
 
 .quiz-badge-situation {
   font-weight: 700;
-  color: var(--couleur-encre);
-  background: var(--couleur-surface-teintee);
-  border: 1px solid var(--couleur-encre);
+  color: var(--couleur-indigo-fonce);
+  background: var(--couleur-indigo-survol);
+  border: 1px solid var(--couleur-indigo);
   padding: 0.2rem 0.7rem;
   border-radius: var(--rayon-pilule);
   font-size: var(--taille-badge);
