@@ -34,6 +34,8 @@ Le parcours principal mène de l’accueil à La modularisation, puis à `#route
 
 `js/logique/fiches.js` sélectionne toutes les pièces du kit de chaque phase, y compris la rubrique des modèles de mails. `js/vues/carrousel-kit.js` affiche leur liste et réserve Splide aux mails à copier. Sans mail, seule la liste apparaît. `tests/parcours-allege.test.js` vérifie les accès, le kit, l’ordre des sections et leurs fonds avec et sans vidéo.
 
+Sur Vue d’ensemble, « Qui tient le dossier » relie le logigramme au quiz. `donnees/couloirs.js` fournit les intitulés et `js/logique/couloirs.js` croise les porteurs et destinataires du processus avec les livrables et critères du kit. `js/vues/couloirs.js` et `css/composants/couloirs.css` présentent le SVG ou la liste sous 1 024 px. `js/animations/couloirs.js` pilote GSAP et les commandes. Le bandeau fournit le rôle suivi.
+
 ## Comment faire évoluer le site
 
 ### Ajouter ou modifier une étape

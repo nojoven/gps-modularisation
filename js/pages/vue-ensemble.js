@@ -7,15 +7,18 @@
  *  haut/bas), le contenu de la page Vue d'ensemble et ses animations uniques.
  */
 
-import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.17';
-import { monterSuiviRole } from '../vues/suivi-role.js?v=9.17';
-import { monterPageVueEnsemble, actualiserRoleVueEnsemble } from '../vues/vue-ensemble.js?v=9.17';
-import { initialiserAnimationsVueEnsemble } from '../animations/vue-ensemble.js?v=9.17';
+import { initialiserCouloirs } from '../animations/couloirs.js?v=9.18';
+import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.18';
+import { monterSuiviRole } from '../vues/suivi-role.js?v=9.18';
+import { monterPageVueEnsemble, actualiserRoleVueEnsemble } from '../vues/vue-ensemble.js?v=9.18';
+import { initialiserAnimationsVueEnsemble } from '../animations/vue-ensemble.js?v=9.18';
 
 initialiserMiseEnPage({ pageCourante: 'vue-ensemble' });
 const racine = document.getElementById('vue-ensemble-racine');
 monterPageVueEnsemble(racine);
+const suivreCouloir = initialiserCouloirs(racine.querySelector('#couloirs'));
 monterSuiviRole(document.getElementById('bandeau-role-ensemble'), null, resume => {
+  suivreCouloir(resume?.role.id ?? null);
   actualiserRoleVueEnsemble(racine, resume);
 });
 initialiserAnimationsVueEnsemble(racine);
