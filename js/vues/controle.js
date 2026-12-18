@@ -9,7 +9,7 @@
 
 import { phaseDeLEtape, urlDeLaPhase } from '../logique/navigation.js';
 import { statutsPosteDeControle } from '../logique/logigramme.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.16';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.17';
 
 /**
  * Échappe les caractères spéciaux HTML.

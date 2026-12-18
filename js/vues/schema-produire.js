@@ -8,7 +8,8 @@
  */
 
 import { ROLES } from '../../donnees/processus.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.16';
+import { etapeParNumero } from '../logique/navigation.js';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.17';
 
 /**
  * Retourne la couleur officielle d'un rôle.
@@ -18,6 +19,11 @@ import { pictogrammeSvg } from './pictogrammes.js?v=9.16';
  */
 function couleurRole(idRole) {
   return ROLES.find((r) => r.id === idRole)?.couleur ?? '#EFEFFE';
+}
+
+/** Retourne le libellé officiel d'un rôle du processus. */
+function libelleRole(idRole) {
+  return ROLES.find((r) => r.id === idRole)?.libelle ?? '';
 }
 
 /**
@@ -46,6 +52,12 @@ export function monterSchemaProduire(conteneur) {
   if (!conteneur) {
     return;
   }
+
+  const badgesSortie = etapeParNumero(17).porteurs.map((id) => `
+    <span class="badge-role" style="background-color: ${echapperHtml(couleurRole(id))};">
+      ${echapperHtml(libelleRole(id))}
+    </span>
+  `).join('');
 
   conteneur.innerHTML = `
     <div class="schema-phase-pile" data-anim-schema="produire">
@@ -126,10 +138,11 @@ export function monterSchemaProduire(conteneur) {
                 <p>Réajustement des CAPSULES et NON CAPSULES jusqu'à ce que chaque commentaire soit traité.</p>
               </div>
 
-              <div class="boucle-noeud est-sortie" data-schema-element style="--couleur-case-role: ${echapperHtml(couleurRole('lms'))};">
+              <div class="boucle-noeud est-sortie" data-schema-element>
                 <span class="boucle-etape-badge">Étape 17 · Sortie</span>
                 <h4>Publication définitive</h4>
                 <p>2ème publication au catalogue régional et mise en place des liens dans les parcours de formation.</p>
+                <div class="boucle-porteurs">${badgesSortie}</div>
               </div>
             </div>
           </div>

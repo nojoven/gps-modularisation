@@ -78,7 +78,14 @@
 }
 
 .boucle-noeud.est-sortie {
-  border-color: var(--phase-4-texte);
+  border-color: var(--couleur-bordure-forte);
+}
+
+.boucle-porteurs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+  margin-top: var(--espace-m);
 }
 
 /* Phase 5 — Intégrer : alignement des 3 codes + arrivée */
