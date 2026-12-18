@@ -1,6 +1,6 @@
 /** Modèle commun de la pile, des annonces et des deux présentations de la grille. */
 import { ROLES } from '../../donnees/processus.js';
-import { ETAPES_MOD, FEUILLES_MOD, TEXTES_MOD as t } from '../../donnees/tableau-modularisation.js?v=9.20';
+import { ETAPES_MOD, FEUILLES_MOD, TEXTES_MOD as t } from '../../donnees/tableau-modularisation.js?v=9.21';
 
 /** Renvoie les colonnes ordonnées et les seules feuilles touchées à chaque passage. */
 export function colonnesTableau(roleSuivi = null) {
@@ -10,7 +10,7 @@ export function colonnesTableau(roleSuivi = null) {
     const actions = [...new Set(feuilles.map(f => f.cases[etape.numero]))];
     const annonce = actions.map(action => {
       const noms = feuilles.filter(f => f.cases[etape.numero] === action).map(f => f.nom);
-      return `${t.etape} ${etape.numero}, ${role.libelle} : ${action} — ${noms.join(', ')}.`;
+      return `${t.etape} ${etape.numero}, ${role.libelle}, ${action} : ${noms.join(', ')}.`;
     }).join(' ');
     return {
       ...etape, role, rang: index + 1, suivi: role.id === roleSuivi,
