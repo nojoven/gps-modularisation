@@ -85,7 +85,7 @@
   color: var(--couleur-encre);
   text-decoration: none;
   box-shadow: var(--ombre-carte);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   transition: transform var(--duree-rapide) var(--courbe-standard);
 }
 
@@ -156,7 +156,6 @@
 }
 
 .logi-role-pastille {
-  order: 1;
   width: 0.7rem;
   height: 0.7rem;
   border-radius: var(--rayon-pilule);

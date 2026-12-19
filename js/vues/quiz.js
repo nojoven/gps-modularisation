@@ -20,13 +20,13 @@ import {
   listerQuestionsARevoir,
   lireMeilleurScore,
   enregistrerMeilleurScore
-} from '../logique/quiz.js?v=9.29';
-import { creerControleurRouteQuiz } from '../animations/reussite.js?v=9.29';
+} from '../logique/quiz.js?v=9.30';
+import { creerControleurRouteQuiz } from '../animations/reussite.js?v=9.30';
 import {
   construireCoquilleQuiz,
   rendreQuestionHtml,
   rendreBilanHtml
-} from './quiz-rendu.js?v=9.29';
+} from './quiz-rendu.js?v=9.30';
 
 /**
  * Monte un quiz complet dans un conteneur HTML donné.

@@ -1,8 +1,8 @@
 /** Bandeau partagé des phases et de Vue d'ensemble. Le rôle seul est mémorisé dans l'onglet. */
-import { listerRoles, resumerRole, lireRoleChoisi, enregistrerRoleChoisi } from '../logique/roles.js?v=9.29';
-import { calculerSuiviRole } from '../logique/suivi-role.js?v=9.29';
-import { echapperHtml } from './echapper-html.js?v=9.29';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.29';
+import { listerRoles, resumerRole, lireRoleChoisi, enregistrerRoleChoisi } from '../logique/roles.js?v=9.30';
+import { calculerSuiviRole } from '../logique/suivi-role.js?v=9.30';
+import { echapperHtml } from './echapper-html.js?v=9.30';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.30';
 
 function lienNavigation(destination, sens) {
   if (!destination) return '';
