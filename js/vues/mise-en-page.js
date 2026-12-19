@@ -7,7 +7,7 @@
  *  haut/bas de page et le sommaire latéral.
  */
 
-import { monterEnteteEtAriane } from './entete.js?v=9.28';
+import { monterEnteteEtAriane } from './entete.js?v=9.29';
 
 /**
  * Affiche immédiatement l'en-tête et prépare le reste de la navigation.
@@ -24,9 +24,9 @@ export function initialiserMiseEnPage({ pageCourante }) {
 // L'en-tête et le contenu d'entrée peuvent déjà être lus pendant ces imports.
 async function completerMiseEnPage(pageCourante) {
   const [{ monterSommairePage }, { monterNavigationDefilement }, { monterPiedDePage }] = await Promise.all([
-    import('./sommaire.js?v=9.28'),
-    import('./defilement.js?v=9.28'),
-    import('./pied-page.js?v=9.28')
+    import('./sommaire.js?v=9.29'),
+    import('./defilement.js?v=9.29'),
+    import('./pied-page.js?v=9.29')
   ]);
   monterPiedDePage({ pageCourante });
   // Une seule barre dans le flux sur écran étroit. Sur ordinateur ses

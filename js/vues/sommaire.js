@@ -11,20 +11,20 @@
 import {
   extraireEntreesSommaire,
   determinerSectionActive
-} from '../logique/sommaire.js?v=9.28';
+} from '../logique/sommaire.js?v=9.29';
 import {
   lireSommaireAncreOuvert,
   ecrireSommaireAncreOuvert
-} from '../logique/stockage.js?v=9.28';
+} from '../logique/stockage.js?v=9.29';
 import {
   construireBalisageSommaire,
   construireListeSommaireHtml
-} from './sommaire-gabarit.js?v=9.28';
-import { brancherAccesDirectEtape } from './sommaire-acces-etape.js?v=9.28';
+} from './sommaire-gabarit.js?v=9.29';
+import { brancherAccesDirectEtape } from './sommaire-acces-etape.js?v=9.29';
 import {
   calculerHauteursFixes,
   appliquerModeSommaire
-} from './sommaire-mode.js?v=9.28';
+} from './sommaire-mode.js?v=9.29';
 
 const SELECTEUR_FOCUSABLES =
   'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';

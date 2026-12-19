@@ -78,14 +78,14 @@
   justify-content: space-between;
   gap: var(--espace-s);
   width: 100%;
-  padding: var(--espace-m) var(--espace-s);
+  padding: var(--espace-m) 12px;
   border-radius: var(--rayon-m);
   background: var(--couleur-case-role, var(--couleur-fond-page));
   border: 2px solid var(--trait-role, var(--couleur-bordure-forte));
   color: var(--couleur-encre);
   text-decoration: none;
   box-shadow: var(--ombre-carte);
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   transition: transform var(--duree-rapide) var(--courbe-standard);
 }
 
@@ -147,7 +147,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.3rem 0.65rem;
+  padding: 0.3rem 0;
   border-radius: var(--rayon-s);
   background: var(--couleur-case-role);
   font-size: 1.0625rem;
@@ -156,6 +156,7 @@
 }
 
 .logi-role-pastille {
+  order: 1;
   width: 0.7rem;
   height: 0.7rem;
   border-radius: var(--rayon-pilule);
@@ -354,4 +355,35 @@
   .logi-fleche:nth-child(6) { flex-direction: row; gap: 10px; min-height: 40px; }
   .logi-fleche:nth-child(6) svg { transform: rotate(90deg); }
   .logi-fleche:nth-child(8) svg { transform: rotate(180deg); }
+}
+
+.logi-choix { display: none; }
+
+@media (max-width: 640px) {
+  .logi-choix {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-xs);
+    margin-bottom: var(--espace-m);
+  }
+
+  body .logi-choix button {
+    flex: 1 1 7rem;
+    font: inherit;
+    font-size: 1rem;
+    min-height: 44px;
+    background: var(--fond-phase);
+    color: var(--texte-phase);
+    border: 2px solid var(--trace-phase);
+    border-radius: var(--rayon-m);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .logi-choix [aria-pressed="true"] {
+    background: var(--texte-phase);
+    color: var(--couleur-surface);
+  }
+
+  .logi-complet-ligne:not(.est-affichee) { display: none; }
 }

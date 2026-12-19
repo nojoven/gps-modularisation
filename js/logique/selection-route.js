@@ -1,7 +1,7 @@
 /** Sélection temporaire de la route, indépendante du suivi dans les phases. */
 
-import { etapeParNumero, phaseDeLEtape, phaseParId, urlDeLaPhase } from './navigation.js?v=9.28';
-import { resumerRole, rolesDeLaPhase, rolesDeLEtape } from './roles.js?v=9.28';
+import { etapeParNumero, phaseDeLEtape, phaseParId, urlDeLaPhase } from './navigation.js?v=9.29';
+import { resumerRole, rolesDeLaPhase, rolesDeLEtape } from './roles.js?v=9.29';
 
 /**
  * Remplace la sélection ou la désactive si la même cible est sollicitée.

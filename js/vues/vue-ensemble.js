@@ -9,14 +9,14 @@
  *  4. Navigation de fin vers Intégrer et l'accueil.
  */
 
-import { rendreCouloirs } from './couloirs.js?v=9.28';
-import { construireFicheRole } from '../logique/fiche-role.js?v=9.28';
-import { rendreFicheRoleHtml } from './fiche-role.js?v=9.28';
+import { rendreCouloirs } from './couloirs.js?v=9.29';
+import { construireFicheRole } from '../logique/fiche-role.js?v=9.29';
+import { rendreFicheRoleHtml } from './fiche-role.js?v=9.29';
 import {
   monterLogigrammeComplet,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.28';
-import { preparerQuiz } from './approche.js?v=9.28';
+} from './logigramme.js?v=9.29';
+import { preparerQuiz } from './approche.js?v=9.29';
 
 /**
  * Monte le contenu complet de `vue-ensemble.html` dans `#vue-ensemble-racine`.
@@ -87,6 +87,7 @@ export function monterPageVueEnsemble(conteneur) {
   const hoteQuizComplet = conteneur.querySelector('#hote-quiz-toute-la-route');
 
   monterLogigrammeComplet(hoteLogiComplet);
+  brancherChoixPhase(hoteLogiComplet);
   preparerQuiz(hoteQuizComplet, {
     identifiant: 'toute-la-route',
     titre: 'Quiz de toute la route — Les 5 phases',
@@ -103,6 +104,7 @@ export function monterPageVueEnsemble(conteneur) {
 export function actualiserRoleVueEnsemble(conteneur, resume) {
   const logigramme = conteneur.querySelector('#hote-logigramme-complet');
   const fiche = conteneur.querySelector('#fiche-role-ensemble');
+  afficherEtape(logigramme, resume?.numerosPrincipaux[0] ?? 1);
   surlignerRoleLogigramme(logigramme, resume?.numerosPrincipaux ?? []);
   logigramme.querySelectorAll('.suivi-repere').forEach(repere => repere.remove());
   if (!resume) {
@@ -119,4 +121,43 @@ export function actualiserRoleVueEnsemble(conteneur, resume) {
   fiche.innerHTML = rendreFicheRoleHtml(construireFicheRole(resume.role.id));
   // Le suivi est déjà actif et se pilote depuis le bandeau.
   fiche.querySelector('.fiche-suivi').remove();
+}
+
+/** Sélectionne une rangée sans masquer les autres sur grand écran. */
+function choisirPhase(hote, phase) {
+  hote.querySelectorAll('[data-choix-phase]').forEach(bouton => {
+    bouton.setAttribute('aria-pressed', String(bouton.dataset.choixPhase === phase));
+  });
+  hote.querySelectorAll('[data-logi-complet-phase]').forEach(ligne => {
+    ligne.classList.toggle('est-affichee', ligne.dataset.logiCompletPhase === phase);
+  });
+}
+
+/** Retrouve la phase dans le logigramme, sans dupliquer les plages d’étapes. */
+function afficherEtape(hote, numero) {
+  const carte = hote.querySelector(`[data-logi-etape="${Number(numero)}"]`);
+  if (carte) {
+    choisirPhase(hote, carte.closest('[data-logi-complet-phase]').dataset.logiCompletPhase);
+  }
+  return carte;
+}
+
+/** Synchronise les commandes avec le sommaire et les liens directs. */
+function brancherChoixPhase(hote) {
+  choisirPhase(hote, '1');
+  hote.querySelector('.logi-choix').addEventListener('click', evenement => {
+    const bouton = evenement.target.closest('[data-choix-phase]');
+    if (bouton) choisirPhase(hote, bouton.dataset.choixPhase);
+  });
+  window.addEventListener('gps:ouvrir-etape', evenement => {
+    afficherEtape(hote, evenement.detail.numero);
+  });
+  const rejoindre = () => {
+    const numero = location.hash.match(/^#etape-(\d+)$/)?.[1];
+    if (numero && matchMedia('(max-width: 640px)').matches) {
+      afficherEtape(hote, numero)?.scrollIntoView();
+    }
+  };
+  window.addEventListener('hashchange', rejoindre);
+  requestAnimationFrame(rejoindre);
 }
