@@ -1,7 +1,7 @@
 /** Le destinataire déclaré et le porteur de l'étape suivante peuvent différer. */
-import { ROLES, ETAPES, DESTINATAIRES_COLLECTIFS } from '../../donnees/processus.js?v=9.28';
-import { QUI_FAIT_QUOI } from '../../donnees/kit.js?v=9.28';
-import { TITRES_COURTS, TEXTES_COULOIRS as t } from '../../donnees/couloirs.js?v=9.28';
+import { ROLES, ETAPES, DESTINATAIRES_COLLECTIFS } from '../../donnees/processus.js?v=9.29';
+import { QUI_FAIT_QUOI } from '../../donnees/kit.js?v=9.29';
+import { TITRES_COURTS, TEXTES_COULOIRS as t } from '../../donnees/couloirs.js?v=9.29';
 
 /** Construit les lignes et les relais dans l'ordre officiel du processus. */
 export function construireCouloirs() {

@@ -79,12 +79,12 @@ test('un envoi sur firstcleanup déclenche la publication et sa copie est testé
   assert.ok(publication.includes(`        working-directory: site/three
         run: node --test
       - name: Copie de firstcleanup (sous-dossier /firstcleanup/)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: firstcleanup
           path: site/firstcleanup
       - name: Tests de firstcleanup
         working-directory: site/firstcleanup
         run: node --test
-      - uses: actions/configure-pages@v5`));
+      - uses: actions/configure-pages@v6`));
 });

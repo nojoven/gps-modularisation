@@ -9,10 +9,10 @@
  *    pages de phase.
  */
 
-import { rendrePastilles } from './route-puces.js?v=9.28';
-import { rendreBoutonLectureRoute } from './bouton-lecture-route.js?v=9.28';
+import { rendrePastilles } from './route-puces.js?v=9.29';
+import { rendreBoutonLectureRoute } from './bouton-lecture-route.js?v=9.29';
 
-import { echapperHtml } from './echapper-html.js?v=9.28';
+import { echapperHtml } from './echapper-html.js?v=9.29';
 
 /**
  * Placement calibré des cinq étiquettes de phase dans le viewBox `0 0 560 420`

@@ -6,12 +6,12 @@
  *  dynamique des étapes portées par un rôle sélectionné.
  */
 
-import { construireModeleRoute } from '../logique/route.js?v=9.28';
-import { rolesDeLaPhase } from '../logique/roles.js?v=9.28';
-import { rendrePucesEtapes } from './route-puces.js?v=9.28';
-import { DESCRIPTIONS_PHASES } from '../../donnees/page-modularisation.js?v=9.28';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.28';
-import { illustrationPhaseSvg } from './modularisation-illustrations.js?v=9.28';
+import { construireModeleRoute } from '../logique/route.js?v=9.29';
+import { rolesDeLaPhase } from '../logique/roles.js?v=9.29';
+import { rendrePucesEtapes } from './route-puces.js?v=9.29';
+import { DESCRIPTIONS_PHASES } from '../../donnees/page-modularisation.js?v=9.29';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.29';
+import { illustrationPhaseSvg } from './modularisation-illustrations.js?v=9.29';
 
 /**
  * Échappe les caractères spéciaux HTML.

@@ -1,6 +1,6 @@
 /** Formation démontable, trois itinéraires et une destination sur un axe de progression commun. */
 
-import { PARCOURS_ADAPTE as parcours } from '../../donnees/page-modularisation.js?v=9.28';
+import { PARCOURS_ADAPTE as parcours } from '../../donnees/page-modularisation.js?v=9.29';
 
 const DEPART = -535;
 const ARRIVEE = 535;

@@ -36,6 +36,8 @@ Le parcours principal mène de l’accueil à La modularisation, puis à `#route
 
 `js/logique/fiches.js` sélectionne toutes les pièces du kit de chaque phase, y compris la rubrique des modèles de mails. `js/vues/carrousel-kit.js` affiche leur liste et réserve Splide aux mails à copier. Sans mail, seule la liste apparaît. `tests/parcours-allege.test.js` vérifie les accès, le kit, l’ordre des sections et leurs fonds avec et sans vidéo.
 
+Sur mobile, `js/vues/vue-ensemble.js` sélectionne la rangée du logigramme qui contient l’étape demandée par ancre, sommaire ou rôle. Les commandes de séquence partagent la grille de `css/base.css`. Dans Produire, les liaisons occupent les intervalles de la grille des cartes et suivent son orientation.
+
 Sur Vue d’ensemble, « Qui tient le dossier » relie le logigramme au quiz. `donnees/couloirs.js` fournit les intitulés et `js/logique/couloirs.js` croise les porteurs et destinataires du processus avec les livrables et critères du kit. `js/vues/couloirs.js` et `css/composants/couloirs.css` présentent le SVG ou la liste sous 1 100 px. `js/animations/couloirs.js` pilote GSAP et les commandes. Le bandeau fournit le rôle suivi.
 
 Sur Concevoir, `donnees/tableau-modularisation.js` décrit les dix feuilles et les interventions. Les modules homonymes de `js/logique/`, `js/vues/` et `js/animations/` calculent les changements, rendent la pile SVG et la grille HTML (cartes sous 1 024 px), puis pilotent la lecture avec GSAP. Le rappel de suivi du rôle de la phase actualise les trois présentations. La réduction des animations affiche directement la grille.

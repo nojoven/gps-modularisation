@@ -203,10 +203,6 @@
   .alignement-rail {
     grid-template-columns: 1fr;
   }
-
-  .boucle-produire-svg {
-    height: 3.4rem;
-  }
 }
 
 @media (max-width: 780px) {

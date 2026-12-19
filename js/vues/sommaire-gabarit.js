@@ -7,7 +7,7 @@
  *  rendu HTML de la liste ordonnée des titres `h2`.
  */
 
-import { pictogrammeSvg } from './pictogrammes.js?v=9.28';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.29';
 
 /**
  * Échappe les caractères spéciaux HTML.
