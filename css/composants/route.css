@@ -349,14 +349,10 @@
   stroke: var(--couleur-indigo);
   stroke-width: 4px;
 }
-@media (max-width: 600px) {
-  .route-entree-svg, .route-svg-hero { overflow: visible; }
-  .route-entree-etiquette .route-cible {
-    x: -90px;
-    y: -120px;
-    width: 180px;
-    height: 180px;
-  }
+
+@media (max-width: 1024px) {
+  .route-etiquettes-groupe, .route-entree-etiquette { display: none; }
+  .route-hero-pause { inset: var(--espace-s) auto auto var(--espace-s); }
 }
 
 .route-arret-action:hover { text-decoration-thickness: 2px; }

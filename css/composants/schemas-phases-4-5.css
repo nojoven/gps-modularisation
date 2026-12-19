@@ -188,3 +188,79 @@
 .boucle-porteurs .badge-role:first-child { border: 2px solid var(--role-controleur-trait); }
 .boucle-porteurs .badge-role:last-child { border: 2px solid var(--role-lms-trait); }
 .boucle-noeud[data-teinte] { border: 2px solid var(--trait-role); }
+
+/* Les quatre niveaux, puis le parcours qui contourne le bloc acquis. */
+.exemple-mobile { display: none; }
+
+@media (max-width: 1024px) {
+  #exemple-concret .schema-svg { display: none; }
+  .exemple-mobile {
+    display: grid;
+    gap: var(--espace-s);
+    color: var(--couleur-texte-secondaire);
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  .exemple-mobile ol {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    gap: var(--espace-l);
+    list-style: none;
+    text-align: center;
+    color: var(--couleur-encre);
+  }
+  .exemple-mobile li {
+    position: relative;
+    display: grid;
+    align-content: center;
+    padding: var(--espace-xs);
+    border-radius: var(--rayon-m);
+  }
+  .exemple-structure li {
+    border: 2px solid var(--trait);
+    background: var(--fond);
+  }
+  .exemple-structure :is(strong, b) { color: var(--titre); }
+  .exemple-structure b {
+    position: absolute;
+    top: 100%;
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+  .exemple-structure li:nth-child(1) {
+    --trait: var(--phase-1);
+    --fond: var(--phase-1-fond);
+    --titre: var(--phase-1-texte);
+  }
+  .exemple-structure li:nth-child(2) {
+    --trait: var(--phase-2);
+    --fond: var(--phase-2-fond);
+    --titre: var(--schema-module);
+  }
+  .exemple-structure li:nth-child(3) {
+    --trait: var(--phase-3);
+    --fond: var(--phase-3-fond);
+    --titre: var(--phase-3-texte);
+  }
+  .exemple-structure li:nth-child(4) {
+    --trait: var(--phase-4);
+    --fond: var(--phase-4-fond);
+    --titre: var(--phase-4-texte);
+  }
+  .exemple-mobile .exemple-parcours {
+    gap: var(--espace-xs);
+    border-left: 4px solid var(--phase-5);
+    padding-left: var(--espace-s);
+  }
+  .exemple-parcours li:nth-child(2) {
+    color: var(--couleur-texte-secondaire);
+    background: var(--couleur-fond-page);
+    border: 2px dashed var(--schema-pointilles);
+  }
+  .exemple-parcours li:nth-child(3) { border: 2px solid var(--phase-1); }
+  .exemple-parcours li:nth-child(3) span { color: var(--phase-1-texte); }
+  .exemple-parcours li:nth-child(4) { border: 2px solid var(--phase-2); }
+  .exemple-parcours li:nth-child(4) span { color: var(--schema-module); }
+  .exemple-parcours li:last-child { color: var(--phase-5-texte); }
+}

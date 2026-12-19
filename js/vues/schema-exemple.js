@@ -25,6 +25,57 @@ function echapperHtml(texte) {
     .replaceAll('"', '&quot;');
 }
 
+// Les deux formats partagent exactement les mêmes libellés, dans l'ordre de lecture.
+const EXEMPLE = {
+  structure: `1. STRUCTURE IMPORTÉE DANS L'${NOMS.applicationApprenants.toUpperCase()}`,
+  bloc: `Bloc de compétences`,
+  exempleBloc: `Ex. fictif : Bloc B`,
+  suite: `›`,
+  module: `Module`,
+  exempleModule: `Ex. fictif : Module B1`,
+  objectif: `Objectif`,
+  exempleObjectif: `Objectif pédagogique`,
+  activite: `Activité`,
+  exempleActivite: `Présentiel ou distanciel`,
+  adaptation: `2. ADAPTATION VALIDÉE PAR L'ÉQUIPE PÉDAGOGIQUE (EXEMPLE FICTIF)`,
+  depart: `Départ`,
+  acquis: `Bloc A · déjà acquis`,
+  contourne: `Contourné (non refait)`,
+  blocB: `Bloc B`,
+  travail: `À travailler`,
+  blocC: `Bloc C`,
+  diplome: `Diplôme`
+};
+
+function exempleMobile() {
+  const niveaux = [
+    [EXEMPLE.bloc, EXEMPLE.exempleBloc],
+    [EXEMPLE.module, EXEMPLE.exempleModule],
+    [EXEMPLE.objectif, EXEMPLE.exempleObjectif],
+    [EXEMPLE.activite, EXEMPLE.exempleActivite]
+  ];
+  const parcours = [
+    [EXEMPLE.depart],
+    [EXEMPLE.acquis, EXEMPLE.contourne],
+    [EXEMPLE.blocB, EXEMPLE.travail],
+    [EXEMPLE.blocC, EXEMPLE.travail],
+    [EXEMPLE.diplome]
+  ];
+  const liste = (lignes, structure) => lignes.map(([titre, detail], i) => `
+    <li>
+      <strong>${echapperHtml(titre)}</strong>
+      ${detail ? `<span>${echapperHtml(detail)}</span>` : ''}
+      ${structure && i < lignes.length - 1 ? `<b aria-hidden="true">${echapperHtml(EXEMPLE.suite)}</b>` : ''}
+    </li>`).join('');
+  return `
+    <div class="exemple-mobile">
+      <strong>${echapperHtml(EXEMPLE.structure)}</strong>
+      <ol class="exemple-structure">${liste(niveaux, true)}</ol>
+      <strong>${echapperHtml(EXEMPLE.adaptation)}</strong>
+      <ol class="exemple-parcours">${liste(parcours, false)}</ol>
+    </div>`;
+}
+
 /**
  * Monte le bloc « L'exemple concret : ce qui se passe une fois la formation
  * importée (exemple fictif) » dans `conteneur` sur `phase-5-integrer.html`.
@@ -53,44 +104,44 @@ export function monterSchemaExemple(conteneur) {
           aria-label="Exemple fictif : la formation importée s'organise en Bloc, Module, Objectif et Activité ; un bloc déjà acquis s'éteint pendant que la route du parcours le contourne vers les blocs à travailler"
           class="schema-svg"
         >
-          <text x="24" y="24" font-size="12" font-weight="700" fill="#4E4E60">1. STRUCTURE IMPORTÉE DANS L'${echapperHtml(NOMS.applicationApprenants.toUpperCase())}</text>
+          <text x="24" y="24" font-size="16" font-weight="700" fill="#4E4E60">${echapperHtml(EXEMPLE.structure)}</text>
 
           <g transform="translate(24, 40)">
             <g class="exemple-niveau" data-niveau="1">
               <rect x="0" y="0" width="194" height="58" rx="12" fill="var(--phase-1-fond)" stroke="var(--phase-1)" stroke-width="2" />
-              <text x="97" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--phase-1-texte)">Bloc de compétences</text>
-              <text x="97" y="44" text-anchor="middle" font-size="11.5" fill="#191929">Ex. fictif : Bloc B</text>
+              <text x="97" y="23" text-anchor="middle" font-size="16" font-weight="700" fill="var(--phase-1-texte)">${echapperHtml(EXEMPLE.bloc)}</text>
+              <text x="97" y="46" text-anchor="middle" font-size="15" fill="#191929">${echapperHtml(EXEMPLE.exempleBloc)}</text>
             </g>
           </g>
-          <text x="235" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="var(--phase-1-texte)">›</text>
+          <text x="235" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="var(--phase-1-texte)">${echapperHtml(EXEMPLE.suite)}</text>
 
           <g transform="translate(252, 40)">
             <g class="exemple-niveau" data-niveau="2">
               <rect x="0" y="0" width="194" height="58" rx="12" fill="var(--phase-2-fond)" stroke="var(--phase-2)" stroke-width="2" />
-              <text x="97" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--schema-module)">Module</text>
-              <text x="97" y="44" text-anchor="middle" font-size="11.5" fill="#191929">Ex. fictif : Module B1</text>
+              <text x="97" y="23" text-anchor="middle" font-size="16" font-weight="700" fill="var(--schema-module)">${echapperHtml(EXEMPLE.module)}</text>
+              <text x="97" y="46" text-anchor="middle" font-size="15" fill="#191929">${echapperHtml(EXEMPLE.exempleModule)}</text>
             </g>
           </g>
-          <text x="463" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="var(--phase-2-texte)">›</text>
+          <text x="463" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="var(--phase-2-texte)">${echapperHtml(EXEMPLE.suite)}</text>
 
           <g transform="translate(480, 40)">
             <g class="exemple-niveau" data-niveau="3">
               <rect x="0" y="0" width="194" height="58" rx="12" fill="var(--phase-3-fond)" stroke="var(--phase-3)" stroke-width="2" />
-              <text x="97" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--phase-3-texte)">Objectif</text>
-              <text x="97" y="44" text-anchor="middle" font-size="11.5" fill="#191929">Objectif pédagogique</text>
+              <text x="97" y="23" text-anchor="middle" font-size="16" font-weight="700" fill="var(--phase-3-texte)">${echapperHtml(EXEMPLE.objectif)}</text>
+              <text x="97" y="46" text-anchor="middle" font-size="15" fill="#191929">${echapperHtml(EXEMPLE.exempleObjectif)}</text>
             </g>
           </g>
-          <text x="691" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="var(--phase-3-texte)">›</text>
+          <text x="691" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="var(--phase-3-texte)">${echapperHtml(EXEMPLE.suite)}</text>
 
           <g transform="translate(708, 40)">
             <g class="exemple-niveau" data-niveau="4">
               <rect x="0" y="0" width="228" height="58" rx="12" fill="var(--phase-4-fond)" stroke="var(--phase-4)" stroke-width="2" />
-              <text x="114" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--phase-4-texte)">Activité</text>
-              <text x="114" y="44" text-anchor="middle" font-size="11.5" fill="#191929">Présentiel ou distanciel</text>
+              <text x="114" y="23" text-anchor="middle" font-size="16" font-weight="700" fill="var(--phase-4-texte)">${echapperHtml(EXEMPLE.activite)}</text>
+              <text x="114" y="46" text-anchor="middle" font-size="15" fill="#191929">${echapperHtml(EXEMPLE.exempleActivite)}</text>
             </g>
           </g>
 
-          <text x="24" y="138" font-size="12" font-weight="700" fill="#4E4E60">2. ADAPTATION VALIDÉE PAR L'ÉQUIPE PÉDAGOGIQUE (EXEMPLE FICTIF)</text>
+          <text x="24" y="138" font-size="16" font-weight="700" fill="#4E4E60">${echapperHtml(EXEMPLE.adaptation)}</text>
 
           <path d="M56 218 L890 218" fill="none" stroke="#E2E2EE" stroke-width="6" stroke-dasharray="6 6" />
           <path
@@ -103,32 +154,31 @@ export function monterSchemaExemple(conteneur) {
           />
 
           <circle cx="56" cy="218" r="10" fill="var(--couleur-texte-secondaire)" />
-          <text x="56" y="246" text-anchor="middle" font-size="11.5" font-weight="700" fill="#191929">Départ</text>
+          <text x="56" y="250" text-anchor="middle" font-size="15" font-weight="700" fill="#191929">${echapperHtml(EXEMPLE.depart)}</text>
 
           <g transform="translate(174, 184)">
-            <g class="exemple-bloc-acquis">
-              <rect x="0" y="0" width="192" height="68" rx="12" fill="#F8F8FC" stroke="var(--schema-pointilles)" stroke-width="2" stroke-dasharray="5 4" />
-              <text x="96" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#4E4E60">Bloc A · déjà acquis</text>
-              <text x="96" y="49" text-anchor="middle" font-size="11.5" fill="#4E4E60">Contourné (non refait)</text>
-            </g>
+            <rect class="exemple-bloc-acquis" x="0" y="0" width="192" height="68" rx="12" fill="#F8F8FC" stroke="var(--schema-pointilles)" stroke-width="2" stroke-dasharray="5 4" />
+            <text x="96" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#4E4E60">${echapperHtml(EXEMPLE.acquis)}</text>
+            <text x="96" y="52" text-anchor="middle" font-size="15" fill="#4E4E60">${echapperHtml(EXEMPLE.contourne)}</text>
           </g>
 
           <g transform="translate(474, 184)">
             <rect x="0" y="0" width="176" height="68" rx="12" fill="#FFFFFF" stroke="var(--phase-1)" stroke-width="2.2" />
-            <text x="88" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#191929">Bloc B</text>
-            <text x="88" y="49" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--phase-1-texte)">À travailler</text>
+            <text x="88" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#191929">${echapperHtml(EXEMPLE.blocB)}</text>
+            <text x="88" y="52" text-anchor="middle" font-size="15" font-weight="600" fill="var(--phase-1-texte)">${echapperHtml(EXEMPLE.travail)}</text>
           </g>
 
           <g transform="translate(678, 184)">
             <rect x="0" y="0" width="176" height="68" rx="12" fill="#FFFFFF" stroke="var(--phase-2)" stroke-width="2.2" />
-            <text x="88" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#191929">Bloc C</text>
-            <text x="88" y="49" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--schema-module)">À travailler</text>
+            <text x="88" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#191929">${echapperHtml(EXEMPLE.blocC)}</text>
+            <text x="88" y="52" text-anchor="middle" font-size="15" font-weight="600" fill="var(--schema-module)">${echapperHtml(EXEMPLE.travail)}</text>
           </g>
 
           <circle cx="894" cy="218" r="11" fill="var(--phase-5-texte)" />
           <polyline points="889 218 893 222 900 214" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          <text x="894" y="246" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--phase-5-texte)">Diplôme</text>
+          <text x="894" y="250" text-anchor="middle" font-size="15" font-weight="700" fill="var(--phase-5-texte)">${echapperHtml(EXEMPLE.diplome)}</text>
         </svg>
+        ${exempleMobile()}
         <figcaption class="schema-legende">
           Exemple fictif illustrant le fonctionnement de l'${echapperHtml(NOMS.applicationApprenants)} : un bloc déjà maîtrisé est éteint et contourné après validation humaine.
         </figcaption>

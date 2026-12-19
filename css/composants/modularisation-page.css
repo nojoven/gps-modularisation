@@ -377,3 +377,13 @@
     padding: 1rem;
   }
 }
+
+/* À la bascule en deux colonnes, conserver les grandes lettres du SVG. */
+@media (width <= 1024px), (width >= 1150px) {
+  .mission-visuel-svg text { font-size: 16px; }
+}
+
+/* Cartes en pleine largeur ou dans une colonne assez large pour le corps courant. */
+@media (355px <= width <= 640px), (700px <= width <= 1024px), (width >= 1600px) {
+  .mission-visuel-svg text { font-size: 14.5px; }
+}

@@ -20,13 +20,13 @@ import {
   listerQuestionsARevoir,
   lireMeilleurScore,
   enregistrerMeilleurScore
-} from '../logique/quiz.js?v=9.25';
-import { creerControleurRouteQuiz } from '../animations/reussite.js?v=9.25';
+} from '../logique/quiz.js?v=9.26';
+import { creerControleurRouteQuiz } from '../animations/reussite.js?v=9.26';
 import {
   construireCoquilleQuiz,
   rendreQuestionHtml,
   rendreBilanHtml
-} from './quiz-rendu.js?v=9.25';
+} from './quiz-rendu.js?v=9.26';
 
 /**
  * Monte un quiz complet dans un conteneur HTML donné.
@@ -73,7 +73,8 @@ export function monterQuiz(
       controleurRoute.detruire();
     }
     controleurRoute = creerControleurRouteQuiz(zoneRoute, {
-      totalEtapes: etat.partie.questions.length
+      totalEtapes: etat.partie.questions.length,
+      phaseNumero: identifiant === 'toute-la-route' ? null : phaseNumero
     });
   }
 

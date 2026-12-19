@@ -1,11 +1,11 @@
 /** Assemble les sections de l’accueil et les transitions vers la modularisation et Cadrer. */
 
-import { TITRE_POSTURE } from '../../donnees/page-modularisation.js?v=9.25';
+import { TITRE_POSTURE } from '../../donnees/page-modularisation.js?v=9.26';
 import { GESTE_PROFESSIONNEL, MODULARISATION } from '../../donnees/innopia.js';
 import { urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.25';
-import { rendreSectionEnBref, rendreSectionPourquoi } from './accueil-en-bref.js?v=9.25';
-import { rendreSectionReperes } from './accueil-pourquoi.js?v=9.25';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.26';
+import { rendreSectionEnBref, rendreSectionPourquoi } from './accueil-en-bref.js?v=9.26';
+import { rendreSectionReperes } from './accueil-pourquoi.js?v=9.26';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -37,69 +37,33 @@ function decouperVerbes(phrase) {
 }
 
 /**
- * Construit le schéma SVG de découpage RNCP illustrant mot pour mot
- * `MODULARISATION.principe` (équivalent texte assuré par le paragraphe voisin).
- *
- * @returns {string} Balisage SVG décoratif et animable au défilement.
+ * Le texte HTML peut revenir à la ligne sans réduire le dessin.
+ * Les trois groupes animés gardent le même ordre et les mêmes effectifs.
+ * @returns {string} Schéma de découpage RNCP.
  */
 function rendreSchemaDecoupageRncp() {
   return `
     <figure class="modularisation-schema-visuel" aria-hidden="true">
-      <svg viewBox="0 0 640 156" class="schema-svg modularisation-rncp-svg" focusable="false">
-        <!-- Ligne 1 : Formation (RNCP) → Blocs → Modules -->
-        <g class="rncp-noeud">
-          <rect x="4" y="6" width="320" height="48" rx="12" fill="var(--schema-formation)" stroke="var(--phase-1-sur-sombre)" stroke-width="1.8" />
-          <text x="164" y="27" text-anchor="middle" font-size="15.5" font-weight="700" fill="#F8F8FC">Formation</text>
-          <text x="164" y="45" text-anchor="middle" font-size="13" font-weight="600" fill="var(--couleur-lien-sur-sombre)">Référentiel de certification (RNCP)</text>
-        </g>
-
-        <g class="rncp-lien">
-          <line x1="328" y1="30" x2="346" y2="30" stroke="var(--phase-1-sur-sombre)" stroke-width="2" stroke-linecap="round" />
-          <polyline points="341 24 347 30 341 36" fill="none" stroke="var(--phase-1-sur-sombre)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        </g>
-
-        <g class="rncp-noeud">
-          <rect x="352" y="10" width="114" height="40" rx="10" fill="var(--schema-blocs)" stroke="var(--phase-2-sur-sombre)" stroke-width="1.8" />
-          <text x="409" y="35" text-anchor="middle" font-size="15" font-weight="700" fill="#F8F8FC">Blocs</text>
-        </g>
-
-        <g class="rncp-lien">
-          <line x1="470" y1="30" x2="488" y2="30" stroke="var(--phase-2-sur-sombre)" stroke-width="2" stroke-linecap="round" />
-          <polyline points="483 24 489 30 483 36" fill="none" stroke="var(--phase-2-sur-sombre)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        </g>
-
-        <g class="rncp-noeud">
-          <rect x="494" y="10" width="142" height="40" rx="10" fill="var(--schema-modules)" stroke="var(--phase-3-sur-sombre)" stroke-width="1.8" />
-          <text x="565" y="35" text-anchor="middle" font-size="15" font-weight="700" fill="#F8F8FC">Modules</text>
-        </g>
-
-        <!-- Rameau depuis Modules vers les attributs du module -->
-        <g class="rncp-lien">
-          <line x1="565" y1="50" x2="565" y2="66" stroke="var(--phase-1-sur-sombre)" stroke-width="1.8" stroke-linecap="round" />
-          <line x1="90" y1="66" x2="565" y2="66" stroke="var(--phase-1-sur-sombre)" stroke-width="1.6" stroke-linecap="round" />
-          <line x1="90" y1="66" x2="90" y2="76" stroke="var(--phase-1-sur-sombre)" stroke-width="1.6" />
-          <line x1="326" y1="66" x2="326" y2="76" stroke="var(--phase-1-sur-sombre)" stroke-width="1.6" />
-          <line x1="556" y1="66" x2="556" y2="76" stroke="var(--phase-1-sur-sombre)" stroke-width="1.6" />
-        </g>
-
-        <!-- Attributs du module (termes exacts de MODULARISATION.principe) -->
-        <g class="rncp-attribut">
-          <rect x="4" y="76" width="172" height="32" rx="16" fill="#1E1E34" stroke="var(--phase-1-sur-sombre)" stroke-width="1.5" />
-          <text x="90" y="97" text-anchor="middle" font-size="13.5" font-weight="600" fill="#F8F8FC">Compétences</text>
-        </g>
-        <g class="rncp-attribut">
-          <rect x="190" y="76" width="272" height="32" rx="16" fill="#1E1E34" stroke="var(--phase-1-sur-sombre)" stroke-width="1.5" />
-          <text x="326" y="97" text-anchor="middle" font-size="13.5" font-weight="600" fill="#F8F8FC">Place dans le parcours</text>
-        </g>
-        <g class="rncp-attribut">
-          <rect x="476" y="76" width="160" height="32" rx="16" fill="#1E1E34" stroke="var(--phase-1-sur-sombre)" stroke-width="1.5" />
-          <text x="556" y="97" text-anchor="middle" font-size="13.5" font-weight="600" fill="#F8F8FC">Objectifs</text>
-        </g>
-        <g class="rncp-attribut">
-          <rect x="64" y="118" width="512" height="32" rx="16" fill="#1E1E34" stroke="var(--phase-1-sur-sombre)" stroke-width="1.5" />
-          <text x="320" y="139" text-anchor="middle" font-size="13.5" font-weight="600" fill="#F8F8FC">Modalités de positionnement et d'évaluation</text>
-        </g>
+      <div class="rncp-chaine">
+        <div class="rncp-noeud rncp-formation">
+          <strong>Formation</strong>
+          <span>Référentiel de certification (RNCP)</span>
+        </div>
+        <span class="rncp-lien rncp-fleche"></span>
+        <div class="rncp-noeud rncp-blocs"><strong>Blocs</strong></div>
+        <span class="rncp-lien rncp-fleche"></span>
+        <div class="rncp-noeud rncp-modules"><strong>Modules</strong></div>
+      </div>
+      <svg class="rncp-lien rncp-rameau" viewBox="0 0 640 30" preserveAspectRatio="none" focusable="false">
+        <path d="M566 0 V16 H90 V30 M320 16 V30 M550 16 V30" fill="none"
+          stroke="var(--phase-1-sur-sombre)" stroke-width="1.6" vector-effect="non-scaling-stroke" />
       </svg>
+      <div class="rncp-attributs">
+        <div class="rncp-attribut">Compétences</div>
+        <div class="rncp-attribut">Place dans le parcours</div>
+        <div class="rncp-attribut">Objectifs</div>
+        <div class="rncp-attribut">Modalités de positionnement et d'évaluation</div>
+      </div>
     </figure>
   `;
 }

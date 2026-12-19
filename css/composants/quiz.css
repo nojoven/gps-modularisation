@@ -288,3 +288,34 @@
 .quiz-item-question {
   margin-top: 0;
 }
+
+.quiz-numeros { display: none; }
+
+@media (max-width: 1024px) {
+  .quiz-route-boite { padding-inline: var(--espace-xs); }
+  .route-jalon text { display: none; }
+  .quiz-numeros {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--espace-xs);
+    margin-bottom: var(--espace-s);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .quiz-numeros span {
+    display: grid;
+    place-items: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    border-radius: var(--rayon-pilule);
+    border: 2px solid var(--couleur-bordure-forte);
+    background: var(--couleur-surface);
+    color: #626274;
+  }
+  .quiz-numeros .est-atteint {
+    background: var(--couleur-indigo);
+    color: var(--couleur-surface);
+    border-color: var(--couleur-indigo-fonce);
+  }
+}

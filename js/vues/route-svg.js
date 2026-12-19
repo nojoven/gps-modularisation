@@ -9,7 +9,8 @@
  *    pages de phase.
  */
 
-import { pictogrammeSvg } from './pictogrammes.js?v=9.25';
+import { rendrePastilles } from './route-puces.js?v=9.26';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.26';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -153,9 +154,9 @@ export function rendreVarianteHero(conteneur, modele) {
                 stroke="${troncon.couleurs.couleur}"
                 stroke-width="2"
               />
-              <circle cx="16" cy="0" r="10" fill="${troncon.couleurs.texte}" />
-              <text x="16" y="3.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">${troncon.numero}</text>
-              <text x="32" y="4" font-size="12.5" font-weight="700" fill="#191929">${echapperHtml(troncon.nom)}</text>
+              <circle cx="17" cy="0" r="12" fill="${troncon.couleurs.texte}" />
+              <text x="17" y="5" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">${troncon.numero}</text>
+              <text x="34" y="5.5" font-size="16.5" font-weight="700" fill="#191929">${echapperHtml(troncon.nom)}</text>
             </g>
           </a>
         </g>`;
@@ -164,10 +165,13 @@ export function rendreVarianteHero(conteneur, modele) {
 
   conteneur.innerHTML = `
     <div class="route-hero-zone">
-      <svg class="route-svg-hero" viewBox="${modele.viewBox}" role="group" aria-label="Route des cinq phases du processus INNOPIA : 20 étapes numérotées et 6 postes de contrôle en losange">
+      <svg class="route-svg-hero" viewBox="${modele.viewBox}" role="group">
+        <title>Route des cinq phases du processus INNOPIA</title>
+        <desc>20 étapes numérotées et 6 postes de contrôle en losange</desc>
         ${rendreSvgRouteInterne(modele)}
         <g class="route-etiquettes-groupe">${etiquettesHtml}</g>
       </svg>
+      ${rendrePastilles(modele.troncons)}
 
       <button
         type="button"
@@ -244,23 +248,23 @@ export function rendreVarianteEntreePhase(conteneur, modele) {
         aria-label="Phase ${troncon.numero} : ${echapperHtml(troncon.nom)}"
       >
         <g transform="translate(${troncon.ancre.x}, 148)">
-          <rect class="route-cible" x="-60" y="-26" width="120" height="52" fill="transparent" />
+          <rect class="route-cible" x="-74" y="-26" width="148" height="52" fill="transparent" />
           <rect
-            x="-58"
-            y="-14"
-            width="116"
-            height="28"
-            rx="14"
+            x="-72"
+            y="-17"
+            width="144"
+            height="34"
+            rx="17"
             fill="${troncon.estActive ? troncon.couleurs.texte : '#FFFFFF'}"
             stroke="${troncon.couleurs.couleur}"
             stroke-width="${troncon.estActive ? 2.2 : 1.5}"
           />
-          ${troncon.estActive ? '<circle cx="-49" cy="0" r="4" fill="#FFFFFF" />' : ''}
+          ${troncon.estActive ? '<circle cx="-61" cy="0" r="4" fill="#FFFFFF" />' : ''}
           <text
             x="0"
-            y="4.5"
+            y="6"
             text-anchor="middle"
-            font-size="12"
+            font-size="18.5"
             font-weight="700"
             fill="${troncon.estActive ? '#FFFFFF' : troncon.couleurs.texte}"
           >${troncon.numero}. ${echapperHtml(troncon.nom)}</text>
@@ -274,7 +278,9 @@ export function rendreVarianteEntreePhase(conteneur, modele) {
 
   conteneur.innerHTML = `
     <div class="route-entree-cadre">
-      <svg class="route-entree-svg" viewBox="0 28 1160 150" role="group" aria-label="Route des cinq phases : vous êtes sur la phase sélectionnée">
+      <svg class="route-entree-svg" viewBox="0 28 1160 150" role="group">
+        <title>Route des cinq phases</title>
+        <desc>vous êtes sur la phase sélectionnée</desc>
         <path class="route-entree-chemin-global" d="${modele.cheminGlobal}" fill="none" stroke="var(--couleur-bordure-forte)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
         <g>${tronconsHtml}</g>
         <g>${pointsHtml}</g>
@@ -284,6 +290,7 @@ export function rendreVarianteEntreePhase(conteneur, modele) {
         </g>
         <g>${etiquettesHtml}</g>
       </svg>
+      ${rendrePastilles(modele.troncons)}
     </div>
   `;
 }

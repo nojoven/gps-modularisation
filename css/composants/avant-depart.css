@@ -225,7 +225,7 @@
 .domino-etape.est-en-retard {
   background: var(--couleur-orange-picto);
   border-color: var(--couleur-texte-secondaire);
-  color: var(--couleur-surface);
+  color: var(--couleur-encre);
   transform: scale(1.06);
 }
 

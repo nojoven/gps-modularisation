@@ -378,3 +378,11 @@
   color: var(--couleur-indigo-fonce);
   box-shadow: inset 0 -4px var(--couleur-indigo);
 }
+
+/* Sur téléphone, sous les deux nœuds, en gardant leurs couleurs. */
+@media (max-width: 470px) {
+  .parcours-hero-svg text { font-size: 26px; }
+  .parcours-hero-svg text:first-of-type { transform: translate(10px, 71px); }
+  .parcours-hero-svg text:nth-of-type(2) { transform: translate(-20px, 76px); }
+  .parcours-hero-svg text:last-of-type { transform: translate(-20px, 91px); }
+}

@@ -7,10 +7,10 @@
  *  haut/bas de page et le sommaire latéral.
  */
 
-import { monterEnteteEtAriane } from './entete.js?v=9.25';
-import { monterPiedDePage } from './pied-page.js?v=9.25';
-import { monterNavigationDefilement } from './defilement.js?v=9.25';
-import { monterSommairePage } from './sommaire.js?v=9.25';
+import { monterEnteteEtAriane } from './entete.js?v=9.26';
+import { monterPiedDePage } from './pied-page.js?v=9.26';
+import { monterNavigationDefilement } from './defilement.js?v=9.26';
+import { monterSommairePage } from './sommaire.js?v=9.26';
 
 /**
  * Initialise l'ensemble de l'habillage commun d'une page du site.

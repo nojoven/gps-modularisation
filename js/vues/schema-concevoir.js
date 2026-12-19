@@ -5,9 +5,9 @@
  *  Découpage « Référentiel → Blocs de compétences → Modules → Objectifs »
  */
 
-import { rendreTableau } from './tableau-modularisation.js?v=9.25';
-import { initialiserTableau } from '../animations/tableau-modularisation.js?v=9.25';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.25';
+import { rendreTableau } from './tableau-modularisation.js?v=9.26';
+import { initialiserTableau } from '../animations/tableau-modularisation.js?v=9.26';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.26';
 
 /**
  * Échappe les caractères spéciaux HTML.
