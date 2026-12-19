@@ -32,7 +32,7 @@
 }
 
 .route-filtree .route-point-etape.est-surlignee .route-point-halo {
-  opacity: 1;
+  display: inline;
   fill: var(--couleur-case-role, var(--couleur-indigo-survol));
 }
 

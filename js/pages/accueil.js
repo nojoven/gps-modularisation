@@ -29,19 +29,22 @@ const redirigerSiAncreDeplacee = () => {
 const redirectionEnCours = redirigerSiAncreDeplacee();
 window.addEventListener('hashchange', redirigerSiAncreDeplacee);
 
-import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.26';
-import { monterRoute } from '../vues/route.js?v=9.26';
+import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.27';
+import { construireModeleRoute } from '../logique/route.js?v=9.27';
+import { rendreVarianteHero } from '../vues/route-svg.js?v=9.27';
+import { animerRouteSvg } from '../animations/route.js?v=9.27';
 import {
   monterSectionsInnopia,
   monterAppelModularisation
-} from '../vues/accueil-innopia.js?v=9.26';
-import { initialiserAnimationsAccueil } from '../animations/accueil.js?v=9.26';
+} from '../vues/accueil-innopia.js?v=9.27';
+import { initialiserAnimationsAccueil } from '../animations/accueil.js?v=9.27';
 
 if (!redirectionEnCours) {
   const routeHero = document.getElementById('route-hero');
 
   initialiserMiseEnPage({ pageCourante: 'accueil' });
-  monterRoute(routeHero, { variante: 'hero', animer: true });
+  rendreVarianteHero(routeHero, construireModeleRoute({ mode: 'hero' }));
+  animerRouteSvg(routeHero);
 
   monterSectionsInnopia(document.getElementById('accueil-innopia'));
   monterAppelModularisation(document.getElementById('accueil-vers-modularisation'));

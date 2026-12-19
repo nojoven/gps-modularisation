@@ -46,7 +46,7 @@
 }
 
 .bouton-flottant-rond.est-masque {
-  opacity: 0;
+  visibility: hidden;
   transform: translateY(8px) scale(0.9);
   pointer-events: none;
 }

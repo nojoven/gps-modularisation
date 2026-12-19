@@ -173,6 +173,7 @@
 }
 
 .regle-ia-visuel {
+  container-type: inline-size;
   margin: 0;
   padding: var(--espace-m);
   border-radius: var(--rayon-l);
@@ -244,4 +245,16 @@
   .centres-liste-texte { counter-reset: centre; }
   .centre-item { counter-increment: centre; }
   .centre-point::before { content: counter(centre); }
+}
+
+/* 11,5 unités sur 380 donnent 14 px à partir de 463 px de largeur utile. */
+.ia-vertical { display: none; }
+
+@container (width < 463px) {
+  .ia-horizontal { display: none; }
+  .ia-vertical {
+    display: block;
+    max-width: 272px;
+    margin-inline: auto;
+  }
 }

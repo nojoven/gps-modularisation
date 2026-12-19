@@ -1,11 +1,11 @@
 /** Assemble les sections de l’accueil et les transitions vers la modularisation et Cadrer. */
 
-import { TITRE_POSTURE } from '../../donnees/page-modularisation.js?v=9.26';
-import { GESTE_PROFESSIONNEL, MODULARISATION } from '../../donnees/innopia.js';
-import { urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.26';
-import { rendreSectionEnBref, rendreSectionPourquoi } from './accueil-en-bref.js?v=9.26';
-import { rendreSectionReperes } from './accueil-pourquoi.js?v=9.26';
+import { TITRE_POSTURE } from '../../donnees/page-modularisation.js?v=9.27';
+import { GESTE_PROFESSIONNEL, MODULARISATION } from '../../donnees/innopia.js?v=9.27';
+import { urlDeLaPhase } from '../logique/navigation.js?v=9.27';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.27';
+import { rendreSectionEnBref, rendreSectionPourquoi } from './accueil-en-bref.js?v=9.27';
+import { rendreSectionReperes } from './accueil-pourquoi.js?v=9.27';
 
 /**
  * Échappe les caractères spéciaux HTML.

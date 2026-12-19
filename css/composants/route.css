@@ -25,20 +25,14 @@
   background: rgba(255, 255, 255, 0.92);
   border-color: var(--couleur-bordure-forte);
   box-shadow: var(--ombre-carte);
-  opacity: 0;
-  transition: opacity var(--duree-rapide) var(--courbe-standard),
-              transform var(--duree-rapide) var(--courbe-standard);
 }
 
 .route-hero-pause[hidden] {
   display: none;
 }
 
-.route-hero-zone:hover .route-hero-pause,
-.route-hero-zone:focus-within .route-hero-pause,
-.route-hero-pause:focus-visible,
-.route-hero-pause[aria-pressed="true"] {
-  opacity: 1;
+.route-entree-cadre {
+  position: relative;
 }
 
 .route-etiquette-lien {
@@ -353,6 +347,13 @@
 @media (max-width: 1024px) {
   .route-etiquettes-groupe, .route-entree-etiquette { display: none; }
   .route-hero-pause { inset: var(--espace-s) auto auto var(--espace-s); }
+
+  /* Garder le départ et le marqueur à droite de la commande de lecture. */
+  .route-entree-cadre:has(.route-hero-pause:not([hidden])) .route-entree-svg {
+    width: calc(100% - 2.5rem);
+    margin-inline-start: auto;
+    margin-bottom: var(--espace-m);
+  }
 }
 
 .route-arret-action:hover { text-decoration-thickness: 2px; }

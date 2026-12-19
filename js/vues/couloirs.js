@@ -1,8 +1,8 @@
 /** Vue commune aux couloirs SVG, à la fiche annoncée et à la liste mobile. */
-import { PHASES } from '../../donnees/processus.js';
-import { TEXTES_COULOIRS as t } from '../../donnees/couloirs.js?v=9.26';
-import { construireCouloirs } from '../logique/couloirs.js?v=9.26';
-import { echapperHtml as h } from './accueil-roles-rendu.js?v=9.26';
+import { PHASES } from '../../donnees/processus.js?v=9.27';
+import { TEXTES_COULOIRS as t } from '../../donnees/couloirs.js?v=9.27';
+import { construireCouloirs } from '../logique/couloirs.js?v=9.27';
+import { echapperHtml as h } from './echapper-html.js?v=9.27';
 
 const { roles, relais } = construireCouloirs();
 const x = n => 325 + (n - 1) * 43;
@@ -23,7 +23,7 @@ function bloc(e) {
     ? '<path class="couloir-controle" d="M0 -19L19 0 0 19 -19 0Z"/>'
     : '<rect x="-16" y="-15" width="32" height="30" rx="7"/>';
   return `<g data-bloc="${e.numero}" transform="translate(${x(e.numero)} 0)">
-    ${positions(e).map((cy,i) => `<g data-hauteur="${cy}" opacity="${i ? 0 : 1}" transform="translate(0 63)">
+    ${positions(e).map((cy,i) => `<g data-hauteur="${cy}" visibility="${i ? 'hidden' : 'visible'}" transform="translate(0 63)">
       ${forme}<text text-anchor="middle" y="6">${e.numero}</text></g>`).join('')}
   </g>`;
 }
@@ -68,11 +68,11 @@ function schema() {
       <rect width="${p.etapes.length*43-3}" height="34" rx="7" fill="var(--phase-${p.numero}-fond)"/>
       <text x="${p.etapes.length*21.5}" y="23" text-anchor="middle" fill="var(--phase-${p.numero}-texte)">${h(p.nom)}</text></g>`).join('')}
     <path class="couloir-axe" d="M325 63H1142"/>
-    <g class="couloir-grille" opacity="0">
+    <g class="couloir-grille" visibility="hidden">
       ${roles.map(ligne).join('')}
       <g class="couloir-traces">${relais.map(traces).join('')}</g>
     </g>
-    ${[0,1].map(() => `<path class="couloir-dossier" opacity="0" d="M-12 -10h9l4 4h11v16h-24Z"/>`).join('')}
+    ${[0,1].map(() => `<path class="couloir-dossier" visibility="hidden" d="M-12 -10h9l4 4h11v16h-24Z"/>`).join('')}
     ${relais.map(bloc).join('')}
   </svg>`;
 }

@@ -8,22 +8,10 @@
  *  - invitation initiale et barre de réponse aux sélections.
  */
 
-import { resumerRole } from '../logique/roles.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.26';
+import { resumerRole } from '../logique/roles.js?v=9.27';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.27';
 
-/**
- * Échappe les caractères spéciaux HTML.
- *
- * @param {string} texte Chaîne source.
- * @returns {string} Chaîne sûre.
- */
-export function echapperHtml(texte) {
-  return String(texte)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
-}
+import { echapperHtml } from './echapper-html.js?v=9.27';
 
 /**
  * Construit le balisage des neuf cartes de rôles officiels (aux couleurs du

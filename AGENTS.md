@@ -299,4 +299,8 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 - Mesurer avant de corriger : Chrome, onglet Réseau, cache désactivé, 4G lente ; onglet Performance. Penser aux postes modestes et aux autres navigateurs que Chrome.
 - Three.js est chargé seulement sur la page qui s'en sert et seulement à l'entrée à l'écran (WebGL, 1 024 px au moins, animations autorisées) ; une scène par page ; rendu suspendu hors écran et onglet masqué ; ressources libérées ; densité de pixels plafonnée à 1,5.
 - N'animer que transform et opacity ; CSS pour les effets simples, GSAP pour les séquences orchestrées.
-- Images à leur taille d'affichage, chargées en différé sous la première fenêtre ; vidéos sans téléchargement avant le clic.
+- Générer avec `node outils/precharger.mjs` les `modulepreload` versionnés du point d’entrée et de tous ses imports statiques. Exclure les imports dynamiques. La commande de changement de version régénère ces liens.
+- Précharger avec `as="font"` et `crossorigin` les seules polices WOFF2 utilisées dans le premier écran. Déclarer `font-display: swap`.
+- Montrer le contenu dès son rendu. Aucun fondu pour les éléments déjà visibles, en mouvement réduit ou lorsque l’interrupteur coupe les animations. À la première entrée à l’écran, fondu facultatif de 300 ms et 8 px au maximum. Déclencher les séquences explicatives au bouton.
+- Préparer quiz, carrousels, vidéo et contrôleur 3D avec IntersectionObserver à 600 px de l’écran. Attendre la visibilité effective avant de charger Three.js. Vidéos sans téléchargement avant le clic.
+- Déclarer la largeur et la hauteur des images et utiliser `loading="lazy"` sous la première fenêtre.

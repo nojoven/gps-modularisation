@@ -1,21 +1,21 @@
 /** Consultation croisée des étapes, phases et rôles, sans persistance du choix. */
-import { TITRE_ROUTE_ET_ROLE } from '../../donnees/page-modularisation.js?v=9.26';
-import { construireFicheRole } from '../logique/fiche-role.js?v=9.26';
-import { rendreFicheRoleHtml } from './fiche-role.js?v=9.26';
-import { basculerSelection } from '../logique/selection-route.js';
-import { listerRoles, enregistrerRoleChoisi } from '../logique/roles.js';
+import { TITRE_ROUTE_ET_ROLE } from '../../donnees/page-modularisation.js?v=9.27';
+import { construireFicheRole } from '../logique/fiche-role.js?v=9.27';
+import { rendreFicheRoleHtml } from './fiche-role.js?v=9.27';
+import { basculerSelection } from '../logique/selection-route.js?v=9.27';
+import { listerRoles, enregistrerRoleChoisi } from '../logique/roles.js?v=9.27';
 import {
   monterRoute,
   surlignerEtapesRoute,
   marquerPhaseRolesActive
-} from './route.js?v=9.26';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.26';
+} from './route.js?v=9.27';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.27';
+import { echapperHtml } from './echapper-html.js?v=9.27';
 import {
-  echapperHtml,
   rendreCartesRolesHtml,
   rendreReponseHtml,
   rendreInvitationRoleHtml
-} from './accueil-roles-rendu.js?v=9.26';
+} from './accueil-roles-rendu.js?v=9.27';
 
 /**
  * Monte la route et les cartes. Seul le bouton de suivi enregistre un rôle.
@@ -183,7 +183,6 @@ export function monterSectionRouteEtRole(conteneur) {
   }
 
   monterRoute(hoteRouteComplete, {
-    variante: 'complete',
     surClicRolesPhase: (id) => afficher(basculerSelection(selection, 'phase', id))
   });
   hoteRouteComplete.querySelectorAll('button[data-etape]').forEach((bouton) => {

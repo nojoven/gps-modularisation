@@ -9,7 +9,7 @@
  *  Défilement doux en mode normal, instantané si les animations sont réduites.
  */
 
-import { pictogrammeSvg } from './pictogrammes.js?v=9.26';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.27';
 
 /**
  * Indique si les animations sont réduites (interrupteur global ou système).
@@ -107,6 +107,8 @@ export function monterNavigationDefilement() {
     });
   });
 
+  const taille = new ResizeObserver(actualiserVisibilite);
+  taille.observe(document.body);
   actualiserVisibilite();
   window.addEventListener('scroll', actualiserVisibilite, { passive: true });
   window.addEventListener('resize', actualiserVisibilite, { passive: true });
@@ -115,6 +117,7 @@ export function monterNavigationDefilement() {
     detruire() {
       window.removeEventListener('scroll', actualiserVisibilite);
       window.removeEventListener('resize', actualiserVisibilite);
+      taille.disconnect();
       conteneur.remove();
     }
   };

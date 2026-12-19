@@ -2,19 +2,16 @@
  * ============================================================================
  *  VUE DU COMPOSANT ROUTE GPS RÉUTILISABLE — INNOPIA
  * ============================================================================
- *  Monte les trois variantes du composant route (`'hero'`, `'entree-phase'` et
- *  `'complete'`), gère le dépliage mobile des cartes de phase et le surlignage
+ *  Monte la route complète, gère le dépliage mobile des cartes de phase et le surlignage
  *  dynamique des étapes portées par un rôle sélectionné.
  */
 
-import { construireModeleRoute } from '../logique/route.js';
-import { rolesDeLaPhase } from '../logique/roles.js';
-import { rendrePucesEtapes } from './route-puces.js?v=9.26';
-import { DESCRIPTIONS_PHASES } from '../../donnees/page-modularisation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.26';
-import { illustrationPhaseSvg } from './modularisation-illustrations.js?v=9.26';
-import { animerRouteSvg } from '../animations/route.js?v=9.26';
-import { rendreVarianteHero, rendreVarianteEntreePhase } from './route-svg.js?v=9.26';
+import { construireModeleRoute } from '../logique/route.js?v=9.27';
+import { rolesDeLaPhase } from '../logique/roles.js?v=9.27';
+import { rendrePucesEtapes } from './route-puces.js?v=9.27';
+import { DESCRIPTIONS_PHASES } from '../../donnees/page-modularisation.js?v=9.27';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.27';
+import { illustrationPhaseSvg } from './modularisation-illustrations.js?v=9.27';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -218,39 +215,9 @@ export function surlignerEtapesRoute(conteneur, numerosEtapes = [], role = null)
   });
 }
 
-/**
- * Monte le composant route réutilisable dans un conteneur DOM.
- *
- * @param {HTMLElement|null} conteneur Conteneur cible.
- * @param {object} [options={}] Options d'affichage.
- * @param {string|null} [options.phaseActive=null] Phase active (`cadrer`…).
- * @param {'complete'|'hero'|'entree-phase'} [options.variante='complete'] Variante de présentation.
- * @param {boolean} [options.animer=true] Active l'animation DrawSVG + MotionPath (variante `'hero'`).
- * @returns {{detruire: () => void}|null} Contrôleur d'animation.
- */
-export function monterRoute(
-  conteneur,
-  {
-    phaseActive = null,
-    variante = 'complete',
-    animer = true,
-    surClicRolesPhase = null
-  } = {}
-) {
-  if (!conteneur) return null;
-
-  if (variante === 'hero') {
-    const modeleHero = construireModeleRoute({ phaseActive, mode: 'hero' });
-    rendreVarianteHero(conteneur, modeleHero);
-    return animer ? animerRouteSvg(conteneur, { declencheurScroll: false }) : null;
-  }
-
-  const modeleHorizontal = construireModeleRoute({ phaseActive, mode: 'horizontale' });
-  if (variante === 'entree-phase') {
-    rendreVarianteEntreePhase(conteneur, modeleHorizontal);
-    return null;
-  }
-
-  rendreVarianteComplete(conteneur, modeleHorizontal, { surClicRolesPhase });
-  return null;
+/** Monte les cinq cartes et leurs commandes de sélection de rôle. */
+export function monterRoute(conteneur, { surClicRolesPhase = null } = {}) {
+  if (!conteneur) return;
+  const modele = construireModeleRoute({ mode: 'horizontale' });
+  rendreVarianteComplete(conteneur, modele, { surClicRolesPhase });
 }
