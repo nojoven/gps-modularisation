@@ -1,11 +1,11 @@
 /** Assemble les sections de l’accueil et les transitions vers la modularisation et Cadrer. */
 
-import { TITRE_POSTURE } from '../../donnees/page-modularisation.js?v=9.27';
-import { GESTE_PROFESSIONNEL, MODULARISATION } from '../../donnees/innopia.js?v=9.27';
-import { urlDeLaPhase } from '../logique/navigation.js?v=9.27';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.27';
-import { rendreSectionEnBref, rendreSectionPourquoi } from './accueil-en-bref.js?v=9.27';
-import { rendreSectionReperes } from './accueil-pourquoi.js?v=9.27';
+import { TITRE_POSTURE } from '../../donnees/page-modularisation.js?v=9.28';
+import { GESTE_PROFESSIONNEL, MODULARISATION } from '../../donnees/innopia.js?v=9.28';
+import { urlDeLaPhase } from '../logique/navigation.js?v=9.28';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.28';
+import { rendreSectionEnBref, rendreSectionPourquoi } from './accueil-en-bref.js?v=9.28';
+import { rendreSectionReperes } from './accueil-pourquoi.js?v=9.28';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -56,13 +56,13 @@ function rendreSchemaDecoupageRncp() {
       </div>
       <svg class="rncp-lien rncp-rameau" viewBox="0 0 640 30" preserveAspectRatio="none" focusable="false">
         <path d="M566 0 V16 H90 V30 M320 16 V30 M550 16 V30" fill="none"
-          stroke="var(--phase-1-sur-sombre)" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+          stroke="var(--couleur-lien-sur-sombre)" stroke-width="1.6" vector-effect="non-scaling-stroke" />
       </svg>
       <div class="rncp-attributs">
         <div class="rncp-attribut">Compétences</div>
         <div class="rncp-attribut">Place dans le parcours</div>
-        <div class="rncp-attribut">Objectifs</div>
-        <div class="rncp-attribut">Modalités de positionnement et d'évaluation</div>
+        <div class="rncp-attribut rncp-objectifs">Objectifs</div>
+        <div class="rncp-attribut rncp-modalites">Modalités de positionnement et d'évaluation</div>
       </div>
     </figure>
   `;

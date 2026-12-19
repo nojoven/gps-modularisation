@@ -21,11 +21,12 @@ test('un marqueur orienté unique termine chaque branche des vingt relais', () =
   }
 });
 
-test('les relais du rôle suivi utilisent une couleur de texte foncée', () => {
+test('les relais du rôle suivi utilisent son trait renforcé', () => {
   const css = lire('css/composants/couloirs.css');
   const regle = css.match(/\.couloir-traces \.choisi\s*\{[^}]+\}/)[0];
   assert.doesNotMatch(regle, /indigo|#4f46e5/i);
-  assert.match(regle, /stroke:\s*var\(--couleur-encre\)/);
+  assert.match(regle, /stroke:\s*var\(--trait-role\)/);
+  assert.ok(Number(regle.match(/stroke-width:\s*([\d.]+)/)?.[1]) >= 4);
 });
 
 test('la vue éclatée reste affichée au défilement inverse', () => {

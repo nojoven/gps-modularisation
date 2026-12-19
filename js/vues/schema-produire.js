@@ -7,9 +7,9 @@
  *  jouée une seule fois au défilement.
  */
 
-import { ROLES } from '../../donnees/processus.js?v=9.27';
-import { etapeParNumero } from '../logique/navigation.js?v=9.27';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.27';
+import { ROLES } from '../../donnees/processus.js?v=9.28';
+import { etapeParNumero } from '../logique/navigation.js?v=9.28';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.28';
 
 /**
  * Retourne la couleur officielle d'un rôle.
@@ -18,7 +18,7 @@ import { pictogrammeSvg } from './pictogrammes.js?v=9.27';
  * @returns {string} Couleur hexadécimale.
  */
 function couleurRole(idRole) {
-  return ROLES.find((r) => r.id === idRole)?.couleur ?? '#EDEFF5';
+  return ROLES.find((r) => r.id === idRole)?.couleur ?? 'var(--phase-4-fond)';
 }
 
 /** Retourne le libellé officiel d'un rôle du processus. */
@@ -92,7 +92,7 @@ export function monterSchemaProduire(conteneur) {
                 class="schema-trace-svg"
                 d="M 60 58 L 820 58"
                 fill="none"
-                stroke="#C7C7DA"
+                stroke="var(--phase-4)"
                 stroke-width="3"
                 stroke-linecap="round"
               />

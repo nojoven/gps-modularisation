@@ -10,7 +10,7 @@
 
 /* La languette doit tenir dans les marges latérales de 60 à 119 px. */
 @media (width < 1440px), (min-width: 1600px) {
-  .onglet-sommaire-ancre { flex-direction: column; }
+  .commandes-page .onglet-sommaire-ancre { flex-direction: column; min-width: 44px; }
   .onglet-sommaire-ancre-libelle { writing-mode: vertical-rl; }
 }
 
@@ -71,8 +71,8 @@
   }
 }
 
-/* Les rangées à cinq étapes dépassent la largeur utile avant le seuil tablette. */
-@media (width < 1366px) {
+/* La lecture verticale reste réservée aux écrans étroits. */
+@media (width < 1025px) {
   .logi-rangee {
     flex-direction: column;
   }

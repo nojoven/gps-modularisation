@@ -96,3 +96,7 @@
 @media (max-width: 410px) {
   .entree-vue-ensemble-svg text { font-size: 26px; }
 }
+
+@media (1025px <= width < 1110px) {
+  .entree-vue-ensemble-svg text { font-size: 21px; }
+}

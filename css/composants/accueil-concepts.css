@@ -17,8 +17,8 @@
 }
 
 .geste-apres {
-  background: var(--schema-formation);
-  border-color: var(--phase-1-sur-sombre);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--couleur-lien-sur-sombre);
 }
 
 .geste-etiquette {
@@ -58,13 +58,14 @@
 }
 
 .geste-puce-avant {
-  background: #2E2E4A;
+  border: 1px solid var(--couleur-lien-sur-sombre);
+  background: rgba(255, 255, 255, 0.1);
   color: var(--couleur-texte-sur-sombre);
 }
 
 .geste-puce-apres {
-  background: var(--couleur-indigo-fonce);
-  color: var(--couleur-surface);
+  background: var(--couleur-surface);
+  color: var(--couleur-indigo-fonce);
 }
 
 .geste-pivot {
@@ -80,8 +81,8 @@
   width: 2.8rem;
   height: 2.8rem;
   border-radius: var(--rayon-pilule);
-  background: var(--couleur-indigo-fonce);
-  color: var(--couleur-surface);
+  background: var(--couleur-surface);
+  color: var(--couleur-indigo-fonce);
   font-size: 1.35rem;
   font-weight: 700;
 }
@@ -94,7 +95,7 @@
   align-items: start;
   background: var(--couleur-surface-sombre);
   border: 1px solid var(--couleur-bordure-sombre);
-  border-left: 5px solid var(--phase-1-sur-sombre);
+  border-left: 5px solid var(--couleur-lien-sur-sombre);
   border-radius: var(--rayon-l);
   padding: 1.25rem 1.5rem;
 }
@@ -131,27 +132,23 @@
 
 .rncp-noeud, .rncp-attribut {
   padding: var(--espace-xs);
-  border: 2px solid var(--phase-1-sur-sombre);
+  border: 2px solid var(--trait, var(--couleur-lien-sur-sombre));
   border-radius: var(--rayon-m);
+  background: var(--fond, rgba(255, 255, 255, 0.08));
+  color: var(--titre, var(--couleur-texte-sur-sombre));
 }
-.rncp-formation { display: grid; background: var(--schema-formation); }
-.rncp-formation span { display: block; color: var(--couleur-lien-sur-sombre); }
-.rncp-blocs {
-  background: var(--schema-blocs);
-  border-color: var(--phase-2-sur-sombre);
-}
-.rncp-modules {
-  background: var(--schema-modules);
-  border-color: var(--phase-3-sur-sombre);
-}
+/* Les supports sombres entourent les niveaux colorés comme dans Intégrer. */
+.rncp-formation { display: grid; background: var(--schema-blocs); }
+.rncp-attributs { --fond: var(--schema-modules); }
+.rncp-formation span { display: block; }
+.rncp-noeud strong { color: inherit; }
 
 .rncp-fleche {
   position: relative;
   justify-self: center;
   width: 1rem;
-  border-top: 2px solid var(--phase-1-sur-sombre);
+  border-top: 2px solid var(--couleur-lien-sur-sombre);
 }
-.rncp-blocs + .rncp-fleche { border-color: var(--phase-2-sur-sombre); }
 .rncp-fleche::after {
   content: "";
   position: absolute;
@@ -174,7 +171,6 @@
   display: grid;
   place-items: center;
   border-radius: var(--rayon-pilule);
-  background: #1E1E34;
 }
 .rncp-attribut:last-child { grid-column: 1 / -1; margin-inline: 8%; }
 
@@ -182,7 +178,7 @@
   .rncp-chaine, .rncp-attributs { grid-template-columns: 1fr; }
   .rncp-chaine { row-gap: var(--espace-m); }
   .rncp-fleche { transform: rotate(90deg); }
-  .rncp-rameau { margin-inline: auto; width: 2px; background: var(--phase-1-sur-sombre); }
+  .rncp-rameau { margin-inline: auto; width: 2px; background: var(--couleur-lien-sur-sombre); }
   .rncp-rameau path { display: none; }
   .rncp-attribut:last-child { margin: 0; padding-inline: var(--espace-m); }
 }

@@ -1,15 +1,8 @@
 /** Réponse aux sélections de la route et de la grille des rôles. */
 .route-reponse[hidden] { display: none; }
 
-/* La réponse suit le bord visible de la section, sous le menu et au-dessus
-   des commandes flottantes, même si les deux groupes sont éloignés. */
 .route-reponse {
-  position: sticky;
-  --marge-haute: 5rem;
-  --marge-basse: 5rem;
-  top: var(--marge-haute);
-  bottom: var(--marge-basse);
-  z-index: 10;
+  scroll-margin-block: var(--marge-defilement-section) var(--espace-m);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -22,14 +15,6 @@
   color: var(--couleur-encre);
   font-size: var(--taille-petit);
   line-height: 1.4;
-}
-
-.route-reponse.en-haut {
-  bottom: calc(100dvh - var(--marge-haute) - var(--hauteur-reponse));
-}
-
-.route-reponse.en-bas {
-  top: calc(100dvh - var(--marge-basse) - var(--hauteur-reponse));
 }
 
 .route-reponse-contenu,
@@ -65,8 +50,6 @@
 @media (max-width: 640px) {
   .route-reponse {
     padding: var(--espace-s);
-    --marge-basse: 7rem;
-    --marge-haute: 7.5rem;
   }
 
   #ou-suis-je {
@@ -75,7 +58,6 @@
 }
 
 .roles-zone-bloc > .route-reponse {
-  position: static;
   grid-column: 1 / -1;
   margin-bottom: var(--espace-m);
 }

@@ -15,7 +15,7 @@
 
 .fiche-role,
 .fiche-role :is(a, button) {
-  scroll-margin-top: calc(var(--marge-defilement-section) + var(--hauteur-reponse, 5rem));
+  scroll-margin-top: var(--marge-defilement-section);
 }
 
 .fiche-role :is(a, button) {

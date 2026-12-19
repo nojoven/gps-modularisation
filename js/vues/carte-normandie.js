@@ -10,8 +10,8 @@
  * (classes carte-normandie__*) peuvent être ajustés en CSS.
  */
 
-import { echapperHtml } from './echapper-html.js?v=9.27';
-import { CENTRES } from '../../donnees/innopia.js?v=9.27';
+import { echapperHtml } from './echapper-html.js?v=9.28';
+import { CENTRES } from '../../donnees/innopia.js?v=9.28';
 
 // Un même centre peut avoir plusieurs implantations sur la carte.
 function repere(sigle, x, y, tx, ty, ancre = 'middle') {
@@ -80,32 +80,32 @@ export const CARTE_NORMANDIE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" view
     <text x="484.4" y="80.7">SEINE-MARITIME</text>
   </g>
   <g class="carte-normandie__centre" data-centre="ifa">
-    <circle cx="470.9" cy="160.9" r="8" fill="var(--couleur-indigo)" stroke="#FFFFFF" stroke-width="2.5"/>
+    <circle cx="470.9" cy="160.9" r="8" fill="var(--couleur-indigo)" stroke="var(--couleur-indigo-survol)" stroke-width="2.5"/>
     ${repere('IFA', 470.9, 160.9, 470.9, 112.9)}
     <text x="470.9" y="140.9" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="17" font-weight="600" fill="#3D3D52" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Mont-Saint-Aignan</text>
   </g>
   <g class="carte-normandie__centre" data-centre="icep">
-    <circle cx="257.2" cy="224.2" r="8" fill="var(--couleur-indigo)" stroke="#FFFFFF" stroke-width="2.5"/>
+    <circle cx="257.2" cy="224.2" r="8" fill="var(--couleur-indigo)" stroke="var(--couleur-indigo-survol)" stroke-width="2.5"/>
     ${repere('ICEP', 257.2, 224.2, 239.2, 211.2, 'end')}
     <text x="239.2" y="240.2" text-anchor="end" font-family="'Source Sans 3', sans-serif" font-size="17" font-weight="600" fill="#3D3D52" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Caen</text>
   </g>
   <g class="carte-normandie__centre" data-centre="escci">
-    <circle cx="480.1" cy="258.9" r="8" fill="var(--couleur-indigo)" stroke="#FFFFFF" stroke-width="2.5"/>
+    <circle cx="480.1" cy="258.9" r="8" fill="var(--couleur-indigo)" stroke="var(--couleur-indigo-survol)" stroke-width="2.5"/>
     ${repere('ESCCI', 480.1, 258.9, 480.1, 291.9)}
     <text x="480.1" y="320.9" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="17" font-weight="600" fill="#3D3D52" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Évreux</text>
   </g>
   <g class="carte-normandie__centre" data-centre="fim-cherbourg">
-    <circle cx="72.7" cy="122.7" r="8" fill="var(--couleur-indigo)" stroke="#FFFFFF" stroke-width="2.5"/>
+    <circle cx="72.7" cy="122.7" r="8" fill="var(--couleur-indigo)" stroke="var(--couleur-indigo-survol)" stroke-width="2.5"/>
     ${repere('FIM', 72.7, 122.7, 88.7, 155.7)}
     <text x="88.7" y="184.7" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="17" font-weight="600" fill="#3D3D52" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Cherbourg</text>
   </g>
   <g class="carte-normandie__centre" data-centre="fim-saint-lo">
-    <circle cx="150.2" cy="238.9" r="8" fill="var(--couleur-indigo)" stroke="#FFFFFF" stroke-width="2.5"/>
+    <circle cx="150.2" cy="238.9" r="8" fill="var(--couleur-indigo)" stroke="var(--couleur-indigo-survol)" stroke-width="2.5"/>
     ${repere('FIM', 150.2, 238.9, 150.2, 271.9)}
     <text x="150.2" y="300.9" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="17" font-weight="600" fill="#3D3D52" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Saint-Lô</text>
   </g>
   <g class="carte-normandie__centre" data-centre="fim-granville">
-    <circle cx="83.0" cy="301.4" r="8" fill="var(--couleur-indigo)" stroke="#FFFFFF" stroke-width="2.5"/>
+    <circle cx="83.0" cy="301.4" r="8" fill="var(--couleur-indigo)" stroke="var(--couleur-indigo-survol)" stroke-width="2.5"/>
     ${repere('FIM', 83.0, 301.4, 97.0, 331.4, 'start')}
     <text x="97.0" y="360.4" text-anchor="start" font-family="'Source Sans 3', sans-serif" font-size="17" font-weight="600" fill="#3D3D52" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Granville</text>
   </g>

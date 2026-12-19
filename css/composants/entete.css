@@ -156,7 +156,8 @@
   height: 1.32rem;
   padding: 2px;
   border-radius: var(--rayon-pilule);
-  background: var(--couleur-bordure-forte);
+  background: var(--couleur-indigo-survol);
+  outline: 1px solid var(--couleur-indigo-fonce);
 
   flex-shrink: 0;
 }
@@ -174,6 +175,8 @@
 .interrupteur-animations.est-active .interrupteur-piste {
   background: var(--couleur-indigo);
 }
+
+.interrupteur-animations:not(.est-active) .interrupteur-curseur { background: var(--couleur-indigo-fonce); }
 
 .interrupteur-animations.est-active .interrupteur-curseur {
   transform: translateX(1.02rem);

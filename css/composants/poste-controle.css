@@ -56,7 +56,7 @@
   padding: var(--espace-xs) var(--espace-s);
   border-radius: var(--rayon-s);
   background: var(--couleur-surface);
-  border: 2px solid var(--couleur-bordure-forte);
+  border: 2px solid var(--couleur-indigo);
   color: var(--couleur-encre);
   font: inherit;
   text-align: left;
@@ -66,7 +66,7 @@
 
 .controle-choix:hover {
   transform: translateY(-1px);
-  border-color: var(--couleur-texte-secondaire);
+  border-color: var(--couleur-indigo-fonce);
 }
 
 .controle-choix.est-actif {
@@ -107,6 +107,7 @@
 .controle-retour-refuse { border-color: var(--couleur-orange-picto); color: var(--couleur-orange-texte); background: var(--couleur-surface); }
 
 .controle-demi-tour {
+  container-type: inline-size;
   margin-top: var(--espace-m);
   padding: var(--espace-m);
   border-radius: var(--rayon-s);
@@ -122,6 +123,7 @@
   margin-bottom: var(--espace-s);
 }
 
+.controle-demi-tour-svg text { font-size: clamp(16px, calc(48px - 8cqw), 32px); }
 .controle-demi-tour-texte {
   margin: 0;
   font-size: var(--taille-petit);

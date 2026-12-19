@@ -1,5 +1,5 @@
 /** Position du marqueur au repos et à la fin de la lecture sur une phase. */
-import { animerRouteSvg } from './route.js?v=9.27';
+import { animerRouteSvg } from './route.js?v=9.28';
 
 /** Affiche directement la position finale et branche la lecture à la demande. */
 export function placerMarqueur(racine, numero) {

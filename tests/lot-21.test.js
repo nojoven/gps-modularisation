@@ -50,7 +50,7 @@ test('les deux routes tirent les liens HTML et SVG des mêmes tronçons', () => 
 });
 
 test('le quiz distingue les phases officielles des jalons de questions', () => {
-  assert.match(lire('js/animations/reussite-svg.js'), /import \{ PHASES, ROLES \} from .*donnees\/processus\.js/);
+  assert.match(lire('js/animations/reussite-svg.js'), /import \{ PHASES \} from .*donnees\/processus\.js/);
   for (const active of [null, ...PHASES.map(p => p.numero)]) {
     const { html } = construireMiniRouteSvg(13, active);
     assert.deepEqual(pastilles(html), PHASES.map(p => ({

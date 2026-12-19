@@ -7,10 +7,10 @@ import {
   CONSTAT,
   RAISON_D_ETRE,
   AMBITION
-} from '../../donnees/innopia.js?v=9.27';
-import { CARTE_NORMANDIE_SVG } from './carte-normandie.js?v=9.27';
+} from '../../donnees/innopia.js?v=9.28';
+import { CARTE_NORMANDIE_SVG } from './carte-normandie.js?v=9.28';
 
-import { echapperHtml } from './echapper-html.js?v=9.27';
+import { echapperHtml } from './echapper-html.js?v=9.28';
 
 /**
  * Présente la démarche et les quatre centres normands.
@@ -107,7 +107,7 @@ function schemaIa(vertical) {
     <svg viewBox="${cadre}" role="img" aria-label="${echapperHtml(SCHEMA_IA.description)}"
          class="schema-svg ${vertical ? 'ia-vertical' : 'ia-horizontal'}">
       <g ${position('translate(22 -30)')}>
-        <rect x="14" y="42" width="136" height="124" rx="14" fill="rgba(255,255,255,0.05)" stroke="var(--phase-1-sur-sombre)" stroke-width="1.6" stroke-dasharray="5 4" />
+        <rect x="14" y="42" width="136" height="124" rx="14" fill="rgba(255,255,255,0.05)" stroke="var(--couleur-lien-sur-sombre)" stroke-width="1.6" stroke-dasharray="5 4" />
         <text x="82" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--couleur-lien-sur-sombre)" letter-spacing="0.06em">OUTIL IA</text>
         <text x="82" y="106" text-anchor="middle" font-size="14" font-weight="600" fill="#F8F8FC">Prépare une</text>
         <text x="82" y="126" text-anchor="middle" font-size="14" font-weight="600" fill="#F8F8FC">proposition</text>
@@ -117,12 +117,12 @@ function schemaIa(vertical) {
         <polyline points="192 96 202 104 192 112" fill="none" stroke="var(--couleur-lien-sur-sombre)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
       </g>
       <g ${position('translate(-183 170)')}>
-        <rect x="208" y="24" width="158" height="160" rx="16" fill="var(--phase-1)" fill-opacity="0.28" stroke="var(--couleur-lien-sur-sombre)" stroke-width="2.2" />
-        <circle cx="287" cy="56" r="16" fill="var(--phase-1)" stroke="var(--couleur-lien-sur-sombre)" stroke-width="1.6" />
+        <rect x="208" y="24" width="158" height="160" rx="16" fill="var(--role-equipe-trait)" stroke="var(--couleur-lien-sur-sombre)" stroke-width="2.2" />
+        <circle cx="287" cy="56" r="16" fill="var(--role-equipe-trait)" stroke="var(--couleur-lien-sur-sombre)" stroke-width="1.6" />
         <polyline points="280 56 285 61 295 51" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
         <text x="287" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="var(--couleur-lien-sur-sombre)" letter-spacing="0.05em">ÉQUIPE PÉDAGOGIQUE</text>
         <text x="287" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">Décide</text>
-        <text x="287" y="148" text-anchor="middle" font-size="12" fill="#C9C9DF">${echapperHtml(SCHEMA_IA.actions)}</text>
+        <text x="287" y="148" text-anchor="middle" font-size="12" fill="var(--couleur-texte-sur-sombre)">${echapperHtml(SCHEMA_IA.actions)}</text>
       </g>
     </svg>`;
 }

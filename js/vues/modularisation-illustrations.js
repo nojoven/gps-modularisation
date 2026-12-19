@@ -73,33 +73,37 @@ export function illustrationParcoursHeroSvg() {
       <text x="68" y="141" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--phase-1-texte)">Formation</text>
 
       <!-- Trois parcours différenciés qui convergent -->
-      <path d="M116 96 C158 96 164 46 210 46 L296 46 C322 46 330 92 350 98" fill="none" stroke="var(--phase-1)" stroke-width="2.4" stroke-linecap="round" />
-      <path d="M116 110 L350 110" fill="none" stroke="var(--phase-2)" stroke-width="2.4" stroke-linecap="round" />
-      <path d="M116 124 C158 124 164 174 210 174 L296 174 C322 174 330 128 350 122" fill="none" stroke="var(--phase-4)" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M116 96 C158 96 164 46 210 46 L296 46 C322 46 330 92 350 98" fill="none" stroke="var(--itineraire-1)" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M116 110 L350 110" fill="none" stroke="var(--itineraire-2)" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M116 124 C158 124 164 174 210 174 L296 174 C322 174 330 128 350 122" fill="none" stroke="var(--itineraire-3)" stroke-width="3.5" stroke-linecap="round" />
+
+      <circle cx="160" cy="72" r="6" fill="var(--itineraire-1)" />
+      <rect x="154" y="104" width="12" height="12" fill="var(--itineraire-2)" />
+      <polygon points="160,141 167,154 153,154" fill="var(--itineraire-3)" />
 
       <!-- Jalons Parcours 1 (contournement acquis + renforcement) -->
-      <circle cx="198" cy="46" r="10" fill="#F1F1FA" stroke="var(--schema-pointilles)" stroke-width="1.6" stroke-dasharray="3 2" />
-      <circle cx="242" cy="46" r="10" fill="var(--phase-4-fond)" stroke="var(--phase-4)" stroke-width="1.9" />
-      <polyline points="239 48 242 44 245 48" fill="none" stroke="var(--phase-4-texte)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-      <circle cx="286" cy="46" r="10" fill="var(--phase-1-fond)" stroke="var(--phase-1)" stroke-width="1.9" />
+      <circle cx="198" cy="46" r="10" fill="var(--couleur-surface)" stroke="var(--couleur-bordure-forte)" stroke-width="1.6" stroke-dasharray="3 2" />
+      <circle cx="242" cy="46" r="10" fill="var(--couleur-erreur-fond)" stroke="var(--couleur-erreur-texte)" stroke-width="1.9" />
+      <polyline points="239 48 242 44 245 48" fill="none" stroke="var(--couleur-erreur-texte)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="286" cy="46" r="10" fill="var(--couleur-surface)" stroke="var(--itineraire-1)" stroke-width="1.9" />
 
       <!-- Jalons Parcours 2 (acquis + modules à suivre) -->
-      <circle cx="198" cy="110" r="10" fill="var(--phase-5-fond)" stroke="var(--phase-5)" stroke-width="1.9" />
-      <polyline points="194 110 197 113 202 107" fill="none" stroke="var(--phase-5-texte)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-      <circle cx="242" cy="110" r="10" fill="var(--phase-2-fond)" stroke="var(--phase-2)" stroke-width="1.9" />
-      <circle cx="286" cy="110" r="10" fill="#F1F1FA" stroke="var(--schema-pointilles)" stroke-width="1.6" stroke-dasharray="3 2" />
+      <circle cx="198" cy="110" r="10" fill="var(--couleur-succes-fond)" stroke="var(--couleur-succes-texte)" stroke-width="1.9" />
+      <polyline points="194 110 197 113 202 107" fill="none" stroke="var(--couleur-succes-texte)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="242" cy="110" r="10" fill="var(--couleur-surface)" stroke="var(--itineraire-2)" stroke-width="1.9" />
+      <circle cx="286" cy="110" r="10" fill="var(--couleur-surface)" stroke="var(--couleur-bordure-forte)" stroke-width="1.6" stroke-dasharray="3 2" />
 
       <!-- Jalons Parcours 3 (plusieurs acquis validés + modules ciblés) -->
-      <circle cx="198" cy="174" r="10" fill="#F1F1FA" stroke="var(--schema-pointilles)" stroke-width="1.6" stroke-dasharray="3 2" />
-      <circle cx="242" cy="174" r="10" fill="#F1F1FA" stroke="var(--schema-pointilles)" stroke-width="1.6" stroke-dasharray="3 2" />
-      <circle cx="286" cy="174" r="10" fill="var(--phase-4-fond)" stroke="var(--phase-4)" stroke-width="1.9" />
+      <circle cx="198" cy="174" r="10" fill="var(--couleur-surface)" stroke="var(--couleur-bordure-forte)" stroke-width="1.6" stroke-dasharray="3 2" />
+      <circle cx="242" cy="174" r="10" fill="var(--couleur-surface)" stroke="var(--couleur-bordure-forte)" stroke-width="1.6" stroke-dasharray="3 2" />
+      <circle cx="286" cy="174" r="10" fill="var(--couleur-erreur-fond)" stroke="var(--couleur-erreur-texte)" stroke-width="1.9" />
 
       <!-- Nœud Certification unique -->
-      <rect x="339" y="58" width="112" height="118" rx="14" fill="var(--phase-5-fond)" stroke="var(--phase-5)" stroke-width="2" />
-      <circle cx="395" cy="86" r="13" fill="var(--phase-5-texte)" />
+      <rect x="339" y="58" width="112" height="118" rx="14" fill="var(--couleur-succes-fond)" stroke="var(--couleur-succes-texte)" stroke-width="2" />
+      <circle cx="395" cy="86" r="13" fill="var(--couleur-succes-texte)" />
       <polyline points="389 86 393 90 401 81" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
-      <text x="395" y="126" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--phase-5-texte)">Même</text>
-      <text x="395" y="154" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--phase-5-texte)">certification</text>
+      <text x="395" y="126" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--couleur-succes-texte)">Même</text>
+      <text x="395" y="154" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--couleur-succes-texte)">certification</text>
     </svg>
   `;
 }
@@ -187,29 +191,29 @@ export function illustrationCarteFormationSvg() {
       <!-- Bloc 1 -->
       <rect x="16" y="6" width="118" height="172" rx="10" fill="var(--phase-1-fond)" stroke="var(--phase-1)" stroke-width="1.7" />
       <text x="75" y="33" text-anchor="middle" font-size="18.5" font-weight="700" fill="var(--phase-1-texte)">Bloc 1</text>
-      <rect x="22" y="43" width="106" height="34" rx="6" fill="#FFFFFF" stroke="var(--phase-1)" stroke-width="1.6" />
-      <text x="75" y="66" text-anchor="middle" font-size="18.5" font-weight="700" fill="#191929">Module M1</text>
-      <line x1="75" y1="77" x2="75" y2="87" stroke="var(--phase-1)" stroke-width="1.6" />
-      <rect x="22" y="87" width="106" height="34" rx="6" fill="#FFFFFF" stroke="var(--phase-1)" stroke-width="1.6" />
-      <text x="75" y="110" text-anchor="middle" font-size="18.5" font-weight="700" fill="#191929">Module M2</text>
-      <line x1="75" y1="121" x2="75" y2="131" stroke="var(--phase-1)" stroke-width="1.6" />
-      <rect x="22" y="131" width="106" height="34" rx="6" fill="#FFFFFF" stroke="var(--phase-1)" stroke-width="1.6" />
-      <text x="75" y="154" text-anchor="middle" font-size="18.5" font-weight="700" fill="#191929">Module M3</text>
+      <rect x="22" y="43" width="106" height="34" rx="6" fill="var(--phase-2-fond)" stroke="var(--phase-2)" stroke-width="1.6" />
+      <text x="75" y="66" text-anchor="middle" font-size="18.5" font-weight="700" fill="var(--schema-module)">Module M1</text>
+      <line x1="75" y1="77" x2="75" y2="87" stroke="var(--phase-2)" stroke-width="1.6" />
+      <rect x="22" y="87" width="106" height="34" rx="6" fill="var(--phase-2-fond)" stroke="var(--phase-2)" stroke-width="1.6" />
+      <text x="75" y="110" text-anchor="middle" font-size="18.5" font-weight="700" fill="var(--schema-module)">Module M2</text>
+      <line x1="75" y1="121" x2="75" y2="131" stroke="var(--phase-2)" stroke-width="1.6" />
+      <rect x="22" y="131" width="106" height="34" rx="6" fill="var(--phase-2-fond)" stroke="var(--phase-2)" stroke-width="1.6" />
+      <text x="75" y="154" text-anchor="middle" font-size="18.5" font-weight="700" fill="var(--schema-module)">Module M3</text>
 
       <!-- Lien inter-blocs -->
       <line x1="134" y1="92" x2="146" y2="92" stroke="var(--phase-2)" stroke-width="2" />
 
       <!-- Bloc 2 -->
-      <rect x="146" y="6" width="118" height="172" rx="10" fill="var(--phase-2-fond)" stroke="var(--phase-2)" stroke-width="1.7" />
-      <text x="205" y="33" text-anchor="middle" font-size="18.5" font-weight="700" fill="var(--phase-2-texte)">Bloc 2</text>
-      <rect x="152" y="43" width="106" height="34" rx="6" fill="#FFFFFF" stroke="var(--phase-2)" stroke-width="1.6" />
-      <text x="205" y="66" text-anchor="middle" font-size="18.5" font-weight="700" fill="#191929">Module M4</text>
+      <rect x="146" y="6" width="118" height="172" rx="10" fill="var(--phase-1-fond)" stroke="var(--phase-1)" stroke-width="1.7" />
+      <text x="205" y="33" text-anchor="middle" font-size="18.5" font-weight="700" fill="var(--phase-1-texte)">Bloc 2</text>
+      <rect x="152" y="43" width="106" height="34" rx="6" fill="var(--phase-2-fond)" stroke="var(--phase-2)" stroke-width="1.6" />
+      <text x="205" y="66" text-anchor="middle" font-size="18.5" font-weight="700" fill="var(--schema-module)">Module M4</text>
       <line x1="205" y1="77" x2="205" y2="87" stroke="var(--phase-2)" stroke-width="1.6" />
-      <rect x="152" y="87" width="106" height="34" rx="6" fill="#FFFFFF" stroke="var(--phase-2)" stroke-width="1.6" />
-      <text x="205" y="110" text-anchor="middle" font-size="18.5" font-weight="700" fill="#191929">Module M5</text>
+      <rect x="152" y="87" width="106" height="34" rx="6" fill="var(--phase-2-fond)" stroke="var(--phase-2)" stroke-width="1.6" />
+      <text x="205" y="110" text-anchor="middle" font-size="18.5" font-weight="700" fill="var(--schema-module)">Module M5</text>
       <line x1="205" y1="121" x2="205" y2="131" stroke="var(--phase-2)" stroke-width="1.6" />
-      <rect x="152" y="131" width="106" height="34" rx="6" fill="#FFFFFF" stroke="var(--phase-2)" stroke-width="1.6" />
-      <text x="205" y="154" text-anchor="middle" font-size="18.5" font-weight="700" fill="#191929">Module M6</text>
+      <rect x="152" y="131" width="106" height="34" rx="6" fill="var(--phase-2-fond)" stroke="var(--phase-2)" stroke-width="1.6" />
+      <text x="205" y="154" text-anchor="middle" font-size="18.5" font-weight="700" fill="var(--schema-module)">Module M6</text>
     </svg>
   `;
 }
@@ -225,25 +229,25 @@ export function illustrationCarteParcoursSvg() {
     <svg viewBox="0 0 280 154" class="mission-visuel-svg" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
       <rect width="280" height="154" rx="12" fill="#F8F8FC" />
       <!-- Trois lignes d'itinéraire convergeant -->
-      <path d="M28 40 L108 40 C142 40 162 66 210 74" fill="none" stroke="var(--phase-1)" stroke-width="2.6" />
-      <path d="M28 77 L210 77" fill="none" stroke="var(--phase-2)" stroke-width="2.6" />
-      <path d="M28 114 L108 114 C142 114 162 88 210 80" fill="none" stroke="var(--phase-4)" stroke-width="2.6" />
+      <path d="M28 40 L108 40 C142 40 162 66 210 74" fill="none" stroke="var(--itineraire-1)" stroke-width="2.6" />
+      <path d="M28 77 L210 77" fill="none" stroke="var(--itineraire-2)" stroke-width="2.6" />
+      <path d="M28 114 L108 114 C142 114 162 88 210 80" fill="none" stroke="var(--itineraire-3)" stroke-width="2.6" />
       <!-- Stations de départ -->
-      <circle cx="28" cy="40" r="6" fill="var(--phase-1)" />
-      <circle cx="28" cy="77" r="6" fill="var(--phase-2)" />
-      <circle cx="28" cy="114" r="6" fill="var(--phase-4)" />
+      <circle cx="28" cy="40" r="6" fill="var(--itineraire-1)" />
+      <rect x="22" y="71" width="12" height="12" fill="var(--itineraire-2)" />
+      <polygon points="28,106 35,119 21,119" fill="var(--itineraire-3)" />
       <!-- Stations intermédiaires (modules suivis / contournés) -->
-      <circle cx="80" cy="40" r="6.5" fill="#F1F1FA" stroke="var(--schema-pointilles)" stroke-width="1.8" stroke-dasharray="3 2" />
-      <circle cx="128" cy="48" r="6.5" fill="#FFFFFF" stroke="var(--phase-1)" stroke-width="2" />
-      <circle cx="88" cy="77" r="6.5" fill="#FFFFFF" stroke="var(--phase-2)" stroke-width="2" />
-      <circle cx="146" cy="77" r="6.5" fill="var(--phase-5-fond)" stroke="var(--phase-5)" stroke-width="2" />
-      <circle cx="80" cy="114" r="6.5" fill="#F1F1FA" stroke="var(--schema-pointilles)" stroke-width="1.8" stroke-dasharray="3 2" />
-      <circle cx="128" cy="106" r="6.5" fill="#FFFFFF" stroke="var(--phase-4)" stroke-width="2" />
+      <circle cx="80" cy="40" r="6.5" fill="var(--couleur-surface)" stroke="var(--couleur-bordure-forte)" stroke-width="1.8" stroke-dasharray="3 2" />
+      <circle cx="128" cy="48" r="6.5" fill="#FFFFFF" stroke="var(--itineraire-1)" stroke-width="2" />
+      <circle cx="88" cy="77" r="6.5" fill="#FFFFFF" stroke="var(--itineraire-2)" stroke-width="2" />
+      <circle cx="146" cy="77" r="6.5" fill="var(--couleur-succes-fond)" stroke="var(--couleur-succes-texte)" stroke-width="2" />
+      <circle cx="80" cy="114" r="6.5" fill="var(--couleur-surface)" stroke="var(--couleur-bordure-forte)" stroke-width="1.8" stroke-dasharray="3 2" />
+      <circle cx="128" cy="106" r="6.5" fill="#FFFFFF" stroke="var(--itineraire-3)" stroke-width="2" />
       <!-- Arrivée certification commune -->
-      <circle cx="228" cy="77" r="22" fill="var(--phase-5-fond)" stroke="var(--phase-5)" stroke-width="2.2" />
-      <circle cx="228" cy="77" r="13" fill="var(--phase-5-texte)" />
+      <circle cx="228" cy="77" r="22" fill="var(--couleur-succes-fond)" stroke="var(--couleur-succes-texte)" stroke-width="2.2" />
+      <circle cx="228" cy="77" r="13" fill="var(--couleur-succes-texte)" />
       <polyline points="222 77 226 81 234 72" fill="none" stroke="#FFFFFF" stroke-width="2.2" />
-      <text x="222" y="127" text-anchor="middle" font-size="18.5" font-weight="700" fill="var(--phase-5-texte)">Certification</text>
+      <text x="222" y="127" text-anchor="middle" font-size="18.5" font-weight="700" fill="var(--couleur-succes-texte)">Certification</text>
     </svg>
   `;
 }

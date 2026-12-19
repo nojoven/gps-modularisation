@@ -16,12 +16,12 @@ import {
   PHASES,
   ROLES,
   DESTINATAIRES_COLLECTIFS
-} from '../../donnees/processus.js?v=9.27';
-import { QUI_FAIT_QUOI, STATUTS_DE_VALIDATION } from '../../donnees/kit.js?v=9.27';
-import { VALIDATION_PAR_ETAPE } from '../../donnees/responsabilites.js?v=9.27';
+} from '../../donnees/processus.js?v=9.28';
+import { QUI_FAIT_QUOI, STATUTS_DE_VALIDATION } from '../../donnees/kit.js?v=9.28';
+import { VALIDATION_PAR_ETAPE } from '../../donnees/responsabilites.js?v=9.28';
 import {
   phaseParId, etapesDeLaPhase, etapeParNumero, phaseSuivante, roleParId, urlDeLaPhase
-} from './navigation.js?v=9.27';
+} from './navigation.js?v=9.28';
 
 /** Destinations de reprise par poste, à renseigner après arbitrage. */
 const ETAPES_RETOUR_SI_REFUS = Object.freeze({});

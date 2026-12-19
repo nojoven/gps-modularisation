@@ -67,7 +67,7 @@ html.animations-reduites *::after {
   border: 2px solid var(--couleur-bordure-forte);
   border-radius: var(--rayon-pilule);
   background: var(--couleur-surface);
-  color: var(--couleur-encre);
+  color: var(--couleur-indigo-fonce);
   font-size: var(--taille-petit);
   white-space: nowrap;
   box-shadow: var(--ombre-carte);

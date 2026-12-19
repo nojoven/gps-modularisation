@@ -9,10 +9,10 @@
  *    pages de phase.
  */
 
-import { rendrePastilles } from './route-puces.js?v=9.27';
-import { rendreBoutonLectureRoute } from './bouton-lecture-route.js?v=9.27';
+import { rendrePastilles } from './route-puces.js?v=9.28';
+import { rendreBoutonLectureRoute } from './bouton-lecture-route.js?v=9.28';
 
-import { echapperHtml } from './echapper-html.js?v=9.27';
+import { echapperHtml } from './echapper-html.js?v=9.28';
 
 /**
  * Placement calibré des cinq étiquettes de phase dans le viewBox `0 0 560 420`
@@ -56,7 +56,7 @@ function rendreSvgRouteInterne(modele) {
         return `
           <g class="route-point-etape route-point-controle" data-etape="${pt.numero}">
             <title>Étape ${pt.numero} (Poste de contrôle) : ${echapperHtml(pt.intitule)}</title>
-            <circle class="route-point-halo" cx="${pt.x}" cy="${pt.y}" r="14.5" fill="none" stroke="var(--trait-role, var(--couleur-texte-secondaire))" stroke-width="2.5" display="none" />
+            <circle class="route-point-halo" cx="${pt.x}" cy="${pt.y}" r="14.5" fill="none" stroke="var(--trait-role, var(--couleur-indigo))" stroke-width="2.5" display="none" />
             <polygon
               points="${pt.x},${pt.y - taille} ${pt.x + taille},${pt.y} ${pt.x},${pt.y + taille} ${pt.x - taille},${pt.y}"
               fill="var(--couleur-orange-picto)"
@@ -70,8 +70,8 @@ function rendreSvgRouteInterne(modele) {
       return `
         <g class="route-point-etape" data-etape="${pt.numero}">
           <title>Étape ${pt.numero} : ${echapperHtml(pt.intitule)}</title>
-          <circle class="route-point-halo" cx="${pt.x}" cy="${pt.y}" r="12.5" fill="none" stroke="var(--trait-role, var(--couleur-texte-secondaire))" stroke-width="2.5" display="none" />
-          <circle cx="${pt.x}" cy="${pt.y}" r="5.8" fill="#FFFFFF" stroke="${couleurPhase}" stroke-width="2.4" />
+          <circle class="route-point-halo" cx="${pt.x}" cy="${pt.y}" r="12.5" fill="none" stroke="var(--trait-role, var(--couleur-indigo))" stroke-width="2.5" display="none" />
+          <circle cx="${pt.x}" cy="${pt.y}" r="5.8" fill="var(--phase-${pt.phaseNumero}-fond)" stroke="${couleurPhase}" stroke-width="2.4" />
         </g>`;
     })
     .join('');
@@ -138,7 +138,7 @@ export function rendreVarianteHero(conteneur, modele) {
                 width="${pos.largeur}"
                 height="32"
                 rx="16"
-                fill="rgba(255, 255, 255, 0.96)"
+                fill="var(--phase-${troncon.numero}-fond)"
                 stroke="${troncon.couleurs.couleur}"
                 stroke-width="2"
               />
@@ -196,7 +196,7 @@ export function rendreVarianteEntreePhase(conteneur, modele) {
         return `
           <g class="route-point-etape route-point-controle" data-etape="${pt.numero}">
             <title>Étape ${pt.numero} (Poste de contrôle) : ${echapperHtml(pt.intitule)}</title>
-            <circle class="route-point-halo" cx="${pt.x}" cy="${pt.y}" r="13" fill="none" stroke="var(--trait-role, var(--couleur-texte-secondaire))" stroke-width="2.2" display="none" />
+            <circle class="route-point-halo" cx="${pt.x}" cy="${pt.y}" r="13" fill="none" stroke="var(--trait-role, var(--couleur-indigo))" stroke-width="2.2" display="none" />
             <polygon
               points="${pt.x},${pt.y - taille} ${pt.x + taille},${pt.y} ${pt.x},${pt.y + taille} ${pt.x - taille},${pt.y}"
               fill="var(--couleur-orange-picto)"
@@ -208,8 +208,8 @@ export function rendreVarianteEntreePhase(conteneur, modele) {
       return `
         <g class="route-point-etape" data-etape="${pt.numero}">
           <title>Étape ${pt.numero} : ${echapperHtml(pt.intitule)}</title>
-          <circle class="route-point-halo" cx="${pt.x}" cy="${pt.y}" r="11" fill="none" stroke="var(--trait-role, var(--couleur-texte-secondaire))" stroke-width="2.2" display="none" />
-          <circle cx="${pt.x}" cy="${pt.y}" r="4.8" fill="#FFFFFF" stroke="var(--phase-${pt.phaseNumero})" stroke-width="2.2" />
+          <circle class="route-point-halo" cx="${pt.x}" cy="${pt.y}" r="11" fill="none" stroke="var(--trait-role, var(--couleur-indigo))" stroke-width="2.2" display="none" />
+          <circle cx="${pt.x}" cy="${pt.y}" r="4.8" fill="var(--phase-${pt.phaseNumero}-fond)" stroke="var(--phase-${pt.phaseNumero})" stroke-width="2.2" />
         </g>`;
     })
     .join('');
@@ -231,7 +231,7 @@ export function rendreVarianteEntreePhase(conteneur, modele) {
             width="144"
             height="34"
             rx="17"
-            fill="${troncon.estActive ? troncon.couleurs.texte : '#FFFFFF'}"
+            fill="${troncon.estActive ? troncon.couleurs.texte : `var(--phase-${troncon.numero}-fond)`}"
             stroke="${troncon.couleurs.couleur}"
             stroke-width="${troncon.estActive ? 2.2 : 1.5}"
           />
