@@ -19,8 +19,10 @@ permissions:
   pages: write
   id-token: write
 
+# Les verifications des pull requests ont leur propre file : elles ne peuvent plus
+# annuler une publication lancee par un envoi sur main, dev, three ou firstcleanup.
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && format('verification-{0}', github.ref) || 'pages' }}
   cancel-in-progress: true
 
 jobs:
