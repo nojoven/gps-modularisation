@@ -9,7 +9,7 @@
  */
 
 import { propagerRetard } from '../logique/retard.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.25';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.26';
 
 /**
  * Échappe les caractères spéciaux HTML.

@@ -9,8 +9,8 @@
  */
 
 import { gsap } from '../../vendor/gsap/index.js';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.25';
-import { construireMiniRouteSvg } from './reussite-svg.js?v=9.25';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.26';
+import { construireMiniRouteSvg } from './reussite-svg.js?v=9.26';
 
 /**
  * Détermine si les animations doivent être réduites (interrupteur global
@@ -32,7 +32,7 @@ function estAnimationReduite() {
  * Crée la mini-route SVG du quiz et son contrôleur d'animation GSAP.
  *
  * @param {HTMLElement} conteneur Élément DOM accueillant la mini-route.
- * @param {{totalEtapes: number}} options Nombre de points de passage (= questions).
+ * @param {{totalEtapes: number, phaseNumero?: number|null}} options Nombre de points de passage (= questions).
  * @returns {{
  *   avancer: (bonnes: number) => void,
  *   celebrerReussite: () => void,
@@ -40,15 +40,16 @@ function estAnimationReduite() {
  *   detruire: () => void
  * }} Contrôleur de la mini-route.
  */
-export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
+export function creerControleurRouteQuiz(conteneur, { totalEtapes, phaseNumero }) {
   const nb = Math.max(1, Number(totalEtapes) || 1);
-  const { debutX, finX, arriveeX, html } = construireMiniRouteSvg(nb);
+  const { debutX, finX, arriveeX, html } = construireMiniRouteSvg(nb, phaseNumero);
 
   conteneur.innerHTML = html;
 
   const vehicule = conteneur.querySelector('.route-vehicule');
   const troncons = conteneur.querySelectorAll('.route-troncon');
   const cerclesJalons = conteneur.querySelectorAll('.route-jalon');
+  const numeros = conteneur.querySelectorAll('.quiz-numeros span');
   const confettis = conteneur.querySelectorAll('.confetti-role');
   const barreControles = conteneur.querySelector('.quiz-route-controles');
   const boutonPause = conteneur.querySelector('[data-action="pause-animation"]');
@@ -71,6 +72,7 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
       const cercle = groupe.querySelector('circle');
       const texte = groupe.querySelector('text');
       const atteint = idx <= bonnes;
+      numeros[idx - 1].classList.toggle('est-atteint', atteint);
       if (cercle) {
         cercle.setAttribute('fill', atteint ? 'var(--couleur-indigo)' : '#FFFFFF');
         cercle.setAttribute('stroke', atteint ? 'var(--couleur-indigo-fonce)' : '#C7C7DA');

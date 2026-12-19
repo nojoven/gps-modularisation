@@ -220,3 +220,28 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.carte-numero { display: none; }
+
+@media (width < 641px) {
+  .carte-normandie__noms-departements,
+  .carte-normandie__centre text:not(.carte-numero) { display: none; }
+  .carte-normandie__centre circle { r: 27px; }
+  .carte-numero {
+    display: block;
+    font-size: 36px;
+  }
+  .centre-item .centre-point {
+    display: grid;
+    place-items: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    margin-top: 0;
+    color: var(--couleur-surface);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .centres-liste-texte { counter-reset: centre; }
+  .centre-item { counter-increment: centre; }
+  .centre-point::before { content: counter(centre); }
+}

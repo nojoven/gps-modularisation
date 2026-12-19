@@ -4,8 +4,8 @@ import {
   TITRE_LECON_INNOPIA_1,
   HISTORIQUE,
   LECON_INNOPIA_1
-} from '../../donnees/innopia.js?v=9.25';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.25';
+} from '../../donnees/innopia.js?v=9.26';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.26';
 
 /**
  * Échappe les caractères spéciaux HTML.

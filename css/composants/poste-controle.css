@@ -76,7 +76,10 @@
 
 .controle-choix-statut {
   font-weight: 700;
-  text-transform: capitalize;
+}
+
+.controle-choix-statut::first-letter {
+  text-transform: uppercase;
 }
 
 .controle-choix-precision {

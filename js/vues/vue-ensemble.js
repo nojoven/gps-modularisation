@@ -9,16 +9,16 @@
  *  4. Navigation de fin vers Intégrer et l'accueil.
  */
 
-import { rendreCouloirs } from './couloirs.js?v=9.25';
-import { TEXTES_COULOIRS } from '../../donnees/couloirs.js?v=9.25';
-import { echapperHtml } from './accueil-roles-rendu.js?v=9.25';
-import { construireFicheRole } from '../logique/fiche-role.js?v=9.25';
-import { rendreFicheRoleHtml } from './fiche-role.js?v=9.25';
+import { rendreCouloirs } from './couloirs.js?v=9.26';
+import { TEXTES_COULOIRS } from '../../donnees/couloirs.js?v=9.26';
+import { echapperHtml } from './accueil-roles-rendu.js?v=9.26';
+import { construireFicheRole } from '../logique/fiche-role.js?v=9.26';
+import { rendreFicheRoleHtml } from './fiche-role.js?v=9.26';
 import {
   monterLogigrammeComplet,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.25';
-import { monterQuiz } from './quiz.js?v=9.25';
+} from './logigramme.js?v=9.26';
+import { monterQuiz } from './quiz.js?v=9.26';
 
 /**
  * Construit le mini-schéma SVG synoptique des cinq phases et six losanges de
@@ -30,7 +30,7 @@ function rendreSchemaEntreeSvg() {
   return `
     <svg
       class="entree-vue-ensemble-svg"
-      viewBox="0 0 420 74"
+      viewBox="0 -25 420 114"
       role="img"
       aria-label="Cinq phases de Cadrer à Intégrer et six postes de contrôle en losange aux étapes 5, 8, 11, 15, 18 et 20"
     >
@@ -47,20 +47,20 @@ function rendreSchemaEntreeSvg() {
       <g transform="translate(362,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="var(--couleur-orange-picto)" /></g>
       <g transform="translate(402,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="var(--couleur-orange-picto)" /></g>
 
-      <g font-family="Source Sans 3, system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8F8FC" text-anchor="middle">
-        <text x="41" y="58">1</text>
-        <text x="124" y="58">2</text>
-        <text x="212" y="58">3</text>
-        <text x="300" y="58">4</text>
-        <text x="381" y="58">5</text>
+      <g font-family="Source Sans 3, system-ui, sans-serif" font-size="19" font-weight="700" fill="#F8F8FC" text-anchor="middle">
+        <text x="41" y="68">1</text>
+        <text x="124" y="68">2</text>
+        <text x="212" y="68">3</text>
+        <text x="300" y="68">4</text>
+        <text x="381" y="68">5</text>
       </g>
-      <g font-family="Source Sans 3, system-ui, sans-serif" font-size="11" font-weight="700" fill="var(--couleur-lien-sur-sombre)" text-anchor="middle">
-        <text x="116" y="13">5</text>
-        <text x="158" y="13">8</text>
-        <text x="220" y="13">11</text>
-        <text x="300" y="13">15</text>
-        <text x="362" y="13">18</text>
-        <text x="402" y="13">20</text>
+      <g font-family="Source Sans 3, system-ui, sans-serif" font-size="18" font-weight="700" fill="var(--couleur-lien-sur-sombre)" text-anchor="middle">
+        <text x="116" y="7">5</text>
+        <text x="158" y="7">8</text>
+        <text x="220" y="7">11</text>
+        <text x="300" y="7">15</text>
+        <text x="362" y="7">18</text>
+        <text x="402" y="7">20</text>
       </g>
     </svg>
   `;

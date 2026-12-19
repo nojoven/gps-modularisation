@@ -91,3 +91,8 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Le numéro à deux chiffres le plus à droite reste dans le cadre. */
+@media (max-width: 410px) {
+  .entree-vue-ensemble-svg text { font-size: 26px; }
+}

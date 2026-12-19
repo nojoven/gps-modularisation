@@ -86,7 +86,7 @@
   font-weight: 700;
 }
 
-/* Bloc principe RNCP rééquilibré : texte en haut à gauche + schéma SVG à droite sur fond sombre */
+/* Bloc principe RNCP rééquilibré : texte en haut à gauche + schéma à droite sur fond sombre */
 .modularisation-bloc {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -112,16 +112,79 @@
 }
 
 .modularisation-schema-visuel {
+  container-type: inline-size;
   margin: 0;
-  padding: 0;
-  background: transparent;
-  border: none;
+  color: var(--couleur-texte-sur-sombre);
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
-.modularisation-rncp-svg {
-  display: block;
-  width: 100%;
-  height: auto;
+.rncp-chaine, .rncp-attributs {
+  font-size: max(1rem, 2.2cqw);
+  display: grid;
+  align-items: center;
+}
+
+.rncp-chaine { grid-template-columns: 2.4fr 1.75rem 1fr 1.75rem 1.15fr; }
+
+.rncp-noeud, .rncp-attribut {
+  padding: var(--espace-xs);
+  border: 2px solid var(--phase-1-sur-sombre);
+  border-radius: var(--rayon-m);
+}
+.rncp-formation { display: grid; background: var(--schema-formation); }
+.rncp-formation span { display: block; color: var(--couleur-lien-sur-sombre); }
+.rncp-blocs {
+  background: var(--schema-blocs);
+  border-color: var(--phase-2-sur-sombre);
+}
+.rncp-modules {
+  background: var(--schema-modules);
+  border-color: var(--phase-3-sur-sombre);
+}
+
+.rncp-fleche {
+  position: relative;
+  justify-self: center;
+  width: 1rem;
+  border-top: 2px solid var(--phase-1-sur-sombre);
+}
+.rncp-blocs + .rncp-fleche { border-color: var(--phase-2-sur-sombre); }
+.rncp-fleche::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border: inherit;
+  border-right: 2px solid;
+  border-color: inherit;
+  transform: rotate(45deg);
+}
+.rncp-rameau { display: block; width: 100%; height: 1.75rem; }
+.rncp-attributs {
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: var(--espace-xs);
+  align-items: stretch;
+}
+.rncp-attribut {
+  display: grid;
+  place-items: center;
+  border-radius: var(--rayon-pilule);
+  background: #1E1E34;
+}
+.rncp-attribut:last-child { grid-column: 1 / -1; margin-inline: 8%; }
+
+@container (width < 500px) {
+  .rncp-chaine, .rncp-attributs { grid-template-columns: 1fr; }
+  .rncp-chaine { row-gap: var(--espace-m); }
+  .rncp-fleche { transform: rotate(90deg); }
+  .rncp-rameau { margin-inline: auto; width: 2px; background: var(--phase-1-sur-sombre); }
+  .rncp-rameau path { display: none; }
+  .rncp-attribut:last-child { margin: 0; padding-inline: var(--espace-m); }
 }
 
 @media (min-width: 1600px) {
