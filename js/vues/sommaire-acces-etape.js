@@ -6,7 +6,7 @@
  *  autre page de phase) dans le champ d'accès direct du panneau Sommaire.
  */
 
-import { resoudreAccesEtape } from '../logique/sommaire.js?v=9.29';
+import { resoudreAccesEtape } from '../logique/sommaire.js?v=9.30';
 
 /**
  * Branche les événements du champ « Aller à l'étape (1 à 20) ».

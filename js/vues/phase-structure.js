@@ -6,14 +6,14 @@
  *  en respectant le rythme alterné des fonds (`AGENTS.md § 2`).
  */
 
-import { rendreEntreePhase } from './entree-phase.js?v=9.29';
-import { VIDEOS } from '../../donnees/medias.js?v=9.29';
-import { rendreVideo } from './video.js?v=9.29';
-import { mailsPourPhase } from '../logique/fiches.js?v=9.29';
-import { urlDeLaPhase } from '../logique/navigation.js?v=9.29';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.29';
+import { rendreEntreePhase } from './entree-phase.js?v=9.30';
+import { VIDEOS } from '../../donnees/medias.js?v=9.30';
+import { rendreVideo } from './video.js?v=9.30';
+import { mailsPourPhase } from '../logique/fiches.js?v=9.30';
+import { urlDeLaPhase } from '../logique/navigation.js?v=9.30';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.30';
 
-import { echapperHtml } from './echapper-html.js?v=9.29';
+import { echapperHtml } from './echapper-html.js?v=9.30';
 
 /**
  * Construit le HTML complet de la page de phase (sans branchement d'événements).
