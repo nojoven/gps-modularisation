@@ -8,25 +8,29 @@
  *  phases et les neuf rôles, le départ vers Cadrer et les animations.
  */
 
-import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.26';
+import { initialiserMiseEnPage, rejoindreAncre } from '../vues/mise-en-page.js?v=9.27';
 import {
   monterEntreeModularisation,
   monterQuatreRaisons,
   monterVotreMission
-} from '../vues/modularisation-sections.js?v=9.26';
-import { monterSectionParcoursAdapte } from '../vues/modularisation-parcours.js?v=9.26';
-import {
-  monterSectionCeQuiChange,
-  monterDepartCadrer
-} from '../vues/accueil-innopia.js?v=9.26';
-import { monterSectionRouteEtRole } from '../vues/accueil-roles.js?v=9.26';
-import { initialiserAnimationsAccueil } from '../animations/accueil.js?v=9.26';
-import { initialiserAnimationParcours } from '../animations/modularisation-parcours.js?v=9.26';
+} from '../vues/modularisation-sections.js?v=9.27';
+import { aApproche } from '../vues/approche.js?v=9.27';
 
-initialiserMiseEnPage({ pageCourante: 'modularisation' });
+const navigation = initialiserMiseEnPage({ pageCourante: 'modularisation' });
 
 monterEntreeModularisation(document.getElementById('modularisation-entree'));
 monterQuatreRaisons(document.getElementById('modularisation-raisons'));
+const [
+  { monterSectionParcoursAdapte },
+  { monterSectionCeQuiChange, monterDepartCadrer },
+  { monterSectionRouteEtRole },
+  { initialiserAnimationsAccueil }
+] = await Promise.all([
+  import('../vues/modularisation-parcours.js?v=9.27'),
+  import('../vues/accueil-innopia.js?v=9.27'),
+  import('../vues/accueil-roles.js?v=9.27'),
+  import('../animations/accueil.js?v=9.27')
+]);
 monterSectionParcoursAdapte(document.getElementById('modularisation-parcours'));
 monterSectionCeQuiChange(document.getElementById('modularisation-ce-qui-change'));
 monterVotreMission(document.getElementById('modularisation-mission'));
@@ -35,12 +39,18 @@ monterDepartCadrer(document.getElementById('modularisation-depart'));
 
 const principal = document.getElementById('contenu-principal');
 initialiserAnimationsAccueil(principal);
-// Réinstaller les observateurs lors du retour depuis le cache de navigation.
-function activerParcours() {
-  const detruire = initialiserAnimationParcours(principal);
-  window.addEventListener('pagehide', detruire, { once: true });
-}
-activerParcours();
-window.addEventListener('pageshow', evenement => {
-  if (evenement.persisted) activerParcours();
+
+// Préparer les commandes à 600 px. La scène elle-même attend l'entrée à l'écran.
+aApproche(principal.querySelector('[data-parcours-scene]'), async () => {
+  const { initialiserAnimationParcours } = await import('../animations/modularisation-parcours.js?v=9.27');
+  function activerParcours() {
+    const detruire = initialiserAnimationParcours(principal);
+    window.addEventListener('pagehide', detruire, { once: true });
+  }
+  activerParcours();
+  window.addEventListener('pageshow', evenement => {
+    if (evenement.persisted) activerParcours();
+  });
 });
+
+rejoindreAncre(navigation);

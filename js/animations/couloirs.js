@@ -1,7 +1,7 @@
 /** Lecture sur demande. -1 = route, 0 = couloirs, 1 à 20 = étapes, 21 = arrivée. */
 import { gsap } from '../../vendor/gsap/index.js';
-import { TEXTES_COULOIRS as t } from '../../donnees/couloirs.js?v=9.26';
-import { vueCouloirs } from '../vues/couloirs.js?v=9.26';
+import { TEXTES_COULOIRS as t } from '../../donnees/couloirs.js?v=9.27';
+import { vueCouloirs } from '../vues/couloirs.js?v=9.27';
 
 /** Initialise les commandes et renvoie le rappel de suivi du rôle. */
 export function initialiserCouloirs(section) {
@@ -26,18 +26,18 @@ export function initialiserCouloirs(section) {
 
   function placer(n, duree, attente) {
     const range = n >= 0;
-    sequence.to(grille, { opacity: +range, duration: duree }, 0)
-      .to(axe, { opacity: +!range, duration: duree }, 0)
+    sequence.to(grille, { autoAlpha: +range, duration: duree }, 0)
+      .to(axe, { autoAlpha: +!range, duration: duree }, 0)
       .to(blocs, {
         y: (_, b) => range ? +b.dataset.hauteur : 63,
-        opacity: (_, b) => range || !b.previousElementSibling ? 1 : 0,
+        autoAlpha: (_, b) => range || !b.previousElementSibling ? 1 : 0,
         duration: duree, ease: 'power2.inOut'
       }, 0);
     const points = positionsDossier(n);
     dossiers.forEach((d,i) => {
       // Les deux copies voyagent ensemble avant de se séparer à l'étape partagée.
       const point = points[i] ?? points[0] ?? positionsDossier(1)[0];
-      sequence.to(d, { ...point, opacity: +!!points[i], duration: duree }, attente);
+      sequence.to(d, { ...point, autoAlpha: +!!points[i], duration: duree }, attente);
     });
   }
 

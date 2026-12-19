@@ -8,14 +8,14 @@
  *  le meilleur score.
  */
 
-import { QUESTIONS, QUIZ_TOUTE_LA_ROUTE } from '../../donnees/quiz.js?v=9.26';
+import { QUESTIONS, QUIZ_TOUTE_LA_ROUTE } from '../../donnees/quiz.js?v=9.27';
 import {
   phasesPrincipales,
   phaseParId,
   phaseDeLEtape,
   urlDeLaPhase
-} from './navigation.js';
-import { CLES_STOCKAGE, lireJSON, ecrireJSON } from './stockage.js';
+} from './navigation.js?v=9.27';
+import { CLES_STOCKAGE, lireJSON, ecrireJSON } from './stockage.js?v=9.27';
 
 /** Seuil unique de réussite d'un quiz (en pourcentage), réglable ici. */
 export const SEUIL_REUSSITE_DEFAUT = 80;

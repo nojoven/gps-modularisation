@@ -9,7 +9,7 @@
  *  déjà acquis.
  */
 
-import { NOMS } from '../../donnees/innopia.js';
+import { NOMS } from '../../donnees/innopia.js?v=9.27';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -157,7 +157,7 @@ export function monterSchemaExemple(conteneur) {
           <text x="56" y="250" text-anchor="middle" font-size="15" font-weight="700" fill="#191929">${echapperHtml(EXEMPLE.depart)}</text>
 
           <g transform="translate(174, 184)">
-            <rect class="exemple-bloc-acquis" x="0" y="0" width="192" height="68" rx="12" fill="#F8F8FC" stroke="var(--schema-pointilles)" stroke-width="2" stroke-dasharray="5 4" />
+            <rect class="exemple-bloc-acquis" opacity="0.55" x="0" y="0" width="192" height="68" rx="12" fill="#F8F8FC" stroke="var(--schema-pointilles)" stroke-width="2" stroke-dasharray="5 4" />
             <text x="96" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#4E4E60">${echapperHtml(EXEMPLE.acquis)}</text>
             <text x="96" y="52" text-anchor="middle" font-size="15" fill="#4E4E60">${echapperHtml(EXEMPLE.contourne)}</text>
           </g>

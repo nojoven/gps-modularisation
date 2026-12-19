@@ -7,20 +7,40 @@
  *  haut/bas de page et le sommaire latéral.
  */
 
-import { monterEnteteEtAriane } from './entete.js?v=9.26';
-import { monterPiedDePage } from './pied-page.js?v=9.26';
-import { monterNavigationDefilement } from './defilement.js?v=9.26';
-import { monterSommairePage } from './sommaire.js?v=9.26';
+import { monterEnteteEtAriane } from './entete.js?v=9.27';
 
 /**
- * Initialise l'ensemble de l'habillage commun d'une page du site.
+ * Affiche immédiatement l'en-tête et prépare le reste de la navigation.
+ * @returns {Promise<void>} Résolue après le montage du sommaire et du pied de page.
  *
  * @param {{pageCourante: string}} options `'accueil'`, `'modularisation'`, `'vue-ensemble'` ou id de phase (`cadrer`…).
  */
 export function initialiserMiseEnPage({ pageCourante }) {
   document.body.classList.toggle('page-phase', pageCourante !== 'accueil');
   monterEnteteEtAriane({ pageCourante });
+  return completerMiseEnPage(pageCourante);
+}
+
+// L'en-tête et le contenu d'entrée peuvent déjà être lus pendant ces imports.
+async function completerMiseEnPage(pageCourante) {
+  const [{ monterSommairePage }, { monterNavigationDefilement }, { monterPiedDePage }] = await Promise.all([
+    import('./sommaire.js?v=9.27'),
+    import('./defilement.js?v=9.27'),
+    import('./pied-page.js?v=9.27')
+  ]);
   monterPiedDePage({ pageCourante });
   monterNavigationDefilement();
   monterSommairePage({ pageCourante });
+}
+
+/**
+ * Retrouve les ancres que le navigateur a cherchées avant le montage des sections.
+ * @param {Promise<void>} navigation Montage du sommaire qui règle les marges de défilement.
+ */
+export async function rejoindreAncre(navigation) {
+  if (!location.hash) return;
+  await navigation;
+  await document.fonts.ready;
+  const cible = document.getElementById(location.hash.slice(1));
+  if (cible && !window.scrollY) cible.scrollIntoView({ behavior: 'instant' });
 }

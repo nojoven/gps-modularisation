@@ -10,17 +10,17 @@
  *  4. Phrase du kit : « Un calendrier sans temps libéré n'engage personne. »
  */
 
-import { CONDITIONS_DE_DEMARRAGE } from '../../donnees/kit.js';
+import { CONDITIONS_DE_DEMARRAGE } from '../../donnees/kit.js?v=9.27';
 import {
   preparerFicheDeCadrage,
   evaluerBarriereDemarrage,
   PHRASE_TEMPS_LIBERE
-} from '../logique/fiches.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.26';
+} from '../logique/fiches.js?v=9.27';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.27';
 import {
   rendreAlerteTraficHtml,
   brancherAlerteTrafic
-} from './alerte-trafic.js?v=9.26';
+} from './alerte-trafic.js?v=9.27';
 
 /**
  * Échappe les caractères spéciaux HTML.

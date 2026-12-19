@@ -71,6 +71,17 @@
   }
 }
 
+/* Les rangées à cinq étapes dépassent la largeur utile avant le seuil tablette. */
+@media (width < 1366px) {
+  .logi-rangee {
+    flex-direction: column;
+  }
+
+  .logi-fleche-svg {
+    transform: rotate(90deg);
+  }
+}
+
 @media (max-width: 1024px) {
   .hero-accueil {
     padding-block: var(--espace-xl) var(--espace-l);
@@ -84,14 +95,6 @@
     grid-template-columns: 1fr;
   }
 
-  .logi-rangee {
-    flex-direction: column;
-  }
-
-  .logi-fleche-svg {
-    transform: rotate(90deg);
-  }
-
   .relais-bloc {
     grid-template-columns: 1fr;
     text-align: center;
@@ -99,10 +102,6 @@
 
   .relais-extremite {
     justify-self: center;
-  }
-
-  .route-hero-pause {
-    opacity: 1;
   }
 
   /* Route verticale continue avec rail coloré à gauche */

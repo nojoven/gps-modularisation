@@ -6,25 +6,14 @@
  *  en respectant le rythme alterné des fonds (`AGENTS.md § 2`).
  */
 
-import { VIDEOS } from '../../donnees/medias.js?v=9.26';
-import { rendreVideo } from './video.js?v=9.26';
-import { mailsPourPhase } from '../logique/fiches.js?v=9.26';
-import { urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.26';
+import { rendreEntreePhase } from './entree-phase.js?v=9.27';
+import { VIDEOS } from '../../donnees/medias.js?v=9.27';
+import { rendreVideo } from './video.js?v=9.27';
+import { mailsPourPhase } from '../logique/fiches.js?v=9.27';
+import { urlDeLaPhase } from '../logique/navigation.js?v=9.27';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.27';
 
-/**
- * Échappe les caractères spéciaux HTML.
- *
- * @param {string} texte Chaîne source.
- * @returns {string} Chaîne sûre.
- */
-function echapperHtml(texte) {
-  return String(texte)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
-}
+import { echapperHtml } from './echapper-html.js?v=9.27';
 
 /**
  * Construit le HTML complet de la page de phase (sans branchement d'événements).
@@ -43,10 +32,12 @@ export function construireStructurePagePhase({
   surtitreSectionSpecifique,
   aExempleConcret = false,
   aSuiteFin,
-  video = VIDEOS[phase.id]
+  video = VIDEOS[phase.id],
+  differerVideo = false,
+  avecEntree = true
 }) {
   const debut = phase.etapes[0];
-  const fin = phase.etapes[phase.etapes.length - 1];
+  const fin = phase.etapes.at(-1);
   const debutChapeauKit = mailsPourPhase(phase.id).length
     ? 'Les modèles de mails prêts à copier, et la liste'
     : 'La liste';
@@ -91,36 +82,12 @@ export function construireStructurePagePhase({
       <div class="conteneur">
         <p class="section-surtitre">En vidéo</p>
         <h2 id="titre-video-phase">Comprendre la phase ${echapperHtml(phase.nom)} en un coup d'œil</h2>
-        ${lecteurVideo}
+        ${differerVideo ? `<template>${lecteurVideo}</template>` : lecteurVideo}
       </div>
     </section>` : '';
 
   return `
-    <!-- 1. Entrée de phase : bandeau coloré + filtre de rôle + route des 5 phases -->
-    <section
-      class="section-entree-phase phase-fond-${phase.numero}"
-      aria-labelledby="titre-phase-${phase.id}"
-    >
-      <div class="conteneur">
-        <div class="entree-phase-entete">
-          <div class="bandeau-phase-meta">
-            <span class="bandeau-phase-picto phase-picto-${phase.numero}">
-              ${pictogrammeSvg(pictoDeLaPhase(phase.numero), { taille: 22 })}
-            </span>
-            <span class="bandeau-phase-etiquette phase-texte-${phase.numero}">
-              Phase ${phase.numero} sur 5 · Étapes ${debut} à ${fin}
-            </span>
-          </div>
-          <h1 id="titre-phase-${phase.id}" class="entree-phase-titre">
-            ${echapperHtml(phase.nom)}
-          </h1>
-          <p class="chapeau entree-phase-chapeau">${echapperHtml(chapeau)}</p>
-        </div>
-
-        <div id="bandeau-role-phase"></div>
-        <div id="route-entree-phase" class="route-entree-hote" aria-label="Position de la phase ${echapperHtml(phase.nom)} sur la route des cinq phases"></div>
-      </div>
-    </section>
+    ${avecEntree ? rendreEntreePhase(phase, chapeau) : ''}
 
     ${sectionVideoHtml}
 
