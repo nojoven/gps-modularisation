@@ -3,32 +3,31 @@
 /* Section « Avant de prendre la route : préparez votre voyage » */
 .avant-depart-grille {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: var(--espace-l);
   margin-top: var(--espace-l);
   margin-bottom: var(--espace-l);
 }
 
+.avant-depart-carte[data-anim-fiche] { grid-column: 1 / -1; }
+
 .avant-depart-carte {
   background: var(--couleur-surface);
   border: 1px solid var(--couleur-bordure);
   border-radius: var(--rayon-l);
-  padding: var(--espace-l);
+  padding: var(--espace-m);
 }
 
 .avant-depart-entete {
   display: flex;
   align-items: flex-start;
   gap: var(--espace-m);
-  margin-bottom: var(--espace-m);
-}
-
-.avant-depart-entete h3 {
-  margin: 0 0 0.25rem;
+  margin: 0 0 var(--espace-xs);
 }
 
 .avant-depart-sous-titre {
-  margin: 0;
+  margin: 0 0 var(--espace-m);
   font-size: var(--taille-h4);
   color: var(--couleur-texte-secondaire);
 }
@@ -52,15 +51,16 @@
 
 .fiche-liste {
   display: grid;
-  gap: 0.45rem;
+  gap: var(--espace-xs);
   margin-bottom: var(--espace-m);
 }
 
 .fiche-ligne {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: var(--espace-s);
-  padding: 0.55rem 0.75rem;
+  padding: var(--espace-xs) 0.75rem;
+  line-height: 1.35;
   border-radius: var(--rayon-s);
   background: var(--couleur-fond-page);
   border: 1px solid var(--couleur-bordure);
@@ -91,6 +91,7 @@
 }
 
 .fiche-contenu {
+  max-width: var(--largeur-ligne-max);
   color: var(--couleur-texte-secondaire);
 }
 
@@ -180,6 +181,8 @@
   cursor: pointer;
 }
 
+.barriere-label span { max-width: var(--largeur-ligne-max); }
+
 .barriere-case {
   width: 1.15rem;
   height: 1.15rem;
@@ -189,17 +192,11 @@
 }
 
 /* Alerte trafic : dominos 1 à 20 */
-.alerte-trafic-entete {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--espace-m);
-}
+[data-domino-reset] { margin-bottom: var(--espace-s); }
 
 .dominos-grille {
   display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.55rem;
   margin-bottom: var(--espace-m);
 }
@@ -264,4 +261,34 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--espace-m);
+}
+
+@media (max-width: 640px) {
+  .avant-depart-grille, .avant-depart-entete { gap: var(--espace-s); }
+  .avant-depart-carte { padding: var(--espace-s); }
+  .avant-depart-carte summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espace-xs);
+    min-height: 44px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .avant-depart-carte summary::after {
+    content: "";
+    width: var(--espace-s);
+    height: var(--espace-s);
+    flex-shrink: 0;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    margin-inline: var(--espace-s);
+  }
+  .avant-depart-carte details[open] > summary::after { transform: rotate(225deg); }
+  .avant-depart-carte details[open] > summary { margin-bottom: var(--espace-s); }
+  .avant-depart-carte summary .avant-depart-entete { margin-bottom: 0; }
+  .fiche-ligne { display: block; padding: 0 var(--espace-s); }
+  .fiche-contenu { display: block; padding-bottom: var(--espace-s); }
+  .avant-depart-sous-titre { line-height: 1.25; }
 }

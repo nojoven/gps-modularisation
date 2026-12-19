@@ -78,6 +78,14 @@ p {
   margin-top: 0;
 }
 
+/* Même mesure de lecture pour les explications des schémas et des parcours. */
+main :is(
+  .couloir-ordre, .couloir-suivi, .boucle-retour-legende,
+  .parcours-temps-liste li > div, .mod-annonce, .logi-case-titre
+) {
+  max-width: var(--largeur-ligne-max);
+}
+
 /* Aucune liste brute avec puces ou numéros par défaut sur le site */
 ul, ol {
   list-style: none;

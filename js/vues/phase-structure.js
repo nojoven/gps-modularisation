@@ -6,11 +6,11 @@
  *  en respectant le rythme alterné des fonds (`AGENTS.md § 2`).
  */
 
-import { VIDEOS } from '../../donnees/medias.js?v=9.24';
-import { rendreVideo } from './video.js?v=9.24';
-import { mailsPourPhase } from '../logique/fiches.js?v=9.24';
+import { VIDEOS } from '../../donnees/medias.js?v=9.25';
+import { rendreVideo } from './video.js?v=9.25';
+import { mailsPourPhase } from '../logique/fiches.js?v=9.25';
 import { urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.24';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.25';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -96,7 +96,7 @@ export function construireStructurePagePhase({
     </section>` : '';
 
   return `
-    <!-- 1. Entrée de phase : bandeau coloré + route des 5 phases + filtre de rôle -->
+    <!-- 1. Entrée de phase : bandeau coloré + filtre de rôle + route des 5 phases -->
     <section
       class="section-entree-phase phase-fond-${phase.numero}"
       aria-labelledby="titre-phase-${phase.id}"
@@ -117,8 +117,8 @@ export function construireStructurePagePhase({
           <p class="chapeau entree-phase-chapeau">${echapperHtml(chapeau)}</p>
         </div>
 
-        <div id="route-entree-phase" class="route-entree-hote" aria-label="Position de la phase ${echapperHtml(phase.nom)} sur la route des cinq phases"></div>
         <div id="bandeau-role-phase"></div>
+        <div id="route-entree-phase" class="route-entree-hote" aria-label="Position de la phase ${echapperHtml(phase.nom)} sur la route des cinq phases"></div>
       </div>
     </section>
 

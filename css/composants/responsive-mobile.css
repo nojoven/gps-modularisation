@@ -16,18 +16,8 @@
 
   .roles-grille,
   .hero-chiffres,
-  .etape-pieces-grille,
-  .controle-choix-grille,
-  .fiche-ligne {
+  .etape-pieces-grille {
     grid-template-columns: 1fr;
-  }
-
-  .etape-piece-actions {
-    grid-column: span 1;
-  }
-
-  .etape-eclatee {
-    padding: var(--espace-m);
   }
 
   .logi-sommaire-phase,

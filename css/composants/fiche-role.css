@@ -197,3 +197,17 @@
     display: contents;
   }
 }
+
+@media (min-width: 1200px) {
+  .roles-zone-bloc .fiche-colonnes { grid-template-columns: 1fr 1fr; }
+  .roles-zone-bloc .fiche-colonnes > div:nth-child(2) { border-right: 0; padding-right: 0; }
+  .roles-zone-bloc .fiche-colonnes > div:last-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espace-m);
+    padding: 0;
+    margin-top: var(--espace-m);
+  }
+  .roles-zone-bloc .fiche-colonnes > div:last-child section { margin: 0; }
+}

@@ -11,9 +11,9 @@
  *    en évidence l'étape en cours et permet de sauter en un clic vers chaque étape.
  */
 
-import { construireRangeeLogigramme } from '../logique/logigramme.js?v=9.24';
+import { construireRangeeLogigramme } from '../logique/logigramme.js?v=9.25';
 import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.24';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.25';
 
 /**
  * Échappe les caractères spéciaux HTML.

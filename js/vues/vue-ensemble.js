@@ -9,16 +9,16 @@
  *  4. Navigation de fin vers Intégrer et l'accueil.
  */
 
-import { rendreCouloirs } from './couloirs.js?v=9.24';
-import { TEXTES_COULOIRS } from '../../donnees/couloirs.js?v=9.24';
-import { echapperHtml } from './accueil-roles-rendu.js?v=9.24';
-import { construireFicheRole } from '../logique/fiche-role.js?v=9.24';
-import { rendreFicheRoleHtml } from './fiche-role.js?v=9.24';
+import { rendreCouloirs } from './couloirs.js?v=9.25';
+import { TEXTES_COULOIRS } from '../../donnees/couloirs.js?v=9.25';
+import { echapperHtml } from './accueil-roles-rendu.js?v=9.25';
+import { construireFicheRole } from '../logique/fiche-role.js?v=9.25';
+import { rendreFicheRoleHtml } from './fiche-role.js?v=9.25';
 import {
   monterLogigrammeComplet,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.24';
-import { monterQuiz } from './quiz.js?v=9.24';
+} from './logigramme.js?v=9.25';
+import { monterQuiz } from './quiz.js?v=9.25';
 
 /**
  * Construit le mini-schéma SVG synoptique des cinq phases et six losanges de
