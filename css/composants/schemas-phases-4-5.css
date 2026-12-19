@@ -41,12 +41,6 @@
   gap: var(--espace-m);
 }
 
-.boucle-produire-svg {
-  display: block;
-  width: 100%;
-  height: 4.5rem;
-}
-
 .boucle-retour-legende {
   margin: 0;
   padding: 0.65rem var(--espace-m);
@@ -60,12 +54,74 @@
 
 .boucle-produire-grille {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--espace-m);
+  --carte: minmax(0, 1fr);
+  grid-template-columns: var(--carte) 28px var(--carte) 112px var(--carte) 28px var(--carte);
+}
+
+.boucle-liaison {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4rem;
+}
+
+.boucle-fleche {
+  position: relative;
+  height: 3px;
+  color: var(--phase-4);
+  background: currentColor;
+}
+
+.boucle-fleche::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-block: 6px solid transparent;
+  border-left: 10px solid currentColor;
+}
+
+.boucle-commentaire { color: var(--couleur-orange-picto); }
+
+.boucle-commentaire span {
+  background: var(--couleur-surface);
+  position: absolute;
+  bottom: 8px;
+  width: 100%;
+  text-align: center;
+  color: var(--couleur-orange-texte);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+  .boucle-liaison {
+    flex-direction: row;
+    height: 40px;
+    gap: 40px;
+  }
+
+  .boucle-liaison:has(.boucle-commentaire) { padding-right: 90px; }
+  .boucle-fleche { width: 3px; height: 100%; }
+
+  .boucle-fleche::after {
+    inset: auto auto 0 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top: 10px solid currentColor;
+    border-bottom: 0;
+  }
+
+  .boucle-commentaire span {
+    left: 10px;
+    width: max-content;
+  }
 }
 
 .boucle-noeud {
-  padding: var(--espace-l);
+  overflow-wrap: anywhere;
+  padding: 12px;
   border-radius: var(--rayon-m);
   background: var(--couleur-case-role, var(--phase-4-fond));
   border: 2px solid var(--phase-4);

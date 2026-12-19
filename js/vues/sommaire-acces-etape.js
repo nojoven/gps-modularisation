@@ -6,7 +6,7 @@
  *  autre page de phase) dans le champ d'accès direct du panneau Sommaire.
  */
 
-import { resoudreAccesEtape } from '../logique/sommaire.js?v=9.28';
+import { resoudreAccesEtape } from '../logique/sommaire.js?v=9.29';
 
 /**
  * Branche les événements du champ « Aller à l'étape (1 à 20) ».
@@ -46,18 +46,21 @@ export function brancherAccesDirectEtape({
     champEtape.removeAttribute('aria-invalid');
     champEtape.value = '';
 
-    if (res.surPageCourante) {
+    const logigrammeMobile = pageCourante === 'vue-ensemble' && matchMedia('(max-width: 640px)').matches;
+    if (res.surPageCourante || logigrammeMobile) {
       avantSautLocal();
       window.dispatchEvent(
         new CustomEvent('gps:ouvrir-etape', { detail: { numero: res.numero } })
       );
-      const cible = document.getElementById(res.ancre);
+      const cible = logigrammeMobile
+        ? document.querySelector(`[data-logi-etape="${res.numero}"]`)
+        : document.getElementById(res.ancre);
       if (cible) {
         cible.scrollIntoView({
           behavior: estAnimationReduite() ? 'auto' : 'smooth',
           block: 'start'
         });
-        if (!cible.hasAttribute('tabindex')) {
+        if (!logigrammeMobile && !cible.hasAttribute('tabindex')) {
           cible.setAttribute('tabindex', '-1');
         }
         cible.focus({ preventScroll: true });

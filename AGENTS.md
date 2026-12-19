@@ -142,6 +142,8 @@ Utilise Source Serif 4 en gras et les cinq variables de `css/variables.css` sans
 
 ### Éléments flottants et révélations au défilement
 
+À 640 px et moins, le logigramme de Vue d’ensemble affiche une seule phase. Les cinq boutons indiquent la sélection par `aria-pressed`. Le premier affichage suit la première étape du rôle ou la phase 1. Une étape demandée par lien ou par le sommaire ouvre sa phase. Au-delà, les cinq rangées restent visibles.
+
 - Réserve aux commandes une marge ou une ligne dans le flux et vérifie leurs boîtes sur tout le défilement de 320 à 1 920 px afin qu’aucun flottant ne recouvre titre, lien, bouton, schéma, paragraphe ou réponse.
 - Affiche le contenu dès son rendu et limite la première apparition hors écran à un fondu facultatif de 300 ms et 8 px au maximum, sans départ invisible ni masquage au retour, pour que la lecture reste immédiate.
 - Supprime le fondu pour le contenu déjà visible, le mouvement réduit ou l’interrupteur désactivé et lance les séquences explicatives sur commande pour laisser le lecteur choisir son rythme.
@@ -326,6 +328,8 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 ---
 
 ## 11. Tests : toujours joués
+
+Tout test qui lit un fichier normalise les fins de ligne, pour réussir aussi sous Windows.
 
 - Tests avec `node:test` et `node:assert/strict`, **sans aucune dépendance**, dans `tests/*.test.js`.
 - **Chaque fonction de `js/logique/` a ses tests**, cas limites compris.

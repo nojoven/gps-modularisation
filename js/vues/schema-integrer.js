@@ -9,8 +9,8 @@
  *    `vue-ensemble.html`.
  */
 
-import { DEPLOIEMENT } from '../../donnees/innopia.js?v=9.28';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.28';
+import { DEPLOIEMENT } from '../../donnees/innopia.js?v=9.29';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.29';
 
 /**
  * Échappe les caractères spéciaux HTML.

@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { ROLES } from '../donnees/processus.js';
 import { extraireCouleursVariablesCss, ratioDeContraste } from '../js/logique/contraste.js';
 
-const lire = nom => readFileSync(new URL('../' + nom, import.meta.url), 'utf8');
+const lire = nom => readFileSync(new URL('../' + nom, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const palette = extraireCouleursVariablesCss(lire('css/variables.css'));
 
 // sRGB linéarisé, observateur 2°, point blanc D65.

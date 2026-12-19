@@ -11,9 +11,9 @@
  *    en évidence l'étape en cours et permet de sauter en un clic vers chaque étape.
  */
 
-import { construireRangeeLogigramme } from '../logique/logigramme.js?v=9.28';
-import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js?v=9.28';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.28';
+import { construireRangeeLogigramme } from '../logique/logigramme.js?v=9.29';
+import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js?v=9.29';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.29';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -249,7 +249,12 @@ export function monterLogigrammeComplet(conteneur) {
     return;
   }
 
-  const rangeesHtml = phasesPrincipales()
+  const phases = phasesPrincipales();
+  const choix = phases.map(({ numero, nom }) => `
+    <button type="button" class="navigation-phase-${numero}" data-choix-phase="${numero}"
+      aria-pressed="${numero === 1}">${numero}. ${echapperHtml(nom)}</button>
+  `).join('');
+  const rangeesHtml = phases
     .map((phase) => {
       const modele = construireRangeeLogigramme(phase.id);
       if (!modele) {
@@ -285,5 +290,7 @@ export function monterLogigrammeComplet(conteneur) {
     })
     .join('');
 
-  conteneur.innerHTML = `<div class="logi-complet-empilement" data-anim-schema="logigramme-complet">${rangeesHtml}</div>`;
+  conteneur.innerHTML = `
+    <div class="logi-choix" role="group" aria-label="Phases du logigramme">${choix}</div>
+    <div class="logi-complet-empilement" data-anim-schema="logigramme-complet">${rangeesHtml}</div>`;
 }

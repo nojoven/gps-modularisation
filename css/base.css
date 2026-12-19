@@ -214,9 +214,31 @@ select:focus-visible {
 /* Repères communs aux huit pages */
 h4 { font-size: var(--taille-h4); }
 
-/* Garder « modularisation » en entier dans les rangées de cinq cases. */
-@media (min-width: 1025px) {
-  .logi-complet-ligne .logi-case { padding-inline: var(--espace-xs); }
+/* Commandes communes aux trois séquences. */
+@media (max-width: 640px) {
+  body :is(.mod-commandes, .parcours-commandes, .couloir-commandes) {
+    --cible: 44px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+    align-items: stretch;
+  }
+
+  body :is(.mod-commandes, .parcours-commandes, .couloir-commandes) button {
+    padding: 6px 3px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.15;
+    font-size: 1rem;
+  }
+
+  .parcours-commandes .parcours-numeros {
+    gap: 2px;
+    flex-wrap: nowrap;
+  }
+
+  .parcours-commandes [data-parcours-action] svg { display: none; }
 }
 
 main p a:not(.bouton), main li > a:not(.bouton, .logi-case, .logi-sommaire-lien),
