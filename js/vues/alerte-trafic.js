@@ -8,8 +8,8 @@
  *  un poste de contrôle.
  */
 
-import { propagerRetard } from '../logique/retard.js?v=9.27';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.27';
+import { propagerRetard } from '../logique/retard.js?v=9.28';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.28';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -56,7 +56,7 @@ export function rendreAlerteTraficHtml() {
         <button
           type="button"
           class="${classeForme}"
-          data-domino-etape="${etape.numero}"
+          data-domino-etape="${etape.numero}" data-phase="${etape.phaseNumero}"
           aria-pressed="false"
           title="Étape ${etape.numero} (${echapperHtml(etape.phaseNom)}) : ${echapperHtml(etape.intitule)}"
         >

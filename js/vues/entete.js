@@ -12,12 +12,12 @@ import {
   phasesPrincipales,
   phaseParId,
   urlDeLaPhase
-} from '../logique/navigation.js?v=9.27';
+} from '../logique/navigation.js?v=9.28';
 import {
   lireAnimationsReduites,
   ecrireAnimationsReduites
-} from '../logique/stockage.js?v=9.27';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.27';
+} from '../logique/stockage.js?v=9.28';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.28';
 
 /**
  * Détermine l'état initial de la préférence « Réduire les animations » :

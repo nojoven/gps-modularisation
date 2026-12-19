@@ -1,6 +1,6 @@
 /** Sommaire latéral (tiroir, accès direct étape et panneau ancré). */
 
-/* Bouton flottant bas gauche : Sommaire (en miroir des flèches) */
+/* Déclencheur dans la barre quand la marge est trop étroite. */
 .bouton-sommaire-flottant {
   position: fixed;
   left: 1rem;
@@ -12,7 +12,7 @@
   min-height: 44px;
   padding: 0.55rem 0.95rem;
   border-radius: var(--rayon-pilule);
-  border: 2px solid var(--couleur-bordure-forte);
+  border: 2px solid var(--couleur-indigo);
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
   color: var(--couleur-encre);
@@ -44,7 +44,7 @@
   position: fixed;
   inset: 0;
   z-index: 140;
-  background: rgba(25, 25, 41, 0.45);
+  background: color-mix(in srgb, var(--couleur-indigo-fonce) 36%, transparent);
   opacity: 0;
   transition: opacity var(--duree-normale) var(--courbe-standard);
 }
@@ -68,7 +68,7 @@
   display: flex;
   flex-direction: column;
   background: var(--couleur-surface);
-  border-right: 1px solid var(--couleur-bordure);
+  border-right: 1px solid var(--couleur-indigo);
   box-shadow: var(--ombre-elevee);
   transform: translateX(-100%);
   transition: transform var(--duree-normale) var(--courbe-standard);
@@ -85,7 +85,7 @@
   gap: var(--espace-s);
   padding: var(--espace-l);
   border-bottom: 1px solid var(--couleur-bordure);
-  background: var(--couleur-fond-page);
+  background: var(--couleur-indigo-survol);
 }
 
 .sommaire-tiroir-entete .bouton-icone {
@@ -138,7 +138,7 @@
 }
 
 .sommaire-tiroir-lien:hover {
-  background: var(--couleur-fond-page);
+  background: var(--couleur-indigo-survol);
   color: var(--couleur-indigo-fonce);
   text-decoration: none;
 }
@@ -166,7 +166,7 @@
 .sommaire-acces-etape {
   padding: 0.85rem var(--espace-m);
   border-bottom: 1px solid var(--couleur-bordure);
-  background: var(--couleur-fond-page);
+  background: var(--couleur-indigo-survol);
 }
 
 .sommaire-acces-label {
@@ -188,7 +188,7 @@
   min-width: 0;
   min-height: 44px;
   padding: 0.45rem 0.7rem;
-  border: 2px solid var(--couleur-bordure-forte);
+  border: 2px solid var(--couleur-indigo);
   border-radius: var(--rayon-s);
   background: var(--couleur-surface);
   color: var(--couleur-encre);
@@ -231,7 +231,7 @@
   z-index: 75;
   width: 232px;
   max-height: calc(100vh - var(--sommaire-ancre-top, 78px) - 16px);
-  border: 1px solid var(--couleur-bordure);
+  border: 1px solid var(--couleur-indigo);
   border-radius: var(--rayon-m);
   box-shadow: var(--ombre-carte);
   transform: none;

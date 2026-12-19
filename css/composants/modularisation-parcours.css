@@ -3,7 +3,7 @@
 /* --- En-tête éditorial et illustration --- */
 .parcours-intro-grille {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 1.08fr) minmax(430px, 0.92fr);
   gap: 2rem;
   align-items: center;
   margin-bottom: 1.75rem;
@@ -61,8 +61,8 @@
 }
 
 .parcours-badge-temps {
-  background: var(--phase-1-fond);
-  color: var(--phase-1-texte);
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
   font-weight: 700;
 }
 
@@ -80,7 +80,7 @@
   min-height: 40px;
   color: var(--couleur-indigo-fonce);
   background: var(--couleur-surface);
-  border: 2px solid var(--couleur-bordure-forte);
+  border: 2px solid var(--couleur-indigo);
   border-radius: var(--rayon-s);
   font: inherit;
   font-weight: 650;
@@ -103,13 +103,13 @@
 .parcours-lecture {
   padding: var(--espace-s) var(--espace-m);
   border-radius: var(--rayon-s);
-  background: var(--phase-1-fond);
+  background: var(--couleur-indigo-survol);
   border-left: 4px solid var(--couleur-indigo);
   margin-bottom: var(--espace-m);
 }
 
 .parcours-scene:not(.parcours-cert-active) .parcours-legende-etats [data-etat="non-suivi"] { display: none; }
-.parcours-lecture strong { color: var(--phase-1-texte); }
+.parcours-lecture strong { color: var(--couleur-indigo-fonce); }
 
 /* Une ligne par apprenant. Les six états sont alignés sur les six dalles du relief. */
 .parcours-matrice { display: grid; gap: var(--espace-xs); }
@@ -152,13 +152,13 @@
 .parcours-lien-mod, .parcours-lien-blocs {
   width: var(--espace-s);
   height: 2px;
-  background: var(--couleur-bordure-forte);
+  background: var(--voie);
 }
 
 .parcours-reseau-actif .parcours-lien-blocs { margin-top: var(--espace-l); }
 .parcours-propose :is(.parcours-lien-mod, .parcours-lien-blocs) {
   background: transparent;
-  border-top: 2px dashed var(--couleur-texte-secondaire);
+  border-top: 2px dashed var(--voie);
 }
 
 .parcours-legende-etats li,
@@ -180,17 +180,17 @@
 .parcours-scene:not(.avec-relief) .parcours-module [data-module-etat] { width: 100%; }
 [data-module-picto] { display: inline-flex; }
 .parcours-module.est-explore { outline: 2px solid var(--couleur-indigo); }
-.parcours-scene [data-etat="a-suivre"] { background: var(--phase-1-fond); color: var(--phase-1-texte); }
-.parcours-scene [data-etat="acquis-constate"] { background: var(--phase-5-fond); color: var(--phase-5-texte); }
+.parcours-scene [data-etat="a-suivre"] { background: var(--couleur-surface); color: var(--couleur-encre); }
+.parcours-scene [data-etat="acquis-constate"] { background: var(--couleur-succes-fond); color: var(--couleur-succes-texte); }
 .parcours-scene [data-etat="a-renforcer"] {
-  background: var(--phase-4-fond);
-  color: var(--phase-4-texte);
-  box-shadow: inset 3px 0 var(--phase-4);
+  background: var(--couleur-erreur-fond);
+  color: var(--couleur-erreur-texte);
+  box-shadow: inset 3px 0 var(--couleur-erreur-texte);
 }
 
 .parcours-scene [data-etat="non-suivi"] {
   color: var(--couleur-texte-secondaire);
-  border: 1px dashed currentColor;
+  border: 1px dashed var(--couleur-bordure-forte);
   background: var(--couleur-surface-teintee);
 }
 
@@ -219,9 +219,9 @@
 
 .parcours-cert-active .parcours-arrivee,
 .avec-relief .parcours-arrivee {
-  background: var(--phase-5-fond);
-  color: var(--phase-5-texte);
-  border-color: var(--phase-5);
+  background: var(--couleur-succes-fond);
+  color: var(--couleur-succes-texte);
+  border-color: var(--couleur-succes-texte);
 }
 
 .parcours-couches {
@@ -235,8 +235,8 @@
   font-weight: 700;
   padding: var(--espace-xs) var(--espace-s);
   border-radius: var(--rayon-s);
-  color: var(--phase-1-texte);
-  background: var(--phase-1-fond);
+  color: var(--couleur-encre);
+  background: var(--couleur-surface);
   text-align: center;
 }
 
@@ -300,7 +300,9 @@
 .avec-relief .parcours-couches {
   position: absolute;
   left: calc(var(--centre) + 6%);
-  top: 18.25%;
+  /* Quatre légendes dans les intervalles entre les trois voies. */
+  top: 15%;
+  gap: 0;
   height: 66%;
   grid-template-columns: 1fr;
   grid-template-rows: repeat(4, 1fr);
@@ -309,13 +311,15 @@
 
 .avec-relief .parcours-couches.a-gauche { left: auto; right: calc(106% - var(--centre)); }
 .avec-relief .parcours-couches li {
-  background: var(--couleur-surface);
+  font-size: clamp(14px, 1.4cqw, 17px);
+  line-height: 1.12;
+  padding-block: 1px;
   border: 1px solid var(--couleur-bordure);
 }
 
 .parcours-bilan { padding-block: var(--espace-m); }
 .parcours-bilan p, .parcours-bilan h4 { margin: 0; padding: var(--espace-xs) var(--espace-s); }
-.parcours-bilan .est-choisi { background: var(--phase-1-fond); font-weight: 700; }
+.parcours-bilan .est-choisi { background: var(--couleur-indigo-survol); font-weight: 700; }
 .parcours-temps-liste { margin-block: var(--espace-m); }
 .parcours-temps-liste li {
   display: flex;
@@ -334,8 +338,8 @@
   background: var(--couleur-surface-teintee);
 }
 
-.parcours-temps-liste .est-actif { color: var(--couleur-encre); background: var(--phase-1-fond); }
-.parcours-temps-liste .est-actif span { color: var(--couleur-surface); background: var(--phase-1-texte); }
+.parcours-temps-liste .est-actif { color: var(--couleur-encre); background: var(--couleur-indigo-survol); }
+.parcours-temps-liste .est-actif span { color: var(--couleur-surface); background: var(--couleur-indigo-fonce); }
 .parcours-note {
   margin: 0;
   padding-top: var(--espace-m);

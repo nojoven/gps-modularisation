@@ -23,7 +23,7 @@
   width: 2.15rem;
   height: 2.15rem;
   background: rgba(255, 255, 255, 0.92);
-  border-color: var(--couleur-bordure-forte);
+  border-color: var(--couleur-indigo);
   box-shadow: var(--ombre-carte);
 }
 
@@ -98,7 +98,7 @@
   width: 1.15rem;
   height: 1.15rem;
   border-radius: var(--rayon-pilule);
-  background: var(--couleur-surface);
+  background: var(--fond-phase);
   border: 3.5px solid var(--trace-phase);
   box-shadow: 0 0 0 3px var(--couleur-surface);
   z-index: 2;
@@ -112,7 +112,7 @@
   transform: translateX(-50%);
   width: 2px;
   height: 1.35rem;
-  background: var(--couleur-bordure-forte);
+  background: var(--trace-phase);
 }
 
 
@@ -239,7 +239,7 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: var(--couleur-surface);
+  background: var(--fond-phase);
   border: 2px solid var(--trace-phase);
   border-radius: var(--rayon-pilule);
 }
@@ -253,7 +253,7 @@
 }
 
 .route-puce:hover::before {
-  border-color: var(--couleur-texte-secondaire);
+  border-color: var(--couleur-indigo);
 }
 
 @media (max-width: 640px) {
@@ -335,6 +335,11 @@
 
 .route-arret-titre-barre {
   display: block;
+}
+
+@media (1025px <= width < 1080px) {
+  .route-svg-hero .route-etiquette-hero text { font-size: 17px; }
+  .route-entree-etiquette text { font-size: 20px; }
 }
 
 /* La zone tactile s’étend autour de l’étiquette sans déplacer son texte. */

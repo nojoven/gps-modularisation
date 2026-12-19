@@ -11,9 +11,9 @@
  *    en évidence l'étape en cours et permet de sauter en un clic vers chaque étape.
  */
 
-import { construireRangeeLogigramme } from '../logique/logigramme.js?v=9.27';
-import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js?v=9.27';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.27';
+import { construireRangeeLogigramme } from '../logique/logigramme.js?v=9.28';
+import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js?v=9.28';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.28';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -82,7 +82,7 @@ function rendreFlecheTransition(transition) {
 
   return `
     <div
-      class="logi-fleche${transition.changementDeRole ? ' est-relais' : ''}"
+      class="logi-fleche"
       aria-hidden="true"
     >
       ${etiquetteRelais}
@@ -230,7 +230,6 @@ export function surlignerRoleLogigramme(conteneur, numerosEtapes = []) {
   }
   const ensemble = new Set(numerosEtapes.map(Number));
   const filtreActif = ensemble.size > 0;
-  conteneur.classList.toggle('logi-role-filtre', filtreActif);
 
   conteneur.querySelectorAll('[data-logi-etape], [data-sommaire-etape]').forEach((el) => {
     const num = Number(el.dataset.logiEtape ?? el.dataset.sommaireEtape);

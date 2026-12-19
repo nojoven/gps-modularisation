@@ -30,10 +30,10 @@
   display: inline-block;
   padding: 0.16rem 0.65rem;
   border-radius: var(--rayon-pilule);
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--phase-4-texte);
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--couleur-encre);
+  color: var(--couleur-surface);
 }
 
 .boucle-produire-cadre {
@@ -67,8 +67,8 @@
 .boucle-noeud {
   padding: var(--espace-l);
   border-radius: var(--rayon-m);
-  background: var(--couleur-case-role, var(--couleur-fond-page));
-  border: 2px solid rgba(25, 25, 41, 0.16);
+  background: var(--couleur-case-role, var(--phase-4-fond));
+  border: 2px solid var(--phase-4);
 }
 
 .boucle-noeud.est-controle {
@@ -77,7 +77,7 @@
 }
 
 .boucle-noeud.est-sortie {
-  border-color: var(--couleur-bordure-forte);
+  background: var(--phase-4-fond);
 }
 
 .boucle-porteurs {
@@ -100,8 +100,8 @@
   gap: var(--espace-m);
   padding: var(--espace-m) var(--espace-l);
   border-radius: var(--rayon-m);
-  background: var(--couleur-fond-page);
-  border: 1px solid var(--couleur-bordure);
+  background: var(--phase-5-fond);
+  border: 1px solid var(--phase-5);
 }
 
 .alignement-etape {
@@ -131,12 +131,12 @@
   justify-content: center;
   gap: var(--espace-s);
   padding: 0.3rem;
-  background: var(--couleur-surface);
+  background: var(--phase-5-texte);
   border-radius: var(--rayon-pilule);
   font-family: var(--police-titre);
   font-size: var(--taille-texte);
   font-weight: 700;
-  color: var(--phase-5-texte);
+  color: var(--couleur-surface);
 }
 
 .alignement-code-puce::before {
@@ -192,7 +192,7 @@
 /* Les quatre niveaux, puis le parcours qui contourne le bloc acquis. */
 .exemple-mobile { display: none; }
 
-@media (max-width: 1024px) {
+@media (width < 1100px) {
   #exemple-concret .schema-svg { display: none; }
   .exemple-mobile {
     display: grid;
@@ -228,26 +228,6 @@
     justify-self: center;
     transform: rotate(90deg);
   }
-  .exemple-structure li:nth-child(1) {
-    --trait: var(--phase-1);
-    --fond: var(--phase-1-fond);
-    --titre: var(--phase-1-texte);
-  }
-  .exemple-structure li:nth-child(2) {
-    --trait: var(--phase-2);
-    --fond: var(--phase-2-fond);
-    --titre: var(--schema-module);
-  }
-  .exemple-structure li:nth-child(3) {
-    --trait: var(--phase-3);
-    --fond: var(--phase-3-fond);
-    --titre: var(--phase-3-texte);
-  }
-  .exemple-structure li:nth-child(4) {
-    --trait: var(--phase-4);
-    --fond: var(--phase-4-fond);
-    --titre: var(--phase-4-texte);
-  }
   .exemple-mobile .exemple-parcours {
     gap: var(--espace-xs);
     border-left: 4px solid var(--phase-5);
@@ -256,7 +236,7 @@
   .exemple-parcours li:nth-child(2) {
     color: var(--couleur-texte-secondaire);
     background: var(--couleur-fond-page);
-    border: 2px dashed var(--schema-pointilles);
+    border: 2px dashed var(--phase-5);
   }
   .exemple-parcours li:nth-child(3) { border: 2px solid var(--phase-1); }
   .exemple-parcours li:nth-child(3) span { color: var(--phase-1-texte); }

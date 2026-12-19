@@ -86,7 +86,8 @@
   width: 2.5rem;
   height: 2.5rem;
   background: var(--couleur-surface);
-  border: 2px solid var(--couleur-bordure-forte);
+  border: 2px solid var(--couleur-indigo);
+  color: var(--couleur-indigo);
   opacity: 1;
   box-shadow: var(--ombre-carte);
 }
@@ -112,7 +113,7 @@
   flex-direction: column;
   padding: var(--espace-m);
   border-radius: var(--rayon-m);
-  border: 1px solid var(--couleur-bordure);
+  border: 1px solid var(--trace-phase);
   background: var(--couleur-surface);
 }
 
@@ -155,8 +156,8 @@
 .kit-mail-corps {
   padding: var(--espace-m);
   border-radius: var(--rayon-s);
-  background: var(--couleur-fond-page);
-  border: 1px solid var(--couleur-bordure);
+  background: var(--fond-phase);
+  border: 1px solid var(--trace-phase);
   font-size: var(--taille-petit);
   line-height: 1.5;
 }

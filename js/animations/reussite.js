@@ -4,13 +4,13 @@
  * ============================================================================
  *  Pilote l'avancement du marqueur GPS sur la mini-route du quiz (construite
  *  par `reussite-svg.js`) et la célébration de réussite via GSAP (franchissement
- *  de l'arrivée, tracé des cinq tronçons, confettis aux couleurs des phases et des rôles).
+ *  de l'arrivée, tracé des cinq tronçons, confettis aux couleurs des phases et du GPS).
  *  Version statique si animations réduites.
  */
 
 import { gsap } from '../../vendor/gsap/index.js';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.27';
-import { construireMiniRouteSvg } from './reussite-svg.js?v=9.27';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.28';
+import { construireMiniRouteSvg } from './reussite-svg.js?v=9.28';
 
 /**
  * Détermine si les animations doivent être réduites (interrupteur global
@@ -74,11 +74,11 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes, phaseNumero }
       const atteint = idx <= bonnes;
       numeros[idx - 1].classList.toggle('est-atteint', atteint);
       if (cercle) {
-        cercle.setAttribute('fill', atteint ? 'var(--couleur-indigo)' : '#FFFFFF');
-        cercle.setAttribute('stroke', atteint ? 'var(--couleur-indigo-fonce)' : '#C7C7DA');
+        cercle.setAttribute('fill', atteint ? 'var(--couleur-indigo)' : 'var(--fond-phase, white)');
+        cercle.setAttribute('stroke', atteint ? 'var(--couleur-indigo-fonce)' : 'var(--texte-phase, currentColor)');
       }
       if (texte) {
-        texte.setAttribute('fill', atteint ? '#FFFFFF' : '#626274');
+        texte.setAttribute('fill', atteint ? '#FFFFFF' : 'var(--texte-phase, currentColor)');
       }
     });
   }

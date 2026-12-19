@@ -1,6 +1,6 @@
 /** Formation démontable, trois itinéraires et une destination sur un axe de progression commun. */
 
-import { PARCOURS_ADAPTE as parcours } from '../../donnees/page-modularisation.js?v=9.27';
+import { PARCOURS_ADAPTE as parcours } from '../../donnees/page-modularisation.js?v=9.28';
 
 const DEPART = -535;
 const ARRIVEE = 535;
@@ -56,13 +56,14 @@ function dalle(T, largeur, profondeur, hauteur, rayon) {
 
 function construireReseau(T, scene, couleur, modele) {
   const matiere = nom => new T.MeshLambertMaterial({ color: couleur(nom) });
-  const palette = ['--couleur-surface', '--couleur-lien-sur-sombre', '--couleur-indigo-sur-sombre', '--couleur-indigo-fonce'];
-  const couches = parcours.couchesModule.map((nom, i) => matiere(palette[i]));
+  // Le relief et l’éclairage séparent les couches sans introduire une quatrième voie.
+  const blanc = matiere('--couleur-surface');
   // Une enveloppe continue, puis deux demi-blocs, masquent les jointures avant la séparation.
   const ensemble = surface => {
     const groupe = new T.Group();
-    couches.forEach((matiere, j) => {
-      const plaque = new T.Mesh(surface, matiere);
+    parcours.couchesModule.forEach((nom, j) => {
+      const plaque = new T.Mesh(surface, blanc);
+      plaque.name = nom;
       plaque.position.y = -j * 11;
       groupe.add(plaque);
     });
@@ -93,7 +94,7 @@ function construireReseau(T, scene, couleur, modele) {
     base.position.set(x, -47, 0);
     reseau.add(base);
   }
-  const route = new T.Mesh(dalle(T, 1120, 232, 15, 25), matiere('--couleur-texte-secondaire'));
+  const route = new T.Mesh(dalle(T, 1120, 232, 15, 25), matiere('--couleur-indigo-survol'));
   route.position.y = -46;
   scene.add(route);
   return { modules, reseau, route, monolithe, blocs };
@@ -116,7 +117,7 @@ function ajouterBalises(T, scene, couleur, arrivee) {
   forme.absarc(0, 35, 21, Math.PI, 0, true);
   forme.bezierCurveTo(21, 21, 3, 7, 0, 0);
   const repere = new T.Mesh(new T.ExtrudeGeometry(forme, { depth: 6, bevelSize: 2 }),
-    new T.MeshPhongMaterial({ color: couleur('--couleur-succes-texte') }));
+    new T.MeshPhongMaterial({ color: couleur('--couleur-indigo') }));
   const coeur = new T.Mesh(new T.CircleGeometry(10, 32), blanc);
   coeur.position.set(0, 35, 14);
   repere.add(coeur);
@@ -125,7 +126,7 @@ function ajouterBalises(T, scene, couleur, arrivee) {
   scene.add(repere);
 }
 
-function construireVoie(T, trajet, pointilles, couleur, i) {
+function construireVoie(T, trajet, pointilles, couleur, i, blanc) {
   const groupe = new T.Group();
   const matiere = new T.MeshBasicMaterial({ color: couleur, transparent: true });
   const axe = new T.Curve();
@@ -135,19 +136,31 @@ function construireVoie(T, trajet, pointilles, couleur, i) {
     // Conserver des portions de tube, sans multiplier les objets ni les appels de dessin.
     tube.setIndex(Array.from(tube.index.array).filter((v, j) => Math.floor(j / (8 * 6)) % 5 < 3));
   }
-  groupe.add(new T.Mesh(tube, matiere));
+  // Le liseré suit exactement les mêmes portions que le tube. Le dessiner
+  // derrière la voie, y compris au croisement d’une couche dépliée.
+  const contour = new T.TubeGeometry(axe, 320, 6, 8);
+  if (pointilles) contour.setIndex(tube.index);
+  const filet = new T.MeshBasicMaterial({ color: blanc, transparent: true, depthWrite: false });
+  const lisere = new T.Mesh(contour, filet);
+  lisere.renderOrder = 1;
+  const trace = new T.Mesh(tube, matiere);
+  trace.renderOrder = 2;
+  groupe.add(lisere, trace);
   const rayon = [10, 13, 14][i];
   const forme = new T.CylinderGeometry(rayon, rayon, 4, [36, 4, 3][i], 1, false, i === 1 ? Math.PI / 4 : Math.PI);
   forme.scale(1, 1, 1.45);
   const repere = () => {
     const point = new T.Mesh(forme, matiere);
+    point.renderOrder = 3;
     groupe.add(point);
     return point;
   };
+  const jalons = [];
   for (const { x } of trajet.passages) {
     const point = repere();
     point.position.set(...positionParcours(trajet, (x - DEPART) / trajet.longueur));
     point.position.y += 3;
+    jalons.push(point);
   }
   // Une ombre marque au sol les modules survolés sans les éteindre.
   for (const passage of trajet.passages.filter(p => p.pont)) {
@@ -158,7 +171,7 @@ function construireVoie(T, trajet, pointilles, couleur, i) {
   }
   const mobile = repere();
   mobile.scale.setScalar(1.45);
-  return { groupe, matiere, mobile, trajet };
+  return { groupe, matiere, filet, mobile, jalons, trajet };
 }
 
 /**
@@ -186,7 +199,7 @@ export function construireParcours(T, scene, couche, choix) {
     const plan = modeleParcours(temps);
     return plan.itineraires.map((trajet, i) => {
       const teinte = couleur(['--itineraire-1', '--itineraire-2', '--itineraire-3'][i]);
-      const voie = construireVoie(T, trajet, plan.pointilles, teinte, i);
+      const voie = construireVoie(T, trajet, plan.pointilles, teinte, i, couleur('--couleur-surface'));
       scene.add(voie.groupe);
       return voie;
     });
@@ -244,11 +257,15 @@ export function actualiserParcours(etat, temps) {
   etat.route.visible = division < 0.55;
   etat.reseau.visible = division >= 0.55;
   const lot = Math.max(0, choix.temps - 2);
-  voies.forEach((ensemble, indice) => ensemble.forEach(({ groupe, matiere, mobile, trajet }, i) => {
+  voies.forEach((ensemble, indice) => ensemble.forEach(({ groupe, matiere, filet, mobile, jalons, trajet }, i) => {
     groupe.visible = indice === lot && (choix.temps !== 1 || age < 0.4);
     if (!groupe.visible) return;
-    const opacite = choix.apprenant === null || choix.apprenant === i ? 1 : 0.32;
-    matiere.opacity = opacite * (choix.temps === 1 ? 1 - adoucir(age / 0.4) : 1);
+    const actif = choix.apprenant === i;
+    const ouvert = choix.module !== null;
+    // Les couches en avant-plan ne doivent pas interrompre le trajet.
+    matiere.depthTest = filet.depthTest = !ouvert;
+    matiere.opacity = filet.opacity = choix.temps === 1 ? 1 - adoucir(age / 0.4) : 1;
+    jalons.forEach(point => point.scale.setScalar(actif ? 1.35 : 1));
     mobile.visible = choix.temps === 4 && age < 2.6;
     if (mobile.visible) {
       mobile.position.set(...positionParcours(trajet, adoucir(age / 2.4)));

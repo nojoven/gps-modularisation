@@ -41,11 +41,11 @@
 .couloir-plan [data-ligne] text,
 .couloir-plan [data-bloc] text { fill: currentColor; }
 .couloir-plan .couloir-moi { display: none; }
-.couloir-plan .choisi .couloir-moi { display: block; font-size: 15px; }
+.couloir-plan .choisi .couloir-moi { display: block; font-size: 18px; }
 .couloir-plan .choisi text:first-of-type { transform: translateY(-9px); }
-.couloir-plan .choisi rect { stroke: var(--couleur-texte-secondaire); stroke-width: 3; }
-.couloir-plan .recoit rect { stroke: var(--couleur-texte-secondaire); stroke-width: 4; stroke-dasharray: 9 4; }
-.couloir-reception { display: none; fill: none; stroke: var(--couleur-texte-secondaire); stroke-width: 4; }
+.couloir-plan .choisi rect { stroke: var(--trait-role); stroke-width: 3; }
+.couloir-plan .recoit rect { stroke: var(--trait-role); stroke-width: 4; stroke-dasharray: 9 4; }
+.couloir-reception { display: none; fill: none; stroke: var(--trait-role); stroke-width: 4; }
 .recoit .couloir-reception { display: block; }
 
 .couloir-axe,
@@ -56,13 +56,13 @@
 }
 
 .couloir-traces .choisi {
-  stroke: var(--couleur-encre);
+  stroke: var(--trait-role);
   stroke-width: 4;
 }
 
 .couloir-plan [data-bloc] rect {
-  fill: var(--couleur-surface);
-  stroke: var(--couleur-texte-secondaire);
+  fill: var(--fond-phase);
+  stroke: var(--texte-phase);
   stroke-width: 1.5;
 }
 
@@ -80,17 +80,18 @@
 .couloir-plan .actif .couloir-controle { stroke-width: 4; }
 .couloir-arrivee {
   color: var(--couleur-surface);
-  background: var(--couleur-texte-secondaire);
+  background: var(--trait-role);
   padding: 0 var(--espace-s);
   border-radius: var(--rayon-s);
 }
-.couloir-liste .recoit [data-passe] { outline: 2px dashed var(--couleur-texte-secondaire); }
+/* Si toute l’équipe reçoit le dossier, aucune personne ne la représente seule. */
+.couloir-liste .recoit [data-passe] { outline: 2px dashed var(--trait-role, var(--couleur-texte-secondaire)); }
 
 .couloir-fiche {
   margin-top: var(--espace-s);
   padding: var(--espace-s) var(--espace-m);
-  background: var(--couleur-surface-teintee);
-  border-left: 4px solid var(--couleur-texte-secondaire);
+  background: var(--couleur-case-role, var(--couleur-surface));
+  border: 2px solid var(--trait-role, transparent);
   border-radius: var(--rayon-s);
   display: flex;
   flex-wrap: wrap;
@@ -101,7 +102,7 @@
 .couloir-fiche > strong:first-child { color: var(--couleur-encre); }
 .couloir-note { color: var(--couleur-orange-texte); background-color: var(--couleur-orange-fond); font-weight: 700; }
 .couloir-note .losange { display: inline-block; }
-#couloirs .badge-role.choisi { border: 2px solid var(--couleur-texte-secondaire); }
+#couloirs .badge-role.choisi { outline: 2px solid var(--trait-role); outline-offset: 2px; }
 #couloirs [data-passe].choisi { text-decoration: underline; text-underline-offset: 3px; }
 
 .couloir-ordre,
@@ -114,11 +115,7 @@
 .couloir-suivi { font-weight: 700; color: var(--couleur-encre); }
 .couloir-liste { display: none; }
 
-@media (min-width: 1024px) {
-  .couloir-fiche { background: var(--couleur-fond-page); }
-}
-
-@media (max-width: 1023px) {
+@media (width < 1100px) {
   .couloir-plan { display: none; }
   .couloir-commandes {
     display: grid;

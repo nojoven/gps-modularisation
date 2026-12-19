@@ -1,18 +1,17 @@
 /** Fiches d'étape, relais et ouverture des détails sur les pages de phase. */
-import { echapperHtml } from './echapper-html.js?v=9.27';
-import { rendrePiecesEtape } from './etape-pieces.js?v=9.27';
-import { monterPosteDeControle } from './controle.js?v=9.27';
-import { rendreRelaisEntreEtapes } from './phase-relais.js?v=9.27';
+import { echapperHtml } from './echapper-html.js?v=9.28';
+import { rendrePiecesEtape } from './etape-pieces.js?v=9.28';
+import { monterPosteDeControle } from './controle.js?v=9.28';
+import { rendreRelaisEntreEtapes } from './phase-relais.js?v=9.28';
 
 /**
  * Rend une carte d'étape complète en vue éclatée.
  *
  * @param {object} item Case construite par `construireRangeeLogigramme`.
- * @param {number} phaseNumero Numéro de la phase courante (1 à 5).
  * @param {object|null} transmission Relais repris dans la bande.
  * @returns {string} HTML de l'article d'étape.
  */
-function rendreCarteEtapeEclatee(item, phaseNumero, transmission) {
+function rendreCarteEtapeEclatee(item, transmission) {
   const { porteur, bande, corps } = rendrePiecesEtape(item, transmission);
   const badgeControle = item.estPointDeControle
     ? `<span class="badge-controle"><span class="losange" aria-hidden="true"></span>Poste de contrôle</span>`
@@ -35,7 +34,7 @@ function rendreCarteEtapeEclatee(item, phaseNumero, transmission) {
     >
       <header class="etape-eclatee-entete">
         <div class="etape-eclatee-titres">
-          <span class="etape-eclatee-num etape-num-phase-${phaseNumero}">
+          <span class="etape-eclatee-num">
             Étape ${item.numero}
           </span>
           ${badgeControle}
@@ -78,7 +77,7 @@ export function rendreEtapesEclatees(modele) {
     // La transmission vers deux porteurs (16 → 17) complète le destinataire du kit.
     const remplace = passage && !passage.url && passage.rolesCibles.length === 1
       && passage.rolesCibles[0].libelle === item.relais;
-    const carte = rendreCarteEtapeEclatee(item, modele.phase.numero, remplace ? passage : null);
+    const carte = rendreCarteEtapeEclatee(item, remplace ? passage : null);
     return remplace ? carte : carte + rendreRelaisEntreEtapes(passage);
   });
   return `<div class="etapes-eclatees-flux">${fiches.join('')}</div>`;

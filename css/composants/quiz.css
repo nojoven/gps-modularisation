@@ -57,8 +57,8 @@
 }
 
 .quiz-route-boite {
-  background: var(--couleur-fond-page);
-  border: 1px solid var(--couleur-bordure);
+  background: var(--couleur-surface);
+  border: 1px solid var(--texte-phase, var(--couleur-bordure));
   border-radius: var(--rayon-m);
   padding: var(--espace-s) var(--espace-m);
   margin-bottom: var(--espace-l);
@@ -146,7 +146,7 @@
   align-items: flex-start;
   gap: var(--espace-s);
   padding: 0.85rem var(--espace-m);
-  border: 2px solid var(--couleur-bordure);
+  border: 2px solid var(--couleur-indigo);
   border-radius: var(--rayon-m);
   background: var(--couleur-surface);
   cursor: pointer;
@@ -309,9 +309,9 @@
     width: 1.65rem;
     height: 1.65rem;
     border-radius: var(--rayon-pilule);
-    border: 2px solid var(--couleur-bordure-forte);
-    background: var(--couleur-surface);
-    color: #626274;
+    border: 2px solid currentColor;
+    background: var(--fond-phase, white);
+    color: var(--texte-phase, inherit);
   }
   .quiz-numeros .est-atteint {
     background: var(--couleur-indigo);

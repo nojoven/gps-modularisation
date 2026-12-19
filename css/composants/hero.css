@@ -27,6 +27,7 @@
 .hero-paysage-svg {
   position: absolute;
   inset: 0;
+  margin-inline: auto;
   width: 100%;
   height: 100%;
   pointer-events: none;
@@ -154,9 +155,9 @@
   gap: 0.4rem;
   padding: 0.35rem 0.9rem;
   border-radius: var(--rayon-pilule);
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid var(--couleur-bordure);
-  color: var(--couleur-texte-secondaire);
+  background: var(--couleur-indigo-survol);
+  border: 1px solid var(--couleur-indigo);
+  color: var(--couleur-indigo-fonce);
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
@@ -167,4 +168,8 @@
   border-color: var(--couleur-indigo);
   background: var(--couleur-surface);
   text-decoration: none;
+}
+
+@media (min-width: 1025px) {
+  .hero-paysage-svg { width: min(100% - 132px, var(--largeur-conteneur)); }
 }

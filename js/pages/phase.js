@@ -7,12 +7,12 @@
  *  que la vue éclatée et les sections spécifiques correspondantes.
  */
 
-import { initialiserMiseEnPage, rejoindreAncre } from '../vues/mise-en-page.js?v=9.27';
-import { phaseParId } from '../logique/navigation.js?v=9.27';
-import { construireModeleRoute } from '../logique/route.js?v=9.27';
-import { rendreEntreePhase } from '../vues/entree-phase.js?v=9.27';
-import { rendreVarianteEntreePhase } from '../vues/route-svg.js?v=9.27';
-import { placerMarqueur } from '../animations/phase-entree.js?v=9.27';
+import { initialiserMiseEnPage, rejoindreAncre } from '../vues/mise-en-page.js?v=9.28';
+import { phaseParId } from '../logique/navigation.js?v=9.28';
+import { construireModeleRoute } from '../logique/route.js?v=9.28';
+import { rendreEntreePhase } from '../vues/entree-phase.js?v=9.28';
+import { rendreVarianteEntreePhase } from '../vues/route-svg.js?v=9.28';
+import { placerMarqueur } from '../animations/phase-entree.js?v=9.28';
 
 /** Configurations éditoriales des cinq pages de phase. */
 const CONFIGS_PHASES = Object.freeze({
@@ -28,7 +28,7 @@ const CONFIGS_PHASES = Object.freeze({
     },
     surtitreSectionSpecifique: 'Délais et conditions de réussite',
     titreSectionSpecifique: 'Avant de prendre la route : préparez votre voyage',
-    charger: () => import('../vues/avant-depart.js?v=9.27'),
+    charger: () => import('../vues/avant-depart.js?v=9.28'),
     section: 'monterAvantDePrendreLaRoute',
     titreQuiz: 'Vérifiez vos repères — Phase 1 : Cadrer'
   },
@@ -44,7 +44,7 @@ const CONFIGS_PHASES = Object.freeze({
     },
     surtitreSectionSpecifique: 'Vue éclatée de la conception',
     titreSectionSpecifique: 'Du référentiel au tableau de modularisation',
-    charger: () => import('../vues/schema-concevoir.js?v=9.27'),
+    charger: () => import('../vues/schema-concevoir.js?v=9.28'),
     section: 'monterSchemaConcevoir',
     titreQuiz: 'Vérifiez vos repères — Phase 2 : Concevoir'
   },
@@ -60,7 +60,7 @@ const CONFIGS_PHASES = Object.freeze({
     },
     surtitreSectionSpecifique: 'Vue éclatée du recensement',
     titreSectionSpecifique: 'Le dossier RESSOURCES et le tri avant commande',
-    charger: () => import('../vues/schema-identifier.js?v=9.27'),
+    charger: () => import('../vues/schema-identifier.js?v=9.28'),
     section: 'monterSchemaIdentifier',
     titreQuiz: 'Vérifiez vos repères — Phase 3 : Identifier'
   },
@@ -76,7 +76,7 @@ const CONFIGS_PHASES = Object.freeze({
     },
     surtitreSectionSpecifique: 'Vue éclatée de la production',
     titreSectionSpecifique: 'Bac à sable, recettage, ajustement et publication',
-    charger: () => import('../vues/schema-produire.js?v=9.27'),
+    charger: () => import('../vues/schema-produire.js?v=9.28'),
     section: 'monterSchemaProduire',
     titreQuiz: 'Vérifiez vos repères — Phase 4 : Produire'
   },
@@ -92,7 +92,7 @@ const CONFIGS_PHASES = Object.freeze({
     },
     surtitreSectionSpecifique: "Vue éclatée de l'intégration",
     titreSectionSpecifique: 'Alignement de la codification unique et arrivée',
-    charger: () => import('../vues/schema-integrer.js?v=9.27'),
+    charger: () => import('../vues/schema-integrer.js?v=9.28'),
     section: 'monterSchemaIntegrer',
     titreQuiz: 'Vérifiez vos repères — Phase 5 : Intégrer'
   }
@@ -135,9 +135,9 @@ if (!redirectionEnCours && config) {
   placerMarqueur(racine, phase.numero);
 
   const [{ monterPagePhase }, vue, exemple] = await Promise.all([
-    import('../vues/phase-gabarit.js?v=9.27'),
+    import('../vues/phase-gabarit.js?v=9.28'),
     config.charger(),
-    idPhase === 'integrer' ? import('../vues/schema-exemple.js?v=9.27') : null
+    idPhase === 'integrer' ? import('../vues/schema-exemple.js?v=9.28') : null
   ]);
   monterPagePhase({
     ...config,

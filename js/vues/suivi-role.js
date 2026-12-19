@@ -1,8 +1,8 @@
 /** Bandeau partagé des phases et de Vue d'ensemble. Le rôle seul est mémorisé dans l'onglet. */
-import { listerRoles, resumerRole, lireRoleChoisi, enregistrerRoleChoisi } from '../logique/roles.js?v=9.27';
-import { calculerSuiviRole } from '../logique/suivi-role.js?v=9.27';
-import { echapperHtml } from './echapper-html.js?v=9.27';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.27';
+import { listerRoles, resumerRole, lireRoleChoisi, enregistrerRoleChoisi } from '../logique/roles.js?v=9.28';
+import { calculerSuiviRole } from '../logique/suivi-role.js?v=9.28';
+import { echapperHtml } from './echapper-html.js?v=9.28';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.28';
 
 function lienNavigation(destination, sens) {
   if (!destination) return '';
@@ -140,11 +140,4 @@ export function monterSuiviRole(hote, idPhase, surChangement) {
       ciblerSuite();
     }
   }, { once: true });
-
-  // Pendant la lecture, les mêmes commandes restent accessibles sous le sommaire.
-  const section = document.getElementById('etapes-phase');
-  const observateur = new IntersectionObserver(([entree]) => {
-    hote.classList.toggle('suivi-en-lecture', entree.isIntersecting);
-  }, { rootMargin: '-160px 0px -150px 0px' });
-  observateur.observe(section);
 }

@@ -9,7 +9,7 @@
  *  déjà acquis.
  */
 
-import { NOMS } from '../../donnees/innopia.js?v=9.27';
+import { NOMS } from '../../donnees/innopia.js?v=9.28';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -143,7 +143,7 @@ export function monterSchemaExemple(conteneur) {
 
           <text x="24" y="138" font-size="16" font-weight="700" fill="#4E4E60">${echapperHtml(EXEMPLE.adaptation)}</text>
 
-          <path d="M56 218 L890 218" fill="none" stroke="#E2E2EE" stroke-width="6" stroke-dasharray="6 6" />
+          <path d="M56 218 L890 218" fill="none" stroke="var(--phase-5)" stroke-opacity="0.35" stroke-width="6" stroke-dasharray="6 6" />
           <path
             class="exemple-route-contour"
             d="M56 218 C115 218 145 154 270 154 C395 154 420 218 480 218 L890 218"
@@ -153,23 +153,23 @@ export function monterSchemaExemple(conteneur) {
             stroke-linecap="round"
           />
 
-          <circle cx="56" cy="218" r="10" fill="var(--couleur-texte-secondaire)" />
+          <circle cx="56" cy="218" r="10" fill="var(--couleur-indigo)" />
           <text x="56" y="250" text-anchor="middle" font-size="15" font-weight="700" fill="#191929">${echapperHtml(EXEMPLE.depart)}</text>
 
           <g transform="translate(174, 184)">
-            <rect class="exemple-bloc-acquis" opacity="0.55" x="0" y="0" width="192" height="68" rx="12" fill="#F8F8FC" stroke="var(--schema-pointilles)" stroke-width="2" stroke-dasharray="5 4" />
+            <rect class="exemple-bloc-acquis" opacity="0.55" x="0" y="0" width="192" height="68" rx="12" fill="#FFFFFF" stroke="var(--phase-5)" stroke-width="2" stroke-dasharray="5 4" />
             <text x="96" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#4E4E60">${echapperHtml(EXEMPLE.acquis)}</text>
             <text x="96" y="52" text-anchor="middle" font-size="15" fill="#4E4E60">${echapperHtml(EXEMPLE.contourne)}</text>
           </g>
 
           <g transform="translate(474, 184)">
-            <rect x="0" y="0" width="176" height="68" rx="12" fill="#FFFFFF" stroke="var(--phase-1)" stroke-width="2.2" />
+            <rect x="0" y="0" width="176" height="68" rx="12" fill="var(--phase-1-fond)" stroke="var(--phase-1)" stroke-width="2.2" />
             <text x="88" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#191929">${echapperHtml(EXEMPLE.blocB)}</text>
             <text x="88" y="52" text-anchor="middle" font-size="15" font-weight="600" fill="var(--phase-1-texte)">${echapperHtml(EXEMPLE.travail)}</text>
           </g>
 
           <g transform="translate(678, 184)">
-            <rect x="0" y="0" width="176" height="68" rx="12" fill="#FFFFFF" stroke="var(--phase-2)" stroke-width="2.2" />
+            <rect x="0" y="0" width="176" height="68" rx="12" fill="var(--phase-2-fond)" stroke="var(--phase-2)" stroke-width="2.2" />
             <text x="88" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#191929">${echapperHtml(EXEMPLE.blocC)}</text>
             <text x="88" y="52" text-anchor="middle" font-size="15" font-weight="600" fill="var(--schema-module)">${echapperHtml(EXEMPLE.travail)}</text>
           </g>

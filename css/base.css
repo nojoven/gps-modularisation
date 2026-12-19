@@ -254,7 +254,7 @@ body :is(.bouton-secondaire, .bouton-icone, .bouton-menu-mobile, .interrupteur-a
   .route-arret-roles-btn, .bouton-flottant-rond, .bouton-sommaire-flottant,
   .onglet-sommaire-ancre, .scene-3d-commande, .splide__arrow, .controle-choix):not(:disabled, [aria-pressed="true"]) {
   background: var(--couleur-surface);
-  border: 2px solid var(--couleur-bordure-forte);
+  border: 2px solid var(--couleur-indigo);
   color: var(--couleur-indigo-fonce);
 }
 body :is(.bouton-secondaire, .bouton-icone, .bouton-menu-mobile, .interrupteur-animations,
@@ -264,7 +264,15 @@ body a.bouton-secondaire:hover {
   background: var(--couleur-indigo-survol);
   box-shadow: var(--ombre-survol);
 }
-.section-sombre a.bouton-principal { color: var(--couleur-surface); }
+/* Les commandes se détachent aussi du pied et des messages sombres. */
+.section-sombre :is(a.bouton, button.bouton, .pied-num-accueil) {
+  background: var(--couleur-surface);
+  color: var(--couleur-indigo-fonce);
+}
+.section-sombre :is(a.bouton, button.bouton):hover {
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+}
 
 .kit-carrousel .kit-position {
   margin: 0 auto;
@@ -298,17 +306,30 @@ body a.bouton-secondaire:hover {
   border-radius: var(--rayon-pilule);
 }
 
-@media (max-width: 600px) {
-  body { --cible: 44px; }
-  body { --marge-defilement-section: 9rem; }
-  body .entete { padding-bottom: 52px; }
-  body .bouton-sommaire-flottant, body .nav-defilement-flottante {
-    top: 66px;
-    bottom: auto;
-    z-index: 101;
+/* Les commandes latérales ont chacune 44 px plus leur dégagement. */
+@media (min-width: 1025px) {
+  :is(main, footer, #fil-ariane) .conteneur {
+    width: min(100% - 132px, var(--largeur-conteneur));
+  }
+}
+
+@media (width < 1025px) {
+  .commandes-page {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 12px;
+    background: var(--couleur-surface);
+  }
+  .commandes-page :is(.bouton-sommaire-flottant, .nav-defilement-flottante) {
+    position: static;
+    height: 44px;
     flex-direction: row;
   }
-  body .bouton-sommaire-flottant { height: 44px; }
+}
+
+@media (max-width: 600px) {
+  body { --cible: 44px; }
   body .entete-barre { min-height: 64px; }
   body .entete-marque { display: inline-flex; align-items: center; }
 }
@@ -337,40 +358,14 @@ main section:not(.section-sombre, .section-entree-phase, .hero-accueil,
   .section-entree-modularisation, #pieces-du-kit, #vers-modularisation, #votre-mission, #logigramme-complet) {
   border-top: 1px solid var(--couleur-bordure-forte);
 }
-/* Réserver la hauteur de la barre d’outils, y compris pendant la lecture. */
-@media (max-width: 600px) {
-  body .entete, body .entete.est-defilee { background: var(--couleur-surface); }
-  body:has(.navigation-principale.est-ouverte) :is(.bouton-sommaire-flottant, .nav-defilement-flottante) {
-    visibility: hidden;
-  }
+@media (width < 1025px) {
   body .entete:has(.navigation-principale.est-ouverte) {
-    padding-bottom: 0;
     max-height: 100dvh;
     overflow-y: auto;
   }
-  body .logi-sommaire-hote { top: 117px; }
-  body.page-phase { --marge-defilement-section: 12rem; }
-}
-@media (max-width: 600px) and (min-height: 32rem) {
-  body .suivi-en-lecture .suivi-commandes { top: 181px; }
 }
 
 main .suivi-etape[aria-current]::before,
 main .logi-sommaire-lien.est-courante::before { content: "● "; }
 main .suivi-direction:not([data-suivante]) { border-width: 2px; }
 main .role-etape-intitule::after { content: "→"; }
-
-main .roles-grille:has(.est-selectionne) .role-carte:not(.est-selectionne) {
-  --trait-role: var(--couleur-bordure-forte);
-  --couleur-case-role: var(--couleur-surface-teintee);
-}
-
-main .mod-tableau:has(.mod-suivi) :is(td[data-teinte], .mod-remplie):not(.mod-suivi),
-main .mod-tableau:has(.mod-suivi) [data-colonne]:not(.mod-suivi) .badge-role,
-main #couloirs:has(.choisi) .badge-role:not(.choisi) {
-  background: var(--couleur-surface-teintee);
-  border-color: var(--couleur-bordure-forte);
-}
-.couloir-plan:has([data-ligne].choisi) [data-ligne]:not(.choisi) rect {
-  fill: var(--couleur-surface-teintee);
-}

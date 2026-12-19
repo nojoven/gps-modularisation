@@ -24,13 +24,13 @@
   --couleur-fond-page: #F8F8FC;
   --couleur-surface: #FFFFFF;
   --couleur-surface-teintee: #EDEFF5;
-  --couleur-fond-sombre: #191929;
-  --couleur-surface-sombre: #23233A;
+  --couleur-fond-sombre: #3730A3;
+  --couleur-surface-sombre: #312E81;
   --couleur-texte-sur-sombre: #F8F8FC;
-  --couleur-texte-secondaire-sombre: #C9C9DF;
-  --couleur-lien-sur-sombre: #C7D2FE;
+  --couleur-texte-secondaire-sombre: #F8F8FC;
+  --couleur-lien-sur-sombre: #EFEFFE;
   --couleur-indigo-sur-sombre: #818CF8;
-  --couleur-bordure-sombre: #2E2E48;
+  --couleur-bordure-sombre: #818CF8;
   --couleur-bordure: #E2E2EE;
   --couleur-bordure-forte: #7A7A94;
 
@@ -41,8 +41,8 @@
   --couleur-erreur-fond: #FEF2F2;
 
   --itineraire-1: #4F46E5;
-  --itineraire-2: #1E293B;
-  --itineraire-3: #718096;
+  --itineraire-2: #756400;
+  --itineraire-3: #8E3B46;
 
   /* Tracé, texte sur fond clair, aplat et tracé sur fond sombre. */
   --phase-1: #2563EB;
@@ -73,8 +73,6 @@
   --carte-contour: #D3C4A3;
   --carte-limites: #A39B8C;
   --carte-seine: #6FA6D2;
-  --schema-pointilles: #94A3B8;
-  --schema-formation: #262547;
   --schema-blocs: color-mix(in srgb, var(--phase-2) 24%, var(--couleur-fond-sombre));
   --schema-modules: color-mix(in srgb, var(--phase-3) 18%, var(--couleur-fond-sombre));
   --schema-module: color-mix(in srgb, var(--phase-2-texte) 70%, black); /* Libellé de l’exemple concret, contraste de 7:1. */
@@ -149,27 +147,42 @@
   }
 }
 
-.navigation-phase-1, .route-arret-phase-1 {
+.navigation-phase-1, .route-arret-phase-1, .quiz-phase-1,
+.logi-scene[data-phase="1"], [data-logi-complet-phase="1"],
+body[data-phase="cadrer"], .domino-etape[data-phase="1"],
+.couloir-plan [data-phase="1"] {
   --trace-phase: var(--phase-1);
   --texte-phase: var(--phase-1-texte);
   --fond-phase: var(--phase-1-fond);
 }
-.navigation-phase-2, .route-arret-phase-2 {
+.navigation-phase-2, .route-arret-phase-2, .quiz-phase-2,
+.logi-scene[data-phase="2"], [data-logi-complet-phase="2"],
+body[data-phase="concevoir"], .domino-etape[data-phase="2"],
+.couloir-plan [data-phase="2"] {
   --trace-phase: var(--phase-2);
   --texte-phase: var(--phase-2-texte);
   --fond-phase: var(--phase-2-fond);
 }
-.navigation-phase-3, .route-arret-phase-3 {
+.navigation-phase-3, .route-arret-phase-3, .quiz-phase-3,
+.logi-scene[data-phase="3"], [data-logi-complet-phase="3"],
+body[data-phase="identifier"], .domino-etape[data-phase="3"],
+.couloir-plan [data-phase="3"] {
   --trace-phase: var(--phase-3);
   --texte-phase: var(--phase-3-texte);
   --fond-phase: var(--phase-3-fond);
 }
-.navigation-phase-4, .route-arret-phase-4 {
+.navigation-phase-4, .route-arret-phase-4, .quiz-phase-4,
+.logi-scene[data-phase="4"], [data-logi-complet-phase="4"],
+body[data-phase="produire"], .domino-etape[data-phase="4"],
+.couloir-plan [data-phase="4"] {
   --trace-phase: var(--phase-4);
   --texte-phase: var(--phase-4-texte);
   --fond-phase: var(--phase-4-fond);
 }
-.navigation-phase-5, .route-arret-phase-5 {
+.navigation-phase-5, .route-arret-phase-5, .quiz-phase-5,
+.logi-scene[data-phase="5"], [data-logi-complet-phase="5"],
+body[data-phase="integrer"], .domino-etape[data-phase="5"],
+.couloir-plan [data-phase="5"] {
   --trace-phase: var(--phase-5);
   --texte-phase: var(--phase-5-texte);
   --fond-phase: var(--phase-5-fond);
@@ -221,4 +234,26 @@
 
 .logi-role-pastille[data-teinte], .logi-sommaire-dot[data-teinte] {
   background: var(--trait-role);
+}
+
+/* Niveaux pédagogiques communs à la structure importée et au schéma RNCP. */
+.exemple-structure li:nth-child(1), .rncp-blocs {
+  --trait: var(--phase-1);
+  --fond: var(--phase-1-fond);
+  --titre: var(--phase-1-texte);
+}
+.exemple-structure li:nth-child(2), .rncp-modules {
+  --trait: var(--phase-2);
+  --fond: var(--phase-2-fond);
+  --titre: var(--schema-module);
+}
+.exemple-structure li:nth-child(3), .rncp-objectifs {
+  --trait: var(--phase-3);
+  --fond: var(--phase-3-fond);
+  --titre: var(--phase-3-texte);
+}
+.exemple-structure li:nth-child(4), .rncp-modalites {
+  --trait: var(--phase-4);
+  --fond: var(--phase-4-fond);
+  --titre: var(--phase-4-texte);
 }

@@ -79,7 +79,7 @@
   text-align: left;
   padding: 0;
   border-radius: var(--rayon-m);
-  background: var(--couleur-surface);
+  background: var(--couleur-case-role);
   border: 2px solid var(--trait-role);
   overflow: hidden;
   cursor: pointer;
@@ -99,7 +99,7 @@
 .role-carte.est-concerne-etape,
 .role-carte.est-selectionne {
   background: var(--couleur-indigo-survol);
-  box-shadow: 0 0 0 3px var(--couleur-indigo-survol), var(--ombre-elevee);
+  box-shadow: 0 0 0 3px var(--couleur-indigo), var(--ombre-elevee);
 }
 
 .role-carte.est-concerne-phase {

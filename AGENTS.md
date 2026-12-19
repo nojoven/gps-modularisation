@@ -57,23 +57,97 @@ Les sites de l'équipe (« INNOP'IA · Prise en main », première version du GP
 
 ### Un site vivant, jamais fade (règles vérifiables)
 La première version de l'accueil était **fade** : texte à gauche et moitié droite vide, une grille de cartes blanches identiques, une seule couleur, aucun visuel, aucune trace de la route. Ces règles l'interdisent :
-1. **Une couleur par phase.** Dans l’ordre tracé, texte, fond et sur sombre, Cadrer utilise #2563EB / #1D4ED8 / #E8EFFE / #93B4FB, Concevoir utilise #047857 / #047857 / #E3F6EE / #6EE7B7, Identifier utilise #C026D3 / #A21CAF / #FAE8FC / #F0ABFC, Produire utilise #E11D48 / #BE123C / #FDE8EC / #FDA4AF, Intégrer utilise #65A30D / #3F6212 / #EEF5E0 / #BEF264. Le numéro et le nom accompagnent la couleur. Réserve l’indigo aux actions et aux repères actifs, l’orange aux alertes et aux postes de contrôle.
+1. **Une couleur par phase.** Applique la palette du [système visuel](#système-visuel) pour reconnaître chaque phase de la route au quiz.
 2. **Les phases ne sont jamais une grille de cartes.** Elles forment une **route** : horizontale sur grand écran, verticale sur mobile, avec cinq arrêts numérotés, les postes de contrôle en losange à leur vraie place, et le marqueur GPS.
 3. **Chaque section a un visuel** qui explique : schéma SVG animé, illustration, pictogrammes. Aucune section faite de texte seul.
-4. **Du rythme.** Deux sections voisines n'ont jamais le même fond : blanc, fond de page, teinte de phase claire, et **une section sombre** (encre `#191929`, texte clair) par page pour le message essentiel.
+4. **Du rythme.** Alterne blanc, fond de page #F8F8FC et teinte de phase claire pour distinguer les sections voisines. Réserve une section sombre #3730A3 par page au message essentiel, selon les [règles de contraste](#actions-alertes-et-contrastes).
 5. **Un en-tête de page qui remplit l'écran** : le haut de l'accueil occupe au moins 80 % de la hauteur visible, texte d'un côté, visuel animé de l'autre (la route qui se dessine), et un fond discret de carte (courbes de niveau ou quadrillage, en SVG ou CSS, très faible opacité). Aucune moitié d'écran vide.
-6. **Une typographie affirmée** : une échelle nette (titre principal nettement plus grand que les titres de section, eux-mêmes nettement plus grands que le texte), titres en Source Serif 4 gras, chapeaux plus grands que le texte courant, chiffres et numéros d'étape traités comme des éléments graphiques.
+6. **Une typographie affirmée.** Suis l’[échelle des titres](#échelle-des-titres-et-libellés-de-schéma) et traite les numéros d’étape comme des repères graphiques pour faciliter le balayage de la page.
 7. **De la profondeur et de la matière** : ombres en couches douces, coins arrondis cohérents, états de survol animés, un jeu de pictogrammes SVG maison au trait uniforme (un par phase et par notion clé).
 8. **Contrôle visuel** : avant chaque compte rendu, fais deux captures (1440 px et 390 px de large) et vérifie point par point ces sept règles. Dis-moi lesquelles ne sont pas encore tenues.
 
-### Identité visuelle
-Les couleurs relevées sur les captures de l'équipe sont un point de départ, à ajuster pour respecter les contrastes :
-- **Indigo** (couleur principale, actions) : `#4F46E5` ; fond de survol et de sélection `#EFEFFE`.
-- **Orange INNOPIA** (alertes, points d'attention, retards) : `#F17127` **uniquement** pour les pictogrammes, les fonds de badge, les bordures et les tracés, car il n'atteint que 2,94:1 sur blanc. Tout texte orange utilise `#B4500F` (5,13:1 sur blanc).
-- **Encre** `#191929`, **texte secondaire** `#4E4E60` (au moins 7:1 sur les fonds clairs, vérifié par le test de contraste), **fond de page** `#F8F8FC`, **fond d'alerte** `#FEF8F4`.
-- **Couleurs des rôles** Chaque rôle porte son nom, son fond clair et son trait de 2 px. Les champs `couleur` et `trait` de `donnees/processus.js` correspondent aux variables `--role-<id>` et `--role-<id>-trait`.
-- **Typographie** : « Source Sans 3 » pour le texte et « Source Serif 4 » pour les titres, les polices du kit de lancement que les utilisateurs connaissent déjà.
-- **Échelle de texte** (`css/variables.css`) : texte courant `--taille-texte: clamp(1.0625rem, 0.95rem + 0.3vw, 1.1875rem)`, soit 17 px sur petit écran et environ 19 px à 1920 px ; texte secondaire `--taille-petit` jamais sous 17 px ; seuls les badges et sur-titres en majuscules (`--taille-badge`) restent entre 14 et 16 px ; onglets de l'en-tête et libellé de l'interrupteur d'animations à 16 px au moins ; paragraphes limités à environ 70 caractères (`--largeur-ligne-max`).
+## Système visuel
+
+### Palette des phases
+
+Utilise les quatre variantes de chaque phase selon le support et associe toujours la couleur au numéro et au nom pour que la route reste compréhensible en niveaux de gris. Les couleurs de phase désignent exclusivement une phase, sauf pour les niveaux de formation repris d’Intégrer (bloc, module, objectif et activité dans cet ordre), afin de conserver un seul code pédagogique.
+
+| Phase | Tracé | Texte sur clair | Fond | Tracé sur sombre |
+| --- | --- | --- | --- | --- |
+| 1 · Cadrer | #2563EB | #1D4ED8 | #E8EFFE | #93B4FB |
+| 2 · Concevoir | #047857 | #047857 | #E3F6EE | #6EE7B7 |
+| 3 · Identifier | #C026D3 | #A21CAF | #FAE8FC | #F0ABFC |
+| 4 · Produire | #E11D48 | #BE123C | #FDE8EC | #FDA4AF |
+| 5 · Intégrer | #65A30D | #3F6212 | #EEF5E0 | #BEF264 |
+
+### Couleurs des rôles et contours
+
+Fais correspondre `--role-<id>-trait` et `--role-<id>` aux champs `trait` et `couleur` de `donnees/processus.js` et écris le nom du rôle pour identifier le même porteur dans toutes les vues.
+
+| Rôle | Trait | Fond |
+| --- | --- | --- |
+| Commanditaire | #475569 | #DCE1E8 |
+| Pilote de programme | #1F4E8C | #D3E2F6 |
+| Ingénieur modularisation | #4D6B12 | #E3EEC6 |
+| Expert métier | #7A5A36 | #EEE2CF |
+| Équipe pédagogique | #6D4C9F | #E7DEF6 |
+| Contrôleur qualité pédagogique | #756400 | #FAF0B0 |
+| Concepteur numérique | #1F6F4A | #CDEBDA |
+| Gestionnaire LMS | #A3245E | #F9D5E6 |
+| Administrateur pédagogique INNOPIA | #8E3B46 | #F6D9DC |
+
+Place `data-teinte` et le contour complet de 2 px sur la carte ou la fiche elle-même et limite le bandeau à un filet inférieur de 1 px pour rendre les limites du rôle visibles sans doubler le cadre.
+
+### Actions, alertes et contrastes
+
+- Limite l’indigo (#4F46E5, #3730A3, #818CF8, #EFEFFE) aux actions, à la navigation, au GPS, aux repères en cours (tableau, voiture, départ) et aux sections sombres pour que les commandes se détachent des supports.
+- Préserve les supports inactifs de la 9.27 (sous-tracé de route, frise, traverses, bornes, tirets du module non suivi, axe et relais ordinaires des couloirs) avec #7A7A94 ou #4E4E60 pour laisser la couleur à l’explication. N’ajoute aucun rail, axe ou tracé ordinaire indigo. Les socles et la chaussée 3D peuvent garder #EFEFFE pour séparer les voies du fond.
+- Réserve l’orange #F17127 aux pictogrammes, badges, cadres et tracés d’alerte, de retard ou de contrôle, avec #B4500F pour le texte orange sur blanc ou #FEF8F4, car l’orange vif est trop clair pour le texte sur blanc.
+- Réserve l’encre #191929 au texte, utilise le gris secondaire #4E4E60 pour le texte courant sur fond clair et exige au moins 7:1 pour les deux afin de faciliter la lecture. Exclus le cyan pour éviter une couleur sans fonction définie.
+- Sur les sections sombres et le pied #3730A3, sépare les cartes par un fond #312E81 et garde textes, boutons et liens clairs pour éviter les superpositions indigo sur indigo.
+- Vérifie un contraste d’au moins 4,5 pour le texte et de 3 pour les traits indispensables sur le fond réel afin que l’éclairage, l’opacité et les états interactifs ne fassent pas disparaître l’information.
+
+### Itinéraires et scènes Three.js
+
+- Associe « Apprenant 1 » au rond indigo #4F46E5, « Apprenant 2 » au carré ocre #756400 et « Apprenant 3 » au triangle bordeaux #8E3B46 dans le SVG, le repli HTML et la 3D pour distinguer les voies même sans couleur. Réserve les pointillés à la proposition du temps 4 pour préserver ce signal.
+- Exige un écart CIEDE2000 d’au moins 20 entre voies et de 15 entre les voies 2 et 3 et chacun des cinq tracés de phase et l’orange #F17127 pour séparer les parcours du processus. La voie 1 reprend l’indigo d’action malgré sa proximité avec Cadrer.
+- Dans Three.js, exclus les couleurs de rôle, l’orange et le losange pour éviter de suggérer un porteur ou un contrôle. Seules les voies 2 et 3 de la formation éclatée empruntent deux traits de rôle, car ce trio respecte les écarts retenus sans reprendre le violet de l’équipe pédagogique nommée dans la légende.
+- Réserve les confettis aux cinq tracés de phase et à l’indigo pour célébrer le parcours sans attribuer la réussite à un rôle.
+
+### Échelle des titres et libellés de schéma
+
+Utilise Source Serif 4 en gras et les cinq variables de `css/variables.css` sans taille locale concurrente pour conserver une hiérarchie régulière à toutes les largeurs.
+
+| Variable | Usage | Minimum et maximum à 16 px par rem |
+| --- | --- | --- |
+| `--taille-h1-accueil` | Titre de l’accueil | 36 à 56 px |
+| `--taille-h1-page` | Titre des autres pages | 36 à 48 px |
+| `--taille-h2` | Section | 28,8 à 38 px |
+| `--taille-h3` | Sous-section | 23 à 28 px |
+| `--taille-h4` | Détail ou carte | 20 à 22 px |
+
+- Compose le texte en Source Sans 3, avec `--taille-texte` de 17 à 19 px, `--taille-petit` à 17 px au moins, des chapeaux plus grands et des lignes proches de 70 caractères pour faciliter la lecture continue.
+- Réserve les 14 à 16 px aux badges et surtitres en capitales et garde les onglets et l’interrupteur à 16 px au moins pour rendre les commandes lisibles.
+- Mesure les libellés de schéma après toute mise à l’échelle, y compris celle du SVG, et recompose la vue avant de descendre sous 14 px effectifs pour éviter de réduire le texte avec le dessin.
+
+### Trois styles d’éléments cliquables et leurs états
+
+1. **Bouton principal.** Utilise un fond indigo, un texte blanc et un fond plus foncé au survol pour faire ressortir l’action principale.
+2. **Bouton secondaire.** Utilise un contour indigo, un texte indigo foncé, un fond blanc puis #EFEFFE au survol pour rendre les autres commandes visibles sans concurrencer l’action principale.
+3. **Lien.** Souligne le lien dans le texte, accentue-le au survol et signale les cartes-liens par une flèche et un relief au survol pour annoncer le déplacement avant le clic.
+
+- Marque le focus clavier par un contour contrasté de 3 px décalé de 3 px et la pression par un relief intérieur afin de montrer la cible et de confirmer le geste.
+- Signale la sélection par un repère visible et l’état accessible approprié et rends l’indisponibilité explicite par un contour en tirets et un état désactivé lisible pour distinguer ces états sans la seule couleur.
+- Donne à chaque cible au moins 24 × 24 px sur ordinateur et 44 × 44 px sur mobile pour limiter les activations involontaires.
+
+### Éléments flottants et révélations au défilement
+
+- Réserve aux commandes une marge ou une ligne dans le flux et vérifie leurs boîtes sur tout le défilement de 320 à 1 920 px afin qu’aucun flottant ne recouvre titre, lien, bouton, schéma, paragraphe ou réponse.
+- Affiche le contenu dès son rendu et limite la première apparition hors écran à un fondu facultatif de 300 ms et 8 px au maximum, sans départ invisible ni masquage au retour, pour que la lecture reste immédiate.
+- Supprime le fondu pour le contenu déjà visible, le mouvement réduit ou l’interrupteur désactivé et lance les séquences explicatives sur commande pour laisser le lecteur choisir son rythme.
+
+### En-tête et navigation
+
 - **En-tête commun** : barre fixe sur une ligne à huit onglets (`Accueil`, `Modularisation`, `1. Cadrer` à `5. Intégrer`, `Vue d'ensemble`), avec menu repliable jusqu'à 1 386 px, logos Région Normandie et CCI Normandie dans l'en-tête à partir de 1 755 px (dans le menu mobile en dessous), et logo INNOPIA à 40 px de haut jusqu'à 1 599 px (44 px à partir de 1 600 px).
 - **Largeur** : conteneur principal de 1 200 px, élargi à `min(1760px, 100vw - 2 × 96px)` à partir de 1 600 px de large (sections, en-tête et pied alignés), la place gagnée allant aux visuels.
 
@@ -182,9 +256,9 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 | Critère | Règle concrète sur ce site |
 |---|---|
 | **Guidage — incitation** | L'élément actif du menu et le marqueur sur la route ; un fil d'Ariane sur les pages de phase ; « Question 3 sur 8 » dans les quiz ; aucune durée de lecture ; chaque bouton dit ce qu'il fait (« Valider ma réponse », jamais « OK »). |
-| **Guidage — groupement et distinction** | Une couleur et un nom par rôle, un losange pour les contrôles, un orange réservé aux alertes. Les zones de lecture, d'action et de retour se distinguent visuellement. |
+| **Guidage — groupement et distinction** | Distingue les zones de lecture, d’action et de retour selon le [système visuel](#système-visuel). |
 | **Guidage — feedback immédiat** | Toute action produit une réponse visible en moins de 0,1 s : bouton pressé, réponse cochée, progression mise à jour. |
-| **Guidage — lisibilité** | Texte sombre sur fond clair, 17 px minimum, lignes de 50 à 75 caractères, pas de colonnes étroites qui hachent le texte, pas de paragraphe en capitales, contraste WCAG AA vérifié par un test. |
+| **Guidage — lisibilité** | Applique les [contrastes](#actions-alertes-et-contrastes) et l’[échelle des titres](#échelle-des-titres-et-libellés-de-schéma). Évite les colonnes étroites et les paragraphes en capitales. |
 | **Charge de travail — brièveté** | Une idée par écran ; l'explication simple d'abord, le détail dans « En savoir plus ». Au plus deux actions pour atteindre n'importe quelle étape depuis le menu. |
 | **Charge de travail — densité** | Jamais plus de 3 à 5 éléments nouveaux à la fois. On ne demande pas à l'utilisateur de retenir une information d'un écran à l'autre : le rappel est affiché. |
 | **Contrôle explicite — actions explicites** | Dans un quiz, choisir une réponse ne la valide pas : un bouton « Valider ma réponse » le fait. Aucune page ne change sans action de l'utilisateur. |
@@ -195,7 +269,7 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 | **Gestion des erreurs — qualité des messages** | Après une mauvaise réponse : la bonne réponse, la raison, et le lien vers l'étape concernée. Ton neutre, ni reproche, ni humour, ni « Raté ! ». Le sens n'est jamais porté par la couleur seule (icône et texte). |
 | **Gestion des erreurs — correction** | Avant de valider, on peut changer de réponse. Après une erreur, « Réessayer cette question » est proposé. |
 | **Homogénéité / cohérence** | Le même gabarit pour toutes les pages de phase, la même place pour les mêmes boutons, les mêmes mots pour les mêmes choses (on ne dit pas tantôt « contrôle », tantôt « jalon »). |
-| **Signifiance des codes et dénominations** | Losange = contrôle ; couleur = rôle ; orange = attention. Les intitulés officiels des étapes sont conservés. |
+| **Signifiance des codes et dénominations** | Conserve le losange de contrôle, les intitulés officiels et les codes du [système visuel](#système-visuel). |
 | **Compatibilité** | Le vocabulaire des utilisateurs et du processus (Planner, Teams, Loop, LMS, feuilles 0 à 6, POSI, EVAL) ; dates au format jj/mm/aaaa ; ordre des étapes identique au logigramme. |
 
 ---
@@ -206,7 +280,7 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 - Deux formes de questions : la question directe (« Qui valide en premier… ? ») et la **mise en situation** sur la route (« Vous êtes à l'étape 5. L'expert métier ne répond pas depuis huit jours. Que faites-vous ? »). Les mises en situation sont écrites dans `donnees/quiz.js`, avec leur source.
 - Déroulé d'une question : l'utilisateur choisit, peut changer d'avis, puis clique sur « Valider ma réponse » ; le site affiche aussitôt si c'est juste, la bonne réponse, l'explication, la source et un lien vers l'étape.
 - **Recommencer le quiz en un clic**, toujours visible, avec un bandeau « Annuler » de 8 secondes.
-- **Animation de réussite** : à chaque bonne réponse, le marqueur avance d'un point de passage sur une mini-route. Quand le quiz est réussi (seuil réglable en un seul endroit du code, 80 % par défaut), le véhicule franchit la ligne d'arrivée, la route s'illumine aux couleurs des cinq phases et des confettis mêlant ces couleurs aux traits des rôles retombent. Avec les animations réduites, un message et une icône statiques remplacent l'animation.
+- **Animation de réussite** : à chaque bonne réponse, le marqueur avance d'un point de passage sur une mini-route. Quand le quiz est réussi (seuil réglable en un seul endroit du code, 80 % par défaut), le véhicule franchit la ligne d'arrivée, la route s'illumine aux couleurs des cinq phases et des confettis aux couleurs du [système visuel](#itinéraires-et-scènes-threejs) retombent. Avec les animations réduites, un message et une icône statiques remplacent l'animation.
 - En dessous du seuil : le score, la liste des questions à revoir avec un lien vers chaque étape, et « Recommencer ».
 - Le meilleur score de chaque quiz est mémorisé. Aucun classement, aucune certification.
 
@@ -216,7 +290,7 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 
 - Chaque animation a un seul bouton de lecture. Il porte « Lancer l'animation » à l'arrêt, en pause ou à la fin, et « Mettre en pause l'animation » pendant la lecture.
 - Chaque animation **explique** quelque chose ; si on ne sait pas dire quoi, on la supprime.
-- Elles se déclenchent au défilement (ScrollTrigger) ou à l'action de l'utilisateur, se rejouent, se mettent en pause et respectent `prefers-reduced-motion` ainsi que l'interrupteur global. Utilise `gsap.matchMedia()` pour basculer proprement.
+- Suis les [règles de révélation](#éléments-flottants-et-révélations-au-défilement) et utilise `gsap.matchMedia()` pour basculer proprement entre les modes de lecture et permettre de rejouer ou suspendre chaque séquence.
 - Aucune information n'est transmise **seulement** par une animation, une couleur ou une vidéo : il existe toujours un texte équivalent.
 - Fluidité visée : 60 images par seconde sur un ordinateur de bureau ordinaire. Aucune animation ne bloque la lecture.
 - Jamais de défilement détourné (vitesse ou sens du défilement modifiés) ni de parallaxe. Un épinglage reste court, moins d'une hauteur d'écran, et ce qui est apparu au défilement reste affiché.
@@ -301,6 +375,6 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 - N'animer que transform et opacity ; CSS pour les effets simples, GSAP pour les séquences orchestrées.
 - Générer avec `node outils/precharger.mjs` les `modulepreload` versionnés du point d’entrée et de tous ses imports statiques. Exclure les imports dynamiques. La commande de changement de version régénère ces liens.
 - Précharger avec `as="font"` et `crossorigin` les seules polices WOFF2 utilisées dans le premier écran. Déclarer `font-display: swap`.
-- Montrer le contenu dès son rendu. Aucun fondu pour les éléments déjà visibles, en mouvement réduit ou lorsque l’interrupteur coupe les animations. À la première entrée à l’écran, fondu facultatif de 300 ms et 8 px au maximum. Déclencher les séquences explicatives au bouton.
+- Respecter les [limites des révélations au défilement](#éléments-flottants-et-révélations-au-défilement) pour garantir une lecture immédiate.
 - Préparer quiz, carrousels, vidéo et contrôleur 3D avec IntersectionObserver à 600 px de l’écran. Attendre la visibilité effective avant de charger Three.js. Vidéos sans téléchargement avant le clic.
 - Déclarer la largeur et la hauteur des images et utiliser `loading="lazy"` sous la première fenêtre.

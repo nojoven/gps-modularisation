@@ -1,6 +1,6 @@
 /** Pied de page sombre, logos, navigation, stockage local, mention IA et dialogue d'effacement. */
 
-/* --- Pied de page sombre (#191929) en trois colonnes --- */
+/* --- Pied de page sombre en trois colonnes --- */
 .pied-page {
   width: 100%;
   padding-block: 1.5rem 2.25rem;
@@ -240,7 +240,7 @@
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: rgba(25, 25, 41, 0.56);
+  background: color-mix(in srgb, var(--couleur-indigo-fonce) 36%, transparent);
   backdrop-filter: blur(2px);
 }
 

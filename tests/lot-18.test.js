@@ -55,7 +55,9 @@ test('aucune ancienne teinte, aucun cyan et uniquement des neutres dans les illu
         const variable = hex === '4F46E5' ? '--couleur-indigo' : '--couleur-indigo-fonce';
         assert.equal(nom, 'css/variables.css');
         assert.ok(['4F46E5', '3730A3'].includes(hex), hex);
-        assert.ok(nomVariable === variable || (hex === '4F46E5' && nomVariable === '--itineraire-1'), hex);
+        assert.ok(nomVariable === variable ||
+          (hex === '4F46E5' && nomVariable === '--itineraire-1') ||
+          (hex === '3730A3' && nomVariable === '--couleur-fond-sombre'), hex);
       }
     }
   }
@@ -156,14 +158,17 @@ test('les neuf rôles conservent leur nom, leur trait distinct et leur fond lisi
   }
 });
 
-test('la réussite trace cinq tronçons colorés et mêle leurs couleurs aux neuf traits des rôles', () => {
+test('la réussite trace cinq tronçons colorés et limite les confettis aux cinq phases et à l’indigo', () => {
   const { html } = construireMiniRouteSvg(5);
   const traits = [...html.matchAll(/class="route-troncon"[^>]+stroke="([^"]+)"/g)];
   const phases = [1, 2, 3, 4, 5].map(i => `var(--phase-${i})`);
   assert.deepEqual(traits.map(m => m[1]), phases);
   const confettis = [...html.matchAll(/class="confetti-role"[^>]+fill="([^"]+)"/g)].map(m => m[1]);
   for (const couleur of phases) assert.ok(confettis.includes(couleur));
-  for (const { trait } of ROLES) assert.ok(confettis.includes(trait));
+  assert.deepEqual(new Set(confettis), new Set([...phases, 'var(--couleur-indigo)']));
+  for (const { trait, couleur } of ROLES) {
+    assert.ok(!confettis.includes(trait) && !confettis.includes(couleur));
+  }
 });
 
 test('le compteur des modèles est annoncé dès le premier mail', () => {
