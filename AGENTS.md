@@ -141,6 +141,7 @@ des modèles de mails, un carrousel réservé à ces mails.
 LES AUTRES FICHIERS
 donnees/processus.js             Étapes, rôles, phases (tiré de l'Excel — NE PAS MODIFIER sans accord)
 donnees/kit.js                   Livrables, critères, métadonnées des mails, risques (tiré du kit — idem)
+donnees/couloirs.js              Intitulés des couloirs du dossier dans Vue d’ensemble
 donnees/responsabilites.js       Décisions, responsabilités et validations sourcées des fiches de rôle
 donnees/mails.js                 Corps complets des mails M1 à M9 (mot pour mot depuis le kit — idem)
 donnees/quiz.js                  Banque de questions sourcées

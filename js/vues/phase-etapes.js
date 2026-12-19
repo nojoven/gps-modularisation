@@ -1,17 +1,19 @@
 /** Fiches d'étape, relais et ouverture des détails sur les pages de phase. */
-import { echapperHtml } from './accueil-roles-rendu.js?v=9.24';
-import { rendreBadgesPorteurs, rendrePiecesEtape } from './etape-pieces.js?v=9.24';
-import { monterPosteDeControle } from './controle.js?v=9.24';
-import { rendreRelaisEntreEtapes } from './phase-relais.js?v=9.24';
+import { echapperHtml } from './accueil-roles-rendu.js?v=9.25';
+import { rendrePiecesEtape } from './etape-pieces.js?v=9.25';
+import { monterPosteDeControle } from './controle.js?v=9.25';
+import { rendreRelaisEntreEtapes } from './phase-relais.js?v=9.25';
 
 /**
  * Rend une carte d'étape complète en vue éclatée.
  *
  * @param {object} item Case construite par `construireRangeeLogigramme`.
  * @param {number} phaseNumero Numéro de la phase courante (1 à 5).
+ * @param {object|null} transmission Relais repris dans la bande.
  * @returns {string} HTML de l'article d'étape.
  */
-function rendreCarteEtapeEclatee(item, phaseNumero) {
+function rendreCarteEtapeEclatee(item, phaseNumero, transmission) {
+  const { porteur, bande, corps } = rendrePiecesEtape(item, transmission);
   const badgeControle = item.estPointDeControle
     ? `<span class="badge-controle"><span class="losange" aria-hidden="true"></span>Poste de contrôle</span>`
     : '';
@@ -40,24 +42,26 @@ function rendreCarteEtapeEclatee(item, phaseNumero) {
           <span class="etape-badge-role-actif" hidden>Votre étape</span>
         </div>
         <h3 class="etape-eclatee-titre">${echapperHtml(item.intitule)}</h3>
-        <div class="etape-mobile-barre">
-          <div class="etape-mobile-porteur">${rendreBadgesPorteurs(item.porteurs)}</div>
-          <button
-            type="button"
-            class="etape-eclatee-toggle"
-            data-etape-toggle="${item.numero}"
-            aria-expanded="false"
-            aria-controls="etape-corps-${item.numero}"
-          >
-            <span class="etape-toggle-texte">Ouvrir le détail</span>
-            <span class="etape-toggle-chevron" aria-hidden="true">▾</span>
-          </button>
-        </div>
+        ${porteur}
       </header>
-
-      <div id="etape-corps-${item.numero}" class="etape-eclatee-corps">
-        ${rendrePiecesEtape(item)}
+      <div class="etape-responsabilites">
+        <div class="etape-parcours"${transmission ? ` data-relais-transition="${transmission.de}-${transmission.vers}"` : ''}>${bande}</div>
         ${zoneControle}
+      </div>
+      <div class="etape-mobile-barre">
+        <button
+          type="button"
+          class="etape-eclatee-toggle"
+          data-etape-toggle="${item.numero}"
+          aria-expanded="false"
+          aria-controls="etape-corps-${item.numero}"
+        >
+          <span class="etape-toggle-texte">Ouvrir le détail</span>
+          <span class="etape-toggle-chevron" aria-hidden="true">▾</span>
+        </button>
+      </div>
+      <div id="etape-corps-${item.numero}" class="etape-eclatee-corps">
+        ${corps}
       </div>
     </article>
   `;
@@ -70,9 +74,12 @@ function rendreCarteEtapeEclatee(item, phaseNumero) {
  */
 export function rendreEtapesEclatees(modele) {
   const fiches = modele.cases.map((item, index) => {
-    const carte = rendreCarteEtapeEclatee(item, modele.phase.numero);
     const passage = index === modele.cases.length - 1 ? modele.relaisFinal : modele.transitions[index];
-    return carte + rendreRelaisEntreEtapes(passage);
+    // La transmission vers deux porteurs (16 → 17) complète le destinataire du kit.
+    const remplace = passage && !passage.url && passage.rolesCibles.length === 1
+      && passage.rolesCibles[0].libelle === item.relais;
+    const carte = rendreCarteEtapeEclatee(item, modele.phase.numero, remplace ? passage : null);
+    return remplace ? carte : carte + rendreRelaisEntreEtapes(passage);
   });
   return `<div class="etapes-eclatees-flux">${fiches.join('')}</div>`;
 }

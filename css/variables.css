@@ -112,7 +112,7 @@
   --taille-petit: 1.0625rem; /* 17 px minimum pour tout texte courant ou secondaire */
   --taille-badge: 0.9rem; /* 14,4 px : réservé uniquement aux badges et sur-titres en majuscules */
   --interligne-texte: 1.62;
-  --largeur-ligne-max: 72ch; /* environ 72 caractères par ligne */
+  --largeur-ligne-max: 59ch; /* Environ 70 caractères en Source Sans 3, espaces compris. */
 
   /* Espacements */
   --espace-xs: 0.25rem;

@@ -17,11 +17,11 @@ import { ScrollTrigger } from '../../vendor/gsap/ScrollTrigger.js';
 import {
   appliquerStatiqueRouteEntree,
   animerRouteEntree
-} from './phase-entree.js?v=9.24';
+} from './phase-entree.js?v=9.25';
 import {
   appliquerStatiqueSchemas,
   animerSchemasPhase
-} from './phase-schemas.js?v=9.24';
+} from './phase-schemas.js?v=9.25';
 
 gsap.registerPlugin(ScrollTrigger);
 

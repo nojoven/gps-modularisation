@@ -1,0 +1,32 @@
+/* Composant Vidéo réutilisable */
+.video-bloc {
+  display: grid;
+  gap: var(--espace-m);
+}
+
+.video-cadre-lecteur video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--rayon-l);
+  background: var(--couleur-fond-sombre);
+}
+
+.video-transcription {
+  padding: var(--espace-m) var(--espace-l);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+}
+
+.video-transcription summary {
+  font-weight: 700;
+  color: var(--couleur-indigo-fonce);
+  cursor: pointer;
+}
+
+.video-transcription p {
+  margin: var(--espace-s) 0 0;
+  color: var(--couleur-texte-secondaire);
+}

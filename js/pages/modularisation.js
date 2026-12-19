@@ -8,20 +8,20 @@
  *  phases et les neuf rôles, le départ vers Cadrer et les animations.
  */
 
-import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.24';
+import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.25';
 import {
   monterEntreeModularisation,
   monterQuatreRaisons,
   monterVotreMission
-} from '../vues/modularisation-sections.js?v=9.24';
-import { monterSectionParcoursAdapte } from '../vues/modularisation-parcours.js?v=9.24';
+} from '../vues/modularisation-sections.js?v=9.25';
+import { monterSectionParcoursAdapte } from '../vues/modularisation-parcours.js?v=9.25';
 import {
   monterSectionCeQuiChange,
   monterDepartCadrer
-} from '../vues/accueil-innopia.js?v=9.24';
-import { monterSectionRouteEtRole } from '../vues/accueil-roles.js?v=9.24';
-import { initialiserAnimationsAccueil } from '../animations/accueil.js?v=9.24';
-import { initialiserAnimationParcours } from '../animations/modularisation-parcours.js?v=9.24';
+} from '../vues/accueil-innopia.js?v=9.25';
+import { monterSectionRouteEtRole } from '../vues/accueil-roles.js?v=9.25';
+import { initialiserAnimationsAccueil } from '../animations/accueil.js?v=9.25';
+import { initialiserAnimationParcours } from '../animations/modularisation-parcours.js?v=9.25';
 
 initialiserMiseEnPage({ pageCourante: 'modularisation' });
 

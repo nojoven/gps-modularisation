@@ -1,4 +1,4 @@
-/** Accueil : Sélecteur des 9 rôles, synthèse et bloc départ. */
+/** La modularisation : grille des neuf rôles et zone de synthèse. */
 
 .route-section-entete {
   margin-bottom: 1.25rem;
@@ -145,81 +145,8 @@
 }
 
 .role-carte-votre-badge[hidden],
-.role-carte-phase-badge[hidden],
-.route-reponse[hidden] {
+.role-carte-phase-badge[hidden] {
   display: none;
-}
-
-/* La réponse suit le bord visible de la section, sous le menu et au-dessus
-   des commandes flottantes, même si les deux groupes sont éloignés. */
-.route-reponse {
-  position: sticky;
-  --marge-haute: 5rem;
-  --marge-basse: 5rem;
-  top: var(--marge-haute);
-  bottom: var(--marge-basse);
-  z-index: 10;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--espace-s) var(--espace-m);
-  padding: var(--espace-m);
-  border-radius: var(--rayon-m);
-  background: var(--couleur-surface);
-  border: 2px solid var(--couleur-indigo);
-  box-shadow: var(--ombre-elevee);
-  color: var(--couleur-encre);
-  font-size: var(--taille-petit);
-  line-height: 1.4;
-}
-
-.route-reponse.en-haut {
-  bottom: calc(100dvh - var(--marge-haute) - var(--hauteur-reponse));
-}
-
-.route-reponse.en-bas {
-  top: calc(100dvh - var(--marge-basse) - var(--hauteur-reponse));
-}
-
-.route-reponse-contenu,
-.route-reponse-liens {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--espace-s) var(--espace-m);
-}
-
-.route-reponse-contenu {
-  flex: 1 1 24rem;
-  justify-content: space-between;
-}
-
-.route-reponse-contenu > :first-child {
-  flex: 1 1 19rem;
-}
-
-.route-reponse a {
-  font-weight: 700;
-  color: var(--couleur-indigo-fonce);
-}
-
-.route-reponse .badge-role {
-  font-size: var(--taille-petit);
-}
-
-#ou-suis-je, #route-complete {
-  scroll-margin-top: 12rem;
-}
-
-@media (max-width: 640px) {
-  .route-reponse {
-    padding: var(--espace-s);
-    --marge-basse: 7rem;
-  }
-
-  #ou-suis-je {
-    scroll-margin-top: 21rem;
-  }
 }
 
 .role-carte-bandeau {
@@ -375,4 +302,21 @@
 
 .route-fusionnee-bloc {
   margin-bottom: 1.15rem;
+}
+
+.roles-grille > .role-synthese { grid-column: 1 / -1; }
+@media (min-width: 1200px) {
+  .roles-zone-bloc:has(.est-selectionne) {
+    display: grid;
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    column-gap: var(--espace-l);
+    align-items: start;
+  }
+  .roles-haut-grille { grid-column: 1 / -1; }
+  .roles-grille:has(.est-selectionne) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+  }
+  .roles-grille:has(.est-selectionne) .role-carte-corps { padding: var(--espace-s); }
+  .roles-grille:has(.est-selectionne) .role-carte-bandeau { padding-block: var(--espace-xs); }
 }

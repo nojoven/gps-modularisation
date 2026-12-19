@@ -8,19 +8,26 @@
 }
 
 /* Section 1 : Carte officielle des quatre centres normands + liste identique */
+@media (min-width: 1200px) {
+  #innopia-en-bref .conteneur {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--espace-xl);
+  }
+  .centres-ensemble { grid-area: 1 / 2 / 4 / 3; }
+}
+
 .centres-ensemble {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
-  gap: 1.5rem;
-  align-items: stretch;
-  margin-bottom: 1.5rem;
+  gap: var(--espace-s);
 }
 
 .carte-normandie-cadre {
   position: relative;
   margin: 0;
   padding: 0;
-  min-height: 360px;
+  aspect-ratio: 600 / 473;
   border-radius: var(--rayon-l);
   overflow: hidden;
   background: var(--carte-mer);
@@ -54,20 +61,20 @@
 
 /* Liste texte des quatre centres présentés strictement à l'identique */
 .centres-liste-texte {
-  display: grid;
-  gap: var(--espace-s);
-  margin: 0;
+  padding: var(--espace-xs) var(--espace-m);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
 }
 
 .centre-item {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.9rem var(--espace-m);
-  border-radius: var(--rayon-m);
-  background: var(--couleur-fond-page);
-  border: 1px solid var(--couleur-bordure);
+  gap: var(--espace-s);
+  padding-block: var(--espace-xs);
 }
+
+.centre-item + .centre-item { border-top: 1px solid var(--couleur-bordure); }
 
 .centre-point {
   width: 0.65rem;
@@ -79,8 +86,10 @@
 
 .centre-texte {
   display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
+  flex: 1;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 var(--espace-s);
 }
 
 .centre-nom {

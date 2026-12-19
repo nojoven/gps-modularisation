@@ -8,7 +8,7 @@
  */
 
 import { ROLES } from '../../donnees/processus.js';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.24';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.25';
 
 /**
  * Construit le fragment HTML/SVG de la mini-route du quiz et retourne les

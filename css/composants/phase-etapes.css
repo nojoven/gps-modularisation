@@ -13,7 +13,7 @@
   border: 1px solid var(--couleur-bordure);
   border-left: 2px solid var(--trait-role, var(--couleur-texte-secondaire));
   border-radius: var(--rayon-l);
-  padding: var(--espace-xl);
+  padding: var(--espace-m);
 }
 
 .etape-eclatee.est-etape-du-role {
@@ -22,7 +22,11 @@
 }
 
 .etape-eclatee-entete {
-  margin-bottom: var(--espace-l);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espace-s) var(--espace-m);
+  margin-bottom: var(--espace-s);
 }
 
 .etape-eclatee-titres {
@@ -30,7 +34,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--espace-s);
-  margin-bottom: var(--espace-xs);
 }
 
 .etape-eclatee-num {
@@ -64,54 +67,79 @@
 }
 
 .etape-eclatee-titre {
+  flex: 1 1 22rem;
   margin: 0;
   font-size: var(--taille-h3);
 }
 
-.etape-pieces-grille {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--espace-m);
+.etape-piece-porteur {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
 }
 
-.etape-piece {
+.etape-responsabilites {
+  border-block: 1px solid var(--couleur-bordure);
+  padding-block: var(--espace-s);
+}
+
+.etape-parcours {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) auto minmax(0, 1.1fr) auto minmax(0, 1.1fr) auto minmax(0, 1fr);
+  gap: var(--espace-s);
+  overflow-wrap: anywhere;
+}
+
+.etape-parcours:not(:has(.etape-piece-validation)) {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+.etape-fleche {
+  color: var(--couleur-indigo-fonce);
+  font-size: var(--taille-h3);
+  line-height: 1;
+  align-self: center;
+  justify-self: center;
+}
+
+.etape-pieces-grille, .etape-complements {
+  display: grid;
+  gap: var(--espace-s);
+  align-items: start;
+}
+
+.etape-pieces-grille {
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  margin-top: var(--espace-s);
+}
+
+.etape-pieces-grille .etape-piece {
   background: var(--couleur-fond-page);
   border: 1px solid var(--couleur-bordure);
   border-radius: var(--rayon-m);
-  padding: var(--espace-m);
+  padding: var(--espace-s) var(--espace-m);
 }
 
-.etape-piece-actions {
-  grid-column: span 2;
-}
-
-.etape-piece-titre {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: var(--taille-h4);
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--couleur-indigo-fonce);
-  margin-bottom: var(--espace-s);
-}
-
-.etape-piece-badges {
+.etape-libelle {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--espace-xs);
+  align-items: center;
+  gap: var(--espace-s);
+  font-size: var(--taille-h4);
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--couleur-indigo-fonce);
 }
 
-.etape-liste-puces {
-  display: grid;
-  gap: 0.45rem;
-}
-
+.etape-libelle svg { flex-shrink: 0; }
+.etape-piece:not(.etape-piece-porteur) .etape-libelle { margin-bottom: var(--espace-xs); }
+.etape-piece-badges { display: flex; flex-wrap: wrap; gap: var(--espace-xs); }
+.etape-liste-puces { display: grid; gap: var(--espace-xs); }
 .etape-liste-puces li {
   position: relative;
-  padding-left: 1rem;
-  line-height: 1.48;
+  padding-left: var(--espace-m);
+  max-width: var(--largeur-ligne-max);
+  line-height: 1.3;
 }
 
 .etape-liste-puces li::before {
@@ -127,31 +155,15 @@
 
 .etape-piece-texte {
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.3;
 }
 
-/* Avec deux pièces sur la dernière rangée, la réception occupe la place libre. */
-@media (min-width: 1025px) {
-  .etape-piece-reception:has(+ .etape-piece-relais) {
-    grid-column: span 2;
-  }
-}
-
-@media (min-width: 641px) and (max-width: 1024px) {
-  .etape-piece-reception + .etape-piece-relais {
-    grid-column: 1 / -1;
-  }
-}
-
-.etape-piece-reception .etape-piece-texte,
-.etape-piece-validation .etape-piece-texte {
-  font-size: var(--taille-petit);
-  line-height: 1.35;
-}
-
-.etape-piece-reception .badge-role {
+.etape-parcours .badge-role {
+  border-radius: var(--rayon-m);
+  display: inline-block;
+  max-width: 100%;
   padding: 0 var(--espace-s);
-  margin-bottom: var(--espace-xs);
+  font-size: inherit;
 }
 
 /* Connecteur de relais du livrable */
@@ -258,4 +270,8 @@
     line-height: 1;
     transform: rotate(90deg);
   }
+}
+
+.relais-bloc:not(.relais-final) :is(.relais-livrable-mobile, .relais-livrable-etiquette, .badge-role) {
+  font-size: var(--taille-texte);
 }

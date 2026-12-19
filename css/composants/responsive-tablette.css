@@ -8,6 +8,12 @@
   }
 }
 
+/* La languette doit tenir dans les marges latérales de 60 à 119 px. */
+@media (width < 1440px), (min-width: 1600px) {
+  .onglet-sommaire-ancre { flex-direction: column; }
+  .onglet-sommaire-ancre-libelle { writing-mode: vertical-rl; }
+}
+
 @media (max-width: 1386px) {
   .entete-barre {
     display: grid;
@@ -71,17 +77,11 @@
   }
 
   .hero-grille,
-  .centres-ensemble,
   .bloc-pourquoi-grille,
   .roles-haut-grille,
   .principe-grille,
   .avant-depart-grille {
     grid-template-columns: 1fr;
-  }
-
-  .carte-normandie-cadre {
-    aspect-ratio: 600 / 473;
-    min-height: 260px;
   }
 
   .logi-rangee {
@@ -92,10 +92,6 @@
     transform: rotate(90deg);
   }
 
-  .etape-pieces-grille {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .relais-bloc {
     grid-template-columns: 1fr;
     text-align: center;
@@ -103,10 +99,6 @@
 
   .relais-extremite {
     justify-self: center;
-  }
-
-  .dominos-grille {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .route-hero-pause {
