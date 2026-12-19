@@ -1,15 +1,16 @@
 # Joue les tests a chaque envoi, puis publie sur GitHub Pages :
 # - la branche main a la racine du site ;
 # - la branche dev dans le sous-dossier /dev/ (version de travail) ;
-# - la branche three dans le sous-dossier /three/ (essais Three.js).
-# Chaque envoi sur main, dev ou three republie les trois, apres tests.
+# - la branche three dans le sous-dossier /three/ (essais Three.js) ;
+# - la branche firstcleanup dans le sous-dossier /firstcleanup/.
+# Chaque envoi sur main, dev, three ou firstcleanup republie les quatre, apres tests.
 # Prerequis : Settings > Pages > Source : "GitHub Actions" ;
-# Settings > Environments > github-pages : branches main, dev et three autorisees.
+# Settings > Environments > github-pages : branches main, dev, three et firstcleanup autorisees.
 name: Tests et publication
 
 on:
   push:
-    branches: [main, dev, three]
+    branches: [main, dev, three, firstcleanup]
   pull_request:
   workflow_dispatch:
 
@@ -18,16 +19,18 @@ permissions:
   pages: write
   id-token: write
 
+# Les verifications des pull requests ont leur propre file : elles ne peuvent plus
+# annuler une publication lancee par un envoi sur main, dev, three ou firstcleanup.
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && format('verification-{0}', github.ref) || 'pages' }}
   cancel-in-progress: true
 
 jobs:
   tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - name: Tests unitaires
@@ -35,25 +38,25 @@ jobs:
 
   publication:
     needs: tests
-    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/three')
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/three' || github.ref == 'refs/heads/firstcleanup')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deploiement.outputs.page_url }}
     steps:
       - name: Copie de main (racine du site)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: main
           path: site
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - name: Tests de main (avant l'ajout de dev, pour ne pas les melanger)
         working-directory: site
         run: node --test
       - name: Copie de dev (sous-dossier /dev/)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: dev
           path: site/dev
@@ -61,16 +64,24 @@ jobs:
         working-directory: site/dev
         run: node --test
       - name: Copie de three (sous-dossier /three/)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: three
           path: site/three
       - name: Tests de three
         working-directory: site/three
         run: node --test
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - name: Copie de firstcleanup (sous-dossier /firstcleanup/)
+        uses: actions/checkout@v6
+        with:
+          ref: firstcleanup
+          path: site/firstcleanup
+      - name: Tests de firstcleanup
+        working-directory: site/firstcleanup
+        run: node --test
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - id: deploiement
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

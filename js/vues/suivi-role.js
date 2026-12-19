@@ -1,8 +1,8 @@
 /** Bandeau partagé des phases et de Vue d'ensemble. Le rôle seul est mémorisé dans l'onglet. */
-import { listerRoles, resumerRole, lireRoleChoisi, enregistrerRoleChoisi } from '../logique/roles.js';
-import { calculerSuiviRole } from '../logique/suivi-role.js?v=9.21';
-import { echapperHtml } from './accueil-roles-rendu.js?v=9.21';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.21';
+import { listerRoles, resumerRole, lireRoleChoisi, enregistrerRoleChoisi } from '../logique/roles.js?v=9.30';
+import { calculerSuiviRole } from '../logique/suivi-role.js?v=9.30';
+import { echapperHtml } from './echapper-html.js?v=9.30';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.30';
 
 function lienNavigation(destination, sens) {
   if (!destination) return '';
@@ -94,7 +94,7 @@ export function monterSuiviRole(hote, idPhase, surChangement) {
     selecteur.value = resume?.role.id ?? '';
     badge.hidden = commandes.hidden = !resume;
     badge.textContent = resume?.role.libelle ?? '';
-    badge.style.backgroundColor = resume?.role.couleur ?? '';
+    badge.dataset.teinte = resume?.role.id ?? '';
     lireAncre();
     surChangement(resume);
   }
@@ -140,11 +140,4 @@ export function monterSuiviRole(hote, idPhase, surChangement) {
       ciblerSuite();
     }
   }, { once: true });
-
-  // Pendant la lecture, les mêmes commandes restent accessibles sous le sommaire.
-  const section = document.getElementById('etapes-phase');
-  const observateur = new IntersectionObserver(([entree]) => {
-    hote.classList.toggle('suivi-en-lecture', entree.isIntersecting);
-  }, { rootMargin: '-160px 0px -150px 0px' });
-  observateur.observe(section);
 }

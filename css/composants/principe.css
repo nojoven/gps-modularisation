@@ -1,0 +1,52 @@
+/* Section sombre : Le principe à retenir */
+.principe-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.7fr);
+  gap: var(--espace-xl);
+  align-items: center;
+}
+
+.principe-titre {
+  font-size: var(--taille-h2);
+  line-height: 1.2;
+  color: var(--couleur-texte-sur-sombre);
+  margin-bottom: var(--espace-m);
+}
+
+.principe-texte {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--couleur-texte-secondaire-sombre);
+}
+
+.principe-visuel {
+  display: flex;
+  justify-content: center;
+}
+
+.principe-medaillon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-s);
+  width: 12.5rem;
+  height: 12.5rem;
+  border-radius: var(--rayon-pilule);
+  background: color-mix(in srgb, var(--phase-1) 20%, transparent);
+  border: 2px solid var(--couleur-lien-sur-sombre);
+  color: var(--couleur-texte-sur-sombre);
+}
+
+.principe-medaillon-num {
+  font-family: var(--police-titre);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--couleur-lien-sur-sombre);
+  line-height: 1;
+}
+
+.principe-medaillon-nom {
+  font-weight: 700;
+  font-size: 1.05rem;
+}

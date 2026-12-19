@@ -1,4 +1,4 @@
-/** Accueil : Sélecteur des 9 rôles, synthèse et bloc départ. */
+/** La modularisation : grille des neuf rôles et zone de synthèse. */
 
 .route-section-entete {
   margin-bottom: 1.25rem;
@@ -12,7 +12,7 @@
 
 .roles-sous-titre {
   margin: 0 0 0.35rem;
-  font-size: clamp(1.32rem, 1.15rem + 0.5vw, 1.65rem);
+  font-size: var(--taille-h3);
 }
 
 .roles-aide-texte {
@@ -79,20 +79,17 @@
   text-align: left;
   padding: 0;
   border-radius: var(--rayon-m);
-  background: var(--couleur-surface);
-  border: 2px solid var(--couleur-bordure);
+  background: var(--couleur-case-role);
+  border: 2px solid var(--trait-role);
   overflow: hidden;
   cursor: pointer;
   box-shadow: var(--ombre-carte);
-  transition: transform var(--duree-rapide) var(--courbe-standard),
-              box-shadow var(--duree-rapide) var(--courbe-standard),
-              border-color var(--duree-rapide) var(--courbe-standard);
+  transition: transform var(--duree-rapide) var(--courbe-standard);
 }
 
 .role-carte:hover {
   transform: translateY(-2px);
   box-shadow: var(--ombre-survol);
-  border-color: var(--couleur-encre);
 }
 
 .role-carte:active {
@@ -101,20 +98,19 @@
 
 .role-carte.est-concerne-etape,
 .role-carte.est-selectionne {
-  border-color: var(--couleur-encre);
-  box-shadow: 0 0 0 3px var(--couleur-indigo-survol), var(--ombre-elevee);
+  background: var(--couleur-indigo-survol);
+  box-shadow: 0 0 0 3px var(--couleur-indigo), var(--ombre-elevee);
 }
 
 .role-carte.est-concerne-phase {
-  border-width: 2.5px;
   box-shadow: var(--ombre-elevee);
 }
 
-.role-carte.est-concerne-phase-1 { border-color: var(--phase-1-texte); box-shadow: 0 0 0 3px var(--phase-1-fond), var(--ombre-carte); }
-.role-carte.est-concerne-phase-2 { border-color: var(--phase-2-texte); box-shadow: 0 0 0 3px var(--phase-2-fond), var(--ombre-carte); }
-.role-carte.est-concerne-phase-3 { border-color: var(--phase-3-texte); box-shadow: 0 0 0 3px var(--phase-3-fond), var(--ombre-carte); }
-.role-carte.est-concerne-phase-4 { border-color: var(--phase-4-texte); box-shadow: 0 0 0 3px var(--phase-4-fond), var(--ombre-carte); }
-.role-carte.est-concerne-phase-5 { border-color: var(--phase-5-texte); box-shadow: 0 0 0 3px var(--phase-5-fond), var(--ombre-carte); }
+.role-carte.est-concerne-phase-1 { box-shadow: 0 0 0 3px var(--phase-1-fond), var(--ombre-carte); }
+.role-carte.est-concerne-phase-2 { box-shadow: 0 0 0 3px var(--phase-2-fond), var(--ombre-carte); }
+.role-carte.est-concerne-phase-3 { box-shadow: 0 0 0 3px var(--phase-3-fond), var(--ombre-carte); }
+.role-carte.est-concerne-phase-4 { box-shadow: 0 0 0 3px var(--phase-4-fond), var(--ombre-carte); }
+.role-carte.est-concerne-phase-5 { box-shadow: 0 0 0 3px var(--phase-5-fond), var(--ombre-carte); }
 
 .role-carte-corps {
   display: flex;
@@ -149,81 +145,8 @@
 }
 
 .role-carte-votre-badge[hidden],
-.role-carte-phase-badge[hidden],
-.route-reponse[hidden] {
+.role-carte-phase-badge[hidden] {
   display: none;
-}
-
-/* La réponse suit le bord visible de la section, sous le menu et au-dessus
-   des commandes flottantes, même si les deux groupes sont éloignés. */
-.route-reponse {
-  position: sticky;
-  --marge-haute: 5rem;
-  --marge-basse: 5rem;
-  top: var(--marge-haute);
-  bottom: var(--marge-basse);
-  z-index: 10;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--espace-s) var(--espace-m);
-  padding: var(--espace-m);
-  border-radius: var(--rayon-m);
-  background: var(--couleur-surface);
-  border: 2px solid var(--couleur-indigo);
-  box-shadow: var(--ombre-elevee);
-  color: var(--couleur-encre);
-  font-size: var(--taille-petit);
-  line-height: 1.4;
-}
-
-.route-reponse.en-haut {
-  bottom: calc(100dvh - var(--marge-haute) - var(--hauteur-reponse));
-}
-
-.route-reponse.en-bas {
-  top: calc(100dvh - var(--marge-basse) - var(--hauteur-reponse));
-}
-
-.route-reponse-contenu,
-.route-reponse-liens {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--espace-s) var(--espace-m);
-}
-
-.route-reponse-contenu {
-  flex: 1 1 24rem;
-  justify-content: space-between;
-}
-
-.route-reponse-contenu > :first-child {
-  flex: 1 1 19rem;
-}
-
-.route-reponse a {
-  font-weight: 700;
-  color: var(--couleur-indigo-fonce);
-}
-
-.route-reponse .badge-role {
-  font-size: var(--taille-petit);
-}
-
-#ou-suis-je, #route-complete {
-  scroll-margin-top: 12rem;
-}
-
-@media (max-width: 640px) {
-  .route-reponse {
-    padding: var(--espace-s);
-    --marge-basse: 7rem;
-  }
-
-  #ou-suis-je {
-    scroll-margin-top: 21rem;
-  }
 }
 
 .role-carte-bandeau {
@@ -232,7 +155,8 @@
   justify-content: space-between;
   padding: 0.55rem 0.9rem;
   color: var(--couleur-encre);
-  border-bottom: 1px solid rgba(25, 25, 41, 0.1);
+  background: var(--couleur-case-role);
+  border-bottom: 1px solid var(--trait-role);
 }
 
 .role-carte-picto {
@@ -251,7 +175,7 @@
 
 .role-carte-nom {
   font-weight: 700;
-  font-size: var(--taille-petit);
+  font-size: var(--taille-h4);
   color: var(--couleur-encre);
   line-height: 1.3;
 }
@@ -296,7 +220,7 @@
 
 .role-synthese-compteur {
   margin: var(--espace-s) 0 0.25rem;
-  font-size: 1.45rem;
+  font-size: var(--taille-h3);
 }
 
 .role-synthese-meta {
@@ -321,8 +245,7 @@
   border: 1px solid var(--couleur-bordure);
   color: var(--couleur-encre);
   text-decoration: none;
-  transition: transform var(--duree-rapide) var(--courbe-standard),
-              border-color var(--duree-rapide) var(--courbe-standard);
+  transition: transform var(--duree-rapide) var(--courbe-standard);
 }
 
 .role-etape-lien:hover {
@@ -343,6 +266,7 @@
 
 .role-etape-num.est-controle {
   color: var(--couleur-orange-texte);
+  background-color: var(--couleur-orange-fond);
 }
 
 .role-etape-intitule {
@@ -378,4 +302,21 @@
 
 .route-fusionnee-bloc {
   margin-bottom: 1.15rem;
+}
+
+.roles-grille > .role-synthese { grid-column: 1 / -1; }
+@media (min-width: 1200px) {
+  .roles-zone-bloc:has(.est-selectionne) {
+    display: grid;
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    column-gap: var(--espace-l);
+    align-items: start;
+  }
+  .roles-haut-grille { grid-column: 1 / -1; }
+  .roles-grille:has(.est-selectionne) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+  }
+  .roles-grille:has(.est-selectionne) .role-carte-corps { padding: var(--espace-s); }
+  .roles-grille:has(.est-selectionne) .role-carte-bandeau { padding-block: var(--espace-xs); }
 }

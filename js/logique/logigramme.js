@@ -16,12 +16,12 @@ import {
   PHASES,
   ROLES,
   DESTINATAIRES_COLLECTIFS
-} from '../../donnees/processus.js';
-import { QUI_FAIT_QUOI, STATUTS_DE_VALIDATION } from '../../donnees/kit.js';
-import { VALIDATION_PAR_ETAPE } from '../../donnees/responsabilites.js';
+} from '../../donnees/processus.js?v=9.30';
+import { QUI_FAIT_QUOI, STATUTS_DE_VALIDATION } from '../../donnees/kit.js?v=9.30';
+import { VALIDATION_PAR_ETAPE } from '../../donnees/responsabilites.js?v=9.30';
 import {
   phaseParId, etapesDeLaPhase, etapeParNumero, phaseSuivante, roleParId, urlDeLaPhase
-} from './navigation.js';
+} from './navigation.js?v=9.30';
 
 /** Destinations de reprise par poste, à renseigner après arbitrage. */
 const ETAPES_RETOUR_SI_REFUS = Object.freeze({});
@@ -113,7 +113,7 @@ export function construireRangeeLogigramme(
     const roleCouleur = idRoleCouleur
       ? roleParId(idRoleCouleur, roles, collectifs)
       : porteurs[0];
-    const couleurPrincipale = roleCouleur?.couleur ?? '#EFEFFE';
+    const couleurPrincipale = roleCouleur?.couleur ?? 'var(--couleur-surface-teintee)';
     const estControle = Boolean(etape.estPointDeControle);
 
     return {
@@ -125,6 +125,7 @@ export function construireRangeeLogigramme(
         estControle && POSTES_AVEC_REVUE_KIT.includes(etape.numero),
       porteurs,
       couleurPrincipale,
+      rolePrincipal: roleCouleur?.id ?? '',
       actions: (etape.actions ?? []).map((a) => nettoyerTexteEtape(a, etape.numero)),
       moyens: [...(etape.moyens ?? [])],
       livrable: complement ? complement.livrable : '',

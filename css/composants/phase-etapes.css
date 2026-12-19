@@ -8,22 +8,24 @@
 }
 
 .etape-eclatee {
-  scroll-margin-top: 8.8rem;
+  scroll-margin-top: var(--marge-defilement-section);
   background: var(--couleur-surface);
-  border: 1px solid var(--couleur-bordure);
-  border-left: 6px solid var(--couleur-case-role, var(--couleur-indigo));
+  border: 2px solid var(--trait-role);
   border-radius: var(--rayon-l);
-  padding: var(--espace-xl);
-  box-shadow: var(--ombre-carte);
+  padding: var(--espace-m);
 }
 
 .etape-eclatee.est-etape-du-role {
-  border-color: var(--couleur-encre);
+  outline: 2px solid var(--couleur-indigo);
   box-shadow: 0 0 0 3px var(--couleur-indigo-survol), var(--ombre-elevee);
 }
 
 .etape-eclatee-entete {
-  margin-bottom: var(--espace-l);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espace-s) var(--espace-m);
+  margin-bottom: var(--espace-s);
 }
 
 .etape-eclatee-titres {
@@ -31,7 +33,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--espace-s);
-  margin-bottom: var(--espace-xs);
 }
 
 .etape-eclatee-num {
@@ -41,14 +42,8 @@
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--couleur-surface);
-  background: var(--couleur-indigo);
+  background: var(--texte-phase);
 }
-
-.etape-num-phase-1 { background: var(--phase-1-texte); }
-.etape-num-phase-2 { background: var(--phase-2-texte); }
-.etape-num-phase-3 { background: var(--phase-3-texte); }
-.etape-num-phase-4 { background: var(--phase-4-texte); }
-.etape-num-phase-5 { background: var(--phase-5-texte); }
 
 .etape-badge-role-actif {
   padding: 0.2rem 0.65rem;
@@ -56,7 +51,7 @@
   background: var(--couleur-indigo-survol);
   border: 1px solid var(--couleur-indigo);
   color: var(--couleur-indigo-fonce);
-  font-size: 0.82rem;
+  font-size: var(--taille-badge);
   font-weight: 700;
 }
 
@@ -65,54 +60,79 @@
 }
 
 .etape-eclatee-titre {
+  flex: 1 1 22rem;
   margin: 0;
-  font-size: 1.45rem;
+  font-size: var(--taille-h3);
+}
+
+.etape-piece-porteur {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+}
+
+.etape-responsabilites {
+  border-block: 1px solid var(--trace-phase);
+  padding-block: var(--espace-s);
+}
+
+.etape-parcours {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) auto minmax(0, 1.1fr) auto minmax(0, 1.1fr) auto minmax(0, 1fr);
+  gap: var(--espace-s);
+  overflow-wrap: anywhere;
+}
+
+.etape-parcours:not(:has(.etape-piece-validation)) {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+.etape-fleche {
+  color: var(--texte-phase);
+  font-size: var(--taille-h3);
+  line-height: 1;
+  align-self: center;
+  justify-self: center;
+}
+
+.etape-pieces-grille, .etape-complements {
+  display: grid;
+  gap: var(--espace-s);
+  align-items: start;
 }
 
 .etape-pieces-grille {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--espace-m);
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  margin-top: var(--espace-s);
 }
 
-.etape-piece {
-  background: var(--couleur-fond-page);
-  border: 1px solid var(--couleur-bordure);
+.etape-pieces-grille .etape-piece {
+  background: var(--fond-phase);
+  border: 1px solid var(--trace-phase);
   border-radius: var(--rayon-m);
-  padding: var(--espace-m);
+  padding: var(--espace-s) var(--espace-m);
 }
 
-.etape-piece-actions {
-  grid-column: span 2;
-}
-
-.etape-piece-titre {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.84rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--couleur-indigo-fonce);
-  margin-bottom: var(--espace-s);
-}
-
-.etape-piece-badges {
+.etape-libelle {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--espace-xs);
+  align-items: center;
+  gap: var(--espace-s);
+  font-size: var(--taille-h4);
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--texte-phase);
 }
 
-.etape-liste-puces {
-  display: grid;
-  gap: 0.45rem;
-}
-
+.etape-libelle svg { flex-shrink: 0; }
+.etape-piece:not(.etape-piece-porteur) .etape-libelle { margin-bottom: var(--espace-xs); }
+.etape-piece-badges { display: flex; flex-wrap: wrap; gap: var(--espace-xs); }
+.etape-liste-puces { display: grid; gap: var(--espace-xs); }
 .etape-liste-puces li {
   position: relative;
-  padding-left: 1rem;
-  line-height: 1.48;
+  padding-left: var(--espace-m);
+  max-width: var(--largeur-ligne-max);
+  line-height: 1.3;
 }
 
 .etape-liste-puces li::before {
@@ -123,36 +143,20 @@
   width: 0.38rem;
   height: 0.38rem;
   border-radius: var(--rayon-pilule);
-  background: var(--couleur-indigo);
+  background: var(--trace-phase);
 }
 
 .etape-piece-texte {
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.3;
 }
 
-/* Avec deux pièces sur la dernière rangée, la réception occupe la place libre. */
-@media (min-width: 1025px) {
-  .etape-piece-reception:has(+ .etape-piece-relais) {
-    grid-column: span 2;
-  }
-}
-
-@media (min-width: 641px) and (max-width: 1024px) {
-  .etape-piece-reception + .etape-piece-relais {
-    grid-column: 1 / -1;
-  }
-}
-
-.etape-piece-reception .etape-piece-texte,
-.etape-piece-validation .etape-piece-texte {
-  font-size: var(--taille-petit);
-  line-height: 1.35;
-}
-
-.etape-piece-reception .badge-role {
+.etape-parcours .badge-role {
+  border-radius: var(--rayon-m);
+  display: inline-block;
+  max-width: 100%;
   padding: 0 var(--espace-s);
-  margin-bottom: var(--espace-xs);
+  font-size: inherit;
 }
 
 /* Connecteur de relais du livrable */
@@ -163,8 +167,8 @@
   gap: var(--espace-m);
   padding: var(--espace-m) var(--espace-l);
   border-radius: var(--rayon-m);
-  background: var(--couleur-surface);
-  border: 1px dashed var(--couleur-indigo);
+  background: var(--fond-phase);
+  border: 1px dashed var(--trace-phase);
 }
 
 .relais-piste {
@@ -181,7 +185,7 @@
   right: 1.4rem;
   top: 50%;
   height: 2px;
-  background: var(--couleur-indigo);
+  background: var(--trace-phase);
   opacity: 0.4;
 }
 
@@ -194,17 +198,17 @@
   gap: 0.45rem;
   padding: 0.4rem 0.9rem;
   border-radius: var(--rayon-pilule);
-  background: var(--couleur-indigo-survol);
-  border: 1.5px solid var(--couleur-indigo);
+  background: var(--couleur-surface);
+  border: 1.5px solid var(--trace-phase);
   color: var(--couleur-encre);
   font-size: 0.9rem;
 }
 
 .relais-livrable-etiquette {
-  font-size: 0.78rem;
+  font-size: var(--taille-badge);
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--couleur-indigo-fonce);
+  color: var(--texte-phase);
 }
 
 .relais-livrable-nom {
@@ -217,7 +221,7 @@
   margin-left: auto;
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--couleur-indigo-fonce);
+  color: var(--texte-phase);
 }
 
 /* Le départ et l'arrivée restent lisibles même pour deux porteurs ou sans animation. */
@@ -259,4 +263,8 @@
     line-height: 1;
     transform: rotate(90deg);
   }
+}
+
+.relais-bloc:not(.relais-final) :is(.relais-livrable-mobile, .relais-livrable-etiquette, .badge-role) {
+  font-size: var(--taille-texte);
 }

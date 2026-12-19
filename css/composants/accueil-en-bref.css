@@ -1,7 +1,6 @@
-/** Accueil : INNOPIA en bref, carte de Normandie, trois temps et règle IA. */
+/** Accueil : INNOPIA en bref, carte de Normandie, règle IA. */
 
 /* Optimisation de rendu sur les longues sections statiques de l'accueil */
-#ce-que-ce-nest-pas,
 #ou-suis-je,
 #commencer-itineraire {
   content-visibility: auto;
@@ -9,24 +8,30 @@
 }
 
 /* Section 1 : Carte officielle des quatre centres normands + liste identique */
+@media (min-width: 1220px) {
+  #innopia-en-bref .conteneur {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--espace-xl);
+  }
+  .centres-ensemble { grid-area: 1 / 2 / 4 / 3; }
+}
+
 .centres-ensemble {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
-  gap: 1.5rem;
-  align-items: stretch;
-  margin-bottom: 1.5rem;
+  gap: var(--espace-s);
 }
 
 .carte-normandie-cadre {
   position: relative;
   margin: 0;
   padding: 0;
-  min-height: 360px;
+  aspect-ratio: 600 / 473;
   border-radius: var(--rayon-l);
   overflow: hidden;
-  background: #DCEBF5;
+  background: var(--carte-mer);
   border: 1px solid var(--couleur-bordure);
-  box-shadow: var(--ombre-carte);
 }
 
 .carte-normandie-svg-wrap {
@@ -56,20 +61,20 @@
 
 /* Liste texte des quatre centres présentés strictement à l'identique */
 .centres-liste-texte {
-  display: grid;
-  gap: var(--espace-s);
-  margin: 0;
+  padding: var(--espace-xs) var(--espace-m);
+  border-radius: var(--rayon-m);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure);
 }
 
 .centre-item {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.9rem var(--espace-m);
-  border-radius: var(--rayon-m);
-  background: var(--couleur-fond-page);
-  border: 1px solid var(--couleur-bordure);
+  gap: var(--espace-s);
+  padding-block: var(--espace-xs);
 }
+
+.centre-item + .centre-item { border-top: 1px solid var(--couleur-bordure); }
 
 .centre-point {
   width: 0.65rem;
@@ -81,8 +86,10 @@
 
 .centre-texte {
   display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
+  flex: 1;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 var(--espace-s);
 }
 
 .centre-nom {
@@ -98,85 +105,7 @@
   line-height: 1.35;
 }
 
-.trois-temps-bloc {
-  position: relative;
-}
-
-.trois-temps-connecteur {
-  margin-bottom: var(--espace-s);
-}
-
-.trois-temps-ligne-svg {
-  display: block;
-  width: 100%;
-  height: 24px;
-}
-
-.trois-temps-grille {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
-}
-
-.panneau-eclate {
-  background: var(--couleur-fond-page);
-  border: 1px solid var(--couleur-bordure);
-  border-top: 4px solid var(--couleur-indigo);
-  border-radius: var(--rayon-m);
-  padding: 1.15rem 1.25rem;
-  box-shadow: var(--ombre-carte);
-  transition: transform var(--duree-normale) var(--courbe-standard),
-              box-shadow var(--duree-normale) var(--courbe-standard);
-}
-
-.panneau-eclate[data-panneau-eclate="2"] {
-  border-top-color: var(--phase-2);
-}
-
-.panneau-eclate[data-panneau-eclate="3"] {
-  border-top-color: var(--phase-5);
-}
-
-.panneau-eclate:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--ombre-survol);
-}
-
-.panneau-eclate-entete {
-  display: flex;
-  align-items: baseline;
-  gap: 0.7rem;
-  margin-bottom: var(--espace-s);
-}
-
-.panneau-eclate-num {
-  font-family: var(--police-titre);
-  font-size: 1.9rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--couleur-indigo-fonce);
-  opacity: 0.85;
-}
-
-.panneau-eclate[data-panneau-eclate="2"] .panneau-eclate-num {
-  color: var(--phase-2-texte);
-}
-
-.panneau-eclate[data-panneau-eclate="3"] .panneau-eclate-num {
-  color: var(--phase-5-texte);
-}
-
-.panneau-eclate-titre {
-  margin: 0;
-  font-size: 1.18rem;
-}
-
-.panneau-eclate-texte {
-  margin: 0;
-  color: var(--couleur-texte-secondaire);
-}
-
-/* Section 3 : Section sombre autonome « Pourquoi INNOPIA » + schéma IA / Humain */
+/* Section sombre autonome « Pourquoi INNOPIA » + schéma IA / Humain */
 .bloc-pourquoi-grille {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -213,11 +142,11 @@
   border-radius: var(--rayon-m);
   background: var(--couleur-surface-sombre);
   border: 1px solid var(--couleur-bordure-sombre);
-  border-left: 5px solid var(--couleur-indigo-sur-sombre);
+  border-left: 5px solid var(--phase-1-sur-sombre);
 }
 
 .citation-carte-sombre-ambition {
-  border-left-color: var(--couleur-phase-2-sur-sombre);
+  border-left-color: var(--phase-2-sur-sombre);
 }
 
 .citation-etiquette-sombre {
@@ -231,7 +160,7 @@
 }
 
 .citation-carte-sombre-ambition .citation-etiquette-sombre {
-  color: var(--couleur-phase-2-texte-sombre);
+  color: var(--phase-2-sur-sombre);
 }
 
 .citation-texte-sombre {
@@ -244,6 +173,7 @@
 }
 
 .regle-ia-visuel {
+  container-type: inline-size;
   margin: 0;
   padding: var(--espace-m);
   border-radius: var(--rayon-l);
@@ -289,5 +219,42 @@
 @media (min-width: 1600px) {
   .citations-sombres-grille {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.carte-numero { display: none; }
+
+@media (width < 641px) {
+  .carte-normandie__noms-departements,
+  .carte-normandie__centre text:not(.carte-numero) { display: none; }
+  .carte-normandie__centre circle { r: 27px; }
+  .carte-numero {
+    display: block;
+    font-size: 36px;
+  }
+  .centre-item .centre-point {
+    display: grid;
+    place-items: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    margin-top: 0;
+    color: var(--couleur-surface);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .centres-liste-texte { counter-reset: centre; }
+  .centre-item { counter-increment: centre; }
+  .centre-point::before { content: counter(centre); }
+}
+
+/* 11,5 unités sur 380 donnent 14 px à partir de 463 px de largeur utile. */
+.ia-vertical { display: none; }
+
+@container (width < 463px) {
+  .ia-horizontal { display: none; }
+  .ia-vertical {
+    display: block;
+    max-width: 272px;
+    margin-inline: auto;
   }
 }

@@ -9,18 +9,8 @@
  *  3. Commande de production à partir des feuilles modules (étape 12, mail M6).
  */
 
-import { ROLES } from '../../donnees/processus.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.21';
-
-/**
- * Retourne la couleur officielle d'un rôle depuis `donnees/processus.js`.
- *
- * @param {string} idRole Identifiant du rôle.
- * @returns {string} Couleur hexadécimale officielle.
- */
-function couleurRole(idRole) {
-  return ROLES.find((r) => r.id === idRole)?.couleur ?? '#EFEFFE';
-}
+import { ROLES } from '../../donnees/processus.js?v=9.30';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.30';
 
 /**
  * Retourne le libellé officiel d'un rôle depuis `donnees/processus.js`.
@@ -130,7 +120,7 @@ export function monterSchemaIdentifier(conteneur) {
             <h4>Grille de conformité de ressource pédagogique</h4>
             <p>
               Portée par le
-              <span class="badge-role" style="background-color: ${echapperHtml(couleurRole('controleur'))};">
+              <span class="badge-role" data-teinte="controleur">
                 ${echapperHtml(libelleRole('controleur'))}
               </span>
               : chaque ressource est conforme, ou rejetée avec motif.
@@ -162,9 +152,9 @@ export function monterSchemaIdentifier(conteneur) {
             <h3>La commande de production (étape 12)</h3>
             <p>
               Le
-              <span class="badge-role" style="background-color: ${echapperHtml(couleurRole('pilote'))};">${echapperHtml(libelleRole('pilote'))}</span>
+              <span class="badge-role" data-teinte="pilote">${echapperHtml(libelleRole('pilote'))}</span>
               commande au
-              <span class="badge-role" style="background-color: ${echapperHtml(couleurRole('concepteur'))};">${echapperHtml(libelleRole('concepteur'))}</span>
+              <span class="badge-role" data-teinte="concepteur">${echapperHtml(libelleRole('concepteur'))}</span>
               les <strong>CAPSULES</strong> et <strong>NON CAPSULES</strong> à produire, identifiées dans les feuilles modules du tableau de modularisation à l'étape 6 (mail M6).
             </p>
           </div>

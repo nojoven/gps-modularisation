@@ -10,14 +10,11 @@
   height: 2.35rem;
   padding: 0;
   border-radius: var(--rayon-s);
-  border: 1px solid var(--couleur-bordure-forte);
+  border: 2px solid var(--couleur-bordure-forte);
   background: var(--couleur-surface);
   color: var(--couleur-encre);
   cursor: pointer;
-  transition: transform var(--duree-rapide) var(--courbe-standard),
-              background-color var(--duree-rapide) var(--courbe-standard),
-              border-color var(--duree-rapide) var(--courbe-standard),
-              color var(--duree-rapide) var(--courbe-standard);
+  transition: transform var(--duree-rapide) var(--courbe-standard);
 }
 
 .bouton-icone:hover {
@@ -58,7 +55,7 @@
   right: 0;
   padding: 0.3rem 0.6rem;
   border-radius: var(--rayon-s);
-  background: var(--couleur-encre);
+  background: var(--couleur-surface-sombre);
   color: var(--couleur-texte-sur-sombre);
   font-family: var(--police-texte);
   font-size: 0.78rem;
@@ -97,7 +94,7 @@
   gap: 0.4rem;
   min-height: 44px;
   background: var(--couleur-surface);
-  border: 1px solid var(--couleur-bordure-forte);
+  border: 2px solid var(--couleur-bordure-forte);
   border-radius: var(--rayon-s);
   padding: 0.4rem 0.75rem;
   font: inherit;
@@ -115,15 +112,12 @@
   gap: var(--espace-s);
   padding: 0.65rem 1.15rem;
   border-radius: var(--rayon-s);
-  border: 1.5px solid transparent;
+  border: 2px solid transparent;
   font: inherit;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: transform var(--duree-rapide) var(--courbe-standard),
-              background-color var(--duree-rapide) var(--courbe-standard),
-              border-color var(--duree-rapide) var(--courbe-standard),
-              box-shadow var(--duree-rapide) var(--courbe-standard);
+  transition: transform var(--duree-rapide) var(--courbe-standard);
 }
 
 .bouton:hover {
@@ -133,7 +127,7 @@
 .bouton-principal {
   background: var(--couleur-indigo);
   color: var(--couleur-surface);
-  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.24);
+  box-shadow: 0 2px 6px rgba(25, 25, 41, 0.24);
 }
 
 .bouton-principal:hover {
@@ -161,7 +155,7 @@
 }
 
 .bouton[disabled] {
-  opacity: 0.55;
+  opacity: 1;
   cursor: not-allowed;
   transform: none;
 }
@@ -207,7 +201,6 @@
   margin-bottom: var(--espace-xl);
   border: 1px solid var(--couleur-bordure);
   border-left-width: 7px;
-  box-shadow: var(--ombre-carte);
 }
 
 .bandeau-phase-1 { background: var(--phase-1-fond); border-left-color: var(--phase-1); }
@@ -249,17 +242,8 @@
 /* --- Cartes, étapes, badges de rôle et losange --- */
 .carte {
   background: var(--couleur-surface);
-  border: 1px solid var(--couleur-bordure);
   border-radius: var(--rayon-m);
   padding: var(--espace-l);
-  box-shadow: var(--ombre-carte);
-  transition: transform var(--duree-normale) var(--courbe-standard),
-              box-shadow var(--duree-normale) var(--courbe-standard);
-}
-
-.carte:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--ombre-survol);
 }
 
 .badge-controle {
@@ -296,15 +280,6 @@
   border: 1px solid rgba(25, 25, 41, 0.14);
 }
 
-.navigation-phases {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--espace-m);
-  margin-top: var(--espace-xl);
-  padding-top: var(--espace-l);
-  border-top: 1px solid var(--couleur-bordure);
-}
 
 /* Sur-titres et chapeaux de section communs aux huit pages */
 .section-surtitre {
@@ -337,7 +312,6 @@
   background: var(--phase-1-fond);
   border: 1px solid var(--couleur-bordure);
   border-left: 6px solid var(--phase-1);
-  box-shadow: var(--ombre-carte);
 }
 
 .depart-visuel {
@@ -372,7 +346,7 @@
 .depart-contenu h2,
 .depart-titre {
   margin: 0 0 var(--espace-xs);
-  font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.7rem);
+  font-size: var(--taille-h2);
 }
 
 .depart-texte {

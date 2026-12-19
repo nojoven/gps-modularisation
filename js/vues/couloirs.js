@@ -1,8 +1,8 @@
 /** Vue commune aux couloirs SVG, à la fiche annoncée et à la liste mobile. */
-import { PHASES } from '../../donnees/processus.js';
-import { TEXTES_COULOIRS as t } from '../../donnees/couloirs.js?v=9.21';
-import { construireCouloirs } from '../logique/couloirs.js?v=9.21';
-import { echapperHtml as h } from './accueil-roles-rendu.js?v=9.21';
+import { PHASES } from '../../donnees/processus.js?v=9.30';
+import { TEXTES_COULOIRS as t } from '../../donnees/couloirs.js?v=9.30';
+import { construireCouloirs } from '../logique/couloirs.js?v=9.30';
+import { echapperHtml as h } from './echapper-html.js?v=9.30';
 
 const { roles, relais } = construireCouloirs();
 const x = n => 325 + (n - 1) * 43;
@@ -10,8 +10,8 @@ const y = id => 63 + roles.findIndex(r => r.id === id) * 44;
 const positions = e => e.porteurs.map(r => y(r.id));
 
 function ligne(role) {
-  return `<g data-ligne="${h(role.id)}" transform="translate(0 ${y(role.id)})">
-    <rect x="3" y="-20" width="1194" height="40" rx="8" fill="${h(role.couleur)}" />
+  return `<g data-ligne="${h(role.id)}" data-teinte="${h(role.id)}" transform="translate(0 ${y(role.id)})">
+    <rect x="3" y="-20" width="1194" height="40" rx="8" fill="${h(role.couleur)}" stroke="${h(role.trait)}" stroke-width="2" />
     <text x="15" y="6">${h(role.libelle)}</text>
     <text class="couloir-moi" x="15" y="15">${h(t.votre)}</text>
     <path class="couloir-reception" d="M288 -7l8 7-8 7"/>
@@ -22,8 +22,9 @@ function bloc(e) {
   const forme = e.controle
     ? '<path class="couloir-controle" d="M0 -19L19 0 0 19 -19 0Z"/>'
     : '<rect x="-16" y="-15" width="32" height="30" rx="7"/>';
-  return `<g data-bloc="${e.numero}" transform="translate(${x(e.numero)} 0)">
-    ${positions(e).map((cy,i) => `<g data-hauteur="${cy}" opacity="${i ? 0 : 1}" transform="translate(0 63)">
+  const phase = PHASES.find(p => p.etapes.includes(e.numero));
+  return `<g data-phase="${phase.numero}" data-bloc="${e.numero}" transform="translate(${x(e.numero)} 0)">
+    ${positions(e).map((cy,i) => `<g data-hauteur="${cy}" visibility="${i ? 'hidden' : 'visible'}" transform="translate(0 63)">
       ${forme}<text text-anchor="middle" y="6">${e.numero}</text></g>`).join('')}
   </g>`;
 }
@@ -59,7 +60,7 @@ function schema() {
     <defs>
       <marker id="pointe-relais" orient="auto" markerUnits="userSpaceOnUse"
         markerWidth="7" markerHeight="11" refX="7" refY="5.5">
-        <path d="M0 0L7 5.5 0 11Z" fill="var(--couleur-encre)"/>
+        <path d="M0 0L7 5.5 0 11Z" fill="var(--couleur-texte-secondaire)"/>
       </marker>
     </defs>
     <title id="titre-plan">${h(t.titre)}</title>
@@ -68,18 +69,18 @@ function schema() {
       <rect width="${p.etapes.length*43-3}" height="34" rx="7" fill="var(--phase-${p.numero}-fond)"/>
       <text x="${p.etapes.length*21.5}" y="23" text-anchor="middle" fill="var(--phase-${p.numero}-texte)">${h(p.nom)}</text></g>`).join('')}
     <path class="couloir-axe" d="M325 63H1142"/>
-    <g class="couloir-grille" opacity="0">
+    <g class="couloir-grille" visibility="hidden">
       ${roles.map(ligne).join('')}
       <g class="couloir-traces">${relais.map(traces).join('')}</g>
     </g>
-    ${[0,1].map(() => `<path class="couloir-dossier" opacity="0" d="M-12 -10h9l4 4h11v16h-24Z"/>`).join('')}
+    ${[0,1].map(() => `<path class="couloir-dossier" visibility="hidden" d="M-12 -10h9l4 4h11v16h-24Z"/>`).join('')}
     ${relais.map(bloc).join('')}
   </svg>`;
 }
 
 function badges(e) {
   return e.porteurs.map(r => `<span class="badge-role" data-porteur="${h(r.id)}"
-    style="background-color:${h(r.couleur)}">${h(r.libelle)}</span>`).join(', ');
+    data-teinte="${h(r.id)}">${h(r.libelle)}</span>`).join(', ');
 }
 
 function details(e) {
@@ -103,11 +104,12 @@ export function ficheCouloir(e) {
 function carte(e) {
   const phase = PHASES.find(p => p.etapes.includes(e.numero));
   const titre = phase.etapes[0] === e.numero ? `<h3>${h(phase.nom)}</h3>` : '';
+  const destinataire = e.cibles.length === 1 ? ` data-teinte="${h(e.cibles[0])}"` : '';
   return `<li data-carte="${e.numero}">
     ${titre}
     <strong>${h(t.etape)} ${e.numero}, ${h(e.titre)}</strong>
     <div>${badges(e)}</div>
-    <span data-passe>${h(t.passe)} : ${h(e.passe)}</span>
+    <span data-passe${destinataire}>${h(t.passe)} : ${h(e.passe)}</span>
     ${note(e)}
     <details><summary>${h(t.livrable)} · ${h(t.critere)}</summary>${details(e)}</details>
   </li>`;
@@ -145,6 +147,9 @@ export function vueCouloirs(section) {
   function suivre(id) {
     role = id;
     const choisi = roles.find(r => r.id === role);
+    const traces = section.querySelector('.couloir-traces');
+    if (choisi) traces.dataset.teinte = choisi.id;
+    else delete traces.dataset.teinte;
     section.querySelector('.couloir-suivi').textContent = choisi
       ? `${t.votre} · ${choisi.libelle}` : t.sansRole;
     lignes.forEach(l => l.classList.toggle('choisi', l.dataset.ligne === role));
@@ -164,12 +169,15 @@ export function vueCouloirs(section) {
     section.dataset.temps = n;
     section.querySelector('.couloir-plan').setAttribute('viewBox', n < 0 ? '0 0 1200 100' : '0 0 1200 440');
     const e = relais[Math.min(n,20)-1];
-    section.querySelector('.couloir-fiche').innerHTML = e ? ficheCouloir(e) : h(n ? t.route : t.couloirs);
+    const fiche = section.querySelector('.couloir-fiche');
+    fiche.innerHTML = e ? ficheCouloir(e) : h(n ? t.route : t.couloirs);
+    if (e) fiche.dataset.teinte = n === 21 ? e.cibles[0] : e.porteurs[0].id;
+    else delete fiche.dataset.teinte;
     if (n === 21) {
       const arrivee = document.createElement('span');
       arrivee.className = 'couloir-arrivee';
       arrivee.textContent = e.passe;
-      section.querySelector('.couloir-fiche').append(arrivee);
+      fiche.append(arrivee);
     }
     cartes.forEach((c,i) => {
       const actif = i+1 === e?.numero;

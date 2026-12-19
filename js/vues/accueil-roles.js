@@ -1,20 +1,21 @@
 /** Consultation croisée des étapes, phases et rôles, sans persistance du choix. */
-import { construireFicheRole } from '../logique/fiche-role.js?v=9.21';
-import { rendreFicheRoleHtml } from './fiche-role.js?v=9.21';
-import { basculerSelection } from '../logique/selection-route.js';
-import { listerRoles, enregistrerRoleChoisi } from '../logique/roles.js';
+import { TITRE_ROUTE_ET_ROLE } from '../../donnees/page-modularisation.js?v=9.30';
+import { construireFicheRole } from '../logique/fiche-role.js?v=9.30';
+import { rendreFicheRoleHtml } from './fiche-role.js?v=9.30';
+import { basculerSelection } from '../logique/selection-route.js?v=9.30';
+import { listerRoles, enregistrerRoleChoisi } from '../logique/roles.js?v=9.30';
 import {
   monterRoute,
   surlignerEtapesRoute,
   marquerPhaseRolesActive
-} from './route.js?v=9.21';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.21';
+} from './route.js?v=9.30';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.30';
+import { echapperHtml } from './echapper-html.js?v=9.30';
 import {
-  echapperHtml,
   rendreCartesRolesHtml,
   rendreReponseHtml,
   rendreInvitationRoleHtml
-} from './accueil-roles-rendu.js?v=9.21';
+} from './accueil-roles-rendu.js?v=9.30';
 
 /**
  * Monte la route et les cartes. Seul le bouton de suivi enregistre un rôle.
@@ -37,7 +38,7 @@ export function monterSectionRouteEtRole(conteneur) {
       <div class="conteneur">
         <div class="route-section-entete">
           <p class="section-surtitre">L'itinéraire complet · Où suis-je ?</p>
-          <h2 id="titre-route-et-role">La route des cinq phases et votre rôle</h2>
+          <h2 id="titre-route-et-role">${echapperHtml(TITRE_ROUTE_ET_ROLE)}</h2>
           <p class="chapeau roles-chapeau">
             Cliquez sur une étape pour voir qui intervient, ou sur un rôle pour voir ses étapes.
           </p>
@@ -76,10 +77,9 @@ export function monterSectionRouteEtRole(conteneur) {
           <div id="ou-suis-je" class="roles-grille roles-grille-compacte" role="group" aria-label="Les neuf rôles officiels du processus">
             ${cartesRolesHtml}
           </div>
-        </div>
-
-        <div class="role-synthese" data-role-synthese>
-          ${rendreInvitationRoleHtml()}
+          <div class="role-synthese" data-role-synthese>
+            ${rendreInvitationRoleHtml()}
+          </div>
         </div>
       </div>
     </section>
@@ -91,18 +91,23 @@ export function monterSectionRouteEtRole(conteneur) {
   const reponse = conteneur.querySelector('[data-reponse]');
   const contenu = reponse.querySelector('[data-contenu]');
   let selection = null;
+  const grille = conteneur.querySelector('#ou-suis-je');
+  const zoneRoles = grille.parentElement;
+  const bureau = window.matchMedia('(min-width: 1200px)');
 
-  // Si la barre masquerait le bouton, la placer au bord opposé de la fenêtre.
-  function degagerBouton(bouton) {
-    if (!bouton || reponse.hidden || reponse.contains(bouton)) return;
-    reponse.classList.remove('en-haut', 'en-bas');
-    const cible = bouton.getBoundingClientRect();
-    const barre = reponse.getBoundingClientRect();
-    if (cible.bottom > barre.top && cible.top < barre.bottom) {
-      reponse.style.setProperty('--hauteur-reponse', `${barre.height}px`);
-      reponse.classList.add(cible.top > window.innerHeight / 2 ? 'en-haut' : 'en-bas');
+  // On déplace uniquement la synthèse, sans toucher au bouton qui a le focus.
+  function placerFiche() {
+    const carte = grille.querySelector('.est-selectionne');
+    let repere = grille;
+    if (carte && !bureau.matches) {
+      const colonnes = getComputedStyle(grille).gridTemplateColumns.split(' ').length;
+      const ligne = Math.floor([...boutonsRoles].indexOf(carte) / colonnes);
+      const fin = Math.min((ligne + 1) * colonnes, boutonsRoles.length);
+      repere = boutonsRoles[fin - 1];
     }
+    if (repere.nextElementSibling !== zoneSynthese) repere.after(zoneSynthese);
   }
+  window.addEventListener('resize', placerFiche);
 
   function afficher(choix) {
     selection = choix;
@@ -141,14 +146,18 @@ export function monterSectionRouteEtRole(conteneur) {
       }
     });
 
+    // La réponse du rôle prend sa place dans le flux, au-dessus des cartes.
+    const repere = resume ? grille : zoneRoles;
+    if (reponse.nextElementSibling !== repere) repere.before(reponse);
     reponse.hidden = !choix;
     contenu.innerHTML = choix ? rendreReponseHtml(choix) : '';
+    placerFiche();
     zoneSynthese.innerHTML = resume
       ? rendreFicheRoleHtml(construireFicheRole(resume.role.id))
       : rendreInvitationRoleHtml();
-    // Attendre que le navigateur ait compensé le changement de hauteur des cartes.
-    if (choix) {
-      requestAnimationFrame(() => degagerBouton(conteneur.querySelector('[aria-pressed="true"]')));
+    // Dans le flux, la réponse peut être éloignée du choix sur un écran étroit.
+    if (choix && !resume) {
+      requestAnimationFrame(() => reponse.scrollIntoView({ block: 'nearest', behavior: 'instant' }));
     }
   }
 
@@ -156,13 +165,12 @@ export function monterSectionRouteEtRole(conteneur) {
     // Si la commande disparaît, restituer le focus au bouton qui a ouvert la réponse.
     const depuisFiche = zoneSynthese.contains(document.activeElement);
     if (reponse.contains(document.activeElement) || depuisFiche) {
-      conteneur.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: !depuisFiche });
+      conteneur.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
     }
     afficher(null);
   }
 
   monterRoute(hoteRouteComplete, {
-    variante: 'complete',
     surClicRolesPhase: (id) => afficher(basculerSelection(selection, 'phase', id))
   });
   hoteRouteComplete.querySelectorAll('button[data-etape]').forEach((bouton) => {
@@ -176,27 +184,7 @@ export function monterSectionRouteEtRole(conteneur) {
     });
   });
 
-  // Laisser la place à la barre multiligne en haut et aux commandes flottantes en bas.
-  function preparerLectureFiche() {
-    reponse.classList.remove('en-haut', 'en-bas');
-    zoneSynthese.style.setProperty('--hauteur-reponse', `${reponse.offsetHeight}px`);
-  }
-
-  conteneur.addEventListener('focusin', ({ target }) => {
-    if (!target.matches(':focus-visible')) return;
-    if (zoneSynthese.contains(target)) {
-      preparerLectureFiche();
-      if (target.matches('a, button')) {
-        target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-      }
-    } else {
-      degagerBouton(target);
-    }
-  });
   reponse.querySelector('[data-effacer]').addEventListener('click', effacer);
-  contenu.addEventListener('click', (evenement) => {
-    if (evenement.target.closest('[href="#fiche-role"]')) preparerLectureFiche();
-  });
   zoneSynthese.addEventListener('click', (evenement) => {
     if (!evenement.target.closest('[data-suivre]')) return;
     if (enregistrerRoleChoisi(selection.id)) {

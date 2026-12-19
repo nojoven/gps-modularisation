@@ -79,7 +79,7 @@ describe('Logigramme — reconstruction des cinq phases', () => {
     const etape17 = produire.cases.find((c) => c.numero === 17);
     assert.ok(etape17);
     assert.equal(etape17.couleurPrincipale, couleursParId.get('lms'));
-    assert.equal(etape17.couleurPrincipale, '#FFD6F5');
+    assert.equal(etape17.couleurPrincipale, '#F9D5E6');
   });
 
   it('n’active la revue de validation (3 réponses) qu’aux postes 5, 8, 11, 15 et 20, pas au poste 18', () => {

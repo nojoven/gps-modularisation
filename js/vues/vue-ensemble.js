@@ -9,62 +9,14 @@
  *  4. Navigation de fin vers Intégrer et l'accueil.
  */
 
-import { rendreCouloirs } from './couloirs.js?v=9.21';
-import { TEXTES_COULOIRS } from '../../donnees/couloirs.js?v=9.21';
-import { echapperHtml } from './accueil-roles-rendu.js?v=9.21';
-import { construireFicheRole } from '../logique/fiche-role.js?v=9.21';
-import { rendreFicheRoleHtml } from './fiche-role.js?v=9.21';
+import { rendreCouloirs } from './couloirs.js?v=9.30';
+import { construireFicheRole } from '../logique/fiche-role.js?v=9.30';
+import { rendreFicheRoleHtml } from './fiche-role.js?v=9.30';
 import {
   monterLogigrammeComplet,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.21';
-import { monterQuiz } from './quiz.js?v=9.21';
-
-/**
- * Construit le mini-schéma SVG synoptique des cinq phases et six losanges de
- * contrôle dans l'entrée sombre (sans texte redondant ni donnée inventée).
- *
- * @returns {string} Balisage SVG décoratif (`aria-hidden="true"`).
- */
-function rendreSchemaEntreeSvg() {
-  return `
-    <svg
-      class="entree-vue-ensemble-svg"
-      viewBox="0 0 420 74"
-      role="img"
-      aria-label="Cinq phases de Cadrer à Intégrer et six postes de contrôle en losange aux étapes 5, 8, 11, 15, 18 et 20"
-    >
-      <rect x="8" y="24" width="66" height="8" rx="4" fill="#818CF8" />
-      <rect x="82" y="24" width="84" height="8" rx="4" fill="#2DD4BF" />
-      <rect x="174" y="24" width="76" height="8" rx="4" fill="#38BDF8" />
-      <rect x="258" y="24" width="84" height="8" rx="4" fill="#C084FC" />
-      <rect x="350" y="24" width="62" height="8" rx="4" fill="#4ADE80" />
-
-      <g transform="translate(116,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#F17127" /></g>
-      <g transform="translate(158,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#F17127" /></g>
-      <g transform="translate(220,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#F17127" /></g>
-      <g transform="translate(300,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#F17127" /></g>
-      <g transform="translate(362,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#F17127" /></g>
-      <g transform="translate(402,28) rotate(45)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#F17127" /></g>
-
-      <g font-family="Source Sans 3, system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8F8FC" text-anchor="middle">
-        <text x="41" y="58">1</text>
-        <text x="124" y="58">2</text>
-        <text x="212" y="58">3</text>
-        <text x="300" y="58">4</text>
-        <text x="381" y="58">5</text>
-      </g>
-      <g font-family="Source Sans 3, system-ui, sans-serif" font-size="11" font-weight="700" fill="#C7D2FE" text-anchor="middle">
-        <text x="116" y="13">5</text>
-        <text x="158" y="13">8</text>
-        <text x="220" y="13">11</text>
-        <text x="300" y="13">15</text>
-        <text x="362" y="13">18</text>
-        <text x="402" y="13">20</text>
-      </g>
-    </svg>
-  `;
-}
+} from './logigramme.js?v=9.30';
+import { preparerQuiz } from './approche.js?v=9.30';
 
 /**
  * Monte le contenu complet de `vue-ensemble.html` dans `#vue-ensemble-racine`.
@@ -76,41 +28,7 @@ export function monterPageVueEnsemble(conteneur) {
     return;
   }
 
-  conteneur.innerHTML = `
-    <!-- 1. Entrée sombre : lien avec la phase 5 (Intégrer) -->
-    <section
-      class="section-bande section-sombre entree-vue-ensemble"
-      aria-labelledby="titre-vue-ensemble"
-    >
-      <div class="conteneur entree-vue-ensemble-grille">
-        <div>
-          <p class="section-surtitre section-surtitre-sombre">Après la phase 5 : Intégrer</p>
-          <h1 id="titre-vue-ensemble" class="entree-vue-ensemble-titre">Vue d'ensemble</h1>
-          <p class="chapeau entree-vue-ensemble-chapeau">
-            Toute la route réunie au même endroit, phase par phase, suivie du quiz de toute la route.
-          </p>
-          <div class="entree-vue-ensemble-actions">
-            <a class="bouton bouton-principal" href="#logigramme-complet">
-              Voir le logigramme complet ↓
-            </a>
-            <a class="bouton bouton-secondaire bouton-secondaire-sombre" href="#quiz-toute-la-route">
-              Accéder au quiz de toute la route ↓
-            </a>
-          </div>
-        </div>
-
-        <aside class="entree-vue-ensemble-repere" aria-label="Repères de cette page">
-          ${rendreSchemaEntreeSvg()}
-          <p class="entree-vue-ensemble-repere-titre">Sur cette page</p>
-          <ol class="entree-vue-ensemble-repere-liste">
-            <li><a href="#logigramme-complet">Le logigramme complet des cinq phases</a></li>
-            <li><a href="#couloirs">${echapperHtml(TEXTES_COULOIRS.titre)}</a></li>
-            <li><a href="#quiz-toute-la-route">Quiz de toute la route</a></li>
-          </ol>
-        </aside>
-      </div>
-    </section>
-
+  conteneur.insertAdjacentHTML('beforeend', `
     <!-- 2. Le logigramme complet des 5 phases -->
     <section
       id="logigramme-complet"
@@ -163,13 +81,14 @@ export function monterPageVueEnsemble(conteneur) {
         </nav>
       </div>
     </section>
-  `;
+  `);
 
   const hoteLogiComplet = conteneur.querySelector('#hote-logigramme-complet');
   const hoteQuizComplet = conteneur.querySelector('#hote-quiz-toute-la-route');
 
   monterLogigrammeComplet(hoteLogiComplet);
-  monterQuiz(hoteQuizComplet, {
+  brancherChoixPhase(hoteLogiComplet);
+  preparerQuiz(hoteQuizComplet, {
     identifiant: 'toute-la-route',
     titre: 'Quiz de toute la route — Les 5 phases',
     phaseNumero: 5
@@ -185,6 +104,7 @@ export function monterPageVueEnsemble(conteneur) {
 export function actualiserRoleVueEnsemble(conteneur, resume) {
   const logigramme = conteneur.querySelector('#hote-logigramme-complet');
   const fiche = conteneur.querySelector('#fiche-role-ensemble');
+  afficherEtape(logigramme, resume?.numerosPrincipaux[0] ?? 1);
   surlignerRoleLogigramme(logigramme, resume?.numerosPrincipaux ?? []);
   logigramme.querySelectorAll('.suivi-repere').forEach(repere => repere.remove());
   if (!resume) {
@@ -201,4 +121,43 @@ export function actualiserRoleVueEnsemble(conteneur, resume) {
   fiche.innerHTML = rendreFicheRoleHtml(construireFicheRole(resume.role.id));
   // Le suivi est déjà actif et se pilote depuis le bandeau.
   fiche.querySelector('.fiche-suivi').remove();
+}
+
+/** Sélectionne une rangée sans masquer les autres sur grand écran. */
+function choisirPhase(hote, phase) {
+  hote.querySelectorAll('[data-choix-phase]').forEach(bouton => {
+    bouton.setAttribute('aria-pressed', String(bouton.dataset.choixPhase === phase));
+  });
+  hote.querySelectorAll('[data-logi-complet-phase]').forEach(ligne => {
+    ligne.classList.toggle('est-affichee', ligne.dataset.logiCompletPhase === phase);
+  });
+}
+
+/** Retrouve la phase dans le logigramme, sans dupliquer les plages d’étapes. */
+function afficherEtape(hote, numero) {
+  const carte = hote.querySelector(`[data-logi-etape="${Number(numero)}"]`);
+  if (carte) {
+    choisirPhase(hote, carte.closest('[data-logi-complet-phase]').dataset.logiCompletPhase);
+  }
+  return carte;
+}
+
+/** Synchronise les commandes avec le sommaire et les liens directs. */
+function brancherChoixPhase(hote) {
+  choisirPhase(hote, '1');
+  hote.querySelector('.logi-choix').addEventListener('click', evenement => {
+    const bouton = evenement.target.closest('[data-choix-phase]');
+    if (bouton) choisirPhase(hote, bouton.dataset.choixPhase);
+  });
+  window.addEventListener('gps:ouvrir-etape', evenement => {
+    afficherEtape(hote, evenement.detail.numero);
+  });
+  const rejoindre = () => {
+    const numero = location.hash.match(/^#etape-(\d+)$/)?.[1];
+    if (numero && matchMedia('(max-width: 640px)').matches) {
+      afficherEtape(hote, numero)?.scrollIntoView();
+    }
+  };
+  window.addEventListener('hashchange', rejoindre);
+  requestAnimationFrame(rejoindre);
 }

@@ -13,23 +13,22 @@ import {
   phaseParId,
   phasePrecedente,
   phaseSuivante
-} from '../logique/navigation.js';
-import { monterSuiviRole } from './suivi-role.js?v=9.21';
-import { monterRoute, surlignerEtapesRoute } from './route.js?v=9.21';
+} from '../logique/navigation.js?v=9.30';
+import { monterSuiviRole } from './suivi-role.js?v=9.30';
+import { surlignerEtapesRoute } from './route.js?v=9.30';
 import {
   monterLogigramme,
   marquerEtapeCouranteLogigramme,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.21';
+} from './logigramme.js?v=9.30';
 import {
   monterEtapesEclatees,
   surlignerRoleEtapesEclatees,
   ouvrirEtapeMobile
-} from './phase-etapes.js?v=9.21';
-import { monterCarrouselKit } from './carrousel-kit.js?v=9.21';
-import { monterQuiz } from './quiz.js?v=9.21';
-import { construireStructurePagePhase } from './phase-structure.js?v=9.21';
-import { initialiserAnimationsPhase } from '../animations/phase.js?v=9.21';
+} from './phase-etapes.js?v=9.30';
+import { aApproche, preparerQuiz } from './approche.js?v=9.30';
+import { construireStructurePagePhase } from './phase-structure.js?v=9.30';
+import { initialiserAnimationsPhase } from '../animations/phase.js?v=9.30';
 
 /**
  * Monte l'ensemble du gabarit d'une page de phase.
@@ -53,8 +52,10 @@ export function monterPagePhase({
     return;
   }
 
-  racine.innerHTML = construireStructurePagePhase({
+  racine.insertAdjacentHTML('beforeend', construireStructurePagePhase({
+    avecEntree: false,
     phase,
+    differerVideo: true,
     prec: phasePrecedente(phase.id),
     suiv: phaseSuivante(phase.id),
     chapeau,
@@ -64,7 +65,7 @@ export function monterPagePhase({
     surtitreSectionSpecifique,
     aExempleConcret: Boolean(monterExempleConcret),
     aSuiteFin: Boolean(monterSuiteFin)
-  });
+  }));
 
   const hoteRoute = document.getElementById('route-entree-phase');
   const hoteRole = document.getElementById('bandeau-role-phase');
@@ -75,11 +76,6 @@ export function monterPagePhase({
   const hoteSpecifique = document.getElementById('hote-section-specifique');
   const hoteQuiz = document.getElementById('hote-quiz-phase');
 
-  monterRoute(hoteRoute, {
-    variante: 'entree-phase',
-    phaseActive: phase.id,
-    animer: false
-  });
   const modeleLogi = monterLogigramme(hoteLogi, phase.id, hoteSommaire);
   monterEtapesEclatees(hoteEtapes, modeleLogi);
 
@@ -100,7 +96,12 @@ export function monterPagePhase({
       ouvrirEtapeMobile(hoteEtapes, Number(lien.hash.slice('#etape-'.length)));
     }
   });
-  monterCarrouselKit(hoteKit, phase.id);
+  aApproche(hoteKit.closest('section'), async () => {
+    const { monterCarrouselKit } = await import('./carrousel-kit.js?v=9.30');
+    monterCarrouselKit(hoteKit, phase.id);
+  });
+  const video = racine.querySelector('#video-phase template');
+  aApproche(video?.closest('section'), () => video.replaceWith(video.content));
 
   let suivreTableau;
   if (monterSectionSpecifique && hoteSpecifique) {
@@ -112,7 +113,7 @@ export function monterPagePhase({
     monterExempleConcret(hoteExemple);
   }
 
-  monterQuiz(hoteQuiz, {
+  preparerQuiz(hoteQuiz, {
     identifiant: phase.id,
     titre: titreQuiz,
     phaseNumero: phase.numero
@@ -159,5 +160,5 @@ export function monterPagePhase({
     }
   }
 
-  initialiserAnimationsPhase(racine, { phaseActiveNumero: phase.numero });
+  initialiserAnimationsPhase(racine);
 }

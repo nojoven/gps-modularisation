@@ -7,18 +7,36 @@
  *  haut/bas), le contenu de la page Vue d'ensemble et ses animations uniques.
  */
 
-import { initialiserCouloirs } from '../animations/couloirs.js?v=9.21';
-import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.21';
-import { monterSuiviRole } from '../vues/suivi-role.js?v=9.21';
-import { monterPageVueEnsemble, actualiserRoleVueEnsemble } from '../vues/vue-ensemble.js?v=9.21';
-import { initialiserAnimationsVueEnsemble } from '../animations/vue-ensemble.js?v=9.21';
+import { aApproche } from '../vues/approche.js?v=9.30';
+import { initialiserMiseEnPage, rejoindreAncre } from '../vues/mise-en-page.js?v=9.30';
+import { monterEntreeVueEnsemble } from '../vues/entree-vue-ensemble.js?v=9.30';
 
-initialiserMiseEnPage({ pageCourante: 'vue-ensemble' });
+const navigation = initialiserMiseEnPage({ pageCourante: 'vue-ensemble' });
 const racine = document.getElementById('vue-ensemble-racine');
+monterEntreeVueEnsemble(racine);
+const [
+  { monterPageVueEnsemble, actualiserRoleVueEnsemble },
+  { monterSuiviRole },
+  { initialiserAnimationsVueEnsemble }
+] = await Promise.all([
+  import('../vues/vue-ensemble.js?v=9.30'),
+  import('../vues/suivi-role.js?v=9.30'),
+  import('../animations/vue-ensemble.js?v=9.30')
+]);
 monterPageVueEnsemble(racine);
-const suivreCouloir = initialiserCouloirs(racine.querySelector('#couloirs'));
+const section = racine.querySelector('#couloirs');
+let suivreCouloir;
+let role;
+aApproche(section, async () => {
+  const { initialiserCouloirs } = await import('../animations/couloirs.js?v=9.30');
+  suivreCouloir = initialiserCouloirs(section);
+  suivreCouloir(role);
+});
 monterSuiviRole(document.getElementById('bandeau-role-ensemble'), null, resume => {
-  suivreCouloir(resume?.role.id ?? null);
+  role = resume?.role.id ?? null;
+  suivreCouloir?.(role);
   actualiserRoleVueEnsemble(racine, resume);
 });
 initialiserAnimationsVueEnsemble(racine);
+
+rejoindreAncre(navigation);

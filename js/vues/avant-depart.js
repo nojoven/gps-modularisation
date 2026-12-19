@@ -10,17 +10,17 @@
  *  4. Phrase du kit : « Un calendrier sans temps libéré n'engage personne. »
  */
 
-import { CONDITIONS_DE_DEMARRAGE } from '../../donnees/kit.js';
+import { CONDITIONS_DE_DEMARRAGE } from '../../donnees/kit.js?v=9.30';
 import {
   preparerFicheDeCadrage,
   evaluerBarriereDemarrage,
   PHRASE_TEMPS_LIBERE
-} from '../logique/fiches.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.21';
+} from '../logique/fiches.js?v=9.30';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.30';
 import {
   rendreAlerteTraficHtml,
   brancherAlerteTrafic
-} from './alerte-trafic.js?v=9.21';
+} from './alerte-trafic.js?v=9.30';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -74,17 +74,15 @@ export function monterAvantDePrendreLaRoute(conteneur) {
     <div class="avant-depart-grille">
       <!-- 1. La fiche de cadrage (remplissage rubrique par rubrique) -->
       <article class="avant-depart-carte" data-anim-fiche>
-        <div class="avant-depart-entete">
+        <h3 class="avant-depart-entete">
           <span class="avant-depart-icone" aria-hidden="true">
             ${pictogrammeSvg('guide', { taille: 22 })}
           </span>
-          <div>
-            <h3>1. La fiche de cadrage (étape 1)</h3>
-            <p class="avant-depart-sous-titre">
-              Les trois rubriques en orange conditionnent la faisabilité du chantier.
-            </p>
-          </div>
-        </div>
+          1. La fiche de cadrage (étape 1)
+        </h3>
+        <p class="avant-depart-sous-titre">
+          Les trois rubriques en orange conditionnent la faisabilité du chantier.
+        </p>
 
         <ol class="fiche-liste">
           ${lignesFicheHtml}
@@ -100,35 +98,33 @@ export function monterAvantDePrendreLaRoute(conteneur) {
 
       <!-- 2. La barrière des conditions de démarrage -->
       <article class="avant-depart-carte">
-        <div class="avant-depart-entete">
+        <h3 class="avant-depart-entete">
           <span class="avant-depart-icone" aria-hidden="true">
             ${pictogrammeSvg('humain', { taille: 22 })}
           </span>
-          <div>
-            <h3>2. La barrière de démarrage</h3>
-            <p class="avant-depart-sous-titre">
-              La réunion de lancement n'a lieu que si les trois conditions sont cochées (cases non enregistrées).
-            </p>
-          </div>
-        </div>
+          2. La barrière de démarrage
+        </h3>
+        <p class="avant-depart-sous-titre">
+          La réunion de lancement n'a lieu que si les trois conditions sont cochées (cases non enregistrées).
+        </p>
 
         <div class="barriere-scene" data-barriere-scene>
           <svg viewBox="0 0 360 112" class="barriere-svg" role="img" aria-label="Barrière routière de démarrage : abaissée tant que les trois conditions ne sont pas réunies">
             <!-- Route -->
-            <rect x="14" y="82" width="332" height="16" rx="8" fill="#E2E2EE" />
+            <rect x="14" y="82" width="332" height="16" rx="8" fill="var(--phase-1-sur-sombre)" />
             <!-- Poteau gauche -->
-            <rect x="44" y="42" width="18" height="48" rx="4" fill="#191929" />
+            <rect x="44" y="42" width="18" height="48" rx="4" fill="var(--couleur-orange-texte)" />
             <!-- Support droit -->
-            <rect x="292" y="62" width="12" height="28" rx="3" fill="#626274" />
+            <rect x="292" y="62" width="12" height="28" rx="3" fill="var(--couleur-orange-texte)" />
             <!-- Bras mobile de la barrière (pivote autour de 53, 52) -->
             <g class="barriere-bras" data-barriere-bras>
-              <rect x="52" y="46" width="248" height="12" rx="6" fill="#F17127" />
-              <rect x="92" y="46" width="28" height="12" fill="#FFFFFF" />
-              <rect x="152" y="46" width="28" height="12" fill="#FFFFFF" />
-              <rect x="212" y="46" width="28" height="12" fill="#FFFFFF" />
-              <rect x="272" y="46" width="18" height="12" fill="#FFFFFF" />
+              <rect x="52" y="46" width="248" height="12" rx="6" fill="var(--couleur-orange-picto)" />
+              <rect x="92" y="46" width="28" height="12" fill="var(--couleur-orange-fond)" />
+              <rect x="152" y="46" width="28" height="12" fill="var(--couleur-orange-fond)" />
+              <rect x="212" y="46" width="28" height="12" fill="var(--couleur-orange-fond)" />
+              <rect x="272" y="46" width="18" height="12" fill="var(--couleur-orange-fond)" />
             </g>
-            <circle cx="53" cy="52" r="7" fill="#FFFFFF" stroke="#191929" stroke-width="3" />
+            <circle cx="53" cy="52" r="7" fill="var(--couleur-orange-fond)" stroke="var(--couleur-orange-texte)" stroke-width="3" />
           </svg>
           <p class="barriere-statut" data-barriere-statut aria-live="polite">
             Barrière fermée : encore 3 conditions à réunir avant le lancement.
@@ -139,11 +135,12 @@ export function monterAvantDePrendreLaRoute(conteneur) {
           ${conditionsHtml}
         </ul>
       </article>
+      <!-- 3. Alerte trafic : effet domino d'un retard -->
+      ${rendreAlerteTraficHtml()}
     </div>
-
-    <!-- 3. Alerte trafic : effet domino d'un retard -->
-    ${rendreAlerteTraficHtml()}
   `;
+
+  adapterDeplis(conteneur);
 
   // --- Interaction 2 : barrière des 3 conditions de démarrage ---
   const cases = Array.from(conteneur.querySelectorAll('[data-barriere-case]'));
@@ -163,4 +160,41 @@ export function monterAvantDePrendreLaRoute(conteneur) {
 
   // --- Interaction 3 : alerte trafic (dominos en cascade) ---
   brancherAlerteTrafic(conteneur);
+}
+
+// Réutiliser les éléments en place pour préserver les cases cochées, les
+// annonces et les animations lors d'un changement d'orientation.
+function adapterDeplis(conteneur) {
+  const mobile = window.matchMedia('(max-width: 640px)');
+  const etats = new Map();
+
+  function deplierSurMobile(bloc, titre, ouvert) {
+    if (mobile.matches) {
+      const depli = document.createElement('details');
+      const resume = document.createElement('summary');
+      depli.open = etats.get(bloc) ?? ouvert;
+      resume.append(titre);
+      depli.append(resume, ...bloc.childNodes);
+      bloc.append(depli);
+    } else {
+      const depli = bloc.querySelector(':scope > details');
+      if (!depli) return;
+      etats.set(bloc, depli.open);
+      depli.querySelector('summary').remove();
+      depli.replaceWith(titre, ...depli.childNodes);
+    }
+  }
+
+  function adapter() {
+    for (const ligne of conteneur.querySelectorAll('[data-fiche-ligne]')) {
+      deplierSurMobile(ligne, ligne.querySelector('.fiche-rubrique'), ligne.classList.contains('est-critique'));
+    }
+    for (const carte of conteneur.querySelectorAll('.avant-depart-carte:not([data-anim-fiche])')) {
+      const titre = carte.querySelector('.avant-depart-entete');
+      deplierSurMobile(carte, titre, false);
+    }
+  }
+
+  adapter();
+  mobile.addEventListener('change', adapter);
 }

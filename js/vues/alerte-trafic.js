@@ -8,8 +8,8 @@
  *  un poste de contrôle.
  */
 
-import { propagerRetard } from '../logique/retard.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.21';
+import { propagerRetard } from '../logique/retard.js?v=9.30';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.30';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -56,7 +56,7 @@ export function rendreAlerteTraficHtml() {
         <button
           type="button"
           class="${classeForme}"
-          data-domino-etape="${etape.numero}"
+          data-domino-etape="${etape.numero}" data-phase="${etape.phaseNumero}"
           aria-pressed="false"
           title="Étape ${etape.numero} (${echapperHtml(etape.phaseNom)}) : ${echapperHtml(etape.intitule)}"
         >
@@ -68,22 +68,18 @@ export function rendreAlerteTraficHtml() {
 
   return `
     <article class="avant-depart-carte alerte-trafic-carte">
-      <div class="alerte-trafic-entete">
-        <div class="avant-depart-entete">
-          <span class="avant-depart-icone avant-depart-icone-alerte" aria-hidden="true">
-            ${pictogrammeSvg('alerte', { taille: 22 })}
-          </span>
-          <div>
-            <h3>3. Alerte trafic : un retard décale toute la route</h3>
-            <p class="avant-depart-sous-titre">
-              Cliquez sur une étape pour la mettre « en retard » et observer l'effet domino sur toutes les étapes qui en dépendent, jusqu'à la mise en exploitation.
-            </p>
-          </div>
-        </div>
-        <button type="button" class="bouton bouton-secondaire bouton-petit" data-domino-reset hidden>
-          Réinitialiser la route
-        </button>
-      </div>
+      <h3 class="avant-depart-entete">
+        <span class="avant-depart-icone avant-depart-icone-alerte" aria-hidden="true">
+          ${pictogrammeSvg('alerte', { taille: 22 })}
+        </span>
+        3. Alerte trafic : un retard décale toute la route
+      </h3>
+      <p class="avant-depart-sous-titre">
+        Cliquez sur une étape pour la mettre « en retard » et observer l'effet domino sur toutes les étapes qui en dépendent, jusqu'à la mise en exploitation.
+      </p>
+      <button type="button" class="bouton bouton-secondaire bouton-petit" data-domino-reset hidden>
+        Réinitialiser la route
+      </button>
 
       <div class="dominos-grille" role="group" aria-label="Les vingt étapes de la route — cliquer pour simuler un retard">
         ${dominosHtml}

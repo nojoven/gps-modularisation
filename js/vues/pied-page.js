@@ -10,10 +10,10 @@
  *  dans `donnees/innopia.js` sans être affichées.
  */
 
-import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js';
-import { CLES_STOCKAGE, effacerProgression, supprimerCle } from '../logique/stockage.js';
-import { EN_BREF_PIED, REGLE_IA } from '../../donnees/innopia.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.21';
+import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js?v=9.30';
+import { CLES_STOCKAGE, effacerProgression, supprimerCle } from '../logique/stockage.js?v=9.30';
+import { EN_BREF_PIED, REGLE_IA } from '../../donnees/innopia.js?v=9.30';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.30';
 
 /**
  * Branche le dialogue modal accessible de confirmation « Effacer ma progression ».
@@ -102,7 +102,7 @@ export function monterPiedDePage({ pageCourante }) {
       return `
         <li>
           <a class="pied-lien pied-lien-phase-${phase.numero}" href="${urlDeLaPhase(phase.id)}"${courant}>
-            <span class="pied-num-pastille" style="background-color: var(--phase-${phase.numero}-texte);" aria-hidden="true">${phase.numero}</span>
+            <span class="pied-num-pastille" aria-hidden="true">${phase.numero}</span>
             <span class="pied-lien-picto" aria-hidden="true">${pictogrammeSvg(pictoDeLaPhase(phase.numero), { taille: 16 })}</span>
             <span class="pied-lien-libelle">${phase.numero}. ${phase.nom}</span>
           </a>
@@ -150,7 +150,7 @@ export function monterPiedDePage({ pageCourante }) {
             </div>
 
             <nav class="pied-colonne" aria-label="Navigation de pied de page">
-              <h2 class="pied-titre">Les huit pages</h2>
+              <p class="pied-titre">Les huit pages</p>
               <ul class="pied-liens">
                 <li>
                   <a class="pied-lien pied-lien-accueil" href="index.html"${accueilActifPied}>
@@ -178,7 +178,7 @@ export function monterPiedDePage({ pageCourante }) {
             </nav>
 
             <div class="pied-colonne">
-              <h2 class="pied-titre">Stockage local</h2>
+              <p class="pied-titre">Stockage local</p>
               <p class="pied-texte">
                 Votre progression, vos scores aux quiz et vos préférences d'affichage sont
                 enregistrés uniquement dans ce navigateur : rien n'est synchronisé entre

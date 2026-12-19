@@ -8,22 +8,10 @@
  *  - invitation initiale et barre de réponse aux sélections.
  */
 
-import { resumerRole } from '../logique/roles.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.21';
+import { resumerRole } from '../logique/roles.js?v=9.30';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.30';
 
-/**
- * Échappe les caractères spéciaux HTML.
- *
- * @param {string} texte Chaîne source.
- * @returns {string} Chaîne sûre.
- */
-export function echapperHtml(texte) {
-  return String(texte)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
-}
+import { echapperHtml } from './echapper-html.js?v=9.30';
 
 /**
  * Construit le balisage des neuf cartes de rôles officiels (aux couleurs du
@@ -42,12 +30,11 @@ export function rendreCartesRolesHtml(roles) {
       return `
         <button
           type="button"
-          class="role-carte"
+          class="role-carte" data-teinte="${echapperHtml(role.id)}"
           data-role-id="${echapperHtml(role.id)}"
           aria-pressed="false"
-          style="--couleur-pastille-role: ${echapperHtml(role.couleur)};"
         >
-          <span class="role-carte-bandeau" style="background-color: ${echapperHtml(role.couleur)};">
+          <span class="role-carte-bandeau">
             <span class="role-carte-picto" aria-hidden="true">
               ${pictogrammeSvg('role', { taille: 17 })}
             </span>
@@ -104,7 +91,7 @@ export function rendreReponseHtml(choix) {
     const liste = new Intl.ListFormat('fr').format(numeros);
     return `
       <div>
-        <span class="badge-role" style="background-color: ${echapperHtml(resume.role.couleur)}">
+        <span class="badge-role" data-teinte="${echapperHtml(resume.role.id)}">
           ${echapperHtml(resume.role.libelle)}
         </span>
         ${numeros.length > 1 ? 'Étapes' : 'Étape'} ${liste}.
@@ -116,7 +103,7 @@ export function rendreReponseHtml(choix) {
   }
 
   const badges = choix.roles.map((role) => `
-    <span class="badge-role" style="background-color: ${echapperHtml(role.couleur)}">
+    <span class="badge-role" data-teinte="${echapperHtml(role.id)}">
       ${echapperHtml(role.libelle)}
     </span>`).join(' ');
   const titre = etape

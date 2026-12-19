@@ -10,12 +10,13 @@
  *    node outils/version.mjs 8.5      -> met à jour partout vers `?v=8.5`
  */
 
+import { precharger } from './precharger.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /** Source unique de la version anti-cache publiée sur tout le site. */
-export const VERSION_SITE = '9.21';
+export const VERSION_SITE = '9.30';
 
 const MOTIF_VERSION = /^\d+(?:\.\d+){1,2}$/;
 const MOTIF_PARAM_V = /\?v=(\d+(?:\.\d+){1,2})/g;
@@ -159,6 +160,7 @@ if (estPointEntree) {
   const arg = process.argv[2];
   if (arg) {
     const res = appliquerVersion(arg);
+    precharger();
     console.log(
       `Version mise à jour vers ?v=${res.version} (${res.remplacements} occurrences dans ${res.fichiersModifies.length} fichier(s)).`
     );

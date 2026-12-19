@@ -12,13 +12,13 @@ import {
   ENTREE_MODULARISATION,
   QUATRE_RAISONS,
   MISSION_MODULARISATION
-} from '../../donnees/page-modularisation.js?v=9.21';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.21';
+} from '../../donnees/page-modularisation.js?v=9.30';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.30';
 import {
   illustrationEntreeRouteSvg,
   illustrationCarteFormationSvg,
   illustrationCarteParcoursSvg
-} from './modularisation-illustrations.js?v=9.21';
+} from './modularisation-illustrations.js?v=9.30';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -71,11 +71,11 @@ export function monterEntreeModularisation(conteneur) {
         focusable="false"
       >
         <g fill="none" stroke-linecap="round">
-          <path d="M-60 390 C210 310 430 420 710 330 C980 245 1190 320 1500 215" stroke="#4F46E5" stroke-opacity="0.13" stroke-width="1.5" />
-          <path d="M-60 280 C230 210 450 305 735 220 C1000 140 1210 210 1500 110" stroke="#0D9488" stroke-opacity="0.12" stroke-width="1.3" />
-          <path d="M-60 165 C250 110 480 185 760 112 C1025 44 1230 100 1500 15" stroke="#0284C7" stroke-opacity="0.11" stroke-width="1.2" />
-          <ellipse cx="1230" cy="110" rx="185" ry="96" stroke="#16A34A" stroke-opacity="0.11" stroke-width="1.2" />
-          <ellipse cx="170" cy="390" rx="165" ry="84" stroke="#4F46E5" stroke-opacity="0.10" stroke-width="1.2" />
+          <path d="M-60 390 C210 310 430 420 710 330 C980 245 1190 320 1500 215" stroke="var(--phase-1)" stroke-opacity="0.13" stroke-width="1.5" />
+          <path d="M-60 280 C230 210 450 305 735 220 C1000 140 1210 210 1500 110" stroke="var(--phase-2)" stroke-opacity="0.12" stroke-width="1.3" />
+          <path d="M-60 165 C250 110 480 185 760 112 C1025 44 1230 100 1500 15" stroke="var(--phase-3)" stroke-opacity="0.11" stroke-width="1.2" />
+          <ellipse cx="1230" cy="110" rx="185" ry="96" stroke="var(--phase-5)" stroke-opacity="0.11" stroke-width="1.2" />
+          <ellipse cx="170" cy="390" rx="165" ry="84" stroke="var(--phase-1)" stroke-opacity="0.10" stroke-width="1.2" />
         </g>
       </svg>
 
@@ -165,8 +165,7 @@ export function monterQuatreRaisons(conteneur) {
 }
 
 /**
- * Monte la section « Votre mission » (fond blanc, après la route et les rôles,
- * avant le départ vers la phase 1 : Cadrer).
+ * Monte la section « Votre mission » (fond blanc, avant la route et les rôles).
  *
  * @param {HTMLElement|null} conteneur Conteneur hôte `#modularisation-mission`.
  */

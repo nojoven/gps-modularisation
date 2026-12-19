@@ -43,13 +43,6 @@ const TRACES_PICTOGRAMMES = Object.freeze({
   // Centre de formation / campus
   centre:
     '<path d="M4 20h16"/><path d="M6 20V8l6-4 6 4v12"/><path d="M10 20v-5h4v5"/><line x1="9.5" y1="10.5" x2="9.5" y2="10.6"/><line x1="14.5" y1="10.5" x2="14.5" y2="10.6"/>',
-  // Ce qu'INNOPIA n'est pas : 3 pictogrammes distincts
-  'mythe-hybride':
-    '<rect x="2.5" y="4.5" width="11.5" height="8" rx="1.5"/><line x1="5.8" y1="15.5" x2="10.8" y2="15.5"/><circle cx="17.8" cy="11.2" r="2.4"/><path d="M13.5 19.5a4.3 4.3 0 0 1 8.6 0"/>',
-  'mythe-duree':
-    '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>',
-  'mythe-organisation':
-    '<circle cx="12" cy="5.5" r="2.4"/><circle cx="5.5" cy="17.5" r="2.4"/><circle cx="18.5" cy="17.5" r="2.4"/><line x1="10.8" y1="7.7" x2="6.7" y2="15.3"/><line x1="13.2" y1="7.7" x2="17.3" y2="15.3"/><line x1="7.9" y1="17.5" x2="16.1" y2="17.5"/>',
   // Validation humaine / décision pédagogique
   humain:
     '<path d="M12 3l7 3v5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10V6l7-3z"/><polyline points="9 12.2 11.2 14.4 15.5 9.8"/>',

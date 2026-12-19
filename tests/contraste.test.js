@@ -91,7 +91,7 @@ test('toutes les couleurs de texte de css/variables.css atteignent au moins 4,5:
     ['--couleur-lien-sur-sombre', '--couleur-fond-sombre'],
     ['--couleur-texte-sur-sombre', '--couleur-surface-sombre'],
     ['--couleur-lien-sur-sombre', '--couleur-surface-sombre'],
-    ['--couleur-phase-2-texte-sombre', '--couleur-surface-sombre'],
+    ['--couleur-texte-secondaire-sombre', '--couleur-surface-sombre'],
     ['--couleur-surface', '--couleur-encre'],
     // Texte encre sur chacun des 9 fonds de rôles du logigramme
     ['--couleur-encre', '--role-commanditaire'],
@@ -155,25 +155,25 @@ test('les deux sections sombres respectent 7:1 (textes courants et schémas), 4,
     [vars['--couleur-texte-sur-sombre'], vars['--couleur-fond-sombre'], 'Titre Pourquoi INNOPIA (sombre)'],
     [vars['--couleur-texte-secondaire-sombre'], vars['--couleur-fond-sombre'], 'CONSTAT sur fond sombre'],
     [vars['--couleur-texte-sur-sombre'], vars['--couleur-surface-sombre'], 'Citations Raison d être et Ambition'],
-    ['#C7D2FE', '#23233A', 'SVG IA → Humain : libellé OUTIL IA'],
+    ['#C9C9DF', '#23233A', 'SVG IA → Humain : libellé OUTIL IA'],
     ['#F8F8FC', '#23233A', 'SVG IA → Humain : Prépare une proposition'],
-    ['#FFFFFF', '#2E2B61', 'SVG IA → Humain : Décide'],
-    ['#C9C9DF', '#2E2B61', 'SVG IA → Humain : Valide · Modifie · Refuse'],
+    ['#FFFFFF', '#1E1E34', 'SVG IA → Humain : Décide'],
+    ['#C9C9DF', '#1E1E34', 'SVG IA → Humain : Valide · Modifie · Refuse'],
     // Section sombre « Ce qui change pour vous » (modularisation.html)
     [vars['--couleur-texte-sur-sombre'], vars['--couleur-fond-sombre'], 'Titre h2 Ce qui change'],
     [vars['--couleur-texte-sur-sombre'], vars['--couleur-surface-sombre'], 'Texte geste avant et paragraphe RNCP'],
-    ['#F8F8FC', '#262547', 'Texte geste après (sombre)'],
+    ['#F8F8FC', '#23233A', 'Texte geste après (sombre)'],
     ['#F8F8FC', '#2E2E4A', 'Puce verbe avant (sombre)'],
-    ['#FFFFFF', vars['--couleur-indigo-fonce'], 'Puce verbe après et flèche (sombre)'],
+    ['#FFFFFF', '#23233A', 'Puce verbe après et flèche (sombre)'],
     // Schéma SVG découpage RNCP (#ce-qui-change)
-    ['#F8F8FC', '#262547', 'SVG RNCP : Formation'],
-    ['#C7D2FE', '#262547', 'SVG RNCP : Référentiel de certification (RNCP)'],
-    ['#F8F8FC', '#1A3133', 'SVG RNCP : Blocs'],
-    ['#F8F8FC', '#1A2D42', 'SVG RNCP : Modules'],
+    ['#F8F8FC', '#23233A', 'SVG RNCP : Formation'],
+    ['#C9C9DF', '#23233A', 'SVG RNCP : Référentiel de certification (RNCP)'],
+    ['#F8F8FC', '#23233A', 'SVG RNCP : Blocs'],
+    ['#F8F8FC', '#1E1E34', 'SVG RNCP : Modules'],
     ['#F8F8FC', '#1E1E34', 'SVG RNCP : attributs du module'],
     // Entrée sombre de vue-ensemble.html
     ['#F8F8FC', '#23233A', 'Entrée Vue d ensemble : liens et chiffres phases SVG'],
-    ['#C7D2FE', '#23233A', 'Entrée Vue d ensemble : numéros losanges SVG']
+    ['#C9C9DF', '#23233A', 'Entrée Vue d ensemble : numéros losanges SVG']
   ];
 
   for (const [texte, fond, libelle] of textesCourants7) {
@@ -187,9 +187,9 @@ test('les deux sections sombres respectent 7:1 (textes courants et schémas), 4,
   const surtitresEtiquettes45 = [
     [vars['--couleur-lien-sur-sombre'], vars['--couleur-fond-sombre'], 'Surtitres sections sombres'],
     [vars['--couleur-lien-sur-sombre'], vars['--couleur-surface-sombre'], 'Étiquette Raison d être (sombre)'],
-    [vars['--couleur-phase-2-texte-sombre'], vars['--couleur-surface-sombre'], 'Étiquette Ambition (sombre)'],
+    [vars['--couleur-texte-secondaire-sombre'], vars['--couleur-surface-sombre'], 'Étiquette Ambition (sombre)'],
     [vars['--couleur-texte-secondaire-sombre'], vars['--couleur-surface-sombre'], 'Étiquette geste avant (sombre)'],
-    [vars['--couleur-lien-sur-sombre'], '#262547', 'Étiquette geste après (sombre)']
+    [vars['--couleur-lien-sur-sombre'], '#23233A', 'Étiquette geste après (sombre)']
   ];
 
   for (const [texte, fond, libelle] of surtitresEtiquettes45) {
@@ -203,8 +203,8 @@ test('les deux sections sombres respectent 7:1 (textes courants et schémas), 4,
   const filets3 = [
     [vars['--couleur-indigo-sur-sombre'], vars['--couleur-surface-sombre'], 'Filet indigo sur carte sombre'],
     [vars['--couleur-indigo-sur-sombre'], vars['--couleur-fond-sombre'], 'Filet indigo sur fond sombre'],
-    [vars['--couleur-phase-2-sur-sombre'], vars['--couleur-surface-sombre'], 'Filet Ambition sur carte sombre'],
-    [vars['--couleur-phase-2-sur-sombre'], vars['--couleur-fond-sombre'], 'Filet Ambition sur fond sombre']
+    [vars['--couleur-texte-secondaire-sombre'], vars['--couleur-surface-sombre'], 'Filet Ambition sur carte sombre'],
+    [vars['--couleur-texte-secondaire-sombre'], vars['--couleur-fond-sombre'], 'Filet Ambition sur fond sombre']
   ];
 
   for (const [filet, fond, libelle] of filets3) {
@@ -220,31 +220,31 @@ test('toutes les couleurs de texte des SVG clairs (briques et exemple concret) a
   const couplesSvgClairs = [
     // Contraste des titres, du programme unique, des lettres A à F et de la certification sur leurs fonds.
     ['#4E4E60', '#F8F8FC', 'SVG briques titres et briques pointillées'],
-    ['#191929', '#EFEFFE', 'SVG briques programme unique'],
-    ['#4E4E60', '#EFEFFE', 'SVG briques sous-texte programme'],
-    ['#FFFFFF', '#4F46E5', 'SVG brique A'],
-    ['#FFFFFF', '#0F665E', 'SVG brique B'],
-    ['#FFFFFF', '#075985', 'SVG brique C'],
-    ['#FFFFFF', '#6B21A8', 'SVG brique D'],
-    ['#FFFFFF', '#166534', 'SVG brique E'],
-    ['#FFFFFF', '#3730A3', 'SVG brique F'],
-    ['#166534', '#EDFDF3', 'SVG briques même certification'],
+    ['#191929', '#EDEFF5', 'SVG briques programme unique'],
+    ['#4E4E60', '#EDEFF5', 'SVG briques sous-texte programme'],
+    ['#FFFFFF', '#191929', 'SVG brique A'],
+    ['#FFFFFF', '#4E4E60', 'SVG brique B'],
+    ['#FFFFFF', '#191929', 'SVG brique C'],
+    ['#FFFFFF', '#4E4E60', 'SVG brique D'],
+    ['#FFFFFF', '#191929', 'SVG brique E'],
+    ['#FFFFFF', '#4E4E60', 'SVG brique F'],
+    ['#155F34', '#F0FDF4', 'SVG briques même certification'],
     // SVG Exemple concret (schema-exemple.js sur phase-5-integrer.html)
     ['#4E4E60', '#F8F8FC', 'SVG exemple titres et bloc acquis'],
     ['#4E4E60', '#FFFFFF', 'SVG exemple sur-titres sur fond blanc'],
-    ['#3730A3', '#EEF0FF', 'SVG exemple niveau Bloc'],
-    ['#0B5851', '#EBFAF8', 'SVG exemple niveau Module'],
-    ['#075985', '#EDF7FE', 'SVG exemple niveau Objectif'],
-    ['#6B21A8', '#F6EEFE', 'SVG exemple niveau Activité'],
-    ['#3730A3', '#FFFFFF', 'SVG exemple Bloc B'],
-    ['#0B5851', '#FFFFFF', 'SVG exemple Bloc C'],
+    ['#191929', '#EDEFF5', 'SVG exemple niveau Bloc'],
+    ['#191929', '#EDEFF5', 'SVG exemple niveau Module'],
+    ['#191929', '#EDEFF5', 'SVG exemple niveau Objectif'],
+    ['#4E4E60', '#EDEFF5', 'SVG exemple niveau Activité'],
+    ['#191929', '#FFFFFF', 'SVG exemple Bloc B'],
+    ['#191929', '#FFFFFF', 'SVG exemple Bloc C'],
     // SVG et états de modularisation.html (étapes 4 et 5 : parcours adapté & Votre mission)
-    ['#3730A3', '#EEF0FF', 'SVG parcours & Carte formation : Formation / Bloc 1 / état à suivre'],
-    ['#166534', '#EDFDF3', 'SVG parcours & Carte parcours : Certification / état acquis constaté'],
-    ['#6B21A8', '#F6EEFE', 'Animation parcours : état à renforcer'],
+    ['#191929', '#EDEFF5', 'SVG parcours & Carte formation : Formation / Bloc 1 / état à suivre'],
+    ['#155F34', '#F0FDF4', 'SVG parcours & Carte parcours : Certification / état acquis constaté'],
+    ['#4E4E60', '#EDEFF5', 'Animation parcours : état à renforcer'],
     ['#4E4E60', '#F1F1FA', 'Animation parcours : état non suivi (fond clair)'],
     ['#4E4E60', '#E6E7F2', 'Animation parcours : état non suivi (bande hachurée)'],
-    ['#0F665E', '#EBFAF8', 'SVG Carte de formation : Bloc 2'],
+    ['#191929', '#EDEFF5', 'SVG Carte de formation : Bloc 2'],
     ['#191929', '#FFFFFF', 'SVG Carte de formation : Modules M1 à M6'],
     ['#B4500F', '#FEF8F4', 'Fiche de route : règle poste de contrôle']
   ];
@@ -260,8 +260,8 @@ test('toutes les couleurs de texte des SVG clairs (briques et exemple concret) a
   const couplesExempleConcret7 = [
     ['#4E4E60', '#F8F8FC', 'SVG exemple concret : Bloc A déjà acquis'],
     ['#4E4E60', '#FFFFFF', 'SVG exemple concret : sur-titres sur fond blanc'],
-    ['#0B5851', '#EBFAF8', 'SVG exemple concret : libellé Module'],
-    ['#0B5851', '#FFFFFF', 'SVG exemple concret : Bloc C À travailler']
+    ['#191929', '#EDEFF5', 'SVG exemple concret : libellé Module'],
+    ['#191929', '#FFFFFF', 'SVG exemple concret : Bloc C À travailler']
   ];
 
   for (const [texte, fond, libelle] of couplesExempleConcret7) {
@@ -270,5 +270,42 @@ test('toutes les couleurs de texte des SVG clairs (briques et exemple concret) a
       ratio >= 7,
       `Contraste insuffisant pour ${libelle} (${texte} sur ${fond}) : ${ratio}:1 (< 7:1)`
     );
+  }
+});
+
+test('système commun, textes clairs et sombres, traits, cadres et commandes', () => {
+  const v = extraireCouleursVariablesCss(readFileSync(cheminVariables, 'utf8'));
+  const blanc = v['--couleur-surface'];
+  const teinte = v['--couleur-surface-teintee'];
+  const encre = v['--couleur-encre'];
+  const orange = v['--couleur-orange-texte'];
+  const bord = v['--couleur-bordure-forte'];
+  assert.equal(orange, '#B4500F');
+  assert.equal(teinte, '#EDEFF5');
+  assert.equal(bord, '#7A7A94');
+  const paires = [
+    [orange, blanc, 4.5],
+    [orange, v['--couleur-orange-fond'], 4.5],
+    [blanc, v['--couleur-indigo'], 4.5],
+    [bord, blanc, 3],
+    [bord, teinte, 3],
+    [v['--couleur-texte-secondaire'], teinte, 7],
+    [v['--couleur-texte-secondaire-sombre'], v['--couleur-surface-sombre'], 7],
+    [v['--couleur-texte-sur-sombre'], encre, 7],
+    [v['--couleur-succes-texte'], v['--couleur-succes-fond'], 4.5]
+  ];
+  for (let i = 1; i <= 5; i++) {
+    const trait = v[`--phase-${i}`];
+    const texte = v[`--phase-${i}-texte`];
+    paires.push([texte, blanc, 4.5], [texte, teinte, 4.5], [texte, v[`--phase-${i}-fond`], 4.5]);
+    paires.push([trait, blanc, 3], [v[`--phase-${i}-sur-sombre`], encre, 8]);
+  }
+  for (const [nom, trait] of Object.entries(v)) {
+    if (!nom.startsWith('--role-') || !nom.endsWith('-trait')) continue;
+    const fond = v[nom.slice(0, -6)];
+    paires.push([trait, blanc, 3], [trait, fond, 3], [encre, fond, 4.5]);
+  }
+  for (const [texte, fond, seuil] of paires) {
+    assert.ok(ratioDeContraste(texte, fond) >= seuil, `${texte} sur ${fond}, minimum ${seuil}`);
   }
 });

@@ -8,26 +8,10 @@
     padding: var(--espace-m);
   }
 
-  /* À 640 px et moins : masque toutes les étiquettes de la carte, la liste porte les noms */
-  .carte-normandie__noms-departements,
-  .carte-normandie__centre text {
-    display: none;
-  }
-
   .roles-grille,
   .hero-chiffres,
-  .etape-pieces-grille,
-  .controle-choix-grille,
-  .fiche-ligne {
+  .etape-pieces-grille {
     grid-template-columns: 1fr;
-  }
-
-  .etape-piece-actions {
-    grid-column: span 1;
-  }
-
-  .etape-eclatee {
-    padding: var(--espace-m);
   }
 
   .logi-sommaire-phase,
@@ -48,9 +32,6 @@
     justify-self: start;
   }
 
-  .bandeau-phase-deco {
-    display: none;
-  }
 
   .entete-marque {
     white-space: normal;
@@ -94,7 +75,7 @@
   }
 
   .pied-liens {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
     gap: 0.35rem;
   }
 
@@ -111,14 +92,7 @@
     gap: 0.55rem;
   }
 
-  .nav-defilement-flottante {
-    right: 0.75rem;
-    bottom: 0.75rem;
-  }
-
   .bouton-sommaire-flottant {
-    left: 0.75rem;
-    bottom: 0.75rem;
     padding: 0.5rem 0.82rem;
     font-size: 1rem;
   }
@@ -129,5 +103,37 @@
 
   .section-chapeau {
     margin-bottom: 1rem;
+  }
+}
+
+/* Un seul jeu de libellés visible et accessible, même après redimensionnement. */
+.route-pastilles { display: none; }
+
+@media (max-width: 1024px) {
+  .route-pastilles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--espace-xs);
+  }
+
+  .route-pastilles > * {
+    display: grid;
+    place-items: center;
+    padding: var(--espace-xs) var(--espace-s);
+    border: 2px solid var(--trace);
+    border-radius: var(--rayon-pilule);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--texte);
+    background: var(--couleur-surface);
+    text-decoration: none;
+  }
+
+  .route-pastilles a { min-height: 44px; }
+  .route-pastilles a:hover { text-decoration: underline; }
+  .route-pastilles [aria-current] {
+    color: var(--couleur-surface);
+    background: var(--texte);
   }
 }

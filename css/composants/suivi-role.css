@@ -4,7 +4,6 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--espace-s) var(--espace-l);
   padding: var(--espace-m) var(--espace-l);
-  box-shadow: var(--ombre-carte);
 }
 
 .suivi-role [hidden] {
@@ -28,6 +27,7 @@
 }
 
 .suivi-role .bandeau-role-info {
+  max-width: var(--largeur-ligne-max);
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -75,7 +75,7 @@
   justify-content: center;
   align-items: center;
   padding: var(--espace-s) var(--espace-m);
-  border: 1px solid var(--couleur-bordure-forte);
+  border: 2px solid var(--couleur-bordure-forte);
   border-radius: var(--rayon-s);
   background: var(--couleur-surface);
   font: inherit;
@@ -159,29 +159,6 @@
   }
 }
 
-/* Les commandes suivent la lecture sans déplacer la section d'entrée. */
-@media (min-height: 32rem) {
-  .suivi-en-lecture .suivi-commandes {
-    position: fixed;
-    top: 7.6rem;
-    inset-inline: 0;
-    justify-content: center;
-    z-index: 55;
-    padding: var(--espace-s);
-    width: 100%;
-    background: var(--couleur-surface);
-    box-shadow: var(--ombre-carte);
-  }
-
-  #bandeau-role-phase:has(nav:not([hidden])) .suivi-emplacement {
-    min-height: 3.5rem;
-  }
-
-  html:has(#bandeau-role-phase nav:not([hidden])) {
-    scroll-padding-top: 5rem;
-  }
-}
-
 @media (max-width: 640px) {
   .suivi-commandes {
     gap: var(--espace-xs);
@@ -190,12 +167,21 @@
   .suivi-role .badge-role {
     font-size: var(--taille-petit);
   }
+}
 
-  #bandeau-role-phase:has([data-precedente]) .suivi-emplacement {
-    min-height: 4.8rem;
+@media (min-width: 1200px) {
+  #bandeau-role-phase .suivi-role {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--espace-s);
+    padding: var(--espace-m);
   }
-
-  html:has(#bandeau-role-phase nav:not([hidden])) {
-    scroll-padding-top: 6rem;
+  #bandeau-role-phase .suivi-role:has(nav:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
   }
+  #bandeau-role-phase :is(.bandeau-role-info, .suivi-emplacement, .suivi-erreur) {
+    grid-column: 1 / -1;
+  }
+  #bandeau-role-phase .suivi-emplacement:has(nav[hidden]) { display: none; }
+  #bandeau-role-phase select { width: 100%; }
+  #bandeau-role-phase .suivi-commandes { justify-content: center; }
 }

@@ -23,23 +23,16 @@
   width: 2.15rem;
   height: 2.15rem;
   background: rgba(255, 255, 255, 0.92);
-  border-color: var(--couleur-bordure-forte);
+  border-color: var(--couleur-indigo);
   box-shadow: var(--ombre-carte);
-  opacity: 0;
-  transition: opacity var(--duree-rapide) var(--courbe-standard),
-              transform var(--duree-rapide) var(--courbe-standard),
-              border-color var(--duree-rapide) var(--courbe-standard);
 }
 
 .route-hero-pause[hidden] {
   display: none;
 }
 
-.route-hero-zone:hover .route-hero-pause,
-.route-hero-zone:focus-within .route-hero-pause,
-.route-hero-pause:focus-visible,
-.route-hero-pause[aria-pressed="true"] {
-  opacity: 1;
+.route-entree-cadre {
+  position: relative;
 }
 
 .route-etiquette-lien {
@@ -47,8 +40,8 @@
   cursor: pointer;
 }
 
-.route-etiquette-lien:hover rect,
-.route-etiquette-lien:focus-visible rect {
+.route-etiquette-lien:hover rect:not(.route-cible),
+.route-etiquette-lien:focus-visible rect:not(.route-cible) {
   fill: var(--couleur-indigo-survol);
 }
 
@@ -105,8 +98,8 @@
   width: 1.15rem;
   height: 1.15rem;
   border-radius: var(--rayon-pilule);
-  background: var(--couleur-surface);
-  border: 3.5px solid var(--couleur-indigo);
+  background: var(--fond-phase);
+  border: 3.5px solid var(--trace-phase);
   box-shadow: 0 0 0 3px var(--couleur-surface);
   z-index: 2;
 }
@@ -119,39 +112,19 @@
   transform: translateX(-50%);
   width: 2px;
   height: 1.35rem;
-  background: var(--couleur-bordure-forte);
+  background: var(--trace-phase);
 }
 
-.route-arret-phase-1 .route-noeud { border-color: var(--phase-1); }
-.route-arret-phase-2 .route-noeud { border-color: var(--phase-2); }
-.route-arret-phase-3 .route-noeud { border-color: var(--phase-3); }
-.route-arret-phase-4 .route-noeud { border-color: var(--phase-4); }
-.route-arret-phase-5 .route-noeud { border-color: var(--phase-5); }
 
 .route-arret-carte {
+  border-top: 4px solid var(--trace-phase);
   display: flex;
   flex-direction: column;
   height: 100%;
   padding: 1.1rem 1rem;
   border-radius: var(--rayon-m);
   background: var(--couleur-surface);
-  border: 1.5px solid var(--couleur-bordure);
-  border-top-width: 5px;
-  box-shadow: var(--ombre-carte);
-  transition: transform var(--duree-normale) var(--courbe-standard),
-              box-shadow var(--duree-normale) var(--courbe-standard);
 }
-
-.route-arret-carte:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--ombre-elevee);
-}
-
-.route-arret-phase-1 .route-arret-carte { border-top-color: var(--phase-1); }
-.route-arret-phase-2 .route-arret-carte { border-top-color: var(--phase-2); }
-.route-arret-phase-3 .route-arret-carte { border-top-color: var(--phase-3); }
-.route-arret-phase-4 .route-arret-carte { border-top-color: var(--phase-4); }
-.route-arret-phase-5 .route-arret-carte { border-top-color: var(--phase-5); }
 
 .route-arret-entete {
   display: flex;
@@ -162,6 +135,8 @@
 }
 
 .route-arret-picto {
+  color: var(--texte-phase);
+  background: var(--fond-phase);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -172,6 +147,7 @@
 }
 
 .route-arret-numero-grand {
+  color: var(--texte-phase);
   font-family: var(--police-titre);
   font-size: 2rem;
   font-weight: 700;
@@ -180,7 +156,7 @@
 }
 
 .route-arret-nom {
-  font-size: 1.32rem;
+  font-size: var(--taille-h3);
   margin-bottom: 0.45rem;
 }
 
@@ -223,6 +199,7 @@
   align-items: center;
   gap: 0.42rem;
   color: var(--couleur-orange-texte);
+  background-color: var(--couleur-orange-fond);
   font-weight: 700;
 }
 
@@ -262,8 +239,8 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: var(--couleur-surface);
-  border: 2px solid var(--couleur-troncon);
+  background: var(--fond-phase);
+  border: 2px solid var(--trace-phase);
   border-radius: var(--rayon-pilule);
 }
 
@@ -271,12 +248,12 @@
   inset: 14%;
   border-radius: 3px;
   transform: rotate(45deg);
-  background: var(--couleur-orange-picto);
+  background: var(--couleur-orange-fond);
   border-color: var(--couleur-orange-texte);
 }
 
 .route-puce:hover::before {
-  border-color: var(--couleur-encre);
+  border-color: var(--couleur-indigo);
 }
 
 @media (max-width: 640px) {
@@ -302,21 +279,7 @@
   font-size: var(--taille-petit);
   color: var(--couleur-indigo-fonce);
   text-decoration: none;
-  transition: background-color var(--duree-rapide) var(--courbe-standard),
-              color var(--duree-rapide) var(--courbe-standard);
 }
-
-.route-arret-phase-1 .route-arret-action { color: var(--phase-1-texte); }
-.route-arret-phase-2 .route-arret-action { color: var(--phase-2-texte); }
-.route-arret-phase-3 .route-arret-action { color: var(--phase-3-texte); }
-.route-arret-phase-4 .route-arret-action { color: var(--phase-4-texte); }
-.route-arret-phase-5 .route-arret-action { color: var(--phase-5-texte); }
-
-.route-arret-phase-1 .route-arret-action:hover { background: var(--phase-1-fond); text-decoration: none; }
-.route-arret-phase-2 .route-arret-action:hover { background: var(--phase-2-fond); text-decoration: none; }
-.route-arret-phase-3 .route-arret-action:hover { background: var(--phase-3-fond); text-decoration: none; }
-.route-arret-phase-4 .route-arret-action:hover { background: var(--phase-4-fond); text-decoration: none; }
-.route-arret-phase-5 .route-arret-action:hover { background: var(--phase-5-fond); text-decoration: none; }
 
 .route-arret-fleche {
   display: inline-block;
@@ -373,3 +336,29 @@
 .route-arret-titre-barre {
   display: block;
 }
+
+@media (1025px <= width < 1080px) {
+  .route-svg-hero .route-etiquette-hero text { font-size: 17px; }
+  .route-entree-etiquette text { font-size: 20px; }
+}
+
+/* La zone tactile s’étend autour de l’étiquette sans déplacer son texte. */
+.route-cible { pointer-events: all; }
+.route-entree-etiquette:is(:hover, :focus-visible) rect:not(.route-cible) {
+  stroke: var(--couleur-indigo);
+  stroke-width: 4px;
+}
+
+@media (max-width: 1024px) {
+  .route-etiquettes-groupe, .route-entree-etiquette { display: none; }
+  .route-hero-pause { inset: var(--espace-s) auto auto var(--espace-s); }
+
+  /* Garder le départ et le marqueur à droite de la commande de lecture. */
+  .route-entree-cadre:has(.route-hero-pause:not([hidden])) .route-entree-svg {
+    width: calc(100% - 2.5rem);
+    margin-inline-start: auto;
+    margin-bottom: var(--espace-m);
+  }
+}
+
+.route-arret-action:hover { text-decoration-thickness: 2px; }

@@ -6,21 +6,6 @@
  *  Désactivées proprement si prefers-reduced-motion ou .animations-reduites.
  */
 
-@keyframes apparition-douce {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.apparition {
-  animation: apparition-douce var(--duree-normale) var(--courbe-standard) both;
-}
-
 @keyframes rebond-defiler {
   0%,
   100% {
@@ -79,10 +64,10 @@ html.animations-reduites *::after {
   align-items: center;
   gap: var(--espace-s);
   position: absolute;
-  border: 2px solid var(--teinte, var(--couleur-bordure-forte));
+  border: 2px solid var(--couleur-bordure-forte);
   border-radius: var(--rayon-pilule);
   background: var(--couleur-surface);
-  color: var(--couleur-encre);
+  color: var(--couleur-indigo-fonce);
   font-size: var(--taille-petit);
   white-space: nowrap;
   box-shadow: var(--ombre-carte);

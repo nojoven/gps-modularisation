@@ -3,13 +3,13 @@
  *  VUE ÉCLATÉE PROPRE À LA PHASE 4 (PRODUIRE) — GPS INNOPIA
  * ============================================================================
  *  Boucle « Bac à sable → Recettage → Ajustement → Publication définitive »
- *  (précédée de la conception à l'étape 13), dessinée comme une boucle mais
+ *  (précédée de la conception à l'étape 13), reliée de carte en carte et
  *  jouée une seule fois au défilement.
  */
 
-import { ROLES } from '../../donnees/processus.js';
-import { etapeParNumero } from '../logique/navigation.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.21';
+import { ROLES } from '../../donnees/processus.js?v=9.30';
+import { etapeParNumero } from '../logique/navigation.js?v=9.30';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.30';
 
 /**
  * Retourne la couleur officielle d'un rôle.
@@ -18,7 +18,7 @@ import { pictogrammeSvg } from './pictogrammes.js?v=9.21';
  * @returns {string} Couleur hexadécimale.
  */
 function couleurRole(idRole) {
-  return ROLES.find((r) => r.id === idRole)?.couleur ?? '#EFEFFE';
+  return ROLES.find((r) => r.id === idRole)?.couleur ?? 'var(--phase-4-fond)';
 }
 
 /** Retourne le libellé officiel d'un rôle du processus. */
@@ -43,8 +43,7 @@ function echapperHtml(texte) {
 /**
  * Monte la vue éclatée propre à la phase 4 (Produire) :
  * Conception (13) → Bac à sable (14) → Recettage (15 ★) → Ajustement (16) →
- * Publication définitive (17), avec arc de reprise dessiné en boucle mais joué
- * une seule fois au défilement.
+ * Publication définitive (17), avec transmission des commentaires de 15 à 16.
  *
  * @param {HTMLElement|null} conteneur Élément hôte.
  */
@@ -82,60 +81,40 @@ export function monterSchemaProduire(conteneur) {
           </div>
 
           <div class="boucle-produire-cadre">
-            <svg
-              class="boucle-produire-svg"
-              viewBox="0 0 880 76"
-              aria-hidden="true"
-              preserveAspectRatio="none"
-            >
-              <path
-                class="schema-trace-svg"
-                d="M 60 58 L 820 58"
-                fill="none"
-                stroke="#C7C7DA"
-                stroke-width="3"
-                stroke-linecap="round"
-              />
-              <!-- Arc de reprise du recettage (15) vers l’ajustement (16) -->
-              <path
-                class="schema-trace-svg boucle-produire-arc"
-                d="M 330 48 C 380 8, 500 8, 550 48"
-                fill="none"
-                stroke="#B4500F"
-                stroke-width="3"
-                stroke-dasharray="7 6"
-                stroke-linecap="round"
-              />
-              <polyline
-                points="536 50 550 48 545 36"
-                fill="none"
-                stroke="#B4500F"
-                stroke-width="3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
             <p class="boucle-retour-legende">
               Boucle de qualité : chaque commentaire laissé au recettage (étape 15) déclenche un ajustement (étape 16) avant la publication définitive.
             </p>
 
             <div class="boucle-produire-grille">
-              <div class="boucle-noeud" data-schema-element style="--couleur-case-role: ${echapperHtml(couleurRole('lms'))};">
+              <div class="boucle-noeud" data-schema-element data-teinte="lms">
                 <span class="boucle-etape-badge">Étape 14</span>
                 <h4>Bac à sable</h4>
                 <p>1ère publication en brouillon sur le LMS avec zone de commentaires ouverte et mail M7.</p>
               </div>
 
-              <div class="boucle-noeud est-controle" data-schema-element style="--couleur-case-role: ${echapperHtml(couleurRole('equipe'))};">
+              <div class="boucle-liaison" aria-hidden="true">
+                <span class="boucle-fleche" data-liaison="14-15"></span>
+              </div>
+
+              <div class="boucle-noeud est-controle" data-schema-element data-teinte="equipe">
                 <span class="badge-controle"><span class="losange" aria-hidden="true"></span>Étape 15 · Contrôle</span>
                 <h4>Recettage</h4>
                 <p>Relecture par l'équipe pédagogique, feuille 04 de la grille qualité et commentaires dans le LMS.</p>
               </div>
 
-              <div class="boucle-noeud" data-schema-element style="--couleur-case-role: ${echapperHtml(couleurRole('concepteur'))};">
+              <div class="boucle-liaison" aria-hidden="true">
+                <span class="boucle-fleche" data-liaison="15-16"></span>
+                <span class="boucle-fleche boucle-commentaire" data-liaison="15-16"><span>commentaire</span></span>
+              </div>
+
+              <div class="boucle-noeud" data-schema-element data-teinte="concepteur">
                 <span class="boucle-etape-badge">Étape 16</span>
                 <h4>Ajustement</h4>
                 <p>Réajustement des CAPSULES et NON CAPSULES jusqu'à ce que chaque commentaire soit traité.</p>
+              </div>
+
+              <div class="boucle-liaison" aria-hidden="true">
+                <span class="boucle-fleche" data-liaison="16-17"></span>
               </div>
 
               <div class="boucle-noeud est-sortie" data-schema-element>

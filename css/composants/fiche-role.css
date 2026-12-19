@@ -2,10 +2,12 @@
 .role-synthese:has(.fiche-role) {
   padding: 0;
   background: var(--couleur-surface);
-  box-shadow: var(--ombre-carte);
 }
 
 .fiche-role {
+  border: 2px solid var(--trait-role);
+  border-radius: var(--rayon-l);
+  overflow: hidden;
   font-size: var(--taille-petit);
   line-height: 1.22;
   overflow-wrap: anywhere;
@@ -13,7 +15,7 @@
 
 .fiche-role,
 .fiche-role :is(a, button) {
-  scroll-margin-top: calc(var(--marge-defilement-section) + var(--hauteur-reponse, 5rem));
+  scroll-margin-top: var(--marge-defilement-section);
 }
 
 .fiche-role :is(a, button) {
@@ -31,7 +33,8 @@
   align-items: center;
   margin-bottom: var(--espace-s);
   padding: var(--espace-s) var(--espace-m);
-  border-radius: var(--rayon-l) var(--rayon-l) 0 0;
+  background: var(--couleur-case-role);
+  border-bottom: 1px solid var(--trait-role);
   gap: var(--espace-xs) var(--espace-m);
 }
 
@@ -67,7 +70,7 @@
   align-items: center;
   gap: var(--espace-s);
   margin-bottom: var(--espace-s);
-  font-size: var(--taille-h3);
+  font-size: var(--taille-h4);
 }
 
 .fiche-colonnes h4 svg {
@@ -193,4 +196,18 @@
   .route-reponse:has([href="#fiche-role"]) .route-reponse-contenu {
     display: contents;
   }
+}
+
+@media (min-width: 1200px) {
+  .roles-zone-bloc .fiche-colonnes { grid-template-columns: 1fr 1fr; }
+  .roles-zone-bloc .fiche-colonnes > div:nth-child(2) { border-right: 0; padding-right: 0; }
+  .roles-zone-bloc .fiche-colonnes > div:last-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espace-m);
+    padding: 0;
+    margin-top: var(--espace-m);
+  }
+  .roles-zone-bloc .fiche-colonnes > div:last-child section { margin: 0; }
 }

@@ -1,7 +1,7 @@
 /** Rendu sans état de la fiche sélectionnée et de son action de suivi. */
-import { phaseDeLEtape, urlDeLaPhase } from '../logique/navigation.js';
-import { echapperHtml } from './accueil-roles-rendu.js?v=9.21';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.21';
+import { phaseDeLEtape, urlDeLaPhase } from '../logique/navigation.js?v=9.30';
+import { echapperHtml } from './echapper-html.js?v=9.30';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.30';
 
 function lienEtape(numero, libelle = `Étape ${numero}`) {
   const phase = phaseDeLEtape(numero);
@@ -35,7 +35,7 @@ function action({ numero, intitule, livrable, estPointDeControle }) {
 
 function badge(role) {
   if (role.id === 'equipe-projet') return "toute l'équipe projet";
-  return `<span class="badge-role" style="background-color: ${echapperHtml(role.couleur)}">${echapperHtml(role.libelle)}</span>`;
+  return `<span class="badge-role" data-teinte="${echapperHtml(role.id)}">${echapperHtml(role.libelle)}</span>`;
 }
 
 function relais({ numeros, roles, collectif }) {
@@ -65,8 +65,8 @@ export function rendreFicheRoleHtml(fiche) {
     `<li>${lienEtape(numero)} : ${avecLiens(texte)}</li>`
   ).join('');
 
-  return `<article id="fiche-role" class="fiche-role" tabindex="-1" aria-labelledby="titre-fiche-role">
-    <div class="role-synthese-entete" style="background-color: ${echapperHtml(role.couleur)}">
+  return `<article id="fiche-role" class="fiche-role" data-teinte="${echapperHtml(role.id)}" tabindex="-1" aria-labelledby="titre-fiche-role">
+    <div class="role-synthese-entete">
       <h3 id="titre-fiche-role" class="role-synthese-compteur">${echapperHtml(role.libelle)}</h3>
       <p class="role-synthese-meta">${actions.length} ${actions.length > 1 ? 'étapes' : 'étape'}</p>
     </div>

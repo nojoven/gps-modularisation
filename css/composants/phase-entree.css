@@ -21,7 +21,6 @@
 
 .section-entree-phase {
   padding-block: var(--espace-xl) var(--espace-xl);
-  border-bottom: 1px solid var(--couleur-bordure);
 }
 
 .entree-phase-entete {
@@ -43,8 +42,6 @@
   border: 1px solid var(--couleur-bordure);
   border-radius: var(--rayon-l);
   padding: var(--espace-m) var(--espace-l);
-  box-shadow: var(--ombre-carte);
-  margin-bottom: var(--espace-m);
 }
 
 .route-entree-svg {
@@ -90,8 +87,27 @@
   font-weight: 600;
   color: var(--couleur-encre);
   background: var(--couleur-surface);
-  border: 1.5px solid var(--couleur-bordure-forte);
+  border: 2px solid var(--couleur-bordure-forte);
   border-radius: var(--rayon-s);
   padding: 0.42rem 0.85rem;
   cursor: pointer;
+}
+
+/* Réunir la présentation et le suivi sans modifier les dimensions du tracé. */
+@media (min-width: 1200px) {
+  .section-entree-phase { padding-block: var(--espace-s); }
+  .section-entree-phase .conteneur {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--espace-s) var(--espace-l);
+    align-items: center;
+  }
+  .entree-phase-entete { margin-bottom: 0; }
+  .entree-phase-entete .bandeau-phase-meta { margin-bottom: var(--espace-xs); }
+  .entree-phase-chapeau { line-height: 1.35; }
+  .route-entree-hote { grid-column: 1 / -1; }
+}
+
+@media (width < 1200px) {
+  #bandeau-role-phase { margin-bottom: var(--espace-m); }
 }

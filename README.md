@@ -18,7 +18,7 @@ Site publié : https://nojoven.github.io/gps-modularisation/
 ## Pile technique
 
 - HTML, CSS et JavaScript ES natifs (`<script type="module">`), sans framework ni étape de compilation.
-- Aucune dépendance à installer : les bibliothèques (`vendor/gsap/` et `vendor/splide/`) et les polices (`fonts/`) sont hébergées localement.
+- Aucune dépendance à installer : les bibliothèques (`vendor/gsap/`, `vendor/splide/` et `vendor/three/`) et les polices (`fonts/`) sont hébergées localement.
 
 ## Commandes utiles
 
