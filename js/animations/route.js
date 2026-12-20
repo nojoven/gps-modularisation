@@ -1,5 +1,5 @@
 /** Route explicative. Le tracé, les étiquettes et les étapes sont lisibles au repos. */
-import { actualiserBoutonLectureRoute } from '../vues/bouton-lecture-route.js?v=9.30';
+import { actualiserBoutonLectureRoute } from '../vues/bouton-lecture-route.js?v=9.31';
 
 /**
  * Installe la lecture, pause et reprise des tronçons puis du trajet du marqueur.
