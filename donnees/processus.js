@@ -568,7 +568,7 @@ export const ETAPES = [
       "Asssitant technico-pédagogique"
     ],
     "actions": [
-      "Complète la feuille 6 (tableau d'import Formation) qui sera injectée dans l'appli INNOP'IA",
+      "Complète la feuille 6 (tableau d'import Formation) qui sera injectée dans l'appli INNOPIA",
       "Importe dans INNOPIA le tableau d'import Formation",
       "Saisit dans INNOPIA le parcours de Positionnement (en prenant appui sur la feuille 5. Synthèse prérequis et les feuilles POSI par module )",
       "Et le parcours EVAL dans INNOPIA ?"

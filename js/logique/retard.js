@@ -8,8 +8,8 @@
  *  contourner un poste de contrôle ni inventer de durée ou de date.
  */
 
-import { ETAPES, PHASES } from '../../donnees/processus.js?v=9.30';
-import { phaseDeLEtape } from './navigation.js?v=9.30';
+import { ETAPES, PHASES } from '../../donnees/processus.js?v=9.36';
+import { phaseDeLEtape } from './navigation.js?v=9.36';
 
 /**
  * Calcule l'effet domino d'un retard pris sur une étape de l'itinéraire
@@ -76,10 +76,13 @@ export function propagerRetard(
     .map((p) => p.nom);
 
   const nbImpactees = etapesImpactees.length;
+  // Le tableau inclut le poste d'origine, la phrase ne décrit que la suite.
+  const postesSuivants = controlesImpactes.filter(numero => numero > origine).length;
+  const suite = nbImpactees === 1 ? "l'étape suivante" : `les ${nbImpactees} étapes suivantes`;
   const resume =
     nbImpactees === 0
       ? "Un retard à l'étape 20 repousse directement la mise en exploitation."
-      : `Un retard à l'étape ${origine} se répercute sur les ${nbImpactees} étape${nbImpactees > 1 ? 's' : ''} suivante${nbImpactees > 1 ? 's' : ''} jusqu'à l'arrivée (étape 20), y compris sur ${controlesImpactes.length} poste${controlesImpactes.length > 1 ? 's' : ''} de contrôle.`;
+      : `Un retard à l'étape ${origine} se répercute sur ${suite} jusqu'à l'arrivée (étape 20), y compris sur ${postesSuivants} poste${postesSuivants > 1 ? 's' : ''} de contrôle.`;
 
   return {
     etapeOrigine: origine,

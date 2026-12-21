@@ -10,8 +10,8 @@
  * (classes carte-normandie__*) peuvent être ajustés en CSS.
  */
 
-import { echapperHtml } from './echapper-html.js?v=9.30';
-import { CENTRES } from '../../donnees/innopia.js?v=9.30';
+import { echapperHtml } from './echapper-html.js?v=9.36';
+import { CENTRES } from '../../donnees/innopia.js?v=9.36';
 
 // Un même centre peut avoir plusieurs implantations sur la carte.
 function repere(sigle, x, y, tx, ty, ancre = 'middle') {

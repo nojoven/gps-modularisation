@@ -11,9 +11,10 @@
  *    en évidence l'étape en cours et permet de sauter en un clic vers chaque étape.
  */
 
-import { construireRangeeLogigramme } from '../logique/logigramme.js?v=9.30';
-import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js?v=9.30';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.30';
+import { genererSlugTitre } from '../logique/sommaire.js?v=9.36';
+import { construireRangeeLogigramme } from '../logique/logigramme.js?v=9.36';
+import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js?v=9.36';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.36';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -129,6 +130,8 @@ export function monterLogigramme(conteneur, idPhase, conteneurSommaire = null) {
         <a
           href="#etape-${item.numero}"
           class="logi-sommaire-lien"
+          title="${echapperHtml(item.intitule)}"
+          aria-label="${item.numero}. ${echapperHtml(item.intitule)}"
           data-sommaire-etape="${item.numero}"
           data-teinte="${echapperHtml(item.rolePrincipal)}"
         >
@@ -149,7 +152,7 @@ export function monterLogigramme(conteneur, idPhase, conteneurSommaire = null) {
         </span>
         <div>
           <p class="logi-bloc-surtitre">Phase ${modele.phase.numero} · Logigramme officiel</p>
-          <h2 class="logi-bloc-titre">
+          <h2 class="logi-bloc-titre" id="section-${genererSlugTitre(modele.phase.nom)}-etapes-${modele.phase.debut}-a-${modele.phase.fin}">
             ${echapperHtml(modele.phase.nom)} — Étapes ${modele.phase.debut} à ${modele.phase.fin}
           </h2>
         </div>

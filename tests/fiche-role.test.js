@@ -40,7 +40,7 @@ const ATTRIBUTIONS = {
   admin: []
 };
 
-const CRITERE = ["Pas de poste de contrôle dédié : le critère de sortie rend le relais vérifiable.", "Kit, §5, introduction"];
+const CRITERE = ["Aucun poste de contrôle à cette étape. On passe la main quand le critère de sortie est rempli.", "Kit, §5, introduction"];
 const POSTE = ["vous êtes le valideur.", "Excel et logigramme"];
 const VALIDATIONS = {
   1: CRITERE, 2: CRITERE, 3: CRITERE,

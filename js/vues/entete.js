@@ -12,47 +12,34 @@ import {
   phasesPrincipales,
   phaseParId,
   urlDeLaPhase
-} from '../logique/navigation.js?v=9.30';
+} from '../logique/navigation.js?v=9.36';
 import {
   lireAnimationsReduites,
   ecrireAnimationsReduites
-} from '../logique/stockage.js?v=9.30';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.30';
-
-/**
- * Détermine l'état initial de la préférence « Réduire les animations » :
- * choix explicite mémorisé dans localStorage, ou sinon réglage du système.
- *
- * @returns {boolean} `true` si les animations doivent être réduites.
- */
-function etatInitialAnimations() {
-  const memorise = lireAnimationsReduites();
-  if (memorise !== null) {
-    return memorise;
-  }
-  return Boolean(
-    window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
-}
+} from '../logique/stockage.js?v=9.36';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.36';
 
 /**
  * Applique l'état « animations réduites » sur la racine HTML, met à jour
  * l'interrupteur à curseur glissant et notifie la page via `gps:animations-changees`.
  *
+ * @param {boolean} appareil Réduction imposée par le système.
  * @param {boolean} reduites `true` pour réduire les animations, `false` pour les activer.
  * @param {HTMLButtonElement|null} bouton Interrupteur de l'en-tête.
  */
-function appliquerPreferenceAnimations(reduites, bouton) {
+function appliquerPreferenceAnimations(appareil, reduites, bouton) {
   const activees = !reduites;
   document.documentElement.classList.toggle('animations-reduites', reduites);
   if (bouton) {
-    const texte = activees ? 'Animations : activées' : 'Animations : réduites';
+    const texte = appareil
+      ? "Animations réduites par le réglage de l'appareil"
+      : activees ? 'Animations : activées' : 'Animations : réduites';
+    bouton.disabled = appareil;
     bouton.setAttribute('aria-pressed', String(activees));
     bouton.classList.toggle('est-active', activees);
     bouton.setAttribute(
       'title',
-      activees
+      appareil ? texte : activees
         ? 'Cliquer pour réduire les animations'
         : 'Cliquer pour réactiver les animations'
     );
@@ -204,13 +191,18 @@ export function monterEnteteEtAriane({ pageCourante }) {
     window.addEventListener('scroll', actualiserOmbre, { passive: true });
 
     const boutonAnimations = document.getElementById('bouton-animations');
-    let animationsReduites = etatInitialAnimations();
-    appliquerPreferenceAnimations(animationsReduites, boutonAnimations);
+    const systeme = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let preference = lireAnimationsReduites() ?? false;
+    const actualiser = () => appliquerPreferenceAnimations(
+      systeme.matches, systeme.matches || preference, boutonAnimations
+    );
+    systeme.addEventListener('change', actualiser);
+    actualiser();
 
     boutonAnimations?.addEventListener('click', () => {
-      animationsReduites = !animationsReduites;
-      ecrireAnimationsReduites(animationsReduites);
-      appliquerPreferenceAnimations(animationsReduites, boutonAnimations);
+      preference = !preference;
+      ecrireAnimationsReduites(preference);
+      actualiser();
     });
 
     const boutonMenu = document.getElementById('bouton-menu-mobile');
@@ -220,6 +212,12 @@ export function monterEnteteEtAriane({ pageCourante }) {
       boutonMenu.setAttribute('aria-expanded', String(estOuvert));
       boutonMenu.setAttribute('aria-label', estOuvert ? 'Fermer le menu' : 'Ouvrir le menu');
       boutonMenu.innerHTML = `${pictogrammeSvg(estOuvert ? 'fermer' : 'menu', { taille: 18 })}<span>${estOuvert ? 'Fermer' : 'Menu'}</span>`;
+    });
+    conteneurEntete.addEventListener('keydown', evenement => {
+      if (evenement.key !== 'Escape' || !nav.classList.contains('est-ouverte')) return;
+      evenement.preventDefault();
+      boutonMenu.click();
+      boutonMenu.focus();
     });
   }
 

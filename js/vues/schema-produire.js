@@ -7,9 +7,9 @@
  *  jouée une seule fois au défilement.
  */
 
-import { ROLES } from '../../donnees/processus.js?v=9.30';
-import { etapeParNumero } from '../logique/navigation.js?v=9.30';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.30';
+import { ROLES } from '../../donnees/processus.js?v=9.36';
+import { etapeParNumero } from '../logique/navigation.js?v=9.36';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.36';
 
 /**
  * Retourne la couleur officielle d'un rôle.

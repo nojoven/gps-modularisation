@@ -219,3 +219,20 @@ export const MISSION_MODULARISATION = Object.freeze({
     })
   ])
 });
+
+/** Raisons de suivre la route, validées le 21/12/2026. */
+export const REPERES_ROUTE = Object.freeze([
+  {
+    picto: 'role',
+    texte: "Chacun sait ce qui lui revient : personne ne refait le travail d'un autre."
+  },
+  {
+    picto: 'alerte',
+    texte: 'Chaque étape attend la précédente : un retard décale toutes les suivantes.',
+    lien: "Voir l'effet d'un retard"
+  },
+  {
+    picto: 'controle',
+    texte: 'Un poste de contrôle se franchit par une réponse écrite : le silence ne vaut pas validation.'
+  }
+]);

@@ -9,7 +9,7 @@
  *  déjà acquis.
  */
 
-import { NOMS } from '../../donnees/innopia.js?v=9.30';
+import { NOMS } from '../../donnees/innopia.js?v=9.36';
 
 /**
  * Échappe les caractères spéciaux HTML.

@@ -29,15 +29,15 @@ const redirigerSiAncreDeplacee = () => {
 const redirectionEnCours = redirigerSiAncreDeplacee();
 window.addEventListener('hashchange', redirigerSiAncreDeplacee);
 
-import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.30';
-import { construireModeleRoute } from '../logique/route.js?v=9.30';
-import { rendreVarianteHero } from '../vues/route-svg.js?v=9.30';
-import { animerRouteSvg } from '../animations/route.js?v=9.30';
+import { initialiserMiseEnPage } from '../vues/mise-en-page.js?v=9.36';
+import { construireModeleRoute } from '../logique/route.js?v=9.36';
+import { rendreVarianteHero } from '../vues/route-svg.js?v=9.36';
+import { animerRouteSvg } from '../animations/route.js?v=9.36';
 import {
   monterSectionsInnopia,
   monterAppelModularisation
-} from '../vues/accueil-innopia.js?v=9.30';
-import { initialiserAnimationsAccueil } from '../animations/accueil.js?v=9.30';
+} from '../vues/accueil-innopia.js?v=9.36';
+import { initialiserAnimationsAccueil } from '../animations/accueil.js?v=9.36';
 
 if (!redirectionEnCours) {
   const routeHero = document.getElementById('route-hero');

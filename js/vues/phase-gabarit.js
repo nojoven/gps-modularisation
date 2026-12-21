@@ -13,22 +13,22 @@ import {
   phaseParId,
   phasePrecedente,
   phaseSuivante
-} from '../logique/navigation.js?v=9.30';
-import { monterSuiviRole } from './suivi-role.js?v=9.30';
-import { surlignerEtapesRoute } from './route.js?v=9.30';
+} from '../logique/navigation.js?v=9.36';
+import { monterSuiviRole } from './suivi-role.js?v=9.36';
+import { surlignerEtapesRoute } from './route.js?v=9.36';
 import {
   monterLogigramme,
   marquerEtapeCouranteLogigramme,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.30';
+} from './logigramme.js?v=9.36';
 import {
   monterEtapesEclatees,
   surlignerRoleEtapesEclatees,
   ouvrirEtapeMobile
-} from './phase-etapes.js?v=9.30';
-import { aApproche, preparerQuiz } from './approche.js?v=9.30';
-import { construireStructurePagePhase } from './phase-structure.js?v=9.30';
-import { initialiserAnimationsPhase } from '../animations/phase.js?v=9.30';
+} from './phase-etapes.js?v=9.36';
+import { aApproche, preparerQuiz } from './approche.js?v=9.36';
+import { construireStructurePagePhase } from './phase-structure.js?v=9.36';
+import { initialiserAnimationsPhase } from '../animations/phase.js?v=9.36';
 
 /**
  * Monte l'ensemble du gabarit d'une page de phase.
@@ -97,8 +97,13 @@ export function monterPagePhase({
     }
   });
   aApproche(hoteKit.closest('section'), async () => {
-    const { monterCarrouselKit } = await import('./carrousel-kit.js?v=9.30');
+    const { monterCarrouselKit } = await import('./carrousel-kit.js?v=9.36');
     monterCarrouselKit(hoteKit, phase.id);
+  });
+  const hoteBande = document.getElementById('hote-bande-dessinee');
+  aApproche(hoteBande?.closest('section'), async () => {
+    const { monterBandeDessinee } = await import('./bande-dessinee.js?v=9.36');
+    monterBandeDessinee(hoteBande, phase.id);
   });
   const video = racine.querySelector('#video-phase template');
   aApproche(video?.closest('section'), () => video.replaceWith(video.content));

@@ -25,6 +25,7 @@
   --couleur-surface: #FFFFFF;
   --couleur-surface-teintee: #EDEFF5;
   --couleur-fond-sombre: #3730A3;
+  --couleur-fond-pied: #12123A;
   --couleur-surface-sombre: #312E81;
   --couleur-texte-sur-sombre: #F8F8FC;
   --couleur-texte-secondaire-sombre: #F8F8FC;
@@ -109,6 +110,7 @@
   --taille-texte: clamp(1.0625rem, 0.95rem + 0.3vw, 1.1875rem); /* 17 px sur petit écran, ~19 px à 1920 px */
   --taille-petit: 1.0625rem; /* 17 px minimum pour tout texte courant ou secondaire */
   --taille-badge: 0.9rem; /* 14,4 px : réservé uniquement aux badges et sur-titres en majuscules */
+  --taille-mention-ia: 0.625rem; /* 10 px : seule exception, la mention IA sous une vidéo (accord écrit du 21/12/2026) */
   --interligne-texte: 1.62;
   --largeur-ligne-max: 59ch; /* Environ 70 caractères en Source Sans 3, espaces compris. */
 

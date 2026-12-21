@@ -104,7 +104,7 @@ Place `data-teinte` et le contour complet de 2 px sur la carte ou la fiche elle-
 - Préserve les supports inactifs de la 9.27 (sous-tracé de route, frise, traverses, bornes, tirets du module non suivi, axe et relais ordinaires des couloirs) avec #7A7A94 ou #4E4E60 pour laisser la couleur à l’explication. N’ajoute aucun rail, axe ou tracé ordinaire indigo. Les socles et la chaussée 3D peuvent garder #EFEFFE pour séparer les voies du fond.
 - Réserve l’orange #F17127 aux pictogrammes, badges, cadres et tracés d’alerte, de retard ou de contrôle, avec #B4500F pour le texte orange sur blanc ou #FEF8F4, car l’orange vif est trop clair pour le texte sur blanc.
 - Réserve l’encre #191929 au texte, utilise le gris secondaire #4E4E60 pour le texte courant sur fond clair et exige au moins 7:1 pour les deux afin de faciliter la lecture. Exclus le cyan pour éviter une couleur sans fonction définie.
-- Sur les sections sombres et le pied #3730A3, sépare les cartes par un fond #312E81 et garde textes, boutons et liens clairs pour éviter les superpositions indigo sur indigo.
+- Sur les sections sombres #3730A3 et le pied bleu nuit #12123A, sépare les cartes par un fond #312E81 et garde textes, boutons et liens clairs pour éviter les superpositions indigo sur indigo.
 - Vérifie un contraste d’au moins 4,5 pour le texte et de 3 pour les traits indispensables sur le fond réel afin que l’éclairage, l’opacité et les états interactifs ne fassent pas disparaître l’information.
 
 ### Itinéraires et scènes Three.js
@@ -128,6 +128,7 @@ Utilise Source Serif 4 en gras et les cinq variables de `css/variables.css` sans
 
 - Compose le texte en Source Sans 3, avec `--taille-texte` de 17 à 19 px, `--taille-petit` à 17 px au moins, des chapeaux plus grands et des lignes proches de 70 caractères pour faciliter la lecture continue.
 - Réserve les 14 à 16 px aux badges et surtitres en capitales et garde les onglets et l’interrupteur à 16 px au moins pour rendre les commandes lisibles.
+- Seule exception, décidée par écrit le 21/12/2026 : la mention d'IA générative d'une vidéo s'écrit à 10 px (`--taille-mention-ia`). Aucun autre texte ne descend sous 14 px.
 - Mesure les libellés de schéma après toute mise à l’échelle, y compris celle du SVG, et recompose la vue avant de descendre sous 14 px effectifs pour éviter de réduire le texte avec le dessin.
 
 ### Trois styles d’éléments cliquables et leurs états
@@ -188,7 +189,8 @@ modularisation.html              La modularisation : entrée (« Votre destinati
                                  pour tous au parcours de chacun », ce qui change pour vous (section
                                  sombre), la route des 5 phases et « Où suis-je ? » (sélection temporaire
                                  d'une étape, d'un rôle ou d'une phase, fiche de rôle et suivi explicite
-                                 dans les phases et la vue d'ensemble), votre mission, puis départ vers Cadrer
+                                 dans les phases et la vue d'ensemble), votre mission et la vidéo
+                                 « La modularisation » qui la termine, puis départ vers Cadrer
 phase-1-cadrer.html              Étapes 1 à 3, avec la section sur les délais
 phase-2-concevoir.html           Étapes 4 à 8
 phase-3-identifier.html          Étapes 9 à 12
@@ -209,7 +211,7 @@ bouton mène à #route-et-role et le dernier à Cadrer.
 
 Chaque phase présente l'entrée avec la route et le suivi, la vidéo si elle existe,
 le logigramme, les fiches et les relais, puis l'explication propre à la phase.
-Viennent ensuite le principe à retenir, le kit, le quiz et la navigation. Sur Intégrer,
+Viennent ensuite le principe à retenir, le kit, la bande dessinée éventuelle (`donnees/bandes-dessinees.js`), le quiz et la navigation. Sur Intégrer,
 l'exemple concret suit l'explication et « Et ensuite ? » suit le quiz.
 Le kit réunit une liste compacte des pièces utiles à la phase et, si elle comporte
 des modèles de mails, un carrousel réservé à ces mails.
@@ -264,7 +266,7 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 | **Charge de travail — brièveté** | Une idée par écran ; l'explication simple d'abord, le détail dans « En savoir plus ». Au plus deux actions pour atteindre n'importe quelle étape depuis le menu. |
 | **Charge de travail — densité** | Jamais plus de 3 à 5 éléments nouveaux à la fois. On ne demande pas à l'utilisateur de retenir une information d'un écran à l'autre : le rappel est affiché. |
 | **Contrôle explicite — actions explicites** | Dans un quiz, choisir une réponse ne la valide pas : un bouton « Valider ma réponse » le fait. Aucune page ne change sans action de l'utilisateur. |
-| **Contrôle explicite — contrôle utilisateur** | Toute animation se met en pause, se rejoue et se passe. Un interrupteur global « Réduire les animations » existe en plus du réglage du système. Le défilement n'est jamais détourné. |
+| **Contrôle explicite — contrôle utilisateur** | Toute animation se met en pause, se rejoue et se passe. Les six routes de l'accueil et des cinq phases sont dispensées du bouton « Passer l'animation » car elles ont une pause et ne cachent aucune information. Un interrupteur global « Réduire les animations » existe en plus du réglage du système. Le défilement n'est jamais détourné. |
 | **Adaptabilité — flexibilité** | Navigation libre : aucune phase verrouillée. On peut entrer par la carte, par le menu, par son rôle ou par le quiz. |
 | **Adaptabilité — expérience** | Deux niveaux : « L'essentiel » (parcours guidé) et « Accès direct » (sommaire de toutes les étapes, recherche par numéro). |
 | **Gestion des erreurs — protection** | Effacer toute sa progression demande une confirmation. Recommencer un quiz se fait en un clic, mais un bandeau « Annuler » permet de revenir en arrière pendant 8 secondes. |

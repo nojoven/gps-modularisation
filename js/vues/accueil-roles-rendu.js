@@ -8,10 +8,10 @@
  *  - invitation initiale et barre de réponse aux sélections.
  */
 
-import { resumerRole } from '../logique/roles.js?v=9.30';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.30';
+import { resumerRole } from '../logique/roles.js?v=9.36';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.36';
 
-import { echapperHtml } from './echapper-html.js?v=9.30';
+import { echapperHtml } from './echapper-html.js?v=9.36';
 
 /**
  * Construit le balisage des neuf cartes de rôles officiels (aux couleurs du
@@ -72,11 +72,6 @@ export function rendreInvitationRoleHtml() {
   `;
 }
 
-const NOMBRES = [
-  'zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix',
-  'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf', 'vingt'
-];
-
 /**
  * Rend la réponse commune aux trois types de sélection.
  * @param {object} choix Sélection active sur la route.
@@ -86,7 +81,7 @@ export function rendreReponseHtml(choix) {
   const { resume, etape, phase } = choix;
   if (resume) {
     const numeros = resume.etapesPrincipales.map(({ numero, url }) =>
-      `<a href="${echapperHtml(url)}" aria-label="Étape ${echapperHtml(NOMBRES[numero])}">${echapperHtml(NOMBRES[numero])}</a>`
+      `<a href="${echapperHtml(url)}" aria-label="Étape ${echapperHtml(numero)}">${echapperHtml(numero)}</a>`
     );
     const liste = new Intl.ListFormat('fr').format(numeros);
     return `

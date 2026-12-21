@@ -146,10 +146,6 @@
     gap: 1.25rem;
   }
 
-  .centres-liste {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .frise-rail-svg-wrap {
     display: none;
   }

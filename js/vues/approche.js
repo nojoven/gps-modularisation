@@ -15,14 +15,20 @@ export function aApproche(cible, monter) {
 /** @param {HTMLElement} hote Conteneur du quiz. @param {object} options Configuration de la page. */
 export function preparerQuiz(hote, options) {
   const section = hote.closest('section');
+  // Le sommaire et les liens directs connaissent le titre avant le chargement du jeu.
+  const titre = document.createElement('h2');
+  titre.textContent = options.titre;
+  hote.append(titre);
   aApproche(section, async () => {
-    const position = scrollY;
-    const { monterQuiz } = await import('./quiz.js?v=9.30');
+    const { monterQuiz } = await import('./quiz.js?v=9.36');
+    const actif = document.activeElement === titre;
     monterQuiz(hote, options);
-    // Avant le montage, la fin de page peut limiter le déplacement vers le quiz.
-    const cible = document.getElementById(location.hash.slice(1));
-    if (cible && section.contains(cible) && scrollY === position) {
-      cible.scrollIntoView({ behavior: 'instant' });
+    const nouveauTitre = hote.querySelector('h2');
+    // Le sommaire attribue le même identifiant au titre provisoire ou définitif.
+    if (titre.id) nouveauTitre.id = titre.id;
+    if (actif) {
+      nouveauTitre.tabIndex = -1;
+      nouveauTitre.focus({ preventScroll: true });
     }
   });
 }

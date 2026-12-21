@@ -35,6 +35,7 @@
 
 .entree-phase-chapeau {
   margin-bottom: 0;
+  color: var(--couleur-encre);
 }
 
 .route-entree-cadre {

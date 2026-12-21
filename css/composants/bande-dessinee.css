@@ -1,0 +1,235 @@
+/**
+ * ============================================================================
+ *  BANDE DESSINÉE D'UNE PAGE DE PHASE — GPS DE LA MODULARISATION INNOPIA
+ * ============================================================================
+ *  Quatre cases : carrousel Splide jusqu'à 640 px, deux par rangée jusqu'à
+ *  1 023 px, puis côte à côte. Les bulles sont du texte HTML posé sous
+ *  l'image, jamais dans l'image. La question réutilise les styles du quiz.
+ */
+
+.bd-titre {
+  margin: 0 0 var(--espace-l);
+  font-size: var(--taille-h3);
+}
+
+/* Visible sans attendre Splide, qui est détruit au-delà de 640 px. */
+.bd-bande {
+  visibility: visible;
+}
+
+.bd-cases {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bd-case {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-s);
+  padding: var(--espace-m);
+  background: var(--couleur-surface);
+  border: 2px solid var(--couleur-encre);
+  border-radius: var(--rayon-s);
+  box-shadow: var(--ombre-carte);
+}
+
+.bd-numero {
+  margin: 0;
+  font-size: var(--taille-petit);
+  font-weight: 600;
+  color: var(--couleur-texte-secondaire);
+}
+
+.bd-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--rayon-s);
+}
+
+/* Cadre provisoire tant que l'illustration n'est pas livrée. */
+.bd-image-provisoire {
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--couleur-surface-teintee) 0 12px,
+    var(--couleur-fond-page) 12px 24px
+  );
+  border: 1px dashed var(--couleur-bordure-forte);
+  color: var(--couleur-texte-secondaire);
+  font-size: var(--taille-petit);
+}
+
+.bd-texte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-s);
+}
+
+.bd-legende {
+  margin: 0;
+  padding: var(--espace-s) var(--espace-m);
+  background: var(--couleur-surface-teintee);
+  border-radius: var(--rayon-s);
+  font-size: var(--taille-petit);
+  font-style: italic;
+}
+
+.bd-bulle {
+  position: relative;
+  margin: var(--espace-s) 0 0;
+  padding: var(--espace-s) var(--espace-m);
+  background: var(--couleur-surface);
+  border: 2px solid var(--couleur-encre);
+  font-size: var(--taille-petit);
+  line-height: 1.45;
+}
+
+/* Parole : coins arrondis et pointe vers le haut, vers l'image. */
+.bd-bulle-parole {
+  border-radius: var(--rayon-m);
+}
+
+.bd-bulle-parole::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 1.5rem;
+  width: 16px;
+  height: 16px;
+  background: var(--couleur-surface);
+  border-top: 2px solid var(--couleur-encre);
+  border-left: 2px solid var(--couleur-encre);
+  transform: rotate(45deg);
+}
+
+/* Pensée : forme de nuage, contour en pointillé et petits ronds. */
+.bd-bulle-pensee {
+  border-style: dotted;
+  border-radius: var(--rayon-l);
+}
+
+.bd-bulle-pensee::before,
+.bd-bulle-pensee::after {
+  content: '';
+  position: absolute;
+  background: var(--couleur-surface);
+  border: 2px dotted var(--couleur-encre);
+  border-radius: 50%;
+}
+
+.bd-bulle-pensee::before {
+  top: -14px;
+  left: 1.75rem;
+  width: 12px;
+  height: 12px;
+}
+
+.bd-bulle-pensee::after {
+  top: -24px;
+  left: 1.25rem;
+  width: 8px;
+  height: 8px;
+}
+
+/* Quatrième case voilée jusqu'à la validation. */
+.bd-voile {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  gap: var(--espace-s);
+  min-height: 14rem;
+  padding: var(--espace-l);
+  border: 2px dashed var(--couleur-bordure-forte);
+  border-radius: var(--rayon-s);
+  text-align: center;
+}
+
+.bd-voile p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.bd-voile .bd-voile-detail {
+  font-weight: 400;
+  font-size: var(--taille-petit);
+  color: var(--couleur-texte-secondaire);
+}
+
+.bd-contenu.est-revelee {
+  animation: bd-reveler var(--duree-normale) ease-out;
+}
+
+@keyframes bd-reveler {
+  from {
+    transform: translateY(8px);
+  }
+}
+
+.bd-mention {
+  margin: var(--espace-s) 0 0;
+  font-size: var(--taille-petit);
+  color: var(--couleur-texte-secondaire);
+}
+
+.bd-question {
+  margin-top: var(--espace-xl);
+}
+
+/* L'attribut hidden l'emporte sur l'affichage des boutons et des cases. */
+.bd-question [hidden],
+.bd-case [hidden] {
+  display: none;
+}
+
+/* Sur mobile, flèches et pagination partagent une ligne sous la bande : les
+   flèches ne recouvrent jamais l'illustration. */
+.bd-bande .splide__pagination {
+  position: static;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: var(--espace-m);
+  padding: 0 2.75rem;
+}
+
+.bd-bande .splide__arrow {
+  top: auto;
+  bottom: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  transform: none;
+  background: var(--couleur-surface);
+  border: 2px solid var(--couleur-indigo);
+  color: var(--couleur-indigo);
+  opacity: 1;
+}
+
+.bd-bande .splide__arrow--prev { left: 0; }
+.bd-bande .splide__arrow--next { right: 0; }
+
+.bd-bande .splide__arrow:disabled {
+  border-style: dashed;
+  border-color: var(--couleur-bordure-forte);
+  color: var(--couleur-bordure-forte);
+}
+
+/* Deux cases par rangée entre 641 et 1 023 px, quatre au-delà. */
+/* Splide détruit remet sa liste en bloc : la grille reprend la main. */
+@media (min-width: 641px) {
+  .bd-bande.splide:not(.is-active) .bd-cases.splide__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espace-l);
+  }
+}
+
+@media (min-width: 1024px) {
+  .bd-bande.splide:not(.is-active) .bd-cases.splide__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

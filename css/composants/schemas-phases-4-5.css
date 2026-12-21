@@ -234,6 +234,46 @@
 }
 
 /* Mention statique de fin de processus (déploiement commercial hors modularisation) */
+.deploiement-relais {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-m);
+  margin-bottom: var(--espace-m);
+}
+
+.deploiement-relais div {
+  padding: var(--espace-s) var(--espace-m);
+  background: var(--couleur-fond-page);
+  border: 1px solid var(--couleur-bordure-forte);
+  border-radius: var(--rayon-m);
+}
+
+.deploiement-relais strong {
+  display: block;
+}
+
+.deploiement-relais span {
+  font-size: var(--taille-h3);
+  line-height: 1;
+  color: var(--couleur-indigo-fonce);
+}
+
+@media (max-width: 640px) {
+  .deploiement-relais {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--espace-xs);
+  }
+
+  .deploiement-relais span {
+    transform: rotate(90deg);
+  }
+
+  .deploiement-relais div {
+    width: 100%;
+  }
+}
+
 .deploiement-mention {
   max-width: 68ch;
   margin: 0;

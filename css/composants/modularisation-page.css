@@ -54,6 +54,7 @@
 .entree-mod-chapeau {
   margin: 0 0 1.4rem;
   max-width: var(--largeur-ligne-max);
+  color: var(--couleur-encre);
 }
 
 .entree-mod-actions {

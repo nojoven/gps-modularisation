@@ -5,20 +5,23 @@
  *  Monte depuis `donnees/page-modularisation.js` :
  *  - l'entrée de page et la carte « Fiche de route » (`monterEntreeModularisation`) ;
  *  - la section « Quatre raisons de transformer une formation » (`monterQuatreRaisons`) ;
- *  - la section « Votre mission » et ses deux visuels SVG (`monterVotreMission`).
+ *  - la section « Votre mission », ses deux visuels SVG et, juste avant les
+ *    cinq phases, la vidéo « La modularisation » (`monterVotreMission`).
  */
 
 import {
   ENTREE_MODULARISATION,
   QUATRE_RAISONS,
   MISSION_MODULARISATION
-} from '../../donnees/page-modularisation.js?v=9.30';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.30';
+} from '../../donnees/page-modularisation.js?v=9.36';
+import { VIDEO_MODULARISATION } from '../../donnees/medias.js?v=9.36';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.36';
+import { rendreEncartVideo } from './video.js?v=9.36';
 import {
   illustrationEntreeRouteSvg,
   illustrationCarteFormationSvg,
   illustrationCarteParcoursSvg
-} from './modularisation-illustrations.js?v=9.30';
+} from './modularisation-illustrations.js?v=9.36';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -103,7 +106,7 @@ export function monterEntreeModularisation(conteneur) {
             </div>
           </div>
 
-          <aside class="fiche-route-carte" aria-label="${echapperHtml(ficheRoute.titre)}">
+          <div role="note" class="fiche-route-carte" aria-label="${echapperHtml(ficheRoute.titre)}">
             <div class="fiche-route-carte-visuel">
               ${illustrationEntreeRouteSvg()}
             </div>
@@ -117,7 +120,7 @@ export function monterEntreeModularisation(conteneur) {
                 <span>${echapperHtml(ficheRoute.regleControle)}</span>
               </p>
             </div>
-          </aside>
+          </div>
         </div>
       </div>
     </section>
@@ -208,7 +211,7 @@ export function monterVotreMission(conteneur) {
             <h2 id="titre-votre-mission">${echapperHtml(titre)}</h2>
             <p class="mission-paragraphe">${echapperHtml(paragraphe)}</p>
 
-            <aside class="mission-encart" aria-label="Information importante sur l'étape 1">
+            <div role="note" class="mission-encart" aria-label="Information importante sur l'étape 1">
               <span class="mission-encart-icone" aria-hidden="true">
                 ${pictogrammeSvg('role', { taille: 20 })}
               </span>
@@ -216,7 +219,7 @@ export function monterVotreMission(conteneur) {
                 <strong>${echapperHtml(encartEtiquette)}</strong>
                 ${echapperHtml(encartTexte)}
               </p>
-            </aside>
+            </div>
 
             <div class="mission-actions">
               <a class="bouton bouton-secondaire" href="${echapperHtml(lienRoles.href)}">
@@ -229,6 +232,7 @@ export function monterVotreMission(conteneur) {
             ${visuelsHtml}
           </div>
         </div>
+        ${rendreEncartVideo(VIDEO_MODULARISATION)}
       </div>
     </section>
   `;

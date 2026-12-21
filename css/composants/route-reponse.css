@@ -39,12 +39,22 @@
   color: var(--couleur-indigo-fonce);
 }
 
+/* Les numéros restent de vraies cibles tactiles, même sur un seul chiffre. */
+.route-reponse-contenu a[aria-label] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--couleur-indigo-survol);
+  border-radius: var(--rayon-s);
+  text-decoration: underline;
+}
+
 .route-reponse .badge-role {
   font-size: var(--taille-petit);
 }
 
 #ou-suis-je, #route-complete {
-  scroll-margin-top: 12rem;
+  scroll-margin-top: calc(12rem - var(--hauteur-barres, 4.2rem));
 }
 
 @media (max-width: 640px) {
@@ -53,7 +63,7 @@
   }
 
   #ou-suis-je {
-    scroll-margin-top: 21rem;
+    scroll-margin-top: calc(21rem - var(--hauteur-barres, 4.2rem));
   }
 }
 

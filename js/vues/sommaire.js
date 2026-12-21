@@ -11,20 +11,21 @@
 import {
   extraireEntreesSommaire,
   determinerSectionActive
-} from '../logique/sommaire.js?v=9.30';
+} from '../logique/sommaire.js?v=9.36';
 import {
   lireSommaireAncreOuvert,
   ecrireSommaireAncreOuvert
-} from '../logique/stockage.js?v=9.30';
+} from '../logique/stockage.js?v=9.36';
 import {
   construireBalisageSommaire,
   construireListeSommaireHtml
-} from './sommaire-gabarit.js?v=9.30';
-import { brancherAccesDirectEtape } from './sommaire-acces-etape.js?v=9.30';
+} from './sommaire-gabarit.js?v=9.36';
+import { viserAncre } from './mise-en-page.js?v=9.36';
+import { brancherAccesDirectEtape } from './sommaire-acces-etape.js?v=9.36';
 import {
   calculerHauteursFixes,
   appliquerModeSommaire
-} from './sommaire-mode.js?v=9.30';
+} from './sommaire-mode.js?v=9.36';
 
 const SELECTEUR_FOCUSABLES =
   'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -75,9 +76,9 @@ export function monterSommairePage({ pageCourante = null, barre = document.body 
 
   const calculerDecalageHaut = () => {
     const { hEntete, hPhase } = calculerHauteursFixes();
-    const marge = Math.ceil(hEntete + hPhase + 24);
-    document.body.style.setProperty('--marge-defilement-section', `${marge}px`);
-    return marge + 8;
+    const hauteur = Math.ceil(hEntete + hPhase);
+    document.documentElement.style.setProperty('--hauteur-barres', `${hauteur}px`);
+    return hauteur + 32;
   };
 
   const synchroniserModeAffichage = () => {
@@ -215,7 +216,7 @@ export function monterSommairePage({ pageCourante = null, barre = document.body 
     const cible = elementsCibles.get(id) ?? document.getElementById(id);
     if (modeCourant === 'tiroir') fermer({ rendreFocus: false });
     if (cible) {
-      cible.scrollIntoView({ behavior: estAnimationReduite() ? 'auto' : 'smooth', block: 'start' });
+      viserAncre(cible, estAnimationReduite() ? 'instant' : 'smooth');
       if (!cible.hasAttribute('tabindex')) cible.setAttribute('tabindex', '-1');
       cible.focus({ preventScroll: true });
     }

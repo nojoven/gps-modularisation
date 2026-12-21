@@ -225,7 +225,7 @@
 
 .role-synthese-meta {
   margin: 0;
-  color: var(--couleur-texte-secondaire);
+  color: var(--couleur-encre);
 }
 
 .role-etapes-liste {
@@ -319,4 +319,41 @@
   }
   .roles-grille:has(.est-selectionne) .role-carte-corps { padding: var(--espace-s); }
   .roles-grille:has(.est-selectionne) .role-carte-bandeau { padding-block: var(--espace-xs); }
+}
+
+/* Trois raisons de suivre le processus, sans ajouter de cartes à la route. */
+.reperes-route {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espace-l);
+  margin-bottom: var(--espace-l);
+  font-size: var(--taille-petit);
+  line-height: 1.4;
+}
+
+.reperes-route li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: var(--espace-s);
+}
+
+.reperes-route li:not(:first-child) svg {
+  color: var(--couleur-orange-texte);
+}
+
+.reperes-route a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 900px) {
+  .reperes-route {
+    grid-template-columns: 1fr;
+    gap: var(--espace-s);
+  }
 }
