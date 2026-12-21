@@ -49,9 +49,18 @@ export function rendreVideo(media) {
   if (sousTitres != null && (!estCheminLocal(sousTitres) || !/\.vtt$/i.test(sousTitres))) {
     return '';
   }
+  // Sous-titres proposés sans être imposés : les vidéos portent déjà du texte
+  // à l'écran, que des sous-titres affichés d'office recouvriraient.
   const piste = sousTitres
-    ? `<track kind="subtitles" srclang="fr" label="Français" src="${echapperHtml(sousTitres)}" default>`
+    ? `<track kind="subtitles" srclang="fr" label="Français" src="${echapperHtml(sousTitres)}">`
     : '';
+  // Une ligne vide sépare les parties d'une transcription longue.
+  const paragraphes = media.transcription
+    .split(/\n\s*\n/)
+    .map((partie) => partie.trim())
+    .filter(Boolean)
+    .map((partie) => `<p>${echapperHtml(partie)}</p>`)
+    .join('');
   const poster = estCheminLocal(affiche) ? ` poster="${echapperHtml(affiche)}"` : '';
 
   return `
@@ -65,7 +74,7 @@ export function rendreVideo(media) {
       </div>
       <details class="video-transcription">
         <summary>Afficher la transcription texte</summary>
-        <p>${echapperHtml(media.transcription)}</p>
+        ${paragraphes}
       </details>
     </div>
   `;
