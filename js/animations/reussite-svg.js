@@ -7,9 +7,9 @@
  *  couleurs des phases et du marqueur) et sa barre de commandes d'animation.
  */
 
-import { rendrePastilles } from '../vues/route-puces.js?v=9.31';
-import { PHASES } from '../../donnees/processus.js?v=9.31';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.31';
+import { rendrePastilles } from '../vues/route-puces.js?v=9.32';
+import { PHASES } from '../../donnees/processus.js?v=9.32';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.32';
 
 /**
  * Construit le fragment HTML/SVG de la mini-route du quiz et retourne les

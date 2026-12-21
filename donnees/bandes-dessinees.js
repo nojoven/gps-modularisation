@@ -58,7 +58,7 @@ export const BANDES_DESSINEES = Object.freeze({
       },
       {
         image: 'medias/bd/concevoir-3-question.webp',
-        alt: "L'ingénieur modularisation tient le tableau ouvert à deux mains, l'air hésitant, entre l'expert métier et la formatrice qui la regardent.",
+        alt: "L'ingénieur modularisation tient le tableau ouvert à deux mains, l'air hésitant, entre l'expert métier et la formatrice qui l'observent.",
         legende: 'À sa place, que faites-vous ?',
         bulles: []
       },
@@ -94,16 +94,16 @@ export const BANDES_DESSINEES = Object.freeze({
     titre: 'Une capsule est prête : à qui la confier ?',
     cases: [
       {
-        image: null,
-        alt: "Le concepteur numérique, casque autour du cou, se redresse devant son ordinateur portable avec un sourire de satisfaction.",
+        image: 'medias/bd/produire-1-situation.webp',
+        alt: "Le concepteur numérique, casque autour du cou, travaille devant son ordinateur portable, un sourire de satisfaction aux lèvres.",
         legende: 'Étape 13 · Conception des ressources pédagogiques digitales : la capsule a passé la recette croisée entre concepteurs.',
         bulles: [
           { genre: 'parole', role: 'concepteur', texte: 'Voilà, cette capsule me semble prête pour la suite.' }
         ]
       },
       {
-        image: null,
-        alt: "Le concepteur numérique soulève son ordinateur portable à deux mains en regardant une formatrice assise au fond de la salle.",
+        image: 'medias/bd/produire-2-tentation.webp',
+        alt: "Le concepteur numérique, vu de dos, soulève son ordinateur portable à deux mains vers une formatrice qui écrit dans un carnet, assise au fond de la salle.",
         legende: null,
         bulles: [
           {
@@ -114,14 +114,14 @@ export const BANDES_DESSINEES = Object.freeze({
         ]
       },
       {
-        image: null,
-        alt: "Le concepteur numérique tient son ordinateur portable à deux mains, hésitant, entre le gestionnaire LMS devant ses deux écrans et la formatrice.",
+        image: 'medias/bd/produire-3-question.webp',
+        alt: "Le concepteur numérique, debout, tient son ordinateur portable à deux mains, l'air hésitant, entre la gestionnaire LMS assise devant ses écrans et la formatrice.",
         legende: 'À sa place, que faites-vous ?',
         bulles: []
       },
       {
-        image: null,
-        alt: "Le concepteur numérique présente son ordinateur portable au gestionnaire LMS, assis devant ses deux écrans, une tasse à côté de lui.",
+        image: 'medias/bd/produire-4-denouement.webp',
+        alt: "Le concepteur numérique, debout, présente son ordinateur portable à la gestionnaire LMS, qui se tourne vers lui, assise devant ses écrans. Une tasse est posée sur le bureau.",
         legende: 'Tous les commentaires arrivent dans le LMS : le concepteur numérique les retrouve au même endroit.',
         bulles: [
           {
@@ -152,16 +152,16 @@ export const BANDES_DESSINEES = Object.freeze({
     titre: 'Reste la feuille 6 : qui la complète ?',
     cases: [
       {
-        image: null,
-        alt: "Le pilote de programme coche une dernière ligne dans son carnet à spirale, détendu.",
+        image: 'medias/bd/integrer-1-situation.webp',
+        alt: "La pilote de programme écrit dans son carnet à spirale, un léger sourire aux lèvres.",
         legende: 'Étape 18 · Clôture ingénierie de modularisation : le pilote de programme valide la finalisation de la phase.',
         bulles: [
           { genre: 'parole', role: 'pilote', texte: "La phase d'ingénierie est terminée, place à l'import." }
         ]
       },
       {
-        image: null,
-        alt: "Le pilote de programme, stylo levé, se penche sur une feuille vierge. Au fond, l'administrateur pédagogique INNOPIA est assis, un classeur fin devant lui.",
+        image: 'medias/bd/integrer-2-tentation.webp',
+        alt: "La pilote de programme, stylo posé sur une feuille quadrillée, s'apprête à la remplir. Au fond, l'administrateur pédagogique INNOPIA est assis, un classeur fin et un ordinateur portable fermé devant lui.",
         legende: null,
         bulles: [
           {
@@ -172,14 +172,14 @@ export const BANDES_DESSINEES = Object.freeze({
         ]
       },
       {
-        image: null,
-        alt: "Le stylo du pilote de programme reste suspendu au-dessus de la feuille ; il lève les yeux vers l'administrateur pédagogique INNOPIA, qui le regarde calmement.",
+        image: 'medias/bd/integrer-3-question.webp',
+        alt: "Le stylo de la pilote de programme reste au-dessus d'une feuille blanche ; à côté d'elle, l'administrateur pédagogique INNOPIA la regarde calmement, un classeur et un ordinateur portable fermé posés sur la table.",
         legende: 'À sa place, que faites-vous ?',
         bulles: []
       },
       {
-        image: null,
-        alt: "L'administrateur pédagogique INNOPIA ouvre son ordinateur portable, tourné vers le pilote de programme, qui lui fait signe de commencer.",
+        image: 'medias/bd/integrer-4-denouement.webp',
+        alt: "La pilote de programme, debout, un carnet sous le bras, tend la main vers l'administrateur pédagogique INNOPIA, assis devant son ordinateur portable ouvert. Un classeur est posé sur la table.",
         legende: 'Chacun intervient à son étape : la feuille 6 est complétée une seule fois, par son porteur.',
         bulles: [
           {
@@ -236,7 +236,7 @@ export const BANDES_DESSINEES = Object.freeze({
       },
       {
         image: 'medias/bd/identifier-4-denouement.webp',
-        alt: "Le pilote de programme, carnet sous le bras, remet un dossier au concepteur numérique, casque autour du cou. Au second plan, le formateur travaille calmement à son ordinateur.",
+        alt: "La pilote de programme, carnet sous le bras, remet un dossier au concepteur numérique, casque autour du cou. Au second plan, le formateur travaille calmement à son ordinateur.",
         legende: 'Une seule commande, un seul porteur : personne ne produit deux fois la même capsule.',
         bulles: [
           {

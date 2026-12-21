@@ -1,6 +1,6 @@
 /** Boutons numérotés de la route complète. Le losange reste dans la cible carrée. */
-import { echapperHtml } from './echapper-html.js?v=9.31';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.31';
+import { echapperHtml } from './echapper-html.js?v=9.32';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.32';
 
 /**
  * Rend les étapes d'une phase en conservant le nom complet pour le lecteur d'écran.
