@@ -8,19 +8,23 @@
  *  2. Barrière des trois `CONDITIONS_DE_DEMARRAGE` (cases non enregistrées) ;
  *  3. Alerte trafic interactive déléguée à `js/vues/alerte-trafic.js` ;
  *  4. Phrase du kit : « Un calendrier sans temps libéré n'engage personne. »
+ *  5. Vidéo des six postes de contrôle, sous l'alerte trafic : la suite
+ *     logique du retard, qui naît le plus souvent d'une validation attendue.
  */
 
-import { CONDITIONS_DE_DEMARRAGE } from '../../donnees/kit.js?v=9.32';
+import { CONDITIONS_DE_DEMARRAGE } from '../../donnees/kit.js?v=9.33';
 import {
   preparerFicheDeCadrage,
   evaluerBarriereDemarrage,
   PHRASE_TEMPS_LIBERE
-} from '../logique/fiches.js?v=9.32';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.32';
+} from '../logique/fiches.js?v=9.33';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.33';
 import {
   rendreAlerteTraficHtml,
   brancherAlerteTrafic
-} from './alerte-trafic.js?v=9.32';
+} from './alerte-trafic.js?v=9.33';
+import { VIDEO_POSTES_DE_CONTROLE } from '../../donnees/medias.js?v=9.33';
+import { rendreVideo } from './video.js?v=9.33';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -138,6 +142,7 @@ export function monterAvantDePrendreLaRoute(conteneur) {
       <!-- 3. Alerte trafic : effet domino d'un retard -->
       ${rendreAlerteTraficHtml()}
     </div>
+    ${rendreVideoPostesHtml()}
   `;
 
   adapterDeplis(conteneur);
@@ -160,6 +165,29 @@ export function monterAvantDePrendreLaRoute(conteneur) {
 
   // --- Interaction 3 : alerte trafic (dominos en cascade) ---
   brancherAlerteTrafic(conteneur);
+}
+
+/**
+ * Rend la vidéo des postes de contrôle : un court texte d'appel à gauche,
+ * le lecteur à droite sur grand écran, l'un sous l'autre sur mobile. Rien
+ * n'est affiché si la vidéo n'est pas déclarée ou pas valide.
+ *
+ * @returns {string} HTML du bloc vidéo, ou chaîne vide.
+ */
+function rendreVideoPostesHtml() {
+  const media = VIDEO_POSTES_DE_CONTROLE;
+  const lecteur = rendreVideo(media);
+  if (!lecteur) return '';
+  return `
+    <div class="avant-depart-video" id="video-postes-de-controle">
+      <div class="avant-depart-video-texte">
+        <p class="section-surtitre">En vidéo</p>
+        <h3 class="avant-depart-video-titre">${echapperHtml(media.titre)}</h3>
+        <p>${echapperHtml(media.description)}</p>
+        <p class="avant-depart-video-mention">${echapperHtml(media.mention)}</p>
+      </div>
+      ${lecteur}
+    </div>`;
 }
 
 // Réutiliser les éléments en place pour préserver les cases cochées, les

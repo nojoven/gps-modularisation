@@ -7,21 +7,21 @@
  *  résumer son périmètre d'intervention et suivre un rôle dans l'onglet.
  */
 
-import { ROLES, ETAPES, PHASES } from '../../donnees/processus.js?v=9.32';
+import { ROLES, ETAPES, PHASES } from '../../donnees/processus.js?v=9.33';
 import {
   etapeParNumero,
   phaseParId,
   etapesDeLaPhase,
   phaseDeLEtape,
   urlDeLaPhase
-} from './navigation.js?v=9.32';
+} from './navigation.js?v=9.33';
 import {
   CLES_STOCKAGE,
   stockageOnglet,
   lireJSON,
   ecrireJSON,
   supprimerCle
-} from './stockage.js?v=9.32';
+} from './stockage.js?v=9.33';
 
 /**
  * Renvoie la liste des rôles officiels dans l'ordre du logigramme.

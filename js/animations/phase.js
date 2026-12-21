@@ -1,6 +1,6 @@
 /** Entrée et défilement des cinq phases. */
-import { fondreAuDefilement } from './fondu.js?v=9.32';
-import { animerSchemasPhase } from './phase-schemas.js?v=9.32';
+import { fondreAuDefilement } from './fondu.js?v=9.33';
+import { animerSchemasPhase } from './phase-schemas.js?v=9.33';
 
 /** Prépare les fiches et les schémas sans masquer la route. */
 export function initialiserAnimationsPhase(racine) {

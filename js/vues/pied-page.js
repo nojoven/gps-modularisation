@@ -10,10 +10,10 @@
  *  dans `donnees/innopia.js` sans être affichées.
  */
 
-import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js?v=9.32';
-import { CLES_STOCKAGE, effacerProgression, supprimerCle } from '../logique/stockage.js?v=9.32';
-import { EN_BREF_PIED, REGLE_IA } from '../../donnees/innopia.js?v=9.32';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.32';
+import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js?v=9.33';
+import { CLES_STOCKAGE, effacerProgression, supprimerCle } from '../logique/stockage.js?v=9.33';
+import { EN_BREF_PIED, REGLE_IA } from '../../donnees/innopia.js?v=9.33';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.33';
 
 /**
  * Branche le dialogue modal accessible de confirmation « Effacer ma progression ».

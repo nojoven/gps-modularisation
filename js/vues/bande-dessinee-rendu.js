@@ -7,8 +7,8 @@
  *  Le contrôleur `js/vues/bande-dessinee.js` branche les interactions.
  */
 
-import { ROLES } from '../../donnees/processus.js?v=9.32';
-import { echapperHtml } from './echapper-html.js?v=9.32';
+import { ROLES } from '../../donnees/processus.js?v=9.33';
+import { echapperHtml } from './echapper-html.js?v=9.33';
 
 /** Libellé officiel de chaque rôle, pour nommer qui parle dans les bulles. */
 const LIBELLES_ROLES = new Map(ROLES.map((role) => [role.id, role.libelle]));
