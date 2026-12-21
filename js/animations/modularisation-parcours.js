@@ -1,10 +1,10 @@
 /** Pilotage commun des cinq temps, de la matrice SVG et de la scène en relief. */
 
 import { gsap } from '../../vendor/gsap/index.js';
-import { PARCOURS_ADAPTE as parcours } from '../../donnees/page-modularisation.js?v=9.31';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.31';
-import { monterScene3D } from './scene-3d.js?v=9.31';
-import { construireParcours, actualiserParcours } from './parcours-3d.js?v=9.31';
+import { PARCOURS_ADAPTE as parcours } from '../../donnees/page-modularisation.js?v=9.32';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.32';
+import { monterScene3D } from './scene-3d.js?v=9.32';
+import { construireParcours, actualiserParcours } from './parcours-3d.js?v=9.32';
 
 const etats = new Map(parcours.etats.map(etat => [etat.id, etat]));
 const dernier = parcours.scenario.length - 1;
