@@ -8,7 +8,7 @@
  *  - bilan final (réussite ou liste des questions à revoir).
  */
 
-import { sourceLisible } from '../logique/typographie.js?v=9.36';
+import { sourceLisible } from '../logique/typographie.js?v=9.37';
 
 /**
  * Échappe les caractères spéciaux HTML avant insertion dans le DOM.

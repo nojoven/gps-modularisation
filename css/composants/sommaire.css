@@ -240,6 +240,8 @@
 
 .sommaire-tiroir.est-ancre .sommaire-tiroir-entete {
   padding: 0.75rem 0.75rem 0.65rem;
+  /* Le fond teinté suit l'arrondi du cadre, sans angles qui dépassent. */
+  border-radius: calc(var(--rayon-m) - 1px) calc(var(--rayon-m) - 1px) 0 0;
 }
 
 .sommaire-tiroir.est-ancre .sommaire-tiroir-titre {

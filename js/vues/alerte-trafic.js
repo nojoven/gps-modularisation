@@ -8,8 +8,8 @@
  *  un poste de contrôle.
  */
 
-import { propagerRetard } from '../logique/retard.js?v=9.36';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.36';
+import { propagerRetard } from '../logique/retard.js?v=9.37';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.37';
 
 /**
  * Échappe les caractères spéciaux HTML.
