@@ -1,8 +1,8 @@
 /** Fiches d'étape, relais et ouverture des détails sur les pages de phase. */
-import { echapperHtml } from './echapper-html.js?v=9.33';
-import { rendrePiecesEtape } from './etape-pieces.js?v=9.33';
-import { monterPosteDeControle } from './controle.js?v=9.33';
-import { rendreRelaisEntreEtapes } from './phase-relais.js?v=9.33';
+import { echapperHtml } from './echapper-html.js?v=9.34';
+import { rendrePiecesEtape } from './etape-pieces.js?v=9.34';
+import { monterPosteDeControle } from './controle.js?v=9.34';
+import { rendreRelaisEntreEtapes } from './phase-relais.js?v=9.34';
 
 /**
  * Rend une carte d'étape complète en vue éclatée.

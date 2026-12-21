@@ -8,13 +8,13 @@
  *  phases et les neuf rôles, le départ vers Cadrer et les animations.
  */
 
-import { initialiserMiseEnPage, rejoindreAncre } from '../vues/mise-en-page.js?v=9.33';
+import { initialiserMiseEnPage, rejoindreAncre } from '../vues/mise-en-page.js?v=9.34';
 import {
   monterEntreeModularisation,
   monterQuatreRaisons,
   monterVotreMission
-} from '../vues/modularisation-sections.js?v=9.33';
-import { aApproche } from '../vues/approche.js?v=9.33';
+} from '../vues/modularisation-sections.js?v=9.34';
+import { aApproche } from '../vues/approche.js?v=9.34';
 
 const navigation = initialiserMiseEnPage({ pageCourante: 'modularisation' });
 
@@ -26,10 +26,10 @@ const [
   { monterSectionRouteEtRole },
   { initialiserAnimationsAccueil }
 ] = await Promise.all([
-  import('../vues/modularisation-parcours.js?v=9.33'),
-  import('../vues/accueil-innopia.js?v=9.33'),
-  import('../vues/accueil-roles.js?v=9.33'),
-  import('../animations/accueil.js?v=9.33')
+  import('../vues/modularisation-parcours.js?v=9.34'),
+  import('../vues/accueil-innopia.js?v=9.34'),
+  import('../vues/accueil-roles.js?v=9.34'),
+  import('../animations/accueil.js?v=9.34')
 ]);
 monterSectionParcoursAdapte(document.getElementById('modularisation-parcours'));
 monterSectionCeQuiChange(document.getElementById('modularisation-ce-qui-change'));
@@ -42,7 +42,7 @@ initialiserAnimationsAccueil(principal);
 
 // Préparer les commandes à 600 px. La scène elle-même attend l'entrée à l'écran.
 aApproche(principal.querySelector('[data-parcours-scene]'), async () => {
-  const { initialiserAnimationParcours } = await import('../animations/modularisation-parcours.js?v=9.33');
+  const { initialiserAnimationParcours } = await import('../animations/modularisation-parcours.js?v=9.34');
   function activerParcours() {
     const detruire = initialiserAnimationParcours(principal);
     window.addEventListener('pagehide', detruire, { once: true });

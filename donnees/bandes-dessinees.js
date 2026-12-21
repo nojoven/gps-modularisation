@@ -4,7 +4,9 @@
  * ============================================================================
  *  Une bande de quatre cases par page de phase sans vidéo :
  *  1. la situation ; 2. la tentation (bulle de pensée) ; 3. la question au
- *  lecteur ; 4. le dénouement, révélé après « Valider ma réponse ».
+ *  lecteur, avec une réplique de la scène qui ajoute la pression du moment
+ *  sans jamais donner la réponse ; 4. le dénouement, révélé après « Valider
+ *  ma réponse ».
  *
  *  Les images ne contiennent aucun texte : légendes, bulles et pensées sont
  *  posées en HTML à partir de ce fichier. Chaque bulle nomme le rôle qui parle
@@ -60,7 +62,13 @@ export const BANDES_DESSINEES = Object.freeze({
         image: 'medias/bd/concevoir-3-question.webp',
         alt: "L'ingénieur modularisation tient le tableau ouvert à deux mains, l'air hésitant, entre l'expert métier et la formatrice qui l'observent.",
         legende: 'À sa place, que faites-vous ?',
-        bulles: []
+        bulles: [
+          {
+            genre: 'parole',
+            role: 'equipe',
+            texte: "Alors, ces feuilles sont prêtes ? On peut commencer quand tu veux."
+          }
+        ]
       },
       {
         image: 'medias/bd/concevoir-4-denouement.webp',
@@ -117,7 +125,13 @@ export const BANDES_DESSINEES = Object.freeze({
         image: 'medias/bd/produire-3-question.webp',
         alt: "Le concepteur numérique, debout, tient son ordinateur portable à deux mains, l'air hésitant, entre la gestionnaire LMS assise devant ses écrans et la formatrice.",
         legende: 'À sa place, que faites-vous ?',
-        bulles: []
+        bulles: [
+          {
+            genre: 'parole',
+            role: 'equipe',
+            texte: "Cette capsule est prête ? Je suis disponible, si tu veux mon avis."
+          }
+        ]
       },
       {
         image: 'medias/bd/produire-4-denouement.webp',
@@ -175,7 +189,13 @@ export const BANDES_DESSINEES = Object.freeze({
         image: 'medias/bd/integrer-3-question.webp',
         alt: "Le stylo de la pilote de programme reste au-dessus d'une feuille blanche ; à côté d'elle, l'administrateur pédagogique INNOPIA la regarde calmement, un classeur et un ordinateur portable fermé posés sur la table.",
         legende: 'À sa place, que faites-vous ?',
-        bulles: []
+        bulles: [
+          {
+            genre: 'parole',
+            role: 'pilote',
+            texte: "Voilà, la phase est validée… et cette feuille 6 est encore vide."
+          }
+        ]
       },
       {
         image: 'medias/bd/integrer-4-denouement.webp',
@@ -232,7 +252,13 @@ export const BANDES_DESSINEES = Object.freeze({
         image: 'medias/bd/identifier-3-question.webp',
         alt: "Le même formateur tient son téléphone à deux mains, un doigt suspendu au-dessus de l'écran. Il hésite, le regard levé.",
         legende: 'À sa place, que faites-vous ?',
-        bulles: []
+        bulles: [
+          {
+            genre: 'pensee',
+            role: 'equipe',
+            texte: "Le dépôt des ressources ne doit pas prendre de retard."
+          }
+        ]
       },
       {
         image: 'medias/bd/identifier-4-denouement.webp',

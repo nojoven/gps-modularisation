@@ -1,7 +1,7 @@
 /** Rendu sans état de la fiche sélectionnée et de son action de suivi. */
-import { phaseDeLEtape, urlDeLaPhase } from '../logique/navigation.js?v=9.33';
-import { echapperHtml } from './echapper-html.js?v=9.33';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.33';
+import { phaseDeLEtape, urlDeLaPhase } from '../logique/navigation.js?v=9.34';
+import { echapperHtml } from './echapper-html.js?v=9.34';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.34';
 
 function lienEtape(numero, libelle = `Étape ${numero}`) {
   const phase = phaseDeLEtape(numero);

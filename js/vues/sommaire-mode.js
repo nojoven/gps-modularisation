@@ -12,7 +12,7 @@ import {
   LARGEUR_SOMMAIRE_ANCRE,
   MARGE_BORD_SOMMAIRE_ANCRE,
   ECART_MIN_SOMMAIRE_ANCRE
-} from '../logique/sommaire.js?v=9.33';
+} from '../logique/sommaire.js?v=9.34';
 
 /**
  * Calcule la hauteur cumulée des barres fixées en haut (en-tête + sommaire collant de phase).

@@ -9,8 +9,8 @@
  *  3. Commande de production à partir des feuilles modules (étape 12, mail M6).
  */
 
-import { ROLES } from '../../donnees/processus.js?v=9.33';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.33';
+import { ROLES } from '../../donnees/processus.js?v=9.34';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.34';
 
 /**
  * Retourne le libellé officiel d'un rôle depuis `donnees/processus.js`.

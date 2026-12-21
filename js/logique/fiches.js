@@ -15,9 +15,9 @@ import {
   CONDITIONS_DE_DEMARRAGE,
   PIECES_DU_KIT,
   MAILS
-} from '../../donnees/kit.js?v=9.33';
-import { CORPS_MAILS, formaterMailTexteBrut } from '../../donnees/mails.js?v=9.33';
-import { phaseParId } from './navigation.js?v=9.33';
+} from '../../donnees/kit.js?v=9.34';
+import { CORPS_MAILS, formaterMailTexteBrut } from '../../donnees/mails.js?v=9.34';
+import { phaseParId } from './navigation.js?v=9.34';
 
 /** Phrase clé du kit (§ 2) sur le temps libéré. */
 export const PHRASE_TEMPS_LIBERE =
