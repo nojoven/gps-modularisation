@@ -1,6 +1,6 @@
 /** Entrée de Vue d'ensemble, indépendante du logigramme et des couloirs. */
-import { TEXTES_COULOIRS } from '../../donnees/couloirs.js?v=9.33';
-import { echapperHtml } from './echapper-html.js?v=9.33';
+import { TEXTES_COULOIRS } from '../../donnees/couloirs.js?v=9.34';
+import { echapperHtml } from './echapper-html.js?v=9.34';
 
 /**
  * Construit le mini-schéma SVG synoptique des cinq phases et six losanges de

@@ -1,8 +1,8 @@
 /** Modèles de mails à copier dans Splide et liste compacte des pièces de la phase. */
 
 import Splide from '../../vendor/splide/splide.esm.js';
-import { piecesDuKitPourPhase, mailsPourPhase } from '../logique/fiches.js?v=9.33';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.33';
+import { piecesDuKitPourPhase, mailsPourPhase } from '../logique/fiches.js?v=9.34';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.34';
 
 /**
  * Échappe les caractères spéciaux HTML.

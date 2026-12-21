@@ -1,11 +1,11 @@
 /** Assemble la fiche d'un rôle sans DOM ni persistance. */
-import { ETAPES } from '../../donnees/processus.js?v=9.33';
-import { QUI_FAIT_QUOI } from '../../donnees/kit.js?v=9.33';
+import { ETAPES } from '../../donnees/processus.js?v=9.34';
+import { QUI_FAIT_QUOI } from '../../donnees/kit.js?v=9.34';
 import {
   DECISIONS_PAR_ROLE, VALIDATION_PAR_ETAPE, AU_DESSUS_PAR_ROLE
-} from '../../donnees/responsabilites.js?v=9.33';
-import { etapesDuRole } from './roles.js?v=9.33';
-import { roleParId } from './navigation.js?v=9.33';
+} from '../../donnees/responsabilites.js?v=9.34';
+import { etapesDuRole } from './roles.js?v=9.34';
+import { roleParId } from './navigation.js?v=9.34';
 
 const PROFILS = new Map([
   ['Resp filière', 'Responsable de filière'],

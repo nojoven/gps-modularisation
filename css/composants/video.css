@@ -30,3 +30,7 @@
   margin: var(--espace-s) 0 0;
   color: var(--couleur-texte-secondaire);
 }
+
+.video-transcription p + p {
+  margin-top: var(--espace-m);
+}

@@ -292,3 +292,36 @@
   .fiche-contenu { display: block; padding-bottom: var(--espace-s); }
   .avant-depart-sous-titre { line-height: 1.25; }
 }
+
+/* 5. Vidéo des postes de contrôle, sous l'alerte trafic. */
+.avant-depart-video {
+  display: grid;
+  gap: var(--espace-l);
+  padding: var(--espace-l);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-l);
+  background: var(--couleur-surface);
+  box-shadow: var(--ombre-carte);
+}
+
+.avant-depart-video-texte > * {
+  margin: 0 0 var(--espace-s);
+}
+
+.avant-depart-video-titre {
+  font-size: var(--taille-h3);
+}
+
+.avant-depart-video-mention {
+  font-size: var(--taille-petit);
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Texte à gauche, lecteur à droite : la vidéo garde une taille lisible
+   sans occuper toute la largeur des grands écrans. */
+@media (min-width: 1024px) {
+  .avant-depart-video {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}
