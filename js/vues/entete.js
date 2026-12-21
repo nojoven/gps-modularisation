@@ -12,12 +12,12 @@ import {
   phasesPrincipales,
   phaseParId,
   urlDeLaPhase
-} from '../logique/navigation.js?v=9.36';
+} from '../logique/navigation.js?v=9.37';
 import {
   lireAnimationsReduites,
   ecrireAnimationsReduites
-} from '../logique/stockage.js?v=9.36';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.36';
+} from '../logique/stockage.js?v=9.37';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.37';
 
 /**
  * Applique l'état « animations réduites » sur la racine HTML, met à jour

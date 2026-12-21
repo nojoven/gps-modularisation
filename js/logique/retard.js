@@ -8,8 +8,8 @@
  *  contourner un poste de contrôle ni inventer de durée ou de date.
  */
 
-import { ETAPES, PHASES } from '../../donnees/processus.js?v=9.36';
-import { phaseDeLEtape } from './navigation.js?v=9.36';
+import { ETAPES, PHASES } from '../../donnees/processus.js?v=9.37';
+import { phaseDeLEtape } from './navigation.js?v=9.37';
 
 /**
  * Calcule l'effet domino d'un retard pris sur une étape de l'itinéraire

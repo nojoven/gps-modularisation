@@ -89,7 +89,7 @@ test('itinéraires du SVG, de la matrice et de la scène, écarts CIEDE2000', ()
 
 test('fonds et cartes sombres distincts, texte, cinq phases et pictogrammes', () => {
   const fonds = [palette['--couleur-fond-sombre'], palette['--couleur-surface-sombre']];
-  assert.deepEqual(fonds, ['#3730A3', '#312E81']);
+  assert.deepEqual(fonds, ['#1B1B2E', '#26263F']);
   assert.equal(texte, '#F8F8FC');
   assert.equal(orange, '#F17127');
   for (const fond of fonds) {
@@ -221,7 +221,7 @@ test('le système visuel réunit les palettes et les règles de lecture', () => 
   }
   for (const valeur of [...ROLES.flatMap(r => [r.trait, r.couleur]),
     ...phases.flatMap(n => ['', '-texte', '-fond', '-sur-sombre'].map(fin => palette[n + fin])),
-    '#3730A3', '#312E81', '14 px effectifs', '24 × 24 px', '44 × 44 px', '300 ms', '8 px']) {
+    '#3730A3', '#26263F', '14 px effectifs', '24 × 24 px', '44 × 44 px', '300 ms', '8 px']) {
     assert.ok(section.includes(valeur), valeur);
   }
 });

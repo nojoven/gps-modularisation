@@ -102,8 +102,8 @@ test('le pied est distinct des sections sombres et les cinq pastilles restent li
   const css = readFileSync(new URL('../css/variables.css', import.meta.url), 'utf8').replace(/\r\n?/g, '\n');
   const v = extraireCouleursVariablesCss(css);
   const fond = v['--couleur-fond-pied'];
-  assert.equal(fond.toUpperCase(), '#12123A');
-  assert.equal(v['--couleur-fond-sombre'].toUpperCase(), '#3730A3');
+  assert.equal(fond.toUpperCase(), '#121220');
+  assert.equal(v['--couleur-fond-sombre'].toUpperCase(), '#1B1B2E');
   for (const nom of ['texte-sur-sombre', 'texte-secondaire-sombre', 'lien-sur-sombre']) {
     assert.ok(ratioDeContraste(fond, v['--couleur-' + nom]) >= 7);
   }

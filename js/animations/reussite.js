@@ -9,8 +9,8 @@
  */
 
 import { gsap } from '../../vendor/gsap/index.js';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.36';
-import { construireMiniRouteSvg } from './reussite-svg.js?v=9.36';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.37';
+import { construireMiniRouteSvg } from './reussite-svg.js?v=9.37';
 
 /**
  * Détermine si les animations doivent être réduites (interrupteur global

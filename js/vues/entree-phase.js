@@ -1,6 +1,6 @@
 /** Bandeau de phase, indépendant des fiches, du kit et des schémas suivants. */
-import { echapperHtml } from './echapper-html.js?v=9.36';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.36';
+import { echapperHtml } from './echapper-html.js?v=9.37';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.37';
 
 /** Produit le titre et les emplacements du suivi de rôle et de la route. */
 export function rendreEntreePhase(phase, chapeau) {

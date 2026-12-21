@@ -11,7 +11,7 @@
  *  Le rendu HTML pur est délégué à `js/vues/quiz-rendu.js`.
  */
 
-import { annoncerQuestion } from './focus-question.js?v=9.36';
+import { annoncerQuestion } from './focus-question.js?v=9.37';
 import {
   DUREE_ANNULATION_MS,
   preparerPartie,
@@ -21,13 +21,13 @@ import {
   listerQuestionsARevoir,
   lireMeilleurScore,
   enregistrerMeilleurScore
-} from '../logique/quiz.js?v=9.36';
-import { creerControleurRouteQuiz } from '../animations/reussite.js?v=9.36';
+} from '../logique/quiz.js?v=9.37';
+import { creerControleurRouteQuiz } from '../animations/reussite.js?v=9.37';
 import {
   construireCoquilleQuiz,
   rendreQuestionHtml,
   rendreBilanHtml
-} from './quiz-rendu.js?v=9.36';
+} from './quiz-rendu.js?v=9.37';
 
 /**
  * Monte un quiz complet dans un conteneur HTML donné.
