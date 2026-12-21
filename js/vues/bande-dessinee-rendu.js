@@ -7,8 +7,8 @@
  *  Le contrôleur `js/vues/bande-dessinee.js` branche les interactions.
  */
 
-import { ROLES } from '../../donnees/processus.js?v=9.32';
-import { echapperHtml } from './echapper-html.js?v=9.32';
+import { ROLES } from '../../donnees/processus.js?v=9.33';
+import { echapperHtml } from './echapper-html.js?v=9.33';
 
 /** Libellé officiel de chaque rôle, pour nommer qui parle dans les bulles. */
 const LIBELLES_ROLES = new Map(ROLES.map((role) => [role.id, role.libelle]));
@@ -56,11 +56,16 @@ function rendreImage(laCase) {
  */
 function rendreCase(laCase, index, total) {
   const estDenouement = index === total - 1;
+  // Dans la case de la question (l'avant-dernière), la réplique de la scène
+  // vient d'abord et la légende « À sa place, que faites-vous ? » la clôt,
+  // juste avant la question posée sous la bande.
+  const estQuestion = index === total - 2;
+  const legende = laCase.legende ? `<p class="bd-legende">${echapperHtml(laCase.legende)}</p>` : '';
+  const bulles = laCase.bulles.map(rendreBulle).join('');
   const contenu = `
     ${rendreImage(laCase)}
     <div class="bd-texte">
-      ${laCase.legende ? `<p class="bd-legende">${echapperHtml(laCase.legende)}</p>` : ''}
-      ${laCase.bulles.map(rendreBulle).join('')}
+      ${estQuestion ? `${bulles}${legende}` : `${legende}${bulles}`}
     </div>`;
   const voile = estDenouement
     ? `<div class="bd-voile" data-zone="voile">
