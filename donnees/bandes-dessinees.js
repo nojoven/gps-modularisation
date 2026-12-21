@@ -37,16 +37,16 @@ export const BANDES_DESSINEES = Object.freeze({
     titre: 'Les feuilles sont prêtes : à qui passer la main ?',
     cases: [
       {
-        image: null,
-        alt: "L'ingénieur modularisation, seule à sa table, replie avec soin un grand tableau imprimé, l'air satisfait.",
+        image: 'medias/bd/concevoir-1-situation.webp',
+        alt: "L'ingénieur modularisation, à sa table, rabat un grand tableau imprimé, un léger sourire aux lèvres.",
         legende: 'Étape 4 · Ingénierie de modularisation : les feuilles 2, 3 et 4 sont renseignées.',
         bulles: [
           { genre: 'parole', role: 'ingenieur', texte: 'Voilà, mes trois feuilles sont prêtes.' }
         ]
       },
       {
-        image: null,
-        alt: "L'ingénieur modularisation, le tableau plié sous le bras, regarde avec bienveillance un formateur et une formatrice qui travaillent ensemble au fond de la salle.",
+        image: 'medias/bd/concevoir-2-tentation.webp',
+        alt: "L'ingénieur modularisation, le tableau sous le bras, regarde avec bienveillance un formateur et une formatrice qui travaillent ensemble sur un ordinateur portable au fond de la salle.",
         legende: null,
         bulles: [
           {
@@ -57,14 +57,14 @@ export const BANDES_DESSINEES = Object.freeze({
         ]
       },
       {
-        image: null,
-        alt: "L'ingénieur modularisation tient le tableau plié à deux mains, hésitante, entre l'expert métier à sa gauche et la formatrice à sa droite.",
+        image: 'medias/bd/concevoir-3-question.webp',
+        alt: "L'ingénieur modularisation tient le tableau ouvert à deux mains, l'air hésitant, entre l'expert métier et la formatrice qui la regardent.",
         legende: 'À sa place, que faites-vous ?',
         bulles: []
       },
       {
-        image: null,
-        alt: "L'ingénieur modularisation remet le tableau plié à l'expert métier, qui le reçoit à deux mains avec un hochement de tête calme.",
+        image: 'medias/bd/concevoir-4-denouement.webp',
+        alt: "L'ingénieur modularisation remet le tableau à l'expert métier, qui le reçoit à deux mains.",
         legende: "Premier poste de contrôle : l'expert métier ajuste et valide avant que l'équipe pédagogique ne reçoive les feuilles.",
         bulles: [
           {
