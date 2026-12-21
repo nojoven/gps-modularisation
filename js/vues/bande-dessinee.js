@@ -8,10 +8,11 @@
  *  affichée, que la réponse soit juste ou non.
  */
 
+import { annoncerQuestion } from './focus-question.js?v=9.36';
 import Splide from '../../vendor/splide/splide.esm.js';
-import { BANDES_DESSINEES } from '../../donnees/bandes-dessinees.js?v=9.35';
-import { preparerQuestion, corrigerReponse } from '../logique/quiz.js?v=9.35';
-import { rendreBandeDessineeHtml, rendreRetourBandeHtml } from './bande-dessinee-rendu.js?v=9.35';
+import { BANDES_DESSINEES } from '../../donnees/bandes-dessinees.js?v=9.36';
+import { preparerQuestion, corrigerReponse } from '../logique/quiz.js?v=9.36';
+import { rendreBandeDessineeHtml, rendreRetourBandeHtml } from './bande-dessinee-rendu.js?v=9.36';
 
 /**
  * Ouvre le carrousel jusqu'à 640 px et le détruit au-delà, où les quatre
@@ -100,6 +101,7 @@ export function monterBandeDessinee(hote, idPhase) {
     boutonValider.hidden = true;
     zoneRetour.innerHTML = rendreRetourBandeHtml(correction);
     reveler();
+    annoncerQuestion(zoneRetour.querySelector('.quiz-retour'));
   };
 
   /** Rouvre la question sans masquer le dénouement déjà vu. */
@@ -112,7 +114,7 @@ export function monterBandeDessinee(hote, idPhase) {
     zoneRetour.innerHTML = '';
     boutonValider.hidden = false;
     boutonValider.disabled = true;
-    options[0]?.focus();
+    annoncerQuestion(hote.querySelector('.quiz-question'));
   };
 
   hote.addEventListener('change', (evenement) => {

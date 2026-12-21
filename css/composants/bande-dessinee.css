@@ -194,7 +194,7 @@
   align-items: center;
   min-height: 2.75rem;
   margin-top: var(--espace-m);
-  padding: 0 3.5rem;
+  padding: 0 2.75rem;
 }
 
 .bd-bande .splide__arrow {
@@ -232,15 +232,4 @@
   .bd-bande.splide:not(.is-active) .bd-cases.splide__list {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-}
-
-/* Pastille de la case affichée en indigo, les autres en gris contrasté. */
-.bd-bande .splide__pagination__page {
-  background: var(--couleur-bordure-forte);
-  opacity: 1;
-}
-
-.bd-bande .splide__pagination__page.is-active {
-  background: var(--couleur-indigo);
-  transform: none;
 }

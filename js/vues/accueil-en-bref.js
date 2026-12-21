@@ -7,10 +7,10 @@ import {
   CONSTAT,
   RAISON_D_ETRE,
   AMBITION
-} from '../../donnees/innopia.js?v=9.35';
-import { CARTE_NORMANDIE_SVG } from './carte-normandie.js?v=9.35';
+} from '../../donnees/innopia.js?v=9.36';
+import { CARTE_NORMANDIE_SVG } from './carte-normandie.js?v=9.36';
 
-import { echapperHtml } from './echapper-html.js?v=9.35';
+import { echapperHtml } from './echapper-html.js?v=9.36';
 
 /**
  * Présente la démarche et les quatre centres normands.

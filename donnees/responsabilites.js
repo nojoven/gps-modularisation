@@ -70,7 +70,7 @@ export const DECISIONS_PAR_ROLE = {
 };
 
 const SANS_POSTE = {
-  texte: "Pas de poste de contrôle dédié : le critère de sortie rend le relais vérifiable.",
+  texte: "Aucun poste de contrôle à cette étape. On passe la main quand le critère de sortie est rempli.",
   source: "Kit, §5, introduction"
 };
 const POSTE = {

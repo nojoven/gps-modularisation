@@ -8,6 +8,8 @@
  *  - bilan final (réussite ou liste des questions à revoir).
  */
 
+import { sourceLisible } from '../logique/typographie.js?v=9.36';
+
 /**
  * Échappe les caractères spéciaux HTML avant insertion dans le DOM.
  *
@@ -135,7 +137,7 @@ export function rendreQuestionHtml({
         ${blocBonneReponse}
         <p>${echapperHtml(correction.explication)}</p>
         <p class="quiz-source">
-          <strong>Source :</strong> ${echapperHtml(correction.source)} ·
+          <strong>Source :</strong> ${echapperHtml(sourceLisible(correction.source))} ·
           <a href="${echapperHtml(correction.lienEtape.href)}">${echapperHtml(correction.lienEtape.libelle)}</a>
         </p>
         <div class="quiz-actions-retour">
@@ -185,7 +187,7 @@ export function rendreQuestionHtml({
  * @param {object} params Résultats calculés du quiz.
  * @returns {string} HTML du bilan.
  */
-export function rendreBilanHtml({ score, reussi, seuilReussite, aRevoir }) {
+export function rendreBilanHtml({ identifiant, score, reussi, seuilReussite, aRevoir }) {
   if (reussi) {
     return `
       <div class="quiz-bilan est-reussi" role="status" aria-live="polite">
@@ -197,7 +199,7 @@ export function rendreBilanHtml({ score, reussi, seuilReussite, aRevoir }) {
           <strong>${score.bonnes} bonnes réponses sur ${score.total} (${score.pourcentage} %)</strong>
         </p>
         <p>
-          Vous maîtrisez les repères essentiels de cette étape de l'itinéraire.
+          Vous maîtrisez les repères essentiels de ${identifiant === 'toute-la-route' ? 'toute la route' : 'cette phase'}.
           Ce score est mémorisé uniquement dans votre navigateur (sans classement ni certification).
         </p>
         <p>
@@ -217,7 +219,7 @@ export function rendreBilanHtml({ score, reussi, seuilReussite, aRevoir }) {
         <p><strong>Bonne réponse :</strong> ${echapperHtml(item.bonneReponse)}</p>
         <p>${echapperHtml(item.explication)}</p>
         <p class="quiz-source">
-          Source : ${echapperHtml(item.source)} ·
+          Source : ${echapperHtml(sourceLisible(item.source))} ·
           <a href="${echapperHtml(item.lienEtape.href)}">${echapperHtml(item.lienEtape.libelle)}</a>
         </p>
       </li>`

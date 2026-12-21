@@ -1,21 +1,21 @@
 /** Consultation croisée des étapes, phases et rôles, sans persistance du choix. */
-import { TITRE_ROUTE_ET_ROLE } from '../../donnees/page-modularisation.js?v=9.35';
-import { construireFicheRole } from '../logique/fiche-role.js?v=9.35';
-import { rendreFicheRoleHtml } from './fiche-role.js?v=9.35';
-import { basculerSelection } from '../logique/selection-route.js?v=9.35';
-import { listerRoles, enregistrerRoleChoisi } from '../logique/roles.js?v=9.35';
+import { REPERES_ROUTE, TITRE_ROUTE_ET_ROLE } from '../../donnees/page-modularisation.js?v=9.36';
+import { construireFicheRole } from '../logique/fiche-role.js?v=9.36';
+import { rendreFicheRoleHtml } from './fiche-role.js?v=9.36';
+import { basculerSelection } from '../logique/selection-route.js?v=9.36';
+import { listerRoles, enregistrerRoleChoisi } from '../logique/roles.js?v=9.36';
 import {
   monterRoute,
   surlignerEtapesRoute,
   marquerPhaseRolesActive
-} from './route.js?v=9.35';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.35';
-import { echapperHtml } from './echapper-html.js?v=9.35';
+} from './route.js?v=9.36';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.36';
+import { echapperHtml } from './echapper-html.js?v=9.36';
 import {
   rendreCartesRolesHtml,
   rendreReponseHtml,
   rendreInvitationRoleHtml
-} from './accueil-roles-rendu.js?v=9.35';
+} from './accueil-roles-rendu.js?v=9.36';
 
 /**
  * Monte la route et les cartes. Seul le bouton de suivi enregistre un rôle.
@@ -44,6 +44,16 @@ export function monterSectionRouteEtRole(conteneur) {
           </p>
         </div>
 
+        <ul class="reperes-route">
+          ${REPERES_ROUTE.map(({ picto, texte, lien }) => `
+            <li>
+              ${pictogrammeSvg(picto, { taille: 24 })}
+              <div>
+                ${echapperHtml(texte)}
+                ${lien ? `<a href="phase-1-cadrer.html#alerte-trafic">${echapperHtml(lien)}</a>` : ''}
+              </div>
+            </li>`).join('')}
+        </ul>
         <div id="route-complete" class="route-fusionnee-bloc"></div>
 
         <div class="route-reponse" data-reponse hidden>
@@ -61,7 +71,7 @@ export function monterSectionRouteEtRole(conteneur) {
               </p>
             </div>
 
-            <aside class="role-rappel-filiere" aria-label="Précision pour les responsables de filière">
+            <div role="note" class="role-rappel-filiere" aria-label="Précision pour les responsables de filière">
               <span class="role-rappel-icone" aria-hidden="true">
                 ${pictogrammeSvg('aide', { taille: 20 })}
               </span>
@@ -71,7 +81,7 @@ export function monterSectionRouteEtRole(conteneur) {
                 l'organisation de votre centre, vous pouvez assurer l'un ou plusieurs de ces
                 neuf rôles (par exemple <em>Pilote de programme</em> ou <em>Expert métier</em>).
               </p>
-            </aside>
+            </div>
           </div>
 
           <div id="ou-suis-je" class="roles-grille roles-grille-compacte" role="group" aria-label="Les neuf rôles officiels du processus">

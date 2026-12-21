@@ -1,6 +1,10 @@
 /** Pied de page sombre, logos, navigation, stockage local, mention IA et dialogue d'effacement. */
 
 /* --- Pied de page sombre en trois colonnes --- */
+.pied-page.section-sombre {
+  background-color: var(--couleur-fond-pied);
+}
+
 .pied-page {
   width: 100%;
   padding-block: 1.5rem 2.25rem;
@@ -127,7 +131,7 @@
 
 .pied-lien:hover {
   background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.16);
+  border-color: var(--couleur-bordure-sombre);
   color: var(--couleur-surface);
   text-decoration: none;
   transform: translateX(2px);
@@ -151,8 +155,8 @@
   width: 1.5rem;
   height: 1.5rem;
   border-radius: var(--rayon-pilule);
-  color: var(--couleur-surface);
-  font-size: 0.82rem;
+  color: var(--couleur-encre);
+  font-size: var(--taille-badge);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
@@ -177,7 +181,7 @@
   gap: 0.75rem;
   margin-top: 1rem;
   padding-top: 0.85rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid var(--couleur-bordure-sombre);
   text-align: center;
 }
 
@@ -210,7 +214,7 @@
   min-height: 44px;
   padding: 0.45rem 0.9rem;
   border-radius: var(--rayon-s);
-  border: 1px solid rgba(255, 255, 255, 0.32);
+  border: 1px solid var(--couleur-bordure-sombre);
   background: rgba(255, 255, 255, 0.08);
   color: var(--couleur-texte-sur-sombre);
   font-family: var(--police-texte);
@@ -295,8 +299,8 @@
   color: var(--couleur-surface);
 }
 
-.pied-lien-phase-1 .pied-num-pastille { background: var(--phase-1-texte); }
-.pied-lien-phase-2 .pied-num-pastille { background: var(--phase-2-texte); }
-.pied-lien-phase-3 .pied-num-pastille { background: var(--phase-3-texte); }
-.pied-lien-phase-4 .pied-num-pastille { background: var(--phase-4-texte); }
-.pied-lien-phase-5 .pied-num-pastille { background: var(--phase-5-texte); }
+.pied-lien-phase-1 .pied-num-pastille { background: var(--phase-1-sur-sombre); }
+.pied-lien-phase-2 .pied-num-pastille { background: var(--phase-2-sur-sombre); }
+.pied-lien-phase-3 .pied-num-pastille { background: var(--phase-3-sur-sombre); }
+.pied-lien-phase-4 .pied-num-pastille { background: var(--phase-4-sur-sombre); }
+.pied-lien-phase-5 .pied-num-pastille { background: var(--phase-5-sur-sombre); }

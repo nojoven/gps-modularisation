@@ -8,8 +8,8 @@
  *  un poste de contrôle.
  */
 
-import { propagerRetard } from '../logique/retard.js?v=9.35';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.35';
+import { propagerRetard } from '../logique/retard.js?v=9.36';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.36';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -67,7 +67,7 @@ export function rendreAlerteTraficHtml() {
     .join('');
 
   return `
-    <article class="avant-depart-carte alerte-trafic-carte">
+    <article id="alerte-trafic" class="avant-depart-carte alerte-trafic-carte">
       <h3 class="avant-depart-entete">
         <span class="avant-depart-icone avant-depart-icone-alerte" aria-hidden="true">
           ${pictogrammeSvg('alerte', { taille: 22 })}

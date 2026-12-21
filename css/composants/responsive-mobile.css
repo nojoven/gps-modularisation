@@ -1,7 +1,6 @@
 /** Adaptations mobiles (≤ 640 px) communes. */
 
 @media (max-width: 640px) {
-  .bandeau-phase,
   .quiz-cadre,
   .schema-cadre,
   .depart-carte {
@@ -12,6 +11,15 @@
   .hero-chiffres,
   .etape-pieces-grille {
     grid-template-columns: 1fr;
+  }
+
+  .logi-sommaire-liste > li {
+    flex-shrink: 0;
+  }
+
+  .logi-sommaire-lien {
+    padding-inline: var(--espace-xs);
+    gap: var(--espace-xs);
   }
 
   .logi-sommaire-phase,

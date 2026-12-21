@@ -1,7 +1,7 @@
 /** Lecture manuelle ou continue de la pile du dossier MOD. */
 import { gsap } from '../../vendor/gsap/index.js';
-import { TEXTES_MOD as t } from '../../donnees/tableau-modularisation.js?v=9.35';
-import { vueTableau } from '../vues/tableau-modularisation.js?v=9.35';
+import { TEXTES_MOD as t } from '../../donnees/tableau-modularisation.js?v=9.36';
+import { vueTableau } from '../vues/tableau-modularisation.js?v=9.36';
 
 /** Renvoie au gabarit le rappel de suivi du rôle. */
 export function initialiserTableau(hote) {

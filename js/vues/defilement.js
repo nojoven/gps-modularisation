@@ -9,7 +9,7 @@
  *  Défilement doux en mode normal, instantané si les animations sont réduites.
  */
 
-import { pictogrammeSvg } from './pictogrammes.js?v=9.35';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.36';
 
 /**
  * Indique si les animations sont réduites (interrupteur global ou système).
@@ -40,7 +40,7 @@ export function monterNavigationDefilement(barre = document.body) {
   const conteneur = document.createElement('div');
   conteneur.id = 'nav-defilement-flottante';
   conteneur.className = 'nav-defilement-flottante';
-  conteneur.setAttribute('role', 'group');
+  conteneur.setAttribute('role', 'navigation');
   conteneur.setAttribute('aria-label', 'Défilement rapide dans la page');
 
   conteneur.innerHTML = `

@@ -292,3 +292,7 @@
   .fiche-contenu { display: block; padding-bottom: var(--espace-s); }
   .avant-depart-sous-titre { line-height: 1.25; }
 }
+
+#alerte-trafic {
+  scroll-margin-top: var(--espace-m);
+}

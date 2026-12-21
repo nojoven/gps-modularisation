@@ -1,6 +1,6 @@
 /** Entrée de Vue d'ensemble, indépendante du logigramme et des couloirs. */
-import { TEXTES_COULOIRS } from '../../donnees/couloirs.js?v=9.35';
-import { echapperHtml } from './echapper-html.js?v=9.35';
+import { TEXTES_COULOIRS } from '../../donnees/couloirs.js?v=9.36';
+import { echapperHtml } from './echapper-html.js?v=9.36';
 
 /**
  * Construit le mini-schéma SVG synoptique des cinq phases et six losanges de
@@ -73,7 +73,7 @@ export function monterEntreeVueEnsemble(conteneur) {
           </div>
         </div>
 
-        <aside class="entree-vue-ensemble-repere" aria-label="Repères de cette page">
+        <div role="note" class="entree-vue-ensemble-repere" aria-label="Repères de cette page">
           ${rendreSchemaEntreeSvg()}
           <p class="entree-vue-ensemble-repere-titre">Sur cette page</p>
           <ol class="entree-vue-ensemble-repere-liste">
@@ -81,7 +81,7 @@ export function monterEntreeVueEnsemble(conteneur) {
             <li><a href="#couloirs">${echapperHtml(TEXTES_COULOIRS.titre)}</a></li>
             <li><a href="#quiz-toute-la-route">Quiz de toute la route</a></li>
           </ol>
-        </aside>
+        </div>
       </div>
     </section>`;
 }

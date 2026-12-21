@@ -7,8 +7,9 @@
  *  Le contrôleur `js/vues/bande-dessinee.js` branche les interactions.
  */
 
-import { ROLES } from '../../donnees/processus.js?v=9.35';
-import { echapperHtml } from './echapper-html.js?v=9.35';
+import { lierPonctuation, sourceLisible } from '../logique/typographie.js?v=9.36';
+import { ROLES } from '../../donnees/processus.js?v=9.36';
+import { echapperHtml } from './echapper-html.js?v=9.36';
 
 /** Libellé officiel de chaque rôle, pour nommer qui parle dans les bulles. */
 const LIBELLES_ROLES = new Map(ROLES.map((role) => [role.id, role.libelle]));
@@ -25,7 +26,7 @@ function rendreBulle({ genre, role, texte }) {
   const annonce = estPensee ? `${libelle} pense` : libelle;
   return `
     <p class="bd-bulle ${estPensee ? 'bd-bulle-pensee' : 'bd-bulle-parole'}">
-      <strong>${echapperHtml(annonce)} :</strong> ${echapperHtml(texte)}
+      <strong>${echapperHtml(annonce)}\u00a0:</strong> ${echapperHtml(lierPonctuation(texte))}
     </p>`;
 }
 
@@ -52,7 +53,7 @@ function rendreImage(laCase) {
  * @param {object} laCase Case à rendre.
  * @param {number} index Position de la case (0 à 3).
  * @param {number} total Nombre de cases.
- * @returns {string} HTML de la diapositive `<li>`.
+ * @returns {string} HTML de la diapositive neutre.
  */
 function rendreCase(laCase, index, total) {
   const estDenouement = index === total - 1;
@@ -60,7 +61,7 @@ function rendreCase(laCase, index, total) {
   // vient d'abord et la légende « À sa place, que faites-vous ? » la clôt,
   // juste avant la question posée sous la bande.
   const estQuestion = index === total - 2;
-  const legende = laCase.legende ? `<p class="bd-legende">${echapperHtml(laCase.legende)}</p>` : '';
+  const legende = laCase.legende ? `<p class="bd-legende">${echapperHtml(lierPonctuation(laCase.legende))}</p>` : '';
   const bulles = laCase.bulles.map(rendreBulle).join('');
   const contenu = `
     ${rendreImage(laCase)}
@@ -70,15 +71,15 @@ function rendreCase(laCase, index, total) {
   const voile = estDenouement
     ? `<div class="bd-voile" data-zone="voile">
         <p>Votre réponse d'abord</p>
-        <p class="bd-voile-detail">Le dénouement s'affiche après « Valider ma réponse ».</p>
+        <p class="bd-voile-detail">Le dénouement s'affiche après « Valider ma réponse ».</p>
       </div>`
     : '';
   return `
-    <li class="splide__slide bd-case${estDenouement ? ' bd-case-denouement' : ''}">
+    <div class="splide__slide bd-case${estDenouement ? ' bd-case-denouement' : ''}">
       <p class="bd-numero">Case ${index + 1} sur ${total}</p>
       ${voile}
       <div class="bd-contenu"${estDenouement ? ' data-zone="denouement" hidden' : ''}>${contenu}</div>
-    </li>`;
+    </div>`;
 }
 
 /**
@@ -95,23 +96,23 @@ export function rendreBandeDessineeHtml(bande, question) {
     .map((texte, index) => `
       <label class="quiz-option">
         <input type="radio" name="bd-choix-${echapperHtml(question.id)}" value="${index}">
-        <span class="quiz-option-texte">${echapperHtml(texte)}</span>
+        <span class="quiz-option-texte">${echapperHtml(lierPonctuation(texte))}</span>
       </label>`)
     .join('');
 
   return `
-    <h3 class="bd-titre">${echapperHtml(bande.titre)}</h3>
-    <div class="splide bd-bande" aria-label="Bande dessinée en ${total} cases">
+    <h3 class="bd-titre">${echapperHtml(lierPonctuation(bande.titre))}</h3>
+    <div class="splide bd-bande" role="group" aria-label="Bande dessinée en ${total} cases">
       <div class="splide__track">
-        <ol class="splide__list bd-cases">
+        <div class="splide__list bd-cases">
           ${bande.cases.map((laCase, index) => rendreCase(laCase, index, total)).join('')}
-        </ol>
+        </div>
       </div>
     </div>
     ${aDesImages ? '<p class="bd-mention">Illustrations générées par IA.</p>' : ''}
     <div class="quiz-cadre bd-question">
       <fieldset class="quiz-fieldset">
-        <legend class="quiz-question">${echapperHtml(question.question)}</legend>
+        <legend class="quiz-question">${echapperHtml(lierPonctuation(question.question))}</legend>
         <div class="quiz-options">${options}</div>
       </fieldset>
       <div class="quiz-actions">
@@ -134,7 +135,7 @@ export function rendreRetourBandeHtml(correction) {
   const titre = correction.estJuste ? 'Bonne réponse' : 'Réponse à corriger';
   const bonneReponse = correction.estJuste
     ? ''
-    : `<p><strong>Bonne réponse :</strong> ${echapperHtml(correction.bonneReponse)}</p>`;
+    : `<p><strong>Bonne réponse\u00a0:</strong> ${echapperHtml(lierPonctuation(correction.bonneReponse))}</p>`;
   const reessayer = correction.estJuste
     ? ''
     : `<div class="quiz-actions-retour">
@@ -147,11 +148,11 @@ export function rendreRetourBandeHtml(correction) {
         <span>${titre}</span>
       </p>
       ${bonneReponse}
-      <p>${echapperHtml(correction.explication)}</p>
+      <p>${echapperHtml(lierPonctuation(correction.explication))}</p>
       <p>Le dénouement de la scène s'affiche maintenant dans la case 4.</p>
       <p class="quiz-source">
-        <strong>Source :</strong> ${echapperHtml(correction.source)} ·
-        <a href="${echapperHtml(correction.lienEtape.href)}">${echapperHtml(correction.lienEtape.libelle)}</a>
+        <strong>Source\u00a0:</strong> ${echapperHtml(lierPonctuation(sourceLisible(correction.source)))} ·
+        <a href="${echapperHtml(correction.lienEtape.href)}">${echapperHtml(lierPonctuation(correction.lienEtape.libelle))}</a>
       </p>
       ${reessayer}
     </div>`;

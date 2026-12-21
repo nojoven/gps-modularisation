@@ -216,7 +216,10 @@
   flex-shrink: 0;
 }
 
+.logi-sommaire-liste > li { min-width: 0; }
+
 .logi-sommaire-liste {
+  min-width: 0;
   display: flex;
   flex-wrap: nowrap;
   gap: 0.35rem;
@@ -224,6 +227,7 @@
 }
 
 .logi-sommaire-lien {
+  max-width: 100%;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -260,7 +264,7 @@
 }
 
 .logi-sommaire-nom {
-  max-width: 15ch;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -306,12 +310,12 @@
   margin-left: auto;
   font-size: var(--taille-texte);
   font-weight: 600;
-  color: var(--couleur-texte-secondaire);
+  color: var(--couleur-encre);
 }
 
 /* Le DOM alterne carte et liaison, dans l’ordre du processus (cinq étapes
    au plus). Le relais vertical se place dans la colonne de sa destination. */
-@media (1025px <= width < 1366px) {
+@media (1025px <= width < 1600px) {
   .logi-rangee {
     display: grid;
     gap: 8px;
@@ -346,7 +350,7 @@
   .logi-fleche:nth-child(6) svg { transform: rotate(180deg); }
 }
 
-@media (1200px <= width < 1366px) {
+@media (1200px <= width < 1600px) {
   .logi-rangee {
     grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr) 72px minmax(0, 1fr);
     grid-template-areas: "a ab b bc c" ". . . . cd" ". . e de d";
@@ -359,6 +363,10 @@
 .logi-choix { display: none; }
 
 @media (max-width: 640px) {
+  .logi-complet-ligne .logi-case {
+    scroll-margin-top: var(--espace-m);
+  }
+
   .logi-choix {
     display: flex;
     flex-wrap: wrap;

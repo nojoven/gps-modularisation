@@ -104,7 +104,7 @@ Place `data-teinte` et le contour complet de 2 px sur la carte ou la fiche elle-
 - Préserve les supports inactifs de la 9.27 (sous-tracé de route, frise, traverses, bornes, tirets du module non suivi, axe et relais ordinaires des couloirs) avec #7A7A94 ou #4E4E60 pour laisser la couleur à l’explication. N’ajoute aucun rail, axe ou tracé ordinaire indigo. Les socles et la chaussée 3D peuvent garder #EFEFFE pour séparer les voies du fond.
 - Réserve l’orange #F17127 aux pictogrammes, badges, cadres et tracés d’alerte, de retard ou de contrôle, avec #B4500F pour le texte orange sur blanc ou #FEF8F4, car l’orange vif est trop clair pour le texte sur blanc.
 - Réserve l’encre #191929 au texte, utilise le gris secondaire #4E4E60 pour le texte courant sur fond clair et exige au moins 7:1 pour les deux afin de faciliter la lecture. Exclus le cyan pour éviter une couleur sans fonction définie.
-- Sur les sections sombres et le pied #3730A3, sépare les cartes par un fond #312E81 et garde textes, boutons et liens clairs pour éviter les superpositions indigo sur indigo.
+- Sur les sections sombres #3730A3 et le pied bleu nuit #12123A, sépare les cartes par un fond #312E81 et garde textes, boutons et liens clairs pour éviter les superpositions indigo sur indigo.
 - Vérifie un contraste d’au moins 4,5 pour le texte et de 3 pour les traits indispensables sur le fond réel afin que l’éclairage, l’opacité et les états interactifs ne fassent pas disparaître l’information.
 
 ### Itinéraires et scènes Three.js
@@ -266,7 +266,7 @@ sources/                         Documents internes : à LIRE, JAMAIS à publier
 | **Charge de travail — brièveté** | Une idée par écran ; l'explication simple d'abord, le détail dans « En savoir plus ». Au plus deux actions pour atteindre n'importe quelle étape depuis le menu. |
 | **Charge de travail — densité** | Jamais plus de 3 à 5 éléments nouveaux à la fois. On ne demande pas à l'utilisateur de retenir une information d'un écran à l'autre : le rappel est affiché. |
 | **Contrôle explicite — actions explicites** | Dans un quiz, choisir une réponse ne la valide pas : un bouton « Valider ma réponse » le fait. Aucune page ne change sans action de l'utilisateur. |
-| **Contrôle explicite — contrôle utilisateur** | Toute animation se met en pause, se rejoue et se passe. Un interrupteur global « Réduire les animations » existe en plus du réglage du système. Le défilement n'est jamais détourné. |
+| **Contrôle explicite — contrôle utilisateur** | Toute animation se met en pause, se rejoue et se passe. Les six routes de l'accueil et des cinq phases sont dispensées du bouton « Passer l'animation » car elles ont une pause et ne cachent aucune information. Un interrupteur global « Réduire les animations » existe en plus du réglage du système. Le défilement n'est jamais détourné. |
 | **Adaptabilité — flexibilité** | Navigation libre : aucune phase verrouillée. On peut entrer par la carte, par le menu, par son rôle ou par le quiz. |
 | **Adaptabilité — expérience** | Deux niveaux : « L'essentiel » (parcours guidé) et « Accès direct » (sommaire de toutes les étapes, recherche par numéro). |
 | **Gestion des erreurs — protection** | Effacer toute sa progression demande une confirmation. Recommencer un quiz se fait en un clic, mais un bandeau « Annuler » permet de revenir en arrière pendant 8 secondes. |
