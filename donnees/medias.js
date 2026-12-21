@@ -81,7 +81,7 @@ export const VIDEOS = Object.freeze({
  */
 export const VIDEO_POSTES_DE_CONTROLE = Object.freeze({
   id: 'video-postes-de-controle',
-  titre: 'Les postes de contrôle : répondre, par écrit',
+  titre: 'Les postes de contrôle',
   description:
     'Qui valide à chacun des six postes de contrôle, comment on y répond, et pourquoi une réponse qui tarde retient toute la suite.',
   mention: "Vidéo réalisée avec des outils d'IA générative, puis vérifiée contre les documents du processus.",
