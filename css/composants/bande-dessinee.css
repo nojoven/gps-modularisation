@@ -187,10 +187,35 @@
   display: none;
 }
 
-/* Sur mobile, la pagination suit la case au lieu de couvrir la bulle. */
+/* Sur mobile, flèches et pagination partagent une ligne sous la bande : les
+   flèches ne recouvrent jamais l'illustration. */
 .bd-bande .splide__pagination {
   position: static;
+  align-items: center;
+  min-height: 2.75rem;
   margin-top: var(--espace-m);
+  padding: 0 3.5rem;
+}
+
+.bd-bande .splide__arrow {
+  top: auto;
+  bottom: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  transform: none;
+  background: var(--couleur-surface);
+  border: 2px solid var(--couleur-indigo);
+  color: var(--couleur-indigo);
+  opacity: 1;
+}
+
+.bd-bande .splide__arrow--prev { left: 0; }
+.bd-bande .splide__arrow--next { right: 0; }
+
+.bd-bande .splide__arrow:disabled {
+  border-style: dashed;
+  border-color: var(--couleur-bordure-forte);
+  color: var(--couleur-bordure-forte);
 }
 
 /* Deux cases par rangée entre 641 et 1 023 px, quatre au-delà. */

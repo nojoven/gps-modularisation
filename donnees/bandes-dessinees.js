@@ -32,16 +32,16 @@ export const BANDES_DESSINEES = Object.freeze({
     titre: 'Une capsule manque : qui la commande ?',
     cases: [
       {
-        image: null,
-        alt: "Deux formateurs devant un ordinateur portable ouvert sur un dossier partagé. L'un pointe du doigt un emplacement vide.",
+        image: 'medias/bd/identifier-1-situation.webp',
+        alt: "Un formateur et une formatrice devant un ordinateur portable qui affiche six cases : cinq sont remplies, une reste vide. La formatrice pointe du doigt la case vide.",
         legende: "Étape 10 · L'équipe pédagogique dépose les ressources existantes.",
         bulles: [
           { genre: 'parole', role: 'equipe', texte: 'Pour ce module, il nous manque une capsule.' }
         ]
       },
       {
-        image: null,
-        alt: "Gros plan sur un formateur, téléphone en main, le regard décidé.",
+        image: 'medias/bd/identifier-2-tentation.webp',
+        alt: "Le formateur, seul, lève son téléphone et sourit : il vient d'avoir une idée.",
         legende: null,
         bulles: [
           {
@@ -52,14 +52,14 @@ export const BANDES_DESSINEES = Object.freeze({
         ]
       },
       {
-        image: null,
-        alt: "Le même formateur, le pouce suspendu au-dessus de l'écran de son téléphone, avant d'envoyer sa demande.",
+        image: 'medias/bd/identifier-3-question.webp',
+        alt: "Le même formateur tient son téléphone à deux mains, un doigt suspendu au-dessus de l'écran. Il hésite, le regard levé.",
         legende: 'À sa place, que faites-vous ?',
         bulles: []
       },
       {
-        image: null,
-        alt: "Le pilote de programme, carnet en main, remet une seule commande au concepteur numérique. Au second plan, les formateurs poursuivent leur dépôt.",
+        image: 'medias/bd/identifier-4-denouement.webp',
+        alt: "Le pilote de programme, carnet sous le bras, remet un dossier au concepteur numérique, casque autour du cou. Au second plan, le formateur travaille calmement à son ordinateur.",
         legende: 'Une seule commande, un seul porteur : personne ne produit deux fois la même capsule.',
         bulles: [
           {
