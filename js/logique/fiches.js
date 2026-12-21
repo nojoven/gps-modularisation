@@ -15,9 +15,9 @@ import {
   CONDITIONS_DE_DEMARRAGE,
   PIECES_DU_KIT,
   MAILS
-} from '../../donnees/kit.js';
-import { CORPS_MAILS, formaterMailTexteBrut } from '../../donnees/mails.js';
-import { phaseParId } from './navigation.js';
+} from '../../donnees/kit.js?v=9.30';
+import { CORPS_MAILS, formaterMailTexteBrut } from '../../donnees/mails.js?v=9.30';
+import { phaseParId } from './navigation.js?v=9.30';
 
 /** Phrase clé du kit (§ 2) sur le temps libéré. */
 export const PHRASE_TEMPS_LIBERE =
@@ -113,8 +113,7 @@ function pieceConcerneEtapes(texteEtapes, numerosPhase) {
 }
 
 /**
- * Renvoie les pièces du kit utiles pour une phase principale donnée
- * (hors entrée générique « Modèles de mails », présentée par mail individuel).
+ * Renvoie toutes les pièces de la phase, y compris la rubrique des modèles de mails.
  *
  * @param {string} idPhase Identifiant de la phase (`cadrer` à `integrer`).
  * @param {Array<object>} [pieces=PIECES_DU_KIT] Pièces officielles du kit.
@@ -126,10 +125,7 @@ export function piecesDuKitPourPhase(idPhase, pieces = PIECES_DU_KIT) {
     return [];
   }
   return pieces
-    .filter(
-      (item) =>
-        item.section !== 8 && pieceConcerneEtapes(item.etapes, phase.etapes)
-    )
+    .filter((item) => pieceConcerneEtapes(item.etapes, phase.etapes))
     .map((item) => ({ ...item }));
 }
 

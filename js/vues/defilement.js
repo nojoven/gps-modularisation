@@ -2,14 +2,14 @@
  * ============================================================================
  *  NAVIGATION RAPIDE HAUT / BAS DE PAGE — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
- *  Monte deux boutons ronds empilés (44 × 44 px) fixés en bas à droite sur
- *  les six pages :
+ *  Monte deux boutons ronds empilés (44 × 44 px) dans la marge ou la barre sur
+ *  les huit pages :
  *  - « Haut de page » : n'apparaît qu'après un écran de défilement ;
  *  - « Bas de page » : disparaît à l'approche du bas de la page.
  *  Défilement doux en mode normal, instantané si les animations sont réduites.
  */
 
-import { pictogrammeSvg } from './pictogrammes.js?v=8.4';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.30';
 
 /**
  * Indique si les animations sont réduites (interrupteur global ou système).
@@ -27,12 +27,12 @@ function estAnimationReduite() {
 }
 
 /**
- * Monte les boutons fixes « Haut de page » et « Bas de page » en bas à droite
- * du document (un seul montage par page).
+ * Monte les commandes de défilement une seule fois par page.
+ * @param {HTMLElement} barre Conteneur commun avec le sommaire.
  *
  * @returns {{detruire: () => void}} Contrôleur de nettoyage.
  */
-export function monterNavigationDefilement() {
+export function monterNavigationDefilement(barre = document.body) {
   if (document.getElementById('nav-defilement-flottante')) {
     return { detruire() {} };
   }
@@ -66,10 +66,19 @@ export function monterNavigationDefilement() {
     </button>
   `;
 
-  document.body.appendChild(conteneur);
+  barre.appendChild(conteneur);
 
   const boutonHaut = conteneur.querySelector('[data-action="haut-page"]');
   const boutonBas = conteneur.querySelector('[data-action="bas-page"]');
+
+  // Dans le flux, le retour en haut doit rester accessible au bout de la page.
+  const etroit = window.matchMedia('(width < 1025px)');
+  const placerRetour = () => {
+    if (etroit.matches) document.body.append(boutonHaut);
+    else conteneur.prepend(boutonHaut);
+  };
+  placerRetour();
+  etroit.addEventListener('change', placerRetour);
 
   /** Met à jour la visibilité des deux boutons selon la position de défilement. */
   const actualiserVisibilite = () => {
@@ -107,6 +116,8 @@ export function monterNavigationDefilement() {
     });
   });
 
+  const taille = new ResizeObserver(actualiserVisibilite);
+  taille.observe(document.body);
   actualiserVisibilite();
   window.addEventListener('scroll', actualiserVisibilite, { passive: true });
   window.addEventListener('resize', actualiserVisibilite, { passive: true });
@@ -115,6 +126,9 @@ export function monterNavigationDefilement() {
     detruire() {
       window.removeEventListener('scroll', actualiserVisibilite);
       window.removeEventListener('resize', actualiserVisibilite);
+      taille.disconnect();
+      etroit.removeEventListener('change', placerRetour);
+      boutonHaut.remove();
       conteneur.remove();
     }
   };

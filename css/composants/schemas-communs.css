@@ -1,0 +1,25 @@
+/** Cadres communs aux schémas SVG (exemple concret sur Intégrer et schémas de phase). */
+
+.schema-cadre {
+  margin: 0;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--rayon-l);
+  background: var(--couleur-surface);
+}
+
+.section-fond-blanc .schema-cadre {
+  background: var(--couleur-fond-page);
+}
+
+.schema-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.schema-legende {
+  margin-top: 0.75rem;
+  font-size: var(--taille-petit);
+  color: var(--couleur-texte-secondaire);
+  max-width: var(--largeur-ligne-max);
+}

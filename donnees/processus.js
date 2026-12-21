@@ -30,15 +30,15 @@
  * des utilisateurs, à réutiliser tel quel sur le site).
  */
 export const ROLES = [
-  { id: "commanditaire", libelle: "Commanditaire",                      couleur: "#CED4DB" },
-  { id: "pilote",        libelle: "Pilote de programme",                couleur: "#CFE4FF" },
-  { id: "ingenieur",     libelle: "Ingénieur modularisation",           couleur: "#B8F5ED" },
-  { id: "expert",        libelle: "Expert métier",                      couleur: "#E8E2C8" },
-  { id: "equipe",        libelle: "Équipe pédagogique",                 couleur: "#DEDEFF" },
-  { id: "controleur",    libelle: "Contrôleur qualité pédagogique",     couleur: "#FCFCCA" },
-  { id: "concepteur",    libelle: "Concepteur numérique",               couleur: "#FFDDA6" },
-  { id: "lms",           libelle: "Gestionnaire LMS",                   couleur: "#FFD6F5" },
-  { id: "admin",         libelle: "Administrateur pédagogique INNOP'IA", couleur: "#FFD9D9" }
+  { id: "commanditaire", libelle: "Commanditaire",                      couleur: "#DCE1E8", trait: "#475569" },
+  { id: "pilote",        libelle: "Pilote de programme",                couleur: "#D3E2F6", trait: "#1F4E8C" },
+  { id: "ingenieur",     libelle: "Ingénieur modularisation",           couleur: "#E3EEC6", trait: "#4D6B12" },
+  { id: "expert",        libelle: "Expert métier",                      couleur: "#EEE2CF", trait: "#7A5A36" },
+  { id: "equipe",        libelle: "Équipe pédagogique",                 couleur: "#E7DEF6", trait: "#6D4C9F" },
+  { id: "controleur",    libelle: "Contrôleur qualité pédagogique",     couleur: "#FAF0B0", trait: "#756400" },
+  { id: "concepteur",    libelle: "Concepteur numérique",               couleur: "#CDEBDA", trait: "#1F6F4A" },
+  { id: "lms",           libelle: "Gestionnaire LMS",                   couleur: "#F9D5E6", trait: "#A3245E" },
+  { id: "admin",         libelle: "Administrateur pédagogique INNOPIA", couleur: "#F6D9DC", trait: "#8E3B46" }
 ];
 
 /**

@@ -13,55 +13,83 @@
   .logi-complet-plage {
     margin-left: 0;
   }
-}
 
-@media (max-width: 640px) {
-  /* Pages de phase : étapes repliées par défaut, ouvrables d'un geste */
   .section-entree-phase {
     padding-block: 1.2rem;
   }
 
-  .etapes-eclatees-flux {
-    gap: 0.65rem;
-  }
-
-  .etape-eclatee {
-    padding: 0.8rem 0.9rem;
-  }
-
+  /* Les responsabilités restent lisibles même quand le corps est fermé. */
+  .etapes-eclatees-flux { gap: var(--espace-s); margin-top: var(--espace-s); }
+  .etape-eclatee { padding: var(--espace-s); }
   .etape-eclatee-entete {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: 0;
+    gap: var(--espace-xs) var(--espace-s);
+    margin-bottom: var(--espace-xs);
+  }
+  #etapes-phase .conteneur { width: min(100% - var(--espace-m), var(--largeur-conteneur)); }
+  #titre-etapes-detail { margin-bottom: var(--espace-s); }
+  .etape-eclatee-titre { flex-basis: 100%; }
+  .etape-eclatee-titres, .etape-piece-porteur { line-height: 1.2; }
+  .etape-piece-porteur .etape-libelle { font-size: var(--taille-texte); }
+  .etape-eclatee-entete:not(:has(.badge-controle)) .etape-piece-porteur { order: -1; }
+  .etape-eclatee-entete:not(:has(.badge-controle)) .etape-eclatee-titres { order: -2; }
+  .etape-piece-porteur { gap: var(--espace-xs); }
+  .etape-piece-porteur .badge-role { padding: 0 var(--espace-s); }
+
+  .etape-parcours, .etape-parcours:not(:has(.etape-piece-validation)) {
+    /* La provenance peut inclure deux porteurs et le livrable précédent. */
+    grid-template-columns: minmax(0, var(--part-reception, 51%)) minmax(0, 1fr);
+    gap: var(--espace-s);
+  }
+  .etape-eclatee:has(.badge-controle) { --part-reception: 59%; }
+  .etape-fleche, .etape-parcours .etape-libelle svg { display: none; }
+  .etape-parcours .etape-piece-relais { grid-column: 2; }
+  .etape-parcours .etape-libelle {
+    font-size: var(--taille-texte);
+  }
+  .etape-parcours .etape-piece-texte { line-height: 1.25; }
+  .etape-parcours .badge-role {
+    padding-inline: var(--espace-xs);
+    font-size: var(--taille-badge);
   }
 
-  .etape-eclatee-titre {
-    margin-bottom: 0;
+  .etape-zone-controle { margin-top: var(--espace-xs); }
+  .controle-entete {
+    gap: var(--espace-xs);
+    line-height: 1.2;
+    margin-bottom: var(--espace-xs);
   }
+  .controle-losange-grand { width: 1.6rem; height: 1.6rem; }
+  .controle-choix-grille {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-xs);
+  }
+  .controle-choix-grille .controle-choix {
+    flex: 1 1 min-content;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--espace-xs);
+    line-height: 1.15;
+  }
+  .controle-choix-grille .controle-choix:not(:first-child) { flex-grow: 2; }
 
   .etape-mobile-barre {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.55rem;
-    margin-top: 0.6rem;
-  }
-
-  .etape-mobile-porteur {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
+    margin-top: var(--espace-xs);
   }
 
   .etape-eclatee-toggle {
     display: inline-flex;
+    width: 100%;
+    justify-content: center;
     align-items: center;
     gap: 0.4rem;
     min-height: 44px;
     padding: 0.45rem 0.85rem;
     border-radius: var(--rayon-s);
-    border: 1px solid var(--couleur-bordure-forte);
+    border: 2px solid var(--couleur-bordure-forte);
     background: var(--couleur-fond-page);
     color: var(--couleur-indigo-fonce);
     font-family: var(--police-texte);
@@ -101,6 +129,10 @@
     margin-block: 0.25rem;
   }
 
+  .relais-bloc, .relais-final .relais-extremite { line-height: 1.2; }
+  .relais-extremite .badge-role { padding-block: 0; }
+  .relais-bloc .relais-livrable-mobile { padding-block: var(--espace-xs); }
+
   .logi-rangee {
     gap: 0.3rem;
   }
@@ -122,10 +154,19 @@
   }
 
   .logi-complet-ligne .logi-case {
-    padding: 0.5rem 0.7rem;
+    padding: 0.5rem 12px;
   }
 
   .logi-complet-ligne .logi-fleche {
     display: none;
+  }
+
+  .kit-carrousel {
+    padding-inline: 2.75rem;
+  }
+
+  .kit-carrousel .splide__arrow {
+    width: 2.25rem;
+    height: 2.25rem;
   }
 }

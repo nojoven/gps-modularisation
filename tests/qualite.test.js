@@ -39,7 +39,11 @@ const EXPORTS_DONNEES_CONSERVES = new Set([
   'POINTS_RESOLUS',
   'POINTS_OUVERTS',
   // Cadre général du processus (périmètre et principes du consortium)
-  'CADRE_GENERAL'
+  'CADRE_GENERAL',
+  // Définition officielle de la rotation (le site ne l'explique plus mais garde sa définition)
+  'ROTATION',
+  // Accompagnement et supports d'appropriation (retirés du pied de page mais conservés dans donnees/innopia.js)
+  'ACCOMPAGNEMENT'
 ]);
 
 /**

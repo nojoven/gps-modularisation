@@ -78,6 +78,14 @@ p {
   margin-top: 0;
 }
 
+/* Même mesure de lecture pour les explications des schémas et des parcours. */
+main :is(
+  .couloir-ordre, .couloir-suivi, .boucle-retour-legende,
+  .parcours-temps-liste li > div, .mod-annonce, .logi-case-titre
+) {
+  max-width: var(--largeur-ligne-max);
+}
+
 /* Aucune liste brute avec puces ou numéros par défaut sur le site */
 ul, ol {
   list-style: none;
@@ -97,8 +105,7 @@ a {
   color: var(--couleur-indigo-fonce);
   text-decoration: none;
   border-radius: 3px;
-  transition: color var(--duree-rapide) var(--courbe-standard),
-              background-color var(--duree-rapide) var(--courbe-standard);
+
 }
 
 a:hover {
@@ -130,7 +137,7 @@ select:focus-visible {
 }
 
 .section-fond-page {
-  background-color: var(--couleur-fond-page);
+  background-color: var(--couleur-surface-teintee);
 }
 
 .section-fond-teinte {
@@ -162,12 +169,7 @@ select:focus-visible {
 
 .section-sombre a:focus-visible,
 .section-sombre button:focus-visible {
-  outline-color: var(--couleur-lien-sur-sombre);
-}
-
-.section-longue {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 480px;
+  outline-color: var(--couleur-indigo-sur-sombre);
 }
 
 .texte-secondaire {
@@ -208,3 +210,184 @@ select:focus-visible {
   white-space: nowrap;
   border: 0;
 }
+
+/* Repères communs aux huit pages */
+h4 { font-size: var(--taille-h4); }
+
+/* Commandes communes aux trois séquences. */
+@media (max-width: 640px) {
+  body :is(.mod-commandes, .parcours-commandes, .couloir-commandes) {
+    --cible: 44px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+    align-items: stretch;
+  }
+
+  body :is(.mod-commandes, .parcours-commandes, .couloir-commandes) button {
+    padding: 6px 3px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.15;
+    font-size: 1rem;
+  }
+
+  .parcours-commandes .parcours-numeros {
+    gap: 2px;
+    flex-wrap: nowrap;
+  }
+
+  .parcours-commandes [data-parcours-action] svg { display: none; }
+}
+
+main p a:not(.bouton), main li > a:not(.bouton, .logi-case, .logi-sommaire-lien),
+footer a:not(.bouton), .route-arret-pied a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+main a.logi-case:hover, main button.role-carte:hover { box-shadow: var(--ombre-survol); }
+.logi-case-titre::after, .role-carte-nom::after { content: " →"; }
+.logi-case.est-courante .logi-case-num::before,
+.controle-choix.est-actif .controle-choix-statut::before,
+.route-arret-roles-btn[aria-pressed="true"]::before { content: "● "; }
+
+body { --cible: 24px; }
+body :is(a[href], button, select, summary, label:has(input), [role="button"]) {
+  min-width: var(--cible);
+  min-height: var(--cible);
+}
+body a:not([class]), main p a:not(.bouton) { display: inline-block; }
+body :is(button, a, summary, select):focus-visible {
+  outline: 3px solid var(--couleur-indigo);
+  outline-offset: 3px;
+}
+body button:enabled:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+body :is(button:enabled, .bouton):active { box-shadow: inset 0 0 0 3px currentColor; }
+body :is(button:disabled, button[aria-disabled="true"], .bouton[aria-disabled="true"]) {
+  opacity: 1;
+  cursor: not-allowed;
+  border: 2px dashed var(--couleur-bordure-forte);
+  background: var(--couleur-surface-teintee);
+  color: var(--couleur-texte-secondaire);
+  box-shadow: none;
+}
+body :is(.bouton-secondaire, .bouton-icone, .bouton-menu-mobile, .interrupteur-animations,
+  .route-arret-roles-btn, .bouton-flottant-rond, .bouton-sommaire-flottant,
+  .onglet-sommaire-ancre, .scene-3d-commande, .splide__arrow, .controle-choix):not(:disabled, [aria-pressed="true"]) {
+  background: var(--couleur-surface);
+  border: 2px solid var(--couleur-indigo);
+  color: var(--couleur-indigo-fonce);
+}
+body :is(.bouton-secondaire, .bouton-icone, .bouton-menu-mobile, .interrupteur-animations,
+  .route-arret-roles-btn, .bouton-flottant-rond, .bouton-sommaire-flottant,
+  .onglet-sommaire-ancre, .scene-3d-commande, .splide__arrow, .controle-choix):enabled:hover,
+body a.bouton-secondaire:hover {
+  background: var(--couleur-indigo-survol);
+  box-shadow: var(--ombre-survol);
+}
+/* Les commandes se détachent aussi du pied et des messages sombres. */
+.section-sombre :is(a.bouton, button.bouton, .pied-num-accueil) {
+  background: var(--couleur-surface);
+  color: var(--couleur-indigo-fonce);
+}
+.section-sombre :is(a.bouton, button.bouton):hover {
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+}
+
+.kit-carrousel .kit-position {
+  margin: 0 auto;
+  padding: 0.6rem 3rem;
+  min-height: 44px;
+  text-align: center;
+  font-weight: 700;
+}
+.kit-carrousel .splide__pagination__page {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  background: transparent;
+  opacity: 1;
+  transform: none;
+}
+.kit-carrousel .splide__pagination__page::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--couleur-bordure-forte);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.kit-carrousel .splide__pagination__page:is(.is-active, :hover)::before {
+  background: var(--couleur-indigo);
+  border-color: var(--couleur-indigo);
+}
+.kit-carrousel .splide__pagination__page.is-active::before {
+  width: 20px;
+  border-radius: var(--rayon-pilule);
+}
+
+/* Les commandes latérales ont chacune 44 px plus leur dégagement. */
+@media (min-width: 1025px) {
+  :is(main, footer, #fil-ariane) .conteneur {
+    width: min(100% - 132px, var(--largeur-conteneur));
+  }
+}
+
+@media (width < 1025px) {
+  .commandes-page {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 12px;
+    background: var(--couleur-surface);
+  }
+  .commandes-page :is(.bouton-sommaire-flottant, .nav-defilement-flottante) {
+    position: static;
+    height: 44px;
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 600px) {
+  body { --cible: 44px; }
+  body .entete-barre { min-height: 64px; }
+  body .entete-marque { display: inline-flex; align-items: center; }
+}
+
+/* Les entrées impaires commencent sur blanc. Inverser les bandes
+   jusqu’au prochain fond sombre, y compris si une vidéo est publiée. */
+main :is(.phase-fond-1, .phase-fond-3, .phase-fond-5):not(:has(+ #video-phase))
+  ~ :is(#logigramme-phase, #section-specifique-phase),
+main :is(.phase-fond-2, .phase-fond-4):has(+ #video-phase)
+  ~ :is(#logigramme-phase, #section-specifique-phase),
+main :is(.phase-fond-1, .phase-fond-3, .phase-fond-5) + #video-phase,
+main #hote-suite-fin + section {
+  background: var(--couleur-surface-teintee);
+}
+
+main :is(.phase-fond-1, .phase-fond-3, .phase-fond-5):not(:has(+ #video-phase))
+  ~ :is(#etapes-phase, #exemple-concret),
+main :is(.phase-fond-2, .phase-fond-4):has(+ #video-phase)
+  ~ :is(#etapes-phase, #exemple-concret),
+main :is(.phase-fond-2, .phase-fond-4) + #video-phase,
+main :is(#commencer-itineraire, #deploiement-commercial, #quiz-toute-la-route) {
+  background: var(--couleur-surface);
+}
+
+main section:not(.section-sombre, .section-entree-phase, .hero-accueil,
+  .section-entree-modularisation, #pieces-du-kit, #vers-modularisation, #votre-mission, #logigramme-complet) {
+  border-top: 1px solid var(--couleur-bordure-forte);
+}
+@media (width < 1025px) {
+  body .entete:has(.navigation-principale.est-ouverte) {
+    max-height: 100dvh;
+    overflow-y: auto;
+  }
+}
+
+main .suivi-etape[aria-current]::before,
+main .logi-sommaire-lien.est-courante::before { content: "● "; }
+main .suivi-direction:not([data-suivante]) { border-width: 2px; }
+main .role-etape-intitule::after { content: "→"; }

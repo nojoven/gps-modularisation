@@ -1,0 +1,392 @@
+/** Introduction et parcours en cinq temps, avec ou sans relief. */
+
+/* --- En-tête éditorial et illustration --- */
+.parcours-intro-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(430px, 0.92fr);
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 1.75rem;
+}
+
+.parcours-chapeau { margin: 0; max-width: var(--largeur-ligne-max); }
+
+.parcours-hero-figure {
+  margin: 0;
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--rayon-l);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+}
+
+.parcours-hero-svg { display: block; width: 100%; height: auto; }
+
+.parcours-hero-legende {
+  margin-top: 0.7rem;
+  font-size: var(--taille-petit);
+  font-weight: 600;
+  color: var(--couleur-texte-secondaire);
+  text-align: center;
+}
+
+/* --- Scène animée unique (aucun double contour) --- */
+.parcours-scene {
+  padding: 1.45rem 1.55rem;
+  border-radius: var(--rayon-l);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  font-size: var(--taille-petit);
+  line-height: 1.35;
+}
+
+.parcours-scene [hidden] { display: none; }
+.parcours-scene-entete,
+.parcours-commandes,
+.parcours-numeros,
+.parcours-legende-etats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+}
+
+.parcours-scene-entete h3 { margin: 0 auto 0 0; }
+.parcours-badge-initial,
+.parcours-badge-fictif,
+.parcours-badge-temps {
+  padding: var(--espace-xs) var(--espace-s);
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-surface-teintee);
+  font-weight: 600;
+}
+
+.parcours-badge-temps {
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+  font-weight: 700;
+}
+
+.parcours-commandes {
+  margin-block: var(--espace-m);
+  justify-content: space-between;
+}
+
+.parcours-scene button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-xs);
+  padding: var(--espace-xs) var(--espace-s);
+  min-height: 40px;
+  color: var(--couleur-indigo-fonce);
+  background: var(--couleur-surface);
+  border: 2px solid var(--couleur-indigo);
+  border-radius: var(--rayon-s);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.parcours-scene button:not(:disabled):hover { background: var(--couleur-indigo-survol); }
+.parcours-scene button:disabled { color: var(--couleur-texte-secondaire); cursor: default; }
+.parcours-numeros button { width: 40px; border-radius: var(--rayon-pilule); }
+.parcours-scene button[data-parcours-action="lecture"]:enabled {
+  background: var(--couleur-indigo);
+  color: var(--couleur-surface);
+  border-color: var(--couleur-indigo);
+}
+
+.parcours-scene button[data-parcours-action="lecture"]:enabled:hover {
+  background: var(--couleur-indigo-fonce);
+}
+
+.parcours-lecture {
+  padding: var(--espace-s) var(--espace-m);
+  border-radius: var(--rayon-s);
+  background: var(--couleur-indigo-survol);
+  border-left: 4px solid var(--couleur-indigo);
+  margin-bottom: var(--espace-m);
+}
+
+.parcours-scene:not(.parcours-cert-active) .parcours-legende-etats [data-etat="non-suivi"] { display: none; }
+.parcours-lecture strong { color: var(--couleur-indigo-fonce); }
+
+/* Une ligne par apprenant. Les six états sont alignés sur les six dalles du relief. */
+.parcours-matrice { display: grid; gap: var(--espace-xs); }
+.parcours-ligne {
+  display: grid;
+  grid-template-columns: 12.5% 1fr;
+  align-items: center;
+}
+
+.parcours-ligne[data-parcours-ligne="0"] { --voie: var(--itineraire-1); }
+.parcours-ligne[data-parcours-ligne="1"] { --voie: var(--itineraire-2); }
+.parcours-ligne[data-parcours-ligne="2"] { --voie: var(--itineraire-3); }
+.parcours-scene .parcours-apprenant {
+  color: var(--couleur-encre);
+  border-color: var(--voie);
+  margin-right: var(--espace-xs);
+}
+
+.parcours-forme {
+  width: 0.9rem;
+  height: 0.9rem;
+  background: var(--voie);
+  flex-shrink: 0;
+}
+
+[data-parcours-ligne="0"] .parcours-forme { border-radius: 50%; }
+[data-parcours-ligne="2"] .parcours-forme { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.parcours-ligne.est-choisi button { box-shadow: inset 0 0 0 2px var(--voie); }
+.parcours-ligne.est-choisi .parcours-module { font-weight: 700; }
+.parcours-modules-flux { display: flex; align-items: center; }
+.parcours-bloc-modules { flex: 1 1 0; min-width: 0; }
+.parcours-bloc-etiquette { display: none; }
+.parcours-reseau-actif:not(.avec-relief) .parcours-bloc-etiquette {
+  display: block;
+  text-align: center;
+  font-weight: 600;
+}
+
+.parcours-bloc-rangee { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; }
+.parcours-lien-mod, .parcours-lien-blocs {
+  width: var(--espace-s);
+  height: 2px;
+  background: var(--voie);
+}
+
+.parcours-reseau-actif .parcours-lien-blocs { margin-top: var(--espace-l); }
+.parcours-propose :is(.parcours-lien-mod, .parcours-lien-blocs) {
+  background: transparent;
+  border-top: 2px dashed var(--voie);
+}
+
+.parcours-legende-etats li,
+.parcours-module {
+  display: flex;
+  gap: var(--espace-xs);
+  padding: var(--espace-xs);
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--rayon-s);
+  text-align: center;
+  line-height: 1.15;
+  min-height: 36px;
+}
+
+.parcours-module-code { font-weight: 700; }
+.parcours-module svg { flex-shrink: 0; }
+.parcours-scene:not(.avec-relief) .parcours-module { flex-wrap: wrap; align-self: stretch; }
+.parcours-scene:not(.avec-relief) .parcours-module [data-module-etat] { width: 100%; }
+[data-module-picto] { display: inline-flex; }
+.parcours-module.est-explore { outline: 2px solid var(--couleur-indigo); }
+.parcours-scene [data-etat="a-suivre"] { background: var(--couleur-surface); color: var(--couleur-encre); }
+.parcours-scene [data-etat="acquis-constate"] { background: var(--couleur-succes-fond); color: var(--couleur-succes-texte); }
+.parcours-scene [data-etat="a-renforcer"] {
+  background: var(--couleur-erreur-fond);
+  color: var(--couleur-erreur-texte);
+  box-shadow: inset 3px 0 var(--couleur-erreur-texte);
+}
+
+.parcours-scene [data-etat="non-suivi"] {
+  color: var(--couleur-texte-secondaire);
+  border: 1px dashed var(--couleur-bordure-forte);
+  background: var(--couleur-surface-teintee);
+}
+
+.parcours-legende-etats { margin-block: var(--espace-m); justify-content: center; }
+.parcours-carte { position: relative; margin-top: var(--espace-s); }
+.parcours-relief { position: absolute; inset: 0; pointer-events: none; }
+.parcours-points, .parcours-blocs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  justify-items: center;
+}
+
+.parcours-points button { min-width: 3rem; }
+.parcours-blocs { display: none; }
+.parcours-arrivee {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  width: fit-content;
+  margin: var(--espace-s) auto;
+  padding: var(--espace-xs) var(--espace-s);
+  font-weight: 700;
+  border: 2px solid var(--couleur-bordure-forte);
+  border-radius: var(--rayon-pilule);
+}
+
+.parcours-cert-active .parcours-arrivee,
+.avec-relief .parcours-arrivee {
+  background: var(--couleur-succes-fond);
+  color: var(--couleur-succes-texte);
+  border-color: var(--couleur-succes-texte);
+}
+
+.parcours-couches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espace-xs);
+  pointer-events: none;
+}
+
+.parcours-couches li {
+  font-weight: 700;
+  padding: var(--espace-xs) var(--espace-s);
+  border-radius: var(--rayon-s);
+  color: var(--couleur-encre);
+  background: var(--couleur-surface);
+  text-align: center;
+}
+
+/* Comprimer la matrice en en-tête des modules une fois le rendu prêt. */
+.avec-relief .parcours-ligne { grid-template-columns: 12.5% 75%; }
+.avec-relief .parcours-module { margin-inline: 2px; align-self: stretch; }
+.avec-relief :is(.parcours-lien-mod, .parcours-lien-blocs, .parcours-legende-etats) { display: none; }
+.avec-relief .parcours-bloc-rangee { grid-template-columns: repeat(3, 1fr); height: 100%; }
+.avec-relief .parcours-modules-flux { align-items: stretch; }
+.avec-relief .parcours-module-code {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+.avec-relief:is([data-etape-active="0"], [data-etape-active="1"]) .parcours-matrice {
+  display: flex;
+  justify-content: center;
+  gap: var(--espace-m);
+}
+
+.avec-relief:is([data-etape-active="0"], [data-etape-active="1"]) .parcours-ligne { display: block; }
+.avec-relief:is([data-etape-active="0"], [data-etape-active="1"]) .parcours-modules-flux { display: none; }
+.avec-relief .parcours-relief {
+  position: relative;
+  aspect-ratio: 1200 / 320;
+  border-radius: var(--rayon-m);
+  background: linear-gradient(var(--couleur-fond-page), var(--couleur-surface-teintee));
+}
+
+.avec-relief .parcours-points,
+.avec-relief .parcours-blocs {
+  position: absolute;
+  inset: var(--espace-s) 12.5% auto;
+}
+
+.avec-relief .parcours-carte { container-type: inline-size; }
+.avec-relief .parcours-points button { box-shadow: var(--ombre-carte); }
+.avec-relief.parcours-reseau-actif .parcours-points button::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  width: 13%;
+  height: 18cqw;
+}
+
+.avec-relief.parcours-reseau-actif .parcours-blocs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  inset-block: auto var(--espace-xs);
+  color: var(--couleur-texte-secondaire);
+  font-weight: 700;
+}
+
+.avec-relief .parcours-arrivee {
+  position: absolute;
+  right: var(--espace-xs);
+  top: 5%;
+  margin: 0;
+}
+
+.avec-relief .parcours-couches {
+  position: absolute;
+  left: calc(var(--centre) + 6%);
+  /* Quatre légendes dans les intervalles entre les trois voies. */
+  top: 15%;
+  gap: 0;
+  height: 66%;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(4, 1fr);
+  align-items: center;
+}
+
+.avec-relief .parcours-couches.a-gauche { left: auto; right: calc(106% - var(--centre)); }
+.avec-relief .parcours-couches li {
+  font-size: clamp(14px, 1.4cqw, 17px);
+  line-height: 1.12;
+  padding-block: 1px;
+  border: 1px solid var(--couleur-bordure);
+}
+
+.parcours-bilan { padding-block: var(--espace-m); }
+.parcours-bilan p, .parcours-bilan h4 { margin: 0; padding: var(--espace-xs) var(--espace-s); }
+.parcours-bilan .est-choisi { background: var(--couleur-indigo-survol); font-weight: 700; }
+.parcours-temps-liste { margin-block: var(--espace-m); }
+.parcours-temps-liste li {
+  display: flex;
+  gap: var(--espace-s);
+  align-items: baseline;
+  padding: var(--espace-s);
+  border-radius: var(--rayon-s);
+  color: var(--couleur-texte-secondaire);
+}
+
+.parcours-temps-liste span {
+  text-align: center;
+  min-width: var(--espace-l);
+  font-weight: 700;
+  border-radius: var(--rayon-pilule);
+  background: var(--couleur-surface-teintee);
+}
+
+.parcours-temps-liste .est-actif { color: var(--couleur-encre); background: var(--couleur-indigo-survol); }
+.parcours-temps-liste .est-actif span { color: var(--couleur-surface); background: var(--couleur-indigo-fonce); }
+.parcours-note {
+  margin: 0;
+  padding-top: var(--espace-m);
+  border-top: 1px solid var(--couleur-bordure);
+  color: var(--couleur-texte-secondaire);
+  max-width: var(--largeur-ligne-max);
+}
+
+@media (max-width: 1150px) {
+  .parcours-scene { padding: var(--espace-m); }
+  .parcours-commandes { gap: var(--espace-xs); }
+  .parcours-numeros { gap: var(--espace-xs); }
+  .parcours-numeros button { width: 34px; }
+  .parcours-scene .parcours-apprenant { padding-inline: 0; gap: 2px; margin-right: 0; }
+  .avec-relief .parcours-points button { min-height: 36px; }
+}
+
+@media (max-width: 1023px) {
+  .parcours-intro-grille, .parcours-ligne { grid-template-columns: 1fr; gap: var(--espace-s); }
+  .parcours-matrice { gap: var(--espace-m); }
+  .parcours-commandes { justify-content: center; }
+  .parcours-couches { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 780px) {
+  .parcours-modules-flux { display: grid; gap: var(--espace-xs); }
+  .parcours-lien-blocs, .parcours-lien-mod { display: none; }
+  .parcours-bloc-rangee { grid-template-columns: repeat(3, 1fr); gap: var(--espace-xs); }
+  .parcours-module { flex-wrap: wrap; align-content: center; align-self: stretch; }
+  .parcours-commandes { display: grid; grid-template-columns: 1fr 1fr; }
+  .parcours-numeros { grid-column: 1 / -1; grid-row: 1; justify-content: space-evenly; }
+  .parcours-scene button { min-height: 44px; }
+  .parcours-points button { min-width: 0; }
+  .parcours-scene-entete { justify-content: center; }
+  .parcours-scene-entete h3 { text-align: center; margin-inline: auto; }
+}
+
+.parcours-scene button:is([aria-current="step"], [aria-expanded="true"], [aria-pressed="true"]) {
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+  box-shadow: inset 0 -4px var(--couleur-indigo);
+}
+
+/* Sur téléphone, sous les deux nœuds, en gardant leurs couleurs. */
+@media (max-width: 470px) {
+  .parcours-hero-svg text { font-size: 26px; }
+  .parcours-hero-svg text:first-of-type { transform: translate(10px, 71px); }
+  .parcours-hero-svg text:nth-of-type(2) { transform: translate(-20px, 76px); }
+  .parcours-hero-svg text:last-of-type { transform: translate(-20px, 91px); }
+}

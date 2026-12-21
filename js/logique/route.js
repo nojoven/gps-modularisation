@@ -8,8 +8,8 @@
  *  horizontal (> 1024 px), vertical (≤ 1024 px) et héro (accueil).
  */
 
-import { PHASES, ETAPES } from '../../donnees/processus.js';
-import { phasesPrincipales, urlDeLaPhase } from './navigation.js';
+import { PHASES, ETAPES } from '../../donnees/processus.js?v=9.30';
+import { phasesPrincipales, urlDeLaPhase } from './navigation.js?v=9.30';
 
 /** Largeur de bascule entre route horizontale (> 1024 px) et verticale (≤ 1024 px). */
 export const SEUIL_HORIZONTAL_PX = 1024;

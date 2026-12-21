@@ -3,7 +3,7 @@
  *  GABARIT RÉUTILISABLE DES PAGES DE PHASE — GPS INNOPIA
  * ============================================================================
  *  Orchestre les composants interactifs d'une page de phase (1 à 5) :
- *  route d'entrée, bandeau de rôle mémorisé, logigramme épinglé, étapes
+ *  route d'entrée, bandeau de rôle suivi dans l'onglet, logigramme épinglé, étapes
  *  éclatées, carrousel du kit, vidéo, section propre à la phase, quiz,
  *  suivi de l'étape active et animations uniques au défilement.
  *  Le balisage HTML global est produit par `js/vues/phase-structure.js`.
@@ -13,121 +13,22 @@ import {
   phaseParId,
   phasePrecedente,
   phaseSuivante
-} from '../logique/navigation.js';
-import {
-  listerRoles,
-  resumerRole,
-  lireRoleChoisi,
-  enregistrerRoleChoisi
-} from '../logique/roles.js';
-import { monterRoute, surlignerEtapesRoute } from './route.js?v=8.4';
+} from '../logique/navigation.js?v=9.30';
+import { monterSuiviRole } from './suivi-role.js?v=9.30';
+import { surlignerEtapesRoute } from './route.js?v=9.30';
 import {
   monterLogigramme,
   marquerEtapeCouranteLogigramme,
   surlignerRoleLogigramme
-} from './logigramme.js?v=8.4';
+} from './logigramme.js?v=9.30';
 import {
   monterEtapesEclatees,
   surlignerRoleEtapesEclatees,
   ouvrirEtapeMobile
-} from './phase-etapes.js?v=8.4';
-import { monterCarrouselKit } from './carrousel-kit.js?v=8.4';
-import { monterVideo } from './video.js?v=8.4';
-import { monterQuiz } from './quiz.js?v=8.4';
-import { construireStructurePagePhase } from './phase-structure.js?v=8.4';
-import { initialiserAnimationsPhase } from '../animations/phase.js?v=8.4';
-
-/**
- * Échappe les caractères spéciaux HTML.
- *
- * @param {string} texte Chaîne source.
- * @returns {string} Chaîne sûre.
- */
-function echapperHtml(texte) {
-  return String(texte)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
-}
-
-/**
- * Construit le bandeau de rôle actif (et le sélecteur pour changer de rôle)
- * en haut de la page de phase.
- *
- * @param {HTMLElement|null} conteneur Élément hôte.
- * @param {string} idPhase Phase courante.
- * @param {(resume: object|null) => void} surChangement Callback déclenché à chaque changement.
- */
-function monterBandeauRolePhase(conteneur, idPhase, surChangement) {
-  if (!conteneur) {
-    return;
-  }
-
-  const roles = listerRoles();
-  const optionsHtml = roles
-    .map(
-      (r) => `<option value="${echapperHtml(r.id)}">${echapperHtml(r.libelle)}</option>`
-    )
-    .join('');
-
-  const rendre = (idRole) => {
-    const resume = idRole ? resumerRole(idRole) : null;
-    const etapesDansCettePhase = resume
-      ? resume.etapesPrincipales.filter((e) => e.phaseId === idPhase)
-      : [];
-
-    const infoRoleHtml = resume
-      ? `
-        <span class="badge-role" style="background-color: ${echapperHtml(resume.role.couleur)};">
-          ${echapperHtml(resume.role.libelle)}
-        </span>
-        <span class="bandeau-role-info">
-          ${
-            etapesDansCettePhase.length > 0
-              ? `Vos étapes dans cette phase (${etapesDansCettePhase.map((e) => e.numero).join(', ')}) sont surlignées.`
-              : "Vous n'êtes pas porteur d'étape dans cette phase."
-          }
-        </span>`
-      : `
-        <span class="bandeau-role-info">
-          Aucun rôle sélectionné : choisissez votre rôle pour surligner vos étapes.
-        </span>`;
-
-    conteneur.innerHTML = `
-      <div class="bandeau-role-phase">
-        <div class="bandeau-role-gauche">
-          ${infoRoleHtml}
-        </div>
-        <div class="bandeau-role-droite">
-          <label class="sr-seulement" for="selecteur-role-phase">Changer de rôle</label>
-          <select id="selecteur-role-phase" class="selecteur-role-phase" aria-label="Changer de rôle">
-            <option value="">Tous les rôles</option>
-            ${optionsHtml}
-          </select>
-        </div>
-      </div>
-    `;
-
-    const selecteur = conteneur.querySelector('#selecteur-role-phase');
-    if (selecteur) {
-      selecteur.value = resume ? resume.role.id : '';
-      selecteur.addEventListener('change', () => {
-        const nouveau = selecteur.value || null;
-        enregistrerRoleChoisi(nouveau);
-        rendre(nouveau);
-      });
-    }
-
-    surChangement(resume);
-  };
-
-  rendre(lireRoleChoisi());
-
-  window.addEventListener('gps:progression-effacee', () => {
-    rendre(null);
-  });
-}
+} from './phase-etapes.js?v=9.30';
+import { aApproche, preparerQuiz } from './approche.js?v=9.30';
+import { construireStructurePagePhase } from './phase-structure.js?v=9.30';
+import { initialiserAnimationsPhase } from '../animations/phase.js?v=9.30';
 
 /**
  * Monte l'ensemble du gabarit d'une page de phase.
@@ -142,6 +43,7 @@ export function monterPagePhase({
   monterSectionSpecifique = null,
   titreSectionSpecifique = '',
   surtitreSectionSpecifique = '',
+  monterExempleConcret = null,
   monterSuiteFin = null
 }) {
   const racine = document.getElementById('page-phase-racine');
@@ -150,8 +52,10 @@ export function monterPagePhase({
     return;
   }
 
-  racine.innerHTML = construireStructurePagePhase({
+  racine.insertAdjacentHTML('beforeend', construireStructurePagePhase({
+    avecEntree: false,
     phase,
+    differerVideo: true,
     prec: phasePrecedente(phase.id),
     suiv: phaseSuivante(phase.id),
     chapeau,
@@ -159,8 +63,9 @@ export function monterPagePhase({
     aSectionSpecifique: Boolean(monterSectionSpecifique),
     titreSectionSpecifique,
     surtitreSectionSpecifique,
+    aExempleConcret: Boolean(monterExempleConcret),
     aSuiteFin: Boolean(monterSuiteFin)
-  });
+  }));
 
   const hoteRoute = document.getElementById('route-entree-phase');
   const hoteRole = document.getElementById('bandeau-role-phase');
@@ -168,15 +73,9 @@ export function monterPagePhase({
   const hoteSommaire = document.getElementById('hote-sommaire-fixe');
   const hoteEtapes = document.getElementById('hote-etapes-eclatees');
   const hoteKit = document.getElementById('hote-carrousel-kit');
-  const hoteVideo = document.getElementById('hote-video-phase');
   const hoteSpecifique = document.getElementById('hote-section-specifique');
   const hoteQuiz = document.getElementById('hote-quiz-phase');
 
-  monterRoute(hoteRoute, {
-    variante: 'entree-phase',
-    phaseActive: phase.id,
-    animer: false
-  });
   const modeleLogi = monterLogigramme(hoteLogi, phase.id, hoteSommaire);
   monterEtapesEclatees(hoteEtapes, modeleLogi);
 
@@ -191,35 +90,49 @@ export function monterPagePhase({
   };
   hoteLogi?.addEventListener('click', surClicCaseEtape);
   hoteSommaire?.addEventListener('click', surClicCaseEtape);
-  monterCarrouselKit(hoteKit, phase.id);
-  monterVideo(hoteVideo, phase.id);
+  hoteRole.addEventListener('click', evenement => {
+    const lien = evenement.target.closest('a');
+    if (lien?.pathname === location.pathname && lien.hash.startsWith('#etape-')) {
+      ouvrirEtapeMobile(hoteEtapes, Number(lien.hash.slice('#etape-'.length)));
+    }
+  });
+  aApproche(hoteKit.closest('section'), async () => {
+    const { monterCarrouselKit } = await import('./carrousel-kit.js?v=9.30');
+    monterCarrouselKit(hoteKit, phase.id);
+  });
+  const video = racine.querySelector('#video-phase template');
+  aApproche(video?.closest('section'), () => video.replaceWith(video.content));
 
+  let suivreTableau;
   if (monterSectionSpecifique && hoteSpecifique) {
-    monterSectionSpecifique(hoteSpecifique);
+    suivreTableau = monterSectionSpecifique(hoteSpecifique);
   }
 
-  monterQuiz(hoteQuiz, {
+  const hoteExemple = document.getElementById('hote-exemple-concret');
+  if (monterExempleConcret && hoteExemple) {
+    monterExempleConcret(hoteExemple);
+  }
+
+  preparerQuiz(hoteQuiz, {
     identifiant: phase.id,
     titre: titreQuiz,
     phaseNumero: phase.numero
   });
 
   const hoteSuiteFin = document.getElementById('hote-suite-fin');
-  const suiteFinRefs =
-    monterSuiteFin && hoteSuiteFin ? monterSuiteFin(hoteSuiteFin) ?? {} : {};
-  const hoteLogiComplet = suiteFinRefs.conteneurLogigrammeComplet ?? null;
+  if (monterSuiteFin && hoteSuiteFin) {
+    monterSuiteFin(hoteSuiteFin);
+  }
 
-  // Synchronisation du rôle mémorisé sur la route, le logigramme, le sommaire, les étapes et le logigramme complet
-  monterBandeauRolePhase(hoteRole, phase.id, (resume) => {
+  // Synchronisation du rôle suivi dans l'onglet sur la route, le logigramme, le sommaire et les étapes
+  monterSuiviRole(hoteRole, phase.id, (resume) => {
     const numeros = resume ? resume.numerosPrincipaux : [];
     const role = resume ? resume.role : null;
+    if (phase.id === 'concevoir') suivreTableau?.(role?.id ?? null);
     surlignerEtapesRoute(hoteRoute, numeros, role);
     surlignerRoleLogigramme(hoteLogi, numeros);
     surlignerRoleLogigramme(hoteSommaire, numeros);
     surlignerRoleEtapesEclatees(hoteEtapes, numeros);
-    if (hoteLogiComplet) {
-      surlignerRoleLogigramme(hoteLogiComplet, numeros);
-    }
   });
 
   // Suivi de l'étape active dans la rangée et le sommaire collant du logigramme
@@ -247,5 +160,5 @@ export function monterPagePhase({
     }
   }
 
-  initialiserAnimationsPhase(racine, { phaseActiveNumero: phase.numero });
+  initialiserAnimationsPhase(racine);
 }

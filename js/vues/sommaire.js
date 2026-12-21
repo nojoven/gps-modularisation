@@ -2,7 +2,7 @@
  * ============================================================================
  *  CONTRÔLEUR DU SOMMAIRE DE PAGE — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
- *  Orchestre le sommaire accessible sur les six pages : bascule automatique
+ *  Orchestre le sommaire accessible sur les huit pages : bascule automatique
  *  déléguée à `sommaire-mode.js`, accès direct par numéro d'étape délégué à
  *  `sommaire-acces-etape.js`, suivi de la section active au défilement et
  *  piège de focus clavier en mode tiroir.
@@ -11,20 +11,20 @@
 import {
   extraireEntreesSommaire,
   determinerSectionActive
-} from '../logique/sommaire.js';
+} from '../logique/sommaire.js?v=9.30';
 import {
   lireSommaireAncreOuvert,
   ecrireSommaireAncreOuvert
-} from '../logique/stockage.js';
+} from '../logique/stockage.js?v=9.30';
 import {
   construireBalisageSommaire,
   construireListeSommaireHtml
-} from './sommaire-gabarit.js?v=8.4';
-import { brancherAccesDirectEtape } from './sommaire-acces-etape.js?v=8.4';
+} from './sommaire-gabarit.js?v=9.30';
+import { brancherAccesDirectEtape } from './sommaire-acces-etape.js?v=9.30';
 import {
   calculerHauteursFixes,
   appliquerModeSommaire
-} from './sommaire-mode.js?v=8.4';
+} from './sommaire-mode.js?v=9.30';
 
 const SELECTEUR_FOCUSABLES =
   'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -44,10 +44,10 @@ function estAnimationReduite() {
 /**
  * Monte le composant Sommaire accessible sur la page courante.
  *
- * @param {{pageCourante?: string|null}} [options={}] Contexte de la page courante.
+ * @param {{pageCourante?: string|null, barre?: HTMLElement}} [options={}] Contexte de la page courante.
  * @returns {{detruire: () => void, rafraichir: () => void}} Contrôleur du sommaire.
  */
-export function monterSommairePage({ pageCourante = null } = {}) {
+export function monterSommairePage({ pageCourante = null, barre = document.body } = {}) {
   if (document.getElementById('sommaire-flottant-racine')) {
     return { detruire() {}, rafraichir() {} };
   }
@@ -55,7 +55,7 @@ export function monterSommairePage({ pageCourante = null } = {}) {
   const racine = document.createElement('div');
   racine.id = 'sommaire-flottant-racine';
   racine.innerHTML = construireBalisageSommaire();
-  document.body.appendChild(racine);
+  barre.appendChild(racine);
 
   const boutonOuvrir = racine.querySelector('#bouton-ouvrir-sommaire');
   const ongletAncre = racine.querySelector('#onglet-sommaire-ancre');
@@ -259,6 +259,9 @@ export function monterSommairePage({ pageCourante = null } = {}) {
     actualiserSectionActive();
   };
 
+  // Le changement de barre peut modifier la marge après l’événement resize.
+  const largeur = new ResizeObserver(synchroniserModeAffichage);
+  if (main) largeur.observe(main);
   window.addEventListener('scroll', actualiserSectionActive, { passive: true });
   window.addEventListener('resize', surRedimensionnement, { passive: true });
   synchroniserModeAffichage();
@@ -271,6 +274,7 @@ export function monterSommairePage({ pageCourante = null } = {}) {
       observateur?.disconnect();
       document.removeEventListener('keydown', surTouche);
       window.removeEventListener('scroll', actualiserSectionActive);
+      largeur.disconnect();
       window.removeEventListener('resize', surRedimensionnement);
       racine.remove();
     }

@@ -1,0 +1,187 @@
+/** Suivi d'un rôle dans les phases et sur le logigramme complet. */
+.suivi-role {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--espace-s) var(--espace-l);
+  padding: var(--espace-m) var(--espace-l);
+}
+
+.suivi-role [hidden] {
+  display: none;
+}
+
+.suivi-role label {
+  font-weight: 700;
+}
+
+.suivi-role svg {
+  color: var(--couleur-indigo);
+}
+
+.suivi-role select {
+  justify-self: end;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  scroll-margin-top: var(--marge-defilement-section);
+}
+
+.suivi-role .bandeau-role-info {
+  max-width: var(--largeur-ligne-max);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+  line-height: 1.35;
+}
+
+.suivi-role .bandeau-role-info a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.suivi-etape {
+  background: var(--couleur-indigo-survol);
+  color: var(--couleur-indigo-fonce);
+  padding: var(--espace-xs) var(--espace-m);
+  border-radius: var(--rayon-pilule);
+}
+
+.suivi-etape:hover,
+.suivi-etape[aria-current] {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.suivi-commandes {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: var(--espace-s);
+  font-size: var(--taille-petit);
+  line-height: 1.2;
+}
+
+.suivi-commandes [data-directions] {
+  display: contents;
+}
+
+.suivi-direction,
+.suivi-arret {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--espace-s) var(--espace-m);
+  border: 2px solid var(--couleur-bordure-forte);
+  border-radius: var(--rayon-s);
+  background: var(--couleur-surface);
+  font: inherit;
+  font-weight: 600;
+  color: var(--couleur-indigo-fonce);
+  text-align: center;
+  cursor: pointer;
+}
+
+.suivi-direction strong {
+  font-size: var(--taille-badge);
+}
+
+.suivi-arret {
+  color: var(--couleur-texte-secondaire);
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.suivi-direction:hover,
+.suivi-arret:hover {
+  background: var(--couleur-indigo-survol);
+}
+
+.suivi-direction[data-suivante] {
+  background: var(--couleur-indigo);
+  color: var(--couleur-surface);
+  border-color: transparent;
+}
+
+.suivi-direction[data-suivante]:hover {
+  background: var(--couleur-indigo-fonce);
+}
+
+.suivi-erreur {
+  color: var(--couleur-erreur-texte);
+  margin: 0;
+}
+
+#bandeau-role-ensemble {
+  margin-bottom: var(--espace-l);
+}
+
+#fiche-role-ensemble {
+  margin-top: var(--espace-l);
+}
+
+.suivi-repere {
+  font-size: var(--taille-badge);
+  font-weight: 700;
+  padding: var(--espace-xs) var(--espace-s);
+  border-radius: var(--rayon-pilule);
+  color: var(--couleur-surface);
+  background: var(--couleur-indigo-fonce);
+}
+
+#hote-logigramme-complet .logi-case {
+  opacity: 1;
+}
+
+@media (max-width: 960px) {
+  .suivi-role {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--espace-m);
+  }
+
+  .suivi-role select {
+    width: 100%;
+  }
+
+  .suivi-commandes {
+    justify-content: start;
+  }
+
+  .suivi-commandes > button,
+  .suivi-direction {
+    flex: 1;
+    padding-inline: var(--espace-xs);
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 640px) {
+  .suivi-commandes {
+    gap: var(--espace-xs);
+  }
+
+  .suivi-role .badge-role {
+    font-size: var(--taille-petit);
+  }
+}
+
+@media (min-width: 1200px) {
+  #bandeau-role-phase .suivi-role {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--espace-s);
+    padding: var(--espace-m);
+  }
+  #bandeau-role-phase .suivi-role:has(nav:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #bandeau-role-phase :is(.bandeau-role-info, .suivi-emplacement, .suivi-erreur) {
+    grid-column: 1 / -1;
+  }
+  #bandeau-role-phase .suivi-emplacement:has(nav[hidden]) { display: none; }
+  #bandeau-role-phase select { width: 100%; }
+  #bandeau-role-phase .suivi-commandes { justify-content: center; }
+}

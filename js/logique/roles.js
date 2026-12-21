@@ -4,18 +4,24 @@
  * ============================================================================
  *  Fonctions pures (sans DOM) pour filtrer les étapes portées par un rôle
  *  officiel du logigramme (y compris les étapes partagées comme l'étape 17),
- *  résumer son périmètre d'intervention et mémoriser le rôle choisi dans le
- *  stockage local protégé.
+ *  résumer son périmètre d'intervention et suivre un rôle dans l'onglet.
  */
 
-import { ROLES, ETAPES, PHASES } from '../../donnees/processus.js';
-import { phaseDeLEtape, urlDeLaPhase } from './navigation.js';
+import { ROLES, ETAPES, PHASES } from '../../donnees/processus.js?v=9.30';
+import {
+  etapeParNumero,
+  phaseParId,
+  etapesDeLaPhase,
+  phaseDeLEtape,
+  urlDeLaPhase
+} from './navigation.js?v=9.30';
 import {
   CLES_STOCKAGE,
+  stockageOnglet,
   lireJSON,
   ecrireJSON,
   supprimerCle
-} from './stockage.js';
+} from './stockage.js?v=9.30';
 
 /**
  * Renvoie la liste des rôles officiels dans l'ordre du logigramme.
@@ -69,6 +75,56 @@ export function etapesDuRole(
         Array.isArray(etape.porteurs) && etape.porteurs.includes(role.id)
     )
     .sort((a, b) => a.numero - b.numero);
+}
+
+/**
+ * Retrouve les seuls porteurs de l'étape dans l'ordre officiel des rôles.
+ * @param {number|string} numero Numéro de l'étape.
+ * @returns {Array<object>} Porteurs ou liste vide pour une étape inconnue.
+ */
+export function rolesDeLEtape(numero) {
+  const etape = etapeParNumero(numero);
+  return ROLES.filter((role) => etape?.porteurs.includes(role.id));
+}
+
+/**
+ * Renvoie les rôles officiels porteurs d'au moins une étape d'une phase donnée,
+ * dans l'ordre officiel du logigramme et sans doublon (étape 17 et ses deux
+ * rôles compris ; ignore tout identifiant de porteur inconnu).
+ *
+ * @param {string} idOuClePhase Identifiant (`produire`) ou clé Excel (`PRODUIRE`).
+ * @param {object} [options={}] Données injectables pour les tests.
+ * @param {Array<object>} [options.etapes=ETAPES] Liste des étapes.
+ * @param {Array<object>} [options.phases=PHASES] Liste des phases.
+ * @param {Array<object>} [options.roles=ROLES] Liste des rôles officiels.
+ * @returns {Array<object>} Rôles officiels concernés (tableau vide si phase inexistante).
+ */
+export function rolesDeLaPhase(
+  idOuClePhase,
+  { etapes = ETAPES, phases = PHASES, roles = ROLES } = {}
+) {
+  const phase = phaseParId(idOuClePhase, phases);
+  if (!phase) {
+    return [];
+  }
+
+  const etapesPhase = etapesDeLaPhase(phase.id, etapes, phases);
+  const idsPorteurs = new Set();
+  for (const etape of etapesPhase) {
+    if (!Array.isArray(etape.porteurs)) {
+      continue;
+    }
+    for (const idPorteur of etape.porteurs) {
+      const role = roleOfficielParId(idPorteur, roles);
+      if (role) {
+        idsPorteurs.add(role.id);
+      }
+    }
+  }
+
+  return roles
+    .filter((role) => idsPorteurs.has(role.id))
+    .map((role) => ({ ...role }));
 }
 
 /**
@@ -157,25 +213,22 @@ export function resumerRole(
 }
 
 /**
- * Lit l'identifiant du rôle mémorisé dans le stockage local et vérifie qu'il
+ * Lit l'identifiant du rôle suivi dans l'onglet et vérifie qu'il
  * correspond toujours à un rôle officiel connu.
  *
  * @param {object|null} [support] Stockage cible (injectable pour les tests).
  * @param {Array<object>} [roles=ROLES] Liste des rôles officiels.
  * @returns {string|null} Identifiant valide du rôle ou `null`.
  */
-export function lireRoleChoisi(support, roles = ROLES) {
-  const valeur =
-    support === undefined
-      ? lireJSON(CLES_STOCKAGE.roleChoisi, null)
-      : lireJSON(CLES_STOCKAGE.roleChoisi, null, support);
+export function lireRoleChoisi(support = stockageOnglet(), roles = ROLES) {
+  const valeur = lireJSON(CLES_STOCKAGE.roleChoisi, null, support);
 
   const role = roleOfficielParId(valeur, roles);
   return role ? role.id : null;
 }
 
 /**
- * Mémorise un rôle officiel dans le stockage local, ou efface le choix si
+ * Suit un rôle officiel dans l'onglet, ou efface le choix si
  * `idRole` vaut `null` ou une chaîne vide. Refuse un rôle inconnu.
  *
  * @param {string|null} idRole Identifiant du rôle à enregistrer, ou `null` pour effacer.
@@ -183,11 +236,9 @@ export function lireRoleChoisi(support, roles = ROLES) {
  * @param {Array<object>} [roles=ROLES] Liste des rôles officiels.
  * @returns {boolean} `true` si l'opération a réussi, `false` sinon.
  */
-export function enregistrerRoleChoisi(idRole, support, roles = ROLES) {
+export function enregistrerRoleChoisi(idRole, support = stockageOnglet(), roles = ROLES) {
   if (idRole === null || idRole === '') {
-    return support === undefined
-      ? supprimerCle(CLES_STOCKAGE.roleChoisi)
-      : supprimerCle(CLES_STOCKAGE.roleChoisi, support);
+    return supprimerCle(CLES_STOCKAGE.roleChoisi, support);
   }
 
   const role = roleOfficielParId(idRole, roles);
@@ -195,7 +246,5 @@ export function enregistrerRoleChoisi(idRole, support, roles = ROLES) {
     return false;
   }
 
-  return support === undefined
-    ? ecrireJSON(CLES_STOCKAGE.roleChoisi, role.id)
-    : ecrireJSON(CLES_STOCKAGE.roleChoisi, role.id, support);
+  return ecrireJSON(CLES_STOCKAGE.roleChoisi, role.id, support);
 }

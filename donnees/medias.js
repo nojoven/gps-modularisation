@@ -4,9 +4,8 @@
  * ============================================================================
  *  Source unique des vidéos et images du site (AGENTS.md § 9).
  *  Pour publier une vidéo ultérieurement, il suffit de renseigner `src`
- *  (fichier `.mp4` local < 50 Mo ou adresse d'intégration) et `sousTitres`
- *  (`.vtt`), ainsi que `transcription`. Tant que `src` vaut `null`, le
- *  composant `js/vues/video.js` affiche l'emplacement « bientôt disponible ».
+ *  (fichier `.mp4` local < 50 Mo) et `sousTitres`
+ *  (`.vtt`), ainsi que `transcription`. La section reste masquée tant que `src` vaut `null`.
  */
 
 /** Vidéos explicatives déclarées par page / phase. */

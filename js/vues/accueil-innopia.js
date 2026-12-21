@@ -1,18 +1,11 @@
-/**
- * ============================================================================
- *  VUES ACCUEIL — PRÉSENTATION D'INNOPIA (SECTIONS 2, 3 ET 6)
- * ============================================================================
- *  Orchestre les sections éditoriales de `index.html` depuis `donnees/innopia.js` :
- *  - Section 2 (`accueil-en-bref.js`) et Section 3 (`accueil-pourquoi.js`) ;
- *  - Section 6 (`#ce-qui-change`) : `GESTE_PROFESSIONNEL`, `MODULARISATION`
- *    et bloc final « Commencer l'itinéraire → » vers la phase Cadrer.
- */
+/** Assemble les sections de l’accueil et les transitions vers la modularisation et Cadrer. */
 
-import { GESTE_PROFESSIONNEL, MODULARISATION } from '../../donnees/innopia.js';
-import { urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg } from './pictogrammes.js?v=8.4';
-import { rendreSectionEnBref } from './accueil-en-bref.js?v=8.4';
-import { rendreSectionPourquoi } from './accueil-pourquoi.js?v=8.4';
+import { TITRE_POSTURE } from '../../donnees/page-modularisation.js?v=9.30';
+import { GESTE_PROFESSIONNEL, MODULARISATION } from '../../donnees/innopia.js?v=9.30';
+import { urlDeLaPhase } from '../logique/navigation.js?v=9.30';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.30';
+import { rendreSectionEnBref, rendreSectionPourquoi } from './accueil-en-bref.js?v=9.30';
+import { rendreSectionReperes } from './accueil-pourquoi.js?v=9.30';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -44,10 +37,43 @@ function decouperVerbes(phrase) {
 }
 
 /**
- * Construit la section 6 : « Ce qui change pour vous » (`GESTE_PROFESSIONNEL`
- * et `MODULARISATION`), terminée par le bloc « Commencer l'itinéraire → ».
+ * Le texte HTML peut revenir à la ligne sans réduire le dessin.
+ * Les trois groupes animés gardent le même ordre et les mêmes effectifs.
+ * @returns {string} Schéma de découpage RNCP.
+ */
+function rendreSchemaDecoupageRncp() {
+  return `
+    <figure class="modularisation-schema-visuel" aria-hidden="true">
+      <div class="rncp-chaine">
+        <div class="rncp-noeud rncp-formation">
+          <strong>Formation</strong>
+          <span>Référentiel de certification (RNCP)</span>
+        </div>
+        <span class="rncp-lien rncp-fleche"></span>
+        <div class="rncp-noeud rncp-blocs"><strong>Blocs</strong></div>
+        <span class="rncp-lien rncp-fleche"></span>
+        <div class="rncp-noeud rncp-modules"><strong>Modules</strong></div>
+      </div>
+      <svg class="rncp-lien rncp-rameau" viewBox="0 0 640 30" preserveAspectRatio="none" focusable="false">
+        <path d="M566 0 V16 H90 V30 M320 16 V30 M550 16 V30" fill="none"
+          stroke="var(--couleur-lien-sur-sombre)" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+      </svg>
+      <div class="rncp-attributs">
+        <div class="rncp-attribut">Compétences</div>
+        <div class="rncp-attribut">Place dans le parcours</div>
+        <div class="rncp-attribut rncp-objectifs">Objectifs</div>
+        <div class="rncp-attribut rncp-modalites">Modalités de positionnement et d'évaluation</div>
+      </div>
+    </figure>
+  `;
+}
+
+/**
+ * Construit la section sombre « Nouvelle posture » (`GESTE_PROFESSIONNEL`
+ * et `MODULARISATION.principe` ; les champs `avant`, `processus` et `apres`
+ * restent conservés dans `donnees/innopia.js` sans être affichés).
  *
- * @returns {string} Fragment HTML de la section 6.
+ * @returns {string} Fragment HTML pour `modularisation.html`.
  */
 function rendreSectionCeQuiChange() {
   const verbesAvant = decouperVerbes(GESTE_PROFESSIONNEL.avant)
@@ -67,13 +93,13 @@ function rendreSectionCeQuiChange() {
   return `
     <section
       id="ce-qui-change"
-      class="section-bande section-fond-blanc"
+      class="section-bande section-sombre"
       aria-labelledby="titre-ce-qui-change"
       data-anim-section="geste-pro"
     >
       <div class="conteneur">
-        <p class="section-surtitre">Pratiques et organisation</p>
-        <h2 id="titre-ce-qui-change">Ce qui change pour vous</h2>
+        <p class="section-surtitre section-surtitre-sombre">Pratiques et organisation</p>
+        <h2 id="titre-ce-qui-change">${echapperHtml(TITRE_POSTURE)}</h2>
 
         <div class="geste-bloc">
           <div class="geste-colonne geste-avant">
@@ -94,27 +120,31 @@ function rendreSectionCeQuiChange() {
         </div>
 
         <div class="modularisation-bloc">
-          <p class="modularisation-principe">${echapperHtml(MODULARISATION.principe)}</p>
-
-          <div class="modularisation-schema" aria-label="Passage d'un parcours unique à plusieurs combinaisons de modules">
-            <div class="modularisation-etape modularisation-avant">
-              <span class="modularisation-etiquette">Avant</span>
-              <p>${echapperHtml(MODULARISATION.avant)}</p>
-            </div>
-
-            <div class="modularisation-etape modularisation-pont">
-              <span class="modularisation-etiquette modularisation-etiquette-pont">Le processus commun</span>
-              <p>${echapperHtml(MODULARISATION.processus)}</p>
-            </div>
-
-            <div class="modularisation-etape modularisation-apres">
-              <span class="modularisation-etiquette modularisation-etiquette-apres">Après</span>
-              <p>${echapperHtml(MODULARISATION.apres)}</p>
-            </div>
+          <div class="modularisation-principe-colonne">
+            <p class="modularisation-principe">${echapperHtml(MODULARISATION.principe)}</p>
           </div>
+          ${rendreSchemaDecoupageRncp()}
         </div>
+      </div>
+    </section>
+  `;
+}
 
-        <div id="commencer-itineraire" class="depart-carte depart-carte-integree">
+/**
+ * Construit la section claire de départ vers la phase 1 : Cadrer en pied de
+ * `modularisation.html` (fond de page, après `#route-et-role`).
+ *
+ * @returns {string} Fragment HTML de départ vers Cadrer.
+ */
+function rendreDepartCadrer() {
+  return `
+    <section
+      id="commencer-itineraire"
+      class="section-bande section-fond-page"
+      aria-labelledby="titre-commencer-itineraire"
+    >
+      <div class="conteneur">
+        <div class="depart-carte">
           <div class="depart-visuel" aria-hidden="true">
             <span class="depart-picto">
               ${pictogrammeSvg('phase-1', { taille: 26 })}
@@ -122,7 +152,7 @@ function rendreSectionCeQuiChange() {
             <span class="depart-badge-phase">Phase 1 · Étapes 1 à 3</span>
           </div>
           <div class="depart-contenu">
-            <h3>Prêt à suivre l'itinéraire ?</h3>
+            <h2 id="titre-commencer-itineraire" class="depart-titre">Prêt à suivre l'itinéraire ?</h2>
             <p class="depart-texte">
               Entrez dans la première région de la route : <strong>Cadrer</strong>
               (décision d'ouverture, préparation du dossier et réunion de lancement).
@@ -138,31 +168,85 @@ function rendreSectionCeQuiChange() {
 }
 
 /**
- * Monte les sections 2 (« INNOPIA en bref » + bandeau sombre `REGLE_IA`) et 3
- * (« Pourquoi INNOPIA » + rangée « Ce qu'INNOPIA n'est pas »).
+ * Construit le bloc d'appel final sur `index.html` qui mène vers la page
+ * « La modularisation » et invite le responsable de filière à situer son rôle.
+ *
+ * @returns {string} Fragment HTML de fin d'accueil.
+ */
+function rendreAppelModularisation() {
+  return `
+    <section
+      id="vers-modularisation"
+      class="section-bande section-fond-blanc"
+      aria-labelledby="titre-vers-modularisation"
+    >
+      <div class="conteneur">
+        <div class="depart-carte appel-modularisation-carte">
+          <div class="depart-visuel" aria-hidden="true">
+            <span class="depart-picto">
+              ${pictogrammeSvg('role', { taille: 26 })}
+            </span>
+            <span class="depart-badge-phase">Étape suivante · Votre rôle</span>
+          </div>
+          <div class="depart-contenu">
+            <h2 id="titre-vers-modularisation" class="depart-titre">
+              Concrètement, comment fonctionne la modularisation et quel est votre rôle ?
+            </h2>
+            <p class="depart-texte">
+              Découvrez comment une formation se découpe en blocs et en modules, parcourez la route des cinq phases
+              et situez immédiatement les étapes qui relèvent de votre responsabilité.
+            </p>
+          </div>
+          <div class="appel-modularisation-actions">
+            <a class="bouton bouton-principal depart-bouton" href="modularisation.html">
+              Découvrir la modularisation →
+            </a>
+            <a class="bouton bouton-secondaire" href="modularisation.html#route-et-role">
+              Trouver mon rôle
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+/**
+ * Monte la présentation, les repères puis la section sombre de l’accueil.
  *
  * @param {HTMLElement|null} conteneur Conteneur hôte sur `index.html`.
  */
 export function monterSectionsInnopia(conteneur) {
-  if (!conteneur) {
-    return;
-  }
-
-  conteneur.innerHTML = [
-    rendreSectionEnBref(),
-    rendreSectionPourquoi()
-  ].join('');
+  if (!conteneur) return;
+  conteneur.innerHTML = [rendreSectionEnBref(), rendreSectionReperes(), rendreSectionPourquoi()].join('');
 }
 
 /**
- * Monte la section 6 (« Ce qui change pour vous » + bouton « Commencer l'itinéraire »).
+ * Monte la section d'appel final vers `modularisation.html` en bas de `index.html`.
  *
  * @param {HTMLElement|null} conteneur Conteneur hôte en bas de `index.html`.
  */
-export function monterSectionCeQuiChange(conteneur) {
-  if (!conteneur) {
-    return;
-  }
+export function monterAppelModularisation(conteneur) {
+  if (!conteneur) return;
+  conteneur.innerHTML = rendreAppelModularisation();
+}
 
+/**
+ * Monte la section sombre « Nouvelle posture » sur `modularisation.html`.
+ *
+ * @param {HTMLElement|null} conteneur Conteneur hôte sur `modularisation.html`.
+ */
+export function monterSectionCeQuiChange(conteneur) {
+  if (!conteneur) return;
   conteneur.innerHTML = rendreSectionCeQuiChange();
+}
+
+/**
+ * Monte la section finale de départ vers Cadrer en bas de `modularisation.html`.
+ *
+ * @param {HTMLElement|null} conteneur Conteneur hôte sur `modularisation.html`.
+ */
+export function monterDepartCadrer(conteneur) {
+  if (!conteneur) return;
+  conteneur.innerHTML = rendreDepartCadrer();
 }

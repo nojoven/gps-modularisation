@@ -4,13 +4,13 @@
  * ============================================================================
  *  Pilote l'avancement du marqueur GPS sur la mini-route du quiz (construite
  *  par `reussite-svg.js`) et la célébration de réussite via GSAP (franchissement
- *  de l'arrivée, illumination des cinq phases, confettis aux couleurs des rôles).
+ *  de l'arrivée, tracé des cinq tronçons, confettis aux couleurs des phases et du GPS).
  *  Version statique si animations réduites.
  */
 
 import { gsap } from '../../vendor/gsap/index.js';
-import { pictogrammeSvg } from '../vues/pictogrammes.js?v=8.4';
-import { construireMiniRouteSvg } from './reussite-svg.js?v=8.4';
+import { pictogrammeSvg } from '../vues/pictogrammes.js?v=9.30';
+import { construireMiniRouteSvg } from './reussite-svg.js?v=9.30';
 
 /**
  * Détermine si les animations doivent être réduites (interrupteur global
@@ -32,7 +32,7 @@ function estAnimationReduite() {
  * Crée la mini-route SVG du quiz et son contrôleur d'animation GSAP.
  *
  * @param {HTMLElement} conteneur Élément DOM accueillant la mini-route.
- * @param {{totalEtapes: number}} options Nombre de points de passage (= questions).
+ * @param {{totalEtapes: number, phaseNumero?: number|null}} options Nombre de points de passage (= questions).
  * @returns {{
  *   avancer: (bonnes: number) => void,
  *   celebrerReussite: () => void,
@@ -40,19 +40,19 @@ function estAnimationReduite() {
  *   detruire: () => void
  * }} Contrôleur de la mini-route.
  */
-export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
+export function creerControleurRouteQuiz(conteneur, { totalEtapes, phaseNumero }) {
   const nb = Math.max(1, Number(totalEtapes) || 1);
-  const { debutX, finX, arriveeX, html } = construireMiniRouteSvg(nb);
+  const { debutX, finX, arriveeX, html } = construireMiniRouteSvg(nb, phaseNumero);
 
   conteneur.innerHTML = html;
 
   const vehicule = conteneur.querySelector('.route-vehicule');
   const troncons = conteneur.querySelectorAll('.route-troncon');
   const cerclesJalons = conteneur.querySelectorAll('.route-jalon');
+  const numeros = conteneur.querySelectorAll('.quiz-numeros span');
   const confettis = conteneur.querySelectorAll('.confetti-role');
   const barreControles = conteneur.querySelector('.quiz-route-controles');
   const boutonPause = conteneur.querySelector('[data-action="pause-animation"]');
-  const boutonRejouer = conteneur.querySelector('[data-action="rejouer-animation"]');
   const boutonPasser = conteneur.querySelector('[data-action="passer-animation"]');
 
   let timelineReussite = null;
@@ -72,14 +72,24 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
       const cercle = groupe.querySelector('circle');
       const texte = groupe.querySelector('text');
       const atteint = idx <= bonnes;
+      numeros[idx - 1].classList.toggle('est-atteint', atteint);
       if (cercle) {
-        cercle.setAttribute('fill', atteint ? '#4F46E5' : '#FFFFFF');
-        cercle.setAttribute('stroke', atteint ? '#3730A3' : '#C7C7DA');
+        cercle.setAttribute('fill', atteint ? 'var(--couleur-indigo)' : 'var(--fond-phase, white)');
+        cercle.setAttribute('stroke', atteint ? 'var(--couleur-indigo-fonce)' : 'var(--texte-phase, currentColor)');
       }
       if (texte) {
-        texte.setAttribute('fill', atteint ? '#FFFFFF' : '#626274');
+        texte.setAttribute('fill', atteint ? '#FFFFFF' : 'var(--texte-phase, currentColor)');
       }
     });
+  }
+
+  function majBoutonLecture(enLecture) {
+    if (!boutonPause) return;
+    const libelle = enLecture ? "Mettre en pause l'animation" : "Lancer l'animation";
+    boutonPause.setAttribute('aria-label', libelle);
+    boutonPause.setAttribute('title', libelle);
+    boutonPause.setAttribute('data-infobulle', enLecture ? 'Mettre en pause' : 'Lancer');
+    boutonPause.innerHTML = pictogrammeSvg(enLecture ? 'pause' : 'lecture', { taille: 15 });
   }
 
   /** Applique l'état statique final d'arrivée (mode animations réduites). */
@@ -88,13 +98,12 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
       timelineReussite.kill();
       timelineReussite = null;
     }
+    gsap.killTweensOf(vehicule);
     gsap.set(vehicule, { x: arriveeX - debutX });
-    gsap.set(troncons, { opacity: 1 });
+    gsap.set(troncons, { opacity: 1, scaleX: 1 });
     gsap.set(confettis, { opacity: 0, y: 0 });
     mettreAJourJalons(nb);
-    if (barreControles) {
-      barreControles.hidden = true;
-    }
+    majBoutonLecture(false);
   }
 
   /** Lance la célébration animée GSAP (franchissement, illumination, confettis). */
@@ -102,20 +111,13 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
     if (timelineReussite) {
       timelineReussite.kill();
     }
-    if (barreControles) {
-      barreControles.hidden = false;
-    }
-    if (boutonPause) {
-      boutonPause.setAttribute('aria-label', "Mettre en pause l'animation");
-      boutonPause.setAttribute('title', "Mettre en pause l'animation");
-      boutonPause.setAttribute('data-infobulle', 'Mettre en pause');
-      boutonPause.innerHTML = pictogrammeSvg('pause', { taille: 15 });
-    }
-
-    gsap.set(troncons, { opacity: 0.25 });
+    majBoutonLecture(true);
+    gsap.killTweensOf(vehicule);
+    gsap.set(vehicule, { x: decalagePour(bonnesCourantes) });
+    gsap.set(troncons, { opacity: 0, scaleX: 0, transformOrigin: 'left center' });
     gsap.set(confettis, { opacity: 0, y: 0, rotation: 0 });
 
-    const tl = gsap.timeline();
+    const tl = gsap.timeline({ onComplete: () => majBoutonLecture(false) });
     tl.to(vehicule, {
       x: arriveeX - debutX,
       duration: 0.8,
@@ -124,6 +126,7 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
     tl.to(
       troncons,
       {
+        scaleX: 1,
         opacity: 1,
         duration: 0.35,
         stagger: 0.1,
@@ -172,6 +175,7 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
 
   function celebrerReussite() {
     enReussite = true;
+    if (barreControles) barreControles.hidden = false;
     if (estAnimationReduite()) {
       appliquerArriveeStatique();
       return;
@@ -187,7 +191,7 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
       timelineReussite = null;
     }
     gsap.set(vehicule, { x: 0 });
-    gsap.set(troncons, { opacity: 0.22 });
+    gsap.set(troncons, { opacity: 0.22, scaleX: 1 });
     gsap.set(confettis, { opacity: 0, y: 0, rotation: 0 });
     mettreAJourJalons(0);
     if (barreControles) {
@@ -196,30 +200,17 @@ export function creerControleurRouteQuiz(conteneur, { totalEtapes }) {
   }
 
   boutonPause?.addEventListener('click', () => {
-    if (!timelineReussite) {
-      return;
-    }
-    if (timelineReussite.paused()) {
-      timelineReussite.resume();
-      boutonPause.setAttribute('aria-label', "Mettre en pause l'animation");
-      boutonPause.setAttribute('title', "Mettre en pause l'animation");
-      boutonPause.setAttribute('data-infobulle', 'Mettre en pause');
-      boutonPause.innerHTML = pictogrammeSvg('pause', { taille: 15 });
-    } else {
-      timelineReussite.pause();
-      boutonPause.setAttribute('aria-label', "Reprendre l'animation");
-      boutonPause.setAttribute('title', "Reprendre l'animation");
-      boutonPause.setAttribute('data-infobulle', 'Reprendre');
-      boutonPause.innerHTML = pictogrammeSvg('lecture', { taille: 15 });
-    }
-  });
-
-  boutonRejouer?.addEventListener('click', () => {
     if (estAnimationReduite()) {
       appliquerArriveeStatique();
-      return;
+    } else if (!timelineReussite || timelineReussite.progress() === 1) {
+      jouerCelebrationAnimee();
+    } else if (timelineReussite.paused()) {
+      timelineReussite.resume();
+      majBoutonLecture(true);
+    } else {
+      timelineReussite.pause();
+      majBoutonLecture(false);
     }
-    jouerCelebrationAnimee();
   });
 
   boutonPasser?.addEventListener('click', () => {

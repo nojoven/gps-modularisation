@@ -2,27 +2,18 @@
  * ============================================================================
  *  VUE PIED DE PAGE SOMBRE ET EFFACEMENT PROGRESSION — GPS INNOPIA
  * ============================================================================
- *  Injecte le pied de page commun aux six pages : bandeau « Où trouver de
- *  l'aide », colonne marque (`innopia-horizontal-slogan.svg` + Région + CCI),
- *  colonne « Les six pages », colonne « Stockage local » avec bouton « Effacer
- *  ma progression » et son dialogue modal accessible, et dernière ligne IA
- *  (`label-ia.png`).
+ *  Injecte le pied de page commun aux huit pages : colonne marque
+ *  (`innopia-horizontal-slogan.svg` + `EN_BREF_PIED` + `REGLE_IA` + Région +
+ *  CCI), colonne « Les huit pages », colonne « Stockage local » avec bouton
+ *  « Effacer ma progression » et son dialogue modal accessible, et dernière
+ *  ligne IA (`label-ia.png`). Les données `ACCOMPAGNEMENT` restent conservées
+ *  dans `donnees/innopia.js` sans être affichées.
  */
 
-import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js';
-import { effacerProgression } from '../logique/stockage.js';
-import { EN_BREF, REGLE_IA, ACCOMPAGNEMENT } from '../../donnees/innopia.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.4';
-
-/**
- * Raccourcit `EN_BREF` (issu de `donnees/innopia.js`) en une phrase unique
- * fidèle pour le pied de page.
- *
- * @returns {string} Présentation d'INNOPIA en une phrase.
- */
-function presentationUnePhrase() {
-  return EN_BREF.replace('. Elle vise', ' visant');
-}
+import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js?v=9.30';
+import { CLES_STOCKAGE, effacerProgression, supprimerCle } from '../logique/stockage.js?v=9.30';
+import { EN_BREF_PIED, REGLE_IA } from '../../donnees/innopia.js?v=9.30';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.30';
 
 /**
  * Branche le dialogue modal accessible de confirmation « Effacer ma progression ».
@@ -59,7 +50,7 @@ function brancherDialogueEffacement() {
     fermerDialogue();
     if (retourEffacer) {
       retourEffacer.textContent =
-        'Votre progression, vos scores et votre rôle choisi ont été effacés de ce navigateur.';
+        'Votre progression et vos scores ont été effacés. Le suivi du rôle est arrêté.';
       retourEffacer.hidden = false;
     }
     window.dispatchEvent(new CustomEvent('gps:progression-effacee'));
@@ -87,11 +78,13 @@ function brancherDialogueEffacement() {
 }
 
 /**
- * Monte le pied de page institutionnel sombre commun aux six pages dans `#pied-page`.
+ * Monte le pied de page institutionnel sombre commun aux huit pages dans `#pied-page`.
  *
- * @param {{pageCourante: string}} options `'accueil'` ou identifiant de phase.
+ * @param {{pageCourante: string}} options `'accueil'`, `'modularisation'`, `'vue-ensemble'` ou identifiant de phase.
  */
 export function monterPiedDePage({ pageCourante }) {
+  // Point commun aux huit pages pour retirer le rôle des anciennes visites.
+  supprimerCle(CLES_STOCKAGE.roleChoisi);
   const conteneurPied = document.getElementById('pied-page');
   if (!conteneurPied) {
     return;
@@ -99,13 +92,17 @@ export function monterPiedDePage({ pageCourante }) {
 
   const phases = phasesPrincipales();
   const accueilActifPied = pageCourante === 'accueil' ? ' aria-current="page"' : '';
+  const modularisationActivePied =
+    pageCourante === 'modularisation' ? ' aria-current="page"' : '';
+  const vueEnsembleActivePied =
+    pageCourante === 'vue-ensemble' ? ' aria-current="page"' : '';
   const liensPhasesPied = phases
     .map((phase) => {
       const courant = phase.id === pageCourante ? ' aria-current="page"' : '';
       return `
         <li>
           <a class="pied-lien pied-lien-phase-${phase.numero}" href="${urlDeLaPhase(phase.id)}"${courant}>
-            <span class="pied-num-pastille" style="background-color: var(--phase-${phase.numero}-texte);" aria-hidden="true">${phase.numero}</span>
+            <span class="pied-num-pastille" aria-hidden="true">${phase.numero}</span>
             <span class="pied-lien-picto" aria-hidden="true">${pictogrammeSvg(pictoDeLaPhase(phase.numero), { taille: 16 })}</span>
             <span class="pied-lien-libelle">${phase.numero}. ${phase.nom}</span>
           </a>
@@ -113,37 +110,9 @@ export function monterPiedDePage({ pageCourante }) {
     })
     .join('');
 
-  const supportsAideHtml = ACCOMPAGNEMENT.supports
-    .map(
-      (support) => `
-        <li class="pied-support-item">
-          <span>${support}</span>
-          <span class="pied-badge-bientot">bientôt disponible</span>
-        </li>`
-    )
-    .join('');
-
   conteneurPied.innerHTML = `
       <footer class="pied-page section-sombre">
         <div class="conteneur">
-          <div id="ou-trouver-aide" class="pied-aide-bandeau" aria-labelledby="titre-pied-aide">
-            <div class="pied-aide-pilotes">
-              <h2 id="titre-pied-aide" class="pied-titre pied-titre-aide">
-                <span aria-hidden="true">${pictogrammeSvg('aide', { taille: 17 })}</span>
-                <span>Où trouver de l'aide</span>
-              </h2>
-              <p class="pied-texte">${ACCOMPAGNEMENT.pilotes}</p>
-              <p class="pied-aide-message">${ACCOMPAGNEMENT.message}</p>
-            </div>
-
-            <div class="pied-aide-supports">
-              <h3 class="pied-titre">Supports d'appropriation</h3>
-              <ul class="pied-supports-liste">
-                ${supportsAideHtml}
-              </ul>
-            </div>
-          </div>
-
           <div class="pied-grille">
             <div class="pied-colonne pied-colonne-marque">
               <div class="pied-plaque-marque">
@@ -156,7 +125,7 @@ export function monterPiedDePage({ pageCourante }) {
                   alt="INNOPIA"
                 >
               </div>
-              <p class="pied-texte">${presentationUnePhrase()}</p>
+              <p class="pied-texte">${EN_BREF_PIED}</p>
               <p class="pied-regle-ia">« ${REGLE_IA} »</p>
               <div class="pied-partenaires-ligne" aria-label="Partenaires institutionnels">
                 <span class="pied-plaque-partenaire">
@@ -181,7 +150,7 @@ export function monterPiedDePage({ pageCourante }) {
             </div>
 
             <nav class="pied-colonne" aria-label="Navigation de pied de page">
-              <h2 class="pied-titre">Les six pages</h2>
+              <p class="pied-titre">Les huit pages</p>
               <ul class="pied-liens">
                 <li>
                   <a class="pied-lien pied-lien-accueil" href="index.html"${accueilActifPied}>
@@ -190,12 +159,26 @@ export function monterPiedDePage({ pageCourante }) {
                     <span class="pied-lien-libelle">Accueil</span>
                   </a>
                 </li>
+                <li>
+                  <a class="pied-lien pied-lien-accueil" href="modularisation.html"${modularisationActivePied}>
+                    <span class="pied-num-pastille pied-num-accueil" aria-hidden="true">•</span>
+                    <span class="pied-lien-picto" aria-hidden="true">${pictogrammeSvg('role', { taille: 16 })}</span>
+                    <span class="pied-lien-libelle">La modularisation</span>
+                  </a>
+                </li>
                 ${liensPhasesPied}
+                <li>
+                  <a class="pied-lien pied-lien-accueil" href="vue-ensemble.html"${vueEnsembleActivePied}>
+                    <span class="pied-num-pastille pied-num-accueil" aria-hidden="true">•</span>
+                    <span class="pied-lien-picto" aria-hidden="true">${pictogrammeSvg('sommaire', { taille: 16 })}</span>
+                    <span class="pied-lien-libelle">Vue d'ensemble</span>
+                  </a>
+                </li>
               </ul>
             </nav>
 
             <div class="pied-colonne">
-              <h2 class="pied-titre">Stockage local</h2>
+              <p class="pied-titre">Stockage local</p>
               <p class="pied-texte">
                 Votre progression, vos scores aux quiz et vos préférences d'affichage sont
                 enregistrés uniquement dans ce navigateur : rien n'est synchronisé entre
@@ -231,7 +214,7 @@ export function monterPiedDePage({ pageCourante }) {
               width="456"
               height="98"
               loading="lazy"
-              alt="GIA : généré par l'intelligence artificielle"
+              alt="Label IA : réalisé avec l'aide de l'intelligence artificielle"
             >
           </div>
         </div>
@@ -251,8 +234,8 @@ export function monterPiedDePage({ pageCourante }) {
           Effacer votre progression ?
         </h2>
         <p id="dialogue-effacer-desc" class="dialogue-confirmation-texte">
-          Vos meilleurs scores aux quiz et le rôle choisi seront effacés de ce
-          navigateur. Votre réglage d'animations est conservé.
+          Vos scores aux quiz seront effacés et le suivi du rôle s'arrêtera.
+          Votre réglage d'animations est conservé.
         </p>
         <div class="dialogue-confirmation-actions">
           <button

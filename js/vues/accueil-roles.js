@@ -1,155 +1,33 @@
-/**
- * ============================================================================
- *  VUE ACCUEIL — SECTION 5 : LA ROUTE DES CINQ PHASES & « OÙ SUIS-JE ? »
- * ============================================================================
- *  Fusionne dans une seule section (`#route-et-role`) la route complète des
- *  cinq phases et le sélecteur des neuf rôles officiels :
- *  - choix d'un rôle aux couleurs du logigramme (mémorisé en localStorage) ;
- *  - allumage immédiat des étapes du rôle directement sur la route juste en
- *    dessous (une seule route sur la page en dehors du haut de page) ;
- *  - rappel responsable de filière et synthèse « Vous intervenez à N étapes »
- *    avec liens directs vers chaque étape.
- */
-
+/** Consultation croisée des étapes, phases et rôles, sans persistance du choix. */
+import { TITRE_ROUTE_ET_ROLE } from '../../donnees/page-modularisation.js?v=9.30';
+import { construireFicheRole } from '../logique/fiche-role.js?v=9.30';
+import { rendreFicheRoleHtml } from './fiche-role.js?v=9.30';
+import { basculerSelection } from '../logique/selection-route.js?v=9.30';
+import { listerRoles, enregistrerRoleChoisi } from '../logique/roles.js?v=9.30';
 import {
-  listerRoles,
-  resumerRole,
-  lireRoleChoisi,
-  enregistrerRoleChoisi
-} from '../logique/roles.js';
-import { monterRoute, surlignerEtapesRoute } from './route.js?v=8.4';
-import { pictogrammeSvg } from './pictogrammes.js?v=8.4';
+  monterRoute,
+  surlignerEtapesRoute,
+  marquerPhaseRolesActive
+} from './route.js?v=9.30';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.30';
+import { echapperHtml } from './echapper-html.js?v=9.30';
+import {
+  rendreCartesRolesHtml,
+  rendreReponseHtml,
+  rendreInvitationRoleHtml
+} from './accueil-roles-rendu.js?v=9.30';
 
 /**
- * Échappe les caractères spéciaux HTML.
- *
- * @param {string} texte Chaîne source.
- * @returns {string} Chaîne sûre.
+ * Monte la route et les cartes. Seul le bouton de suivi enregistre un rôle.
+ * @param {HTMLElement|null} conteneur Hôte de la section.
+ * @returns {void}
  */
-function echapperHtml(texte) {
-  return String(texte)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
-}
-
-/**
- * Rend le panneau de synthèse du rôle sélectionné (« Vous intervenez à N étapes »
- * + liens directs vers chaque étape concernée).
- *
- * @param {object|null} resume Résumé issu de `resumerRole`, ou `null`.
- * @returns {string} HTML du panneau de synthèse.
- */
-function rendreResumeRoleHtml(resume) {
-  if (!resume) {
-    return `
-      <div class="role-synthese-vide">
-        <span class="role-synthese-icone" aria-hidden="true">
-          ${pictogrammeSvg('marqueur', { taille: 22 })}
-        </span>
-        <p class="role-synthese-invitation">
-          Sélectionnez un rôle ci-dessus pour allumer vos étapes sur la route
-          et afficher la liste directe de vos interventions.
-        </p>
-      </div>
-    `;
-  }
-
-  const listeEtapesHtml = resume.etapesPrincipales
-    .map(
-      (etape) => `
-      <li class="role-etape-item">
-        <a class="role-etape-lien" href="${echapperHtml(etape.url)}">
-          <span class="role-etape-num${etape.estPointDeControle ? ' est-controle' : ''}">
-            ${etape.estPointDeControle ? '<span class="losange" aria-hidden="true"></span>' : ''}
-            Étape ${etape.numero}
-          </span>
-          <span class="role-etape-intitule">${echapperHtml(etape.intitule)}</span>
-          <span class="role-etape-phase phase-etiquette-${etape.phaseNumero}">
-            ${etape.phaseNumero}. ${echapperHtml(etape.phaseNom)}
-          </span>
-        </a>
-      </li>`
-    )
-    .join('');
-
-  const detailControles =
-    resume.nombreControles > 0
-      ? ` · dont <strong>${resume.nombreControles} poste${resume.nombreControles > 1 ? 's' : ''} de contrôle</strong>`
-      : '';
-
-  return `
-    <div class="role-synthese-actif">
-      <div class="role-synthese-entete">
-        <div>
-          <span class="badge-role" style="background-color: ${echapperHtml(resume.role.couleur)};">
-            ${echapperHtml(resume.role.libelle)}
-          </span>
-          <h3 class="role-synthese-compteur">${echapperHtml(resume.phraseResume)}</h3>
-          <p class="role-synthese-meta">
-            Sur l'itinéraire complet (étapes 1 à 20)${detailControles}.
-          </p>
-        </div>
-        <div class="role-synthese-actions">
-          <button type="button" class="bouton bouton-secondaire" data-action="effacer-role">
-            Tout afficher
-          </button>
-        </div>
-      </div>
-
-      <ul class="role-etapes-liste">
-        ${listeEtapesHtml}
-      </ul>
-
-      <p class="role-synthese-note">
-        Votre choix est mémorisé uniquement sur cet appareil pour surligner vos étapes.
-      </p>
-    </div>
-  `;
-}
-
-/**
- * Monte la section 5 fusionnée (« La route des cinq phases » + « Où suis-je ? »)
- * et synchronise le rôle choisi avec cette route ainsi qu'avec le callback
- * optionnel (ex. route du haut de page).
- *
- * @param {HTMLElement|null} conteneur Conteneur hôte sur `index.html`.
- * @param {object} [options={}] Options de synchronisation.
- * @param {(resume: object|null) => void} [options.surChangementRole] Callback appelé à chaque changement de rôle.
- */
-export function monterSectionRouteEtRole(
-  conteneur,
-  { surChangementRole = null } = {}
-) {
+export function monterSectionRouteEtRole(conteneur) {
   if (!conteneur) {
     return;
   }
 
-  const cartesRolesHtml = listerRoles()
-    .map((role) => {
-      const resume = resumerRole(role.id);
-      const nb = resume ? resume.nombreEtapes : 0;
-      const libelleNb = nb <= 1 ? `${nb} étape` : `${nb} étapes`;
-
-      return `
-        <button
-          type="button"
-          class="role-carte"
-          data-role-id="${echapperHtml(role.id)}"
-          aria-pressed="false"
-          style="--couleur-pastille-role: ${echapperHtml(role.couleur)};"
-        >
-          <span class="role-carte-bandeau" style="background-color: ${echapperHtml(role.couleur)};">
-            <span class="role-carte-picto" aria-hidden="true">
-              ${pictogrammeSvg('role', { taille: 17 })}
-            </span>
-            <span class="role-carte-compteur">${echapperHtml(libelleNb)}</span>
-          </span>
-          <span class="role-carte-nom">${echapperHtml(role.libelle)}</span>
-        </button>`;
-    })
-    .join('');
+  const cartesRolesHtml = rendreCartesRolesHtml(listerRoles());
 
   conteneur.innerHTML = `
     <section
@@ -158,105 +36,170 @@ export function monterSectionRouteEtRole(
       aria-labelledby="titre-route-et-role"
     >
       <div class="conteneur">
-        <div class="roles-haut-grille">
-          <div>
-            <p class="section-surtitre">L'itinéraire complet · Où suis-je ?</p>
-            <h2 id="titre-route-et-role">La route des cinq phases et votre rôle</h2>
-            <p class="chapeau roles-chapeau">
-              Cinq phases, vingt étapes et six postes de contrôle en losange jusqu'à la
-              mise en exploitation. Choisissez votre rôle ci-dessous pour allumer
-              directement vos étapes sur la route.
-            </p>
-          </div>
-
-          <aside class="role-rappel-filiere" aria-label="Précision pour les responsables de filière">
-            <span class="role-rappel-icone" aria-hidden="true">
-              ${pictogrammeSvg('aide', { taille: 20 })}
-            </span>
-            <p>
-              <strong>Repère important :</strong> être responsable de filière n'équivaut
-              pas automatiquement à occuper un rôle précis. Selon la formation et
-              l'organisation de votre centre, vous pouvez assurer l'un ou plusieurs de ces
-              neuf rôles (par exemple <em>Pilote de programme</em>, <em>Expert métier</em>
-              ou <em>Contrôleur qualité pédagogique</em>).
-            </p>
-          </aside>
-        </div>
-
-        <div id="ou-suis-je" class="roles-grille roles-grille-compacte" role="group" aria-label="Les neuf rôles officiels du processus">
-          ${cartesRolesHtml}
+        <div class="route-section-entete">
+          <p class="section-surtitre">L'itinéraire complet · Où suis-je ?</p>
+          <h2 id="titre-route-et-role">${echapperHtml(TITRE_ROUTE_ET_ROLE)}</h2>
+          <p class="chapeau roles-chapeau">
+            Cliquez sur une étape pour voir qui intervient, ou sur un rôle pour voir ses étapes.
+          </p>
         </div>
 
         <div id="route-complete" class="route-fusionnee-bloc"></div>
 
-        <div class="role-synthese" data-role-synthese aria-live="polite">
-          ${rendreResumeRoleHtml(null)}
+        <div class="route-reponse" data-reponse hidden>
+          <div class="route-reponse-contenu" data-contenu role="status" aria-live="polite" aria-atomic="true"></div>
+          <button type="button" class="bouton bouton-secondaire bouton-petit" data-effacer>Tout effacer</button>
+        </div>
+
+        <div class="roles-zone-bloc">
+          <div class="roles-haut-grille">
+            <div>
+              <p class="section-surtitre">Où suis-je ?</p>
+              <h3 class="roles-sous-titre">Les neuf rôles officiels du processus</h3>
+              <p class="roles-aide-texte">
+                Choisissez un rôle pour allumer ses étapes sur la route.
+              </p>
+            </div>
+
+            <aside class="role-rappel-filiere" aria-label="Précision pour les responsables de filière">
+              <span class="role-rappel-icone" aria-hidden="true">
+                ${pictogrammeSvg('aide', { taille: 20 })}
+              </span>
+              <p>
+                <strong>Repère important :</strong> être responsable de filière n'équivaut
+                pas automatiquement à occuper un rôle précis. Selon la formation et
+                l'organisation de votre centre, vous pouvez assurer l'un ou plusieurs de ces
+                neuf rôles (par exemple <em>Pilote de programme</em> ou <em>Expert métier</em>).
+              </p>
+            </aside>
+          </div>
+
+          <div id="ou-suis-je" class="roles-grille roles-grille-compacte" role="group" aria-label="Les neuf rôles officiels du processus">
+            ${cartesRolesHtml}
+          </div>
+          <div class="role-synthese" data-role-synthese>
+            ${rendreInvitationRoleHtml()}
+          </div>
         </div>
       </div>
     </section>
   `;
 
   const hoteRouteComplete = conteneur.querySelector('#route-complete');
-  monterRoute(hoteRouteComplete, {
-    variante: 'complete',
-    animer: false
-  });
-
-  const boutons = conteneur.querySelectorAll('[data-role-id]');
+  const boutonsRoles = conteneur.querySelectorAll('[data-role-id]');
   const zoneSynthese = conteneur.querySelector('[data-role-synthese]');
-  let roleActifId = null;
+  const reponse = conteneur.querySelector('[data-reponse]');
+  const contenu = reponse.querySelector('[data-contenu]');
+  let selection = null;
+  const grille = conteneur.querySelector('#ou-suis-je');
+  const zoneRoles = grille.parentElement;
+  const bureau = window.matchMedia('(min-width: 1200px)');
 
-  /**
-   * Applique la sélection d'un rôle (ou l'efface si `idRole` est `null`),
-   * allume immédiatement ses étapes sur la route de la section et notifie le parent.
-   *
-   * @param {string|null} idRole Identifiant du rôle à activer.
-   * @param {boolean} [persister=true] Enregistre dans `localStorage`.
-   */
-  function appliquerRole(idRole, persister = true) {
-    const resume = idRole ? resumerRole(idRole) : null;
-    roleActifId = resume ? resume.role.id : null;
+  // On déplace uniquement la synthèse, sans toucher au bouton qui a le focus.
+  function placerFiche() {
+    const carte = grille.querySelector('.est-selectionne');
+    let repere = grille;
+    if (carte && !bureau.matches) {
+      const colonnes = getComputedStyle(grille).gridTemplateColumns.split(' ').length;
+      const ligne = Math.floor([...boutonsRoles].indexOf(carte) / colonnes);
+      const fin = Math.min((ligne + 1) * colonnes, boutonsRoles.length);
+      repere = boutonsRoles[fin - 1];
+    }
+    if (repere.nextElementSibling !== zoneSynthese) repere.after(zoneSynthese);
+  }
+  window.addEventListener('resize', placerFiche);
 
-    boutons.forEach((bouton) => {
-      const estSelectionne = bouton.dataset.roleId === roleActifId;
-      bouton.setAttribute('aria-pressed', String(estSelectionne));
-      bouton.classList.toggle('est-selectionne', estSelectionne);
+  function afficher(choix) {
+    selection = choix;
+    const { resume, phase, etape, roles = [] } = choix ?? {};
+    marquerPhaseRolesActive(hoteRouteComplete, phase?.id);
+    surlignerEtapesRoute(hoteRouteComplete, resume?.numerosPrincipaux, resume?.role);
+
+    hoteRouteComplete.querySelectorAll('button[data-etape]').forEach((bouton) => {
+      bouton.setAttribute('aria-pressed', String(Number(bouton.dataset.etape) === etape?.numero));
     });
 
-    const tousNumeros = resume ? resume.numerosPrincipaux : [];
-    const role = resume ? resume.role : null;
-    surlignerEtapesRoute(hoteRouteComplete, tousNumeros, role);
+    boutonsRoles.forEach((bouton) => {
+      const id = bouton.dataset.roleId;
+      const actif = id === resume?.role.id;
+      const concerne = roles.some((role) => role.id === id);
+      bouton.setAttribute('aria-pressed', String(actif));
+      bouton.classList.toggle('est-selectionne', actif);
+      bouton.querySelector('[data-role-votre-badge]').hidden = !actif;
+      bouton.classList.toggle('est-concerne-etape', concerne && Boolean(etape));
+      bouton.classList.toggle('est-concerne-phase', concerne && Boolean(phase));
+      for (let n = 1; n <= 5; n += 1) {
+        bouton.classList.toggle(`est-concerne-phase-${n}`, concerne && phase?.numero === n);
+      }
+      const badge = bouton.querySelector('[data-role-phase-badge]');
+      badge.hidden = !concerne;
+      badge.innerHTML = '';
+      if (concerne) {
+        const icone = phase ? pictoDeLaPhase(phase.numero) : 'marqueur';
+        const texte = phase
+          ? `Phase ${phase.numero} · ${phase.nom}`
+          : `Intervient à l'étape ${etape.numero}`;
+        badge.className = phase
+          ? `role-carte-phase-badge phase-etiquette-${phase.numero}`
+          : 'role-carte-phase-badge';
+        badge.innerHTML = `${pictogrammeSvg(icone, { taille: 16 })}<span>${echapperHtml(texte)}</span>`;
+      }
+    });
 
-    if (zoneSynthese) {
-      zoneSynthese.innerHTML = rendreResumeRoleHtml(resume);
-      const boutonEffacer = zoneSynthese.querySelector(
-        '[data-action="effacer-role"]'
-      );
-      boutonEffacer?.addEventListener('click', () => appliquerRole(null, true));
-    }
-
-    if (persister) {
-      enregistrerRoleChoisi(roleActifId);
-    }
-
-    if (typeof surChangementRole === 'function') {
-      surChangementRole(resume);
+    // La réponse du rôle prend sa place dans le flux, au-dessus des cartes.
+    const repere = resume ? grille : zoneRoles;
+    if (reponse.nextElementSibling !== repere) repere.before(reponse);
+    reponse.hidden = !choix;
+    contenu.innerHTML = choix ? rendreReponseHtml(choix) : '';
+    placerFiche();
+    zoneSynthese.innerHTML = resume
+      ? rendreFicheRoleHtml(construireFicheRole(resume.role.id))
+      : rendreInvitationRoleHtml();
+    // Dans le flux, la réponse peut être éloignée du choix sur un écran étroit.
+    if (choix && !resume) {
+      requestAnimationFrame(() => reponse.scrollIntoView({ block: 'nearest', behavior: 'instant' }));
     }
   }
 
-  boutons.forEach((bouton) => {
+  function effacer() {
+    // Si la commande disparaît, restituer le focus au bouton qui a ouvert la réponse.
+    const depuisFiche = zoneSynthese.contains(document.activeElement);
+    if (reponse.contains(document.activeElement) || depuisFiche) {
+      conteneur.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    }
+    afficher(null);
+  }
+
+  monterRoute(hoteRouteComplete, {
+    surClicRolesPhase: (id) => afficher(basculerSelection(selection, 'phase', id))
+  });
+  hoteRouteComplete.querySelectorAll('button[data-etape]').forEach((bouton) => {
     bouton.addEventListener('click', () => {
-      const cible = bouton.dataset.roleId;
-      appliquerRole(cible === roleActifId ? null : cible, true);
+      afficher(basculerSelection(selection, 'etape', bouton.dataset.etape));
+    });
+  });
+  boutonsRoles.forEach((bouton) => {
+    bouton.addEventListener('click', () => {
+      afficher(basculerSelection(selection, 'role', bouton.dataset.roleId));
     });
   });
 
-  const roleMemorise = lireRoleChoisi();
-  if (roleMemorise) {
-    appliquerRole(roleMemorise, false);
-  }
-
-  window.addEventListener('gps:progression-effacee', () => {
-    appliquerRole(null, false);
+  reponse.querySelector('[data-effacer]').addEventListener('click', effacer);
+  zoneSynthese.addEventListener('click', (evenement) => {
+    if (!evenement.target.closest('[data-suivre]')) return;
+    if (enregistrerRoleChoisi(selection.id)) {
+      window.location.assign(selection.resume.etapesPrincipales[0].url);
+    } else {
+      zoneSynthese.querySelector('[data-note]').textContent =
+        "Le stockage de l'onglet est indisponible. Vous pouvez ouvrir les étapes dans la fiche ci-dessus.";
+    }
+  });
+  window.addEventListener('keydown', (evenement) => {
+    if (selection && evenement.key === 'Escape' && !evenement.defaultPrevented) effacer();
+  });
+  window.addEventListener('gps:progression-effacee', effacer);
+  // Une page restaurée depuis le cache de navigation conserve son DOM.
+  window.addEventListener('pageshow', (evenement) => {
+    if (evenement.persisted) effacer();
   });
 }

@@ -2,19 +2,20 @@
  * ============================================================================
  *  DONNÉES DE PRÉSENTATION D'INNOPIA (page d'accueil)
  * ============================================================================
- *  Source unique : sources/INNOPIA-presentation-reference.md
+ *  Source de référence : sources/INNOPIA-presentation-reference.md
  *  (« INNOPIA : présentation de référence », décembre 2026). Ce document
  *  s'appuie sur le livre blanc INNOP'IA (juin 2026) et sur le référentiel des
  *  arbitrages et lignes rouges (décembre 2026), qui prime sur les autres
  *  documents.
  *
- *  Les textes sont repris tels quels ou presque. Le document lui-même n'est
- *  pas destiné aux équipes et ne doit jamais être publié : seul ce qui est
- *  rassemblé ici peut apparaître sur le site.
+ *  Le lot 17 reprend les corrections de la référente du projet.
+ *  Seul l’objectif de juin 2029 est chiffré dans la frise.
+ *  Le document lui-même n'est pas destiné aux équipes et ne doit jamais
+ *  être publié. Seul ce qui est rassemblé ici peut apparaître sur le site.
  *
  *  Volontairement ABSENTS de ce fichier (ne pas les ajouter sur le site) :
- *  les chiffres de production et de pilotage (capsules, nombre de formations
- *  visées, budget), le calendrier des formations, les points encore ouverts
+ *  les chiffres de production et de pilotage (capsules, avancement,
+ *  budget), le calendrier des formations, les points encore ouverts
  *  (§ 13 du document) et tout résultat d'impact (aucune mesure avant
  *  septembre 2027).
  *
@@ -25,9 +26,8 @@
 /**
  * Les trois noms et leur usage (§ 1, « Trois noms, trois usages »).
  * Sur le site, la démarche s'écrit INNOPIA, sans apostrophe.
- * Exception : les libellés officiels des rôles et des étapes, repris de
- * l'Excel et du logigramme, restent tels quels (par exemple
- * « Administrateur pédagogique INNOP'IA »).
+ * Les libellés officiels des rôles suivent l'Excel. Le neuvième rôle
+ * s'écrit « Administrateur pédagogique INNOPIA ».
  */
 export const NOMS = {
   demarche: "INNOPIA",
@@ -40,10 +40,17 @@ export const NOMS = {
   }
 };
 
-/** INNOPIA en une phrase (§ 1). */
+/** INNOPIA en bref (page d'accueil, textes validés par l'utilisateur). */
 export const EN_BREF =
-  "INNOPIA est une démarche commune à quatre centres de formation consulaires normands du réseau CCI Normandie. " +
-  "Elle vise à construire, pour chaque apprenant, un parcours de formation certifiante qui part de ce qu'il sait déjà.";
+  "Dans le contexte marqué par les évolutions technologiques, économiques et démographiques, " +
+  "INNOPIA est une démarche commune à quatre centres de formation consulaires du réseau CCI Normandie. " +
+  "Ce dispositif permet de construire des parcours de formation adaptés aux acquis réels et aux besoins de chaque apprenant, " +
+  "tout en tenant compte des attentes du marché du travail.";
+
+/** INNOPIA en une phrase pour le pied de page commun (texte validé par l'utilisateur). */
+export const EN_BREF_PIED =
+  "INNOPIA est une démarche commune à quatre centres de formation consulaires du réseau CCI Normandie, " +
+  "visant à construire, pour chaque apprenant, un parcours de formation certifiante sur mesure.";
 
 /** Les quatre centres d'INNOP'IA 2 (§ 1 et § 3). */
 export const CENTRES = [
@@ -53,21 +60,11 @@ export const CENTRES = [
   { nom: "FIM", ville: "Quatre sites : Cherbourg, Saint-Lô (deux sites), Granville", precision: "" }
 ];
 
-/** Le principe en trois temps (§ 1). */
-export const TROIS_TEMPS = [
-  {
-    titre: "Repérer finement les acquis",
-    texte: "de la personne, grâce à un positionnement appuyé sur un outil qui utilise l'intelligence artificielle."
-  },
-  {
-    titre: "Faire décider le parcours par des humains",
-    texte: "l'outil prépare une proposition, l'équipe pédagogique la valide, la modifie ou la refuse."
-  },
-  {
-    titre: "Former sur ce qui manque",
-    texte: "pour le même diplôme, en enrichissant le parcours de compétences utiles au métier, puis suivre les progrès pour ajuster le parcours jusqu'à la fin."
-  }
-];
+/** Libellé visible et description accessible du schéma de décision pédagogique. */
+export const SCHEMA_IA = {
+  actions: "Ajuste · Modifie · Valide",
+  description: "Schéma : l'outil prépare une proposition, l'équipe pédagogique ajuste, modifie et valide"
+};
 
 /** La règle qui résume la place de la technologie (§ 1 et § 11). Mot pour mot. */
 export const REGLE_IA = "L'IA prépare, l'équipe pédagogique décide.";
@@ -84,24 +81,17 @@ export const CONSTAT =
   "alors que les formations sont encore conçues comme un parcours unique, suivi au même rythme par tout un groupe-classe. " +
   "La question n'est plus de savoir s'il faut personnaliser, mais comment le faire à grande échelle sans rendre l'organisation ingérable pour les équipes.";
 
-/** Ce qu'INNOPIA n'est pas (§ 1). */
-export const CE_QUE_CE_N_EST_PAS = [
-  "Ce n'est pas un label : il n'existe aucune « formation INNOPIA ».",
-  "Ce n'est pas une formation à distance : les contenus sont hybrides et le présentiel reste indispensable, notamment pour les gestes professionnels.",
-  "Ce n'est pas un raccourci : INNOPIA ne réduit pas la durée des formations. Le contenu change, pas le diplôme.",
-  "Ce n'est pas seulement un outil : INNOPIA porte une transformation des établissements, de leur organisation et de leurs pratiques."
-];
-
-/** Historique (§ 3). Dates seulement, aucun chiffre de pilotage. */
+/** Repères du projet (§ 3), actualisés au lot 17. */
 export const HISTORIQUE = [
   { periode: "2022", etape: "Constats partagés et ateliers entre les centres" },
-  { periode: "2024 – juin 2026", etape: "INNOP'IA 1 : l'expérimentation (restauration), méthode commune de modularisation, application, Moodle régional" },
-  { periode: "30 juin 2026", etape: "Livre blanc : bilan d'INNOP'IA 1" },
-  { periode: "1er juillet 2026", etape: "INNOP'IA 2 : le passage à l'échelle, sur trois ans" },
-  { periode: "Juin 2029", etape: "Fin prévue d'INNOP'IA 2" }
+  { periode: "2024 – juin 2026", etape: "INNOP'IA 1 : l'expérimentation, qui pose des méthodes communes, l'application et le Moodle régional." },
+  { periode: "30 juin 2026", etape: "Livre blanc : bilan de la phase 1 et nouvelle organisation." },
+  { periode: "1er juillet 2026", etape: "Passage à l'échelle sur trois ans, et essaimage." },
+  { periode: "Juin 2029", etape: "Objectif : environ 80 formations modularisées." }
 ];
 
-/** Ce qu'INNOP'IA 1 a appris (§ 3), reformulation fidèle. */
+/** Enseignement de la première phase (§ 3), sous la frise. */
+export const TITRE_LECON_INNOPIA_1 = "Pas de magie";
 export const LECON_INNOPIA_1 =
   "L'application n'est pas « magique » : elle ne peut rien proposer sans une ingénierie précise, des données fiables, des règles claires et une validation humaine.";
 

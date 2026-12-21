@@ -11,9 +11,9 @@
  *    en évidence l'étape en cours et permet de sauter en un clic vers chaque étape.
  */
 
-import { construireRangeeLogigramme } from '../logique/logigramme.js';
-import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=8.4';
+import { construireRangeeLogigramme } from '../logique/logigramme.js?v=9.30';
+import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js?v=9.30';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.30';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -54,7 +54,7 @@ function rendreCaseLogigramme(item, hrefBase = '') {
       href="${echapperHtml(hrefBase)}#etape-${item.numero}"
       class="${classeForme}"
       data-logi-etape="${item.numero}"
-      style="--couleur-case-role: ${echapperHtml(item.couleurPrincipale)};"
+      data-teinte="${echapperHtml(item.rolePrincipal)}"
     >
       <div class="logi-case-entete">
         <span class="logi-case-num">Étape ${item.numero}</span>
@@ -62,7 +62,7 @@ function rendreCaseLogigramme(item, hrefBase = '') {
       </div>
       <span class="logi-case-titre">${echapperHtml(item.intitule)}</span>
       <span class="logi-case-role">
-        <span class="logi-role-pastille" style="background-color: ${echapperHtml(item.couleurPrincipale)};" aria-hidden="true"></span>
+        <span class="logi-role-pastille" data-teinte="${echapperHtml(item.rolePrincipal)}" aria-hidden="true"></span>
         <span>${echapperHtml(nomsRoles)}</span>
       </span>
     </a>
@@ -82,7 +82,7 @@ function rendreFlecheTransition(transition) {
 
   return `
     <div
-      class="logi-fleche${transition.changementDeRole ? ' est-relais' : ''}"
+      class="logi-fleche"
       aria-hidden="true"
     >
       ${etiquetteRelais}
@@ -130,9 +130,9 @@ export function monterLogigramme(conteneur, idPhase, conteneurSommaire = null) {
           href="#etape-${item.numero}"
           class="logi-sommaire-lien"
           data-sommaire-etape="${item.numero}"
-          style="--couleur-case-role: ${echapperHtml(item.couleurPrincipale)};"
+          data-teinte="${echapperHtml(item.rolePrincipal)}"
         >
-          <span class="logi-sommaire-dot" style="background-color: ${echapperHtml(item.couleurPrincipale)};" aria-hidden="true"></span>
+          <span class="logi-sommaire-dot" data-teinte="${echapperHtml(item.rolePrincipal)}" aria-hidden="true"></span>
           ${item.estPointDeControle ? '<span class="losange" aria-hidden="true"></span>' : ''}
           <span class="logi-sommaire-num">${item.numero}.</span>
           <span class="logi-sommaire-nom">${echapperHtml(item.intitule)}</span>
@@ -230,7 +230,6 @@ export function surlignerRoleLogigramme(conteneur, numerosEtapes = []) {
   }
   const ensemble = new Set(numerosEtapes.map(Number));
   const filtreActif = ensemble.size > 0;
-  conteneur.classList.toggle('logi-role-filtre', filtreActif);
 
   conteneur.querySelectorAll('[data-logi-etape], [data-sommaire-etape]').forEach((el) => {
     const num = Number(el.dataset.logiEtape ?? el.dataset.sommaireEtape);
@@ -250,7 +249,12 @@ export function monterLogigrammeComplet(conteneur) {
     return;
   }
 
-  const rangeesHtml = phasesPrincipales()
+  const phases = phasesPrincipales();
+  const choix = phases.map(({ numero, nom }) => `
+    <button type="button" class="navigation-phase-${numero}" data-choix-phase="${numero}"
+      aria-pressed="${numero === 1}">${numero}. ${echapperHtml(nom)}</button>
+  `).join('');
+  const rangeesHtml = phases
     .map((phase) => {
       const modele = construireRangeeLogigramme(phase.id);
       if (!modele) {
@@ -286,5 +290,7 @@ export function monterLogigrammeComplet(conteneur) {
     })
     .join('');
 
-  conteneur.innerHTML = `<div class="logi-complet-empilement" data-anim-schema="logigramme-complet">${rangeesHtml}</div>`;
+  conteneur.innerHTML = `
+    <div class="logi-choix" role="group" aria-label="Phases du logigramme">${choix}</div>
+    <div class="logi-complet-empilement" data-anim-schema="logigramme-complet">${rangeesHtml}</div>`;
 }

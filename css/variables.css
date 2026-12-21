@@ -3,8 +3,7 @@
  *  VARIABLES CSS — GPS DE LA MODULARISATION INNOPIA
  * ============================================================================
  *  Centralise toutes les valeurs de design : palette WCAG AA vérifiée par
- *  test, cinq couleurs de phases distinctes de l'orange d'alerte et des
- *  pastels des rôles, échelle typographique affirmée, ombres en couches,
+ *  test, cinq couleurs de phase, fonds et traits des rôles, échelle typographique affirmée, ombres en couches,
  *  fonds de section alternés et durées d'animation.
  */
 
@@ -24,66 +23,94 @@
   --couleur-texte-secondaire: #4E4E60;
   --couleur-fond-page: #F8F8FC;
   --couleur-surface: #FFFFFF;
-  --couleur-surface-teintee: #F1F1FA;
-  --couleur-fond-sombre: #191929;
+  --couleur-surface-teintee: #EDEFF5;
+  --couleur-fond-sombre: #3730A3;
+  --couleur-surface-sombre: #312E81;
   --couleur-texte-sur-sombre: #F8F8FC;
-  --couleur-texte-secondaire-sombre: #C9C9DF;
-  --couleur-lien-sur-sombre: #C7D2FE;
-  --couleur-bordure-sombre: #2E2E48;
+  --couleur-texte-secondaire-sombre: #F8F8FC;
+  --couleur-lien-sur-sombre: #EFEFFE;
+  --couleur-indigo-sur-sombre: #818CF8;
+  --couleur-bordure-sombre: #818CF8;
   --couleur-bordure: #E2E2EE;
-  --couleur-bordure-forte: #C7C7DA;
+  --couleur-bordure-forte: #7A7A94;
 
   /* États */
-  --couleur-succes-texte: #166534;
+  --couleur-succes-texte: #155F34;
   --couleur-succes-fond: #F0FDF4;
   --couleur-erreur-texte: #991B1B;
   --couleur-erreur-fond: #FEF2F2;
 
-  /* Cinq teintes de phases (franches, distinctes entre elles, des pastels et de l'orange) */
-  --phase-1: #4F46E5;
-  --phase-1-texte: #3730A3;
-  --phase-1-fond: #EEF0FF;
+  --itineraire-1: #4F46E5;
+  --itineraire-2: #756400;
+  --itineraire-3: #8E3B46;
 
-  --phase-2: #0D9488;
-  --phase-2-texte: #0F665E;
-  --phase-2-fond: #EBFAF8;
+  /* Tracé, texte sur fond clair, aplat et tracé sur fond sombre. */
+  --phase-1: #2563EB;
+  --phase-1-texte: #1D4ED8;
+  --phase-1-fond: #E8EFFE;
+  --phase-1-sur-sombre: #93B4FB;
+  --phase-2: #047857;
+  --phase-2-texte: #047857;
+  --phase-2-fond: #E3F6EE;
+  --phase-2-sur-sombre: #6EE7B7;
+  --phase-3: #C026D3;
+  --phase-3-texte: #A21CAF;
+  --phase-3-fond: #FAE8FC;
+  --phase-3-sur-sombre: #F0ABFC;
+  --phase-4: #E11D48;
+  --phase-4-texte: #BE123C;
+  --phase-4-fond: #FDE8EC;
+  --phase-4-sur-sombre: #FDA4AF;
+  --phase-5: #65A30D;
+  --phase-5-texte: #3F6212;
+  --phase-5-fond: #EEF5E0;
+  --phase-5-sur-sombre: #BEF264;
 
-  --phase-3: #0284C7;
-  --phase-3-texte: #075985;
-  --phase-3-fond: #EDF7FE;
-
-  --phase-4: #9333EA;
-  --phase-4-texte: #6B21A8;
-  --phase-4-fond: #F6EEFE;
-
-  --phase-5: #16A34A;
-  --phase-5-texte: #166534;
-  --phase-5-fond: #EDFDF3;
+  /* Carte de Normandie et illustrations. */
+  --carte-mer: #DCEBF5;
+  --carte-vagues: #BCD6EA;
+  --carte-terre: #F1E9D8;
+  --carte-contour: #D3C4A3;
+  --carte-limites: #A39B8C;
+  --carte-seine: #6FA6D2;
+  --schema-blocs: color-mix(in srgb, var(--phase-2) 24%, var(--couleur-fond-sombre));
+  --schema-modules: color-mix(in srgb, var(--phase-3) 18%, var(--couleur-fond-sombre));
+  --schema-module: color-mix(in srgb, var(--phase-2-texte) 70%, black); /* Libellé de l’exemple concret, contraste de 7:1. */
 
   /* Couleurs des 9 rôles (issues du logigramme officiel) */
-  --role-commanditaire: #CED4DB;
-  --role-pilote: #CFE4FF;
-  --role-ingenieur: #B8F5ED;
-  --role-expert: #E8E2C8;
-  --role-equipe: #DEDEFF;
-  --role-controleur: #FCFCCA;
-  --role-concepteur: #FFDDA6;
-  --role-lms: #FFD6F5;
-  --role-admin: #FFD9D9;
+  --role-commanditaire: #DCE1E8;
+  --role-commanditaire-trait: #475569;
+  --role-pilote: #D3E2F6;
+  --role-pilote-trait: #1F4E8C;
+  --role-ingenieur: #E3EEC6;
+  --role-ingenieur-trait: #4D6B12;
+  --role-expert: #EEE2CF;
+  --role-expert-trait: #7A5A36;
+  --role-equipe: #E7DEF6;
+  --role-equipe-trait: #6D4C9F;
+  --role-controleur: #FAF0B0;
+  --role-controleur-trait: #756400;
+  --role-concepteur: #CDEBDA;
+  --role-concepteur-trait: #1F6F4A;
+  --role-lms: #F9D5E6;
+  --role-lms-trait: #A3245E;
+  --role-admin: #F6D9DC;
+  --role-admin-trait: #8E3B46;
 
   /* Typographie et échelle affirmée */
   --police-texte: 'Source Sans 3', system-ui, -apple-system, sans-serif;
   --police-titre: 'Source Serif 4', Georgia, serif;
-  --taille-hero: clamp(2.35rem, 4.2vw, 3.5rem);
-  --taille-h1-page: clamp(2rem, 3.4vw, 2.85rem);
-  --taille-h2: clamp(1.6rem, 2.5vw, 2.15rem);
-  --taille-h3: 1.28rem;
+  --taille-h1-accueil: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  --taille-h1-page: clamp(2.25rem, 1.8rem + 1.9vw, 3rem);
+  --taille-h2: clamp(1.8rem, 1.45rem + 1.4vw, 2.375rem);
+  --taille-h3: clamp(1.4375rem, 1.3rem + 0.6vw, 1.75rem);
+  --taille-h4: clamp(1.25rem, 1.2rem + 0.25vw, 1.375rem);
   --taille-chapeau: clamp(1.125rem, 1.05rem + 0.35vw, 1.32rem);
   --taille-texte: clamp(1.0625rem, 0.95rem + 0.3vw, 1.1875rem); /* 17 px sur petit écran, ~19 px à 1920 px */
   --taille-petit: 1.0625rem; /* 17 px minimum pour tout texte courant ou secondaire */
   --taille-badge: 0.9rem; /* 14,4 px : réservé uniquement aux badges et sur-titres en majuscules */
   --interligne-texte: 1.62;
-  --largeur-ligne-max: 72ch; /* environ 72 caractères par ligne */
+  --largeur-ligne-max: 59ch; /* Environ 70 caractères en Source Sans 3, espaces compris. */
 
   /* Espacements */
   --espace-xs: 0.25rem;
@@ -91,13 +118,14 @@
   --espace-m: 1rem;
   --espace-l: 1.5rem;
   --espace-xl: 2.5rem;
-  --espace-xxl: 4.5rem;
+  --espace-xxl: 2.75rem;
 
   /* Rayons et ombres en couches douces */
   --rayon-s: 0.5rem;
   --rayon-m: 0.875rem;
   --rayon-l: 1.25rem;
   --rayon-pilule: 9999px;
+  --ombre-scene: 0 8px 7px rgba(25, 25, 41, 0.18);
   --ombre-carte: 0 1px 2px rgba(25, 25, 41, 0.05), 0 6px 18px rgba(25, 25, 41, 0.06);
   --ombre-elevee: 0 2px 6px rgba(25, 25, 41, 0.06), 0 16px 36px rgba(25, 25, 41, 0.10);
   --ombre-survol: 0 4px 10px rgba(79, 70, 229, 0.08), 0 14px 30px rgba(79, 70, 229, 0.14);
@@ -109,6 +137,7 @@
 
   /* Mise en page */
   --largeur-conteneur: 75rem; /* 1200 px sous 1600 px */
+  --hauteur-min-accueil-bureau: 80dvh;
 }
 
 /* Grands écrans (≥ 1600 px) : conteneur commun élargi jusqu'à 1760 px avec marges ≥ 64 px */
@@ -116,4 +145,115 @@
   :root {
     --largeur-conteneur: min(1760px, calc(100vw - 192px));
   }
+}
+
+.navigation-phase-1, .route-arret-phase-1, .quiz-phase-1,
+.logi-scene[data-phase="1"], [data-logi-complet-phase="1"],
+body[data-phase="cadrer"], .domino-etape[data-phase="1"],
+.couloir-plan [data-phase="1"] {
+  --trace-phase: var(--phase-1);
+  --texte-phase: var(--phase-1-texte);
+  --fond-phase: var(--phase-1-fond);
+}
+.navigation-phase-2, .route-arret-phase-2, .quiz-phase-2,
+.logi-scene[data-phase="2"], [data-logi-complet-phase="2"],
+body[data-phase="concevoir"], .domino-etape[data-phase="2"],
+.couloir-plan [data-phase="2"] {
+  --trace-phase: var(--phase-2);
+  --texte-phase: var(--phase-2-texte);
+  --fond-phase: var(--phase-2-fond);
+}
+.navigation-phase-3, .route-arret-phase-3, .quiz-phase-3,
+.logi-scene[data-phase="3"], [data-logi-complet-phase="3"],
+body[data-phase="identifier"], .domino-etape[data-phase="3"],
+.couloir-plan [data-phase="3"] {
+  --trace-phase: var(--phase-3);
+  --texte-phase: var(--phase-3-texte);
+  --fond-phase: var(--phase-3-fond);
+}
+.navigation-phase-4, .route-arret-phase-4, .quiz-phase-4,
+.logi-scene[data-phase="4"], [data-logi-complet-phase="4"],
+body[data-phase="produire"], .domino-etape[data-phase="4"],
+.couloir-plan [data-phase="4"] {
+  --trace-phase: var(--phase-4);
+  --texte-phase: var(--phase-4-texte);
+  --fond-phase: var(--phase-4-fond);
+}
+.navigation-phase-5, .route-arret-phase-5, .quiz-phase-5,
+.logi-scene[data-phase="5"], [data-logi-complet-phase="5"],
+body[data-phase="integrer"], .domino-etape[data-phase="5"],
+.couloir-plan [data-phase="5"] {
+  --trace-phase: var(--phase-5);
+  --texte-phase: var(--phase-5-texte);
+  --fond-phase: var(--phase-5-fond);
+}
+
+/* Une même paire de couleurs dans les badges, tableaux, fiches et SVG. */
+[data-teinte="commanditaire"] {
+  --couleur-case-role: var(--role-commanditaire);
+  --trait-role: var(--role-commanditaire-trait);
+}
+[data-teinte="pilote"] {
+  --couleur-case-role: var(--role-pilote);
+  --trait-role: var(--role-pilote-trait);
+}
+[data-teinte="ingenieur"] {
+  --couleur-case-role: var(--role-ingenieur);
+  --trait-role: var(--role-ingenieur-trait);
+}
+[data-teinte="expert"] {
+  --couleur-case-role: var(--role-expert);
+  --trait-role: var(--role-expert-trait);
+}
+[data-teinte="equipe"] {
+  --couleur-case-role: var(--role-equipe);
+  --trait-role: var(--role-equipe-trait);
+}
+[data-teinte="controleur"] {
+  --couleur-case-role: var(--role-controleur);
+  --trait-role: var(--role-controleur-trait);
+}
+[data-teinte="concepteur"] {
+  --couleur-case-role: var(--role-concepteur);
+  --trait-role: var(--role-concepteur-trait);
+}
+[data-teinte="lms"] {
+  --couleur-case-role: var(--role-lms);
+  --trait-role: var(--role-lms-trait);
+}
+[data-teinte="admin"] {
+  --couleur-case-role: var(--role-admin);
+  --trait-role: var(--role-admin-trait);
+}
+
+.badge-role[data-teinte], .mod-grille td[data-teinte] {
+  background: var(--couleur-case-role, var(--couleur-surface));
+  color: var(--couleur-encre);
+  border: 2px solid var(--trait-role, var(--couleur-bordure-forte));
+}
+
+.logi-role-pastille[data-teinte], .logi-sommaire-dot[data-teinte] {
+  background: var(--trait-role);
+}
+
+/* Niveaux pédagogiques communs à la structure importée et au schéma RNCP. */
+.exemple-structure li:nth-child(1), .rncp-blocs {
+  --trait: var(--phase-1);
+  --fond: var(--phase-1-fond);
+  --titre: var(--phase-1-texte);
+}
+.exemple-structure li:nth-child(2), .rncp-modules {
+  --trait: var(--phase-2);
+  --fond: var(--phase-2-fond);
+  --titre: var(--schema-module);
+}
+.exemple-structure li:nth-child(3), .rncp-objectifs {
+  --trait: var(--phase-3);
+  --fond: var(--phase-3-fond);
+  --titre: var(--phase-3-texte);
+}
+.exemple-structure li:nth-child(4), .rncp-modalites {
+  --trait: var(--phase-4);
+  --fond: var(--phase-4-fond);
+  --titre: var(--phase-4-texte);
 }

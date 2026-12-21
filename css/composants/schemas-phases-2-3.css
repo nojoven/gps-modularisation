@@ -14,7 +14,6 @@
   border: 1px solid var(--couleur-bordure);
   border-radius: var(--rayon-l);
   padding: var(--espace-xl);
-  box-shadow: var(--ombre-carte);
 }
 
 .schema-bloc-entete {
@@ -43,7 +42,7 @@
   flex-shrink: 0;
 }
 
-/* Phase 2 — Concevoir : 4 niveaux + tableau de modularisation feuille par feuille */
+/* Phase 2 — Concevoir : 4 niveaux */
 .schema-niveaux-grille {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
@@ -58,7 +57,7 @@
   padding: var(--espace-m);
   border-radius: var(--rayon-m);
   background: var(--phase-2-fond);
-  border: 1.5px solid rgba(13, 148, 136, 0.25);
+  border: 1.5px solid var(--phase-2);
 }
 
 .schema-niveau-rang {
@@ -71,7 +70,7 @@
 
 .schema-niveau-titre {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: var(--taille-h4);
   color: var(--couleur-encre);
 }
 
@@ -89,62 +88,6 @@
   color: var(--phase-2-texte);
 }
 
-.tableau-feuilles-liste {
-  display: grid;
-  gap: var(--espace-s);
-  margin: 0;
-  padding: 0;
-}
-
-.tableau-feuille-item {
-  display: grid;
-  grid-template-columns: minmax(14rem, 19rem) minmax(0, 1fr);
-  gap: var(--espace-m);
-  align-items: center;
-  padding: var(--espace-m) var(--espace-l);
-  border-radius: var(--rayon-m);
-  background: var(--couleur-fond-page);
-  border: 1px solid var(--couleur-bordure);
-  border-left: 5px solid var(--phase-2);
-}
-
-.tableau-feuille-item.est-controle {
-  background: var(--couleur-orange-fond);
-  border-color: rgba(241, 113, 39, 0.4);
-  border-left-color: var(--couleur-orange-picto);
-}
-
-.tableau-feuille-item.est-hors-phase {
-  border-left-color: var(--couleur-bordure-forte);
-  background: var(--couleur-surface);
-}
-
-.tableau-feuille-onglet {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--espace-xs);
-}
-
-.tableau-feuille-etape {
-  font-size: var(--taille-texte);
-  font-weight: 700;
-  color: var(--couleur-encre);
-}
-
-.tableau-feuille-nom {
-  margin: 0 0 0.2rem;
-  font-size: 1.08rem;
-  font-weight: 700;
-  color: var(--couleur-encre);
-}
-
-.tableau-feuille-detail {
-  margin: 0;
-  font-size: var(--taille-texte);
-  color: var(--couleur-texte-secondaire);
-}
-
 /* Phase 3 — Identifier : arborescence RESSOURCES + tri */
 .arbo-ressources {
   display: grid;
@@ -158,12 +101,12 @@
   border-radius: var(--rayon-m);
   text-align: center;
   background: var(--phase-3-fond);
-  border: 1.5px solid rgba(2, 132, 199, 0.3);
+  border: 1.5px solid var(--phase-3);
 }
 
 .arbo-racine {
-  background: var(--couleur-indigo-survol);
-  border-color: var(--couleur-indigo);
+  background: var(--couleur-surface);
+  border-width: 3px;
 }
 
 .arbo-etiquette {
@@ -171,10 +114,10 @@
   margin-bottom: 0.25rem;
   padding: 0.14rem 0.6rem;
   border-radius: var(--rayon-pilule);
-  background: var(--couleur-surface);
+  background: var(--phase-3-texte);
   font-size: 0.88rem;
   font-weight: 700;
-  color: var(--phase-3-texte);
+  color: var(--couleur-surface);
 }
 
 .arbo-noeud strong {
@@ -204,13 +147,12 @@
 .arbo-branche {
   padding: var(--espace-l);
   border-radius: var(--rayon-m);
-  background: var(--couleur-fond-page);
-  border: 1.5px solid var(--couleur-bordure);
+  background: var(--phase-3-fond);
+  border: 1.5px solid var(--phase-3);
 }
 
 .arbo-branche-distanciel {
-  border-color: rgba(2, 132, 199, 0.4);
-  background: var(--phase-3-fond);
+  border-style: dashed;
 }
 
 .arbo-branche strong {
@@ -235,8 +177,8 @@
 .arbo-feuille {
   padding: var(--espace-s) var(--espace-m);
   border-radius: var(--rayon-s);
-  background: var(--couleur-surface);
-  border: 1px solid var(--couleur-bordure-forte);
+  background: var(--phase-3-fond);
+  border: 2px solid var(--phase-3);
 }
 
 .arbo-feuille strong {
@@ -265,7 +207,7 @@
 .tri-entree h4,
 .tri-issue h4 {
   margin: var(--espace-xs) 0;
-  font-size: 1.18rem;
+  font-size: var(--taille-h4);
 }
 
 .tri-entree p,
@@ -284,25 +226,25 @@
 .tri-issue {
   padding: var(--espace-l);
   border-radius: var(--rayon-m);
-  border: 1.5px solid var(--couleur-bordure);
+  border: 1.5px solid var(--issue);
 }
 
 .tri-issue-valide {
-  background: var(--phase-5-fond);
-  border-color: rgba(22, 163, 74, 0.35);
+  background: var(--couleur-succes-fond);
+  --issue: var(--couleur-succes-texte);
 }
 
-.tri-issue-commande {
+.tri-issue-rejet {
   background: var(--phase-3-fond);
-  border-color: rgba(2, 132, 199, 0.35);
+  --issue: var(--phase-3-texte);
 }
 
 .tri-issue-etiquette {
   display: inline-block;
   padding: 0.16rem 0.65rem;
   border-radius: var(--rayon-pilule);
-  background: var(--couleur-surface);
+  background: var(--issue);
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--couleur-encre);
+  color: var(--couleur-surface);
 }

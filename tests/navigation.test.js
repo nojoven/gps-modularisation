@@ -72,7 +72,7 @@ test('etapeParNumero et phaseDeLEtape gèrent nombres, chaînes et cas invalides
   assert.equal(phaseDeLEtape(99), null);
 });
 
-test('urlDeLaPhase construit les URL des 6 pages et les ancres d’étape', () => {
+test('urlDeLaPhase construit les URL des phases et les ancres d’étape (site en 8 pages)', () => {
   assert.equal(URLS_PHASES.cadrer, 'phase-1-cadrer.html');
   assert.equal(urlDeLaPhase('concevoir'), 'phase-2-concevoir.html');
   assert.equal(urlDeLaPhase('concevoir', 5), 'phase-2-concevoir.html#etape-5');
@@ -83,7 +83,7 @@ test('urlDeLaPhase construit les URL des 6 pages et les ancres d’étape', () =
 
 test('roleParId retrouve les rôles officiels et les destinataires collectifs', () => {
   assert.equal(roleParId('pilote')?.libelle, 'Pilote de programme');
-  assert.equal(roleParId('pilote')?.couleur, '#CFE4FF');
+  assert.equal(roleParId('pilote')?.couleur, '#D3E2F6');
   assert.equal(roleParId('equipe-projet')?.libelle, 'Équipe projet (au complet)');
   assert.equal(roleParId('inconnu'), null);
 });

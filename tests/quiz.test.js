@@ -65,8 +65,7 @@ test('preparerPartie filtre par phase et compose correctement le quiz de toute l
   assert.ok(partieCadrer.questions.every((q) => q.phase === 'cadrer'));
 
   const partieComplete = preparerPartie('toute-la-route', { alea });
-  const nbGenerales = QUESTIONS.filter((q) => q.phase === 'general').length;
-  assert.equal(partieComplete.questions.length, nbGenerales + 5 * 2);
+  assert.equal(partieComplete.questions.length, 13);
 });
 
 test('estReussi applique strictement le seuil de 80 % : 79 % échoue, 80 % réussit', () => {
@@ -118,6 +117,8 @@ test('extraireLienEtape renvoie un lien valide pour chacune des questions de la 
   }
   const qEtape5 = QUESTIONS.find((q) => q.id === 's-expert-silence');
   assert.equal(extraireLienEtape(qEtape5).href, 'phase-2-concevoir.html#etape-5');
+  const qGenerale = QUESTIONS.find((q) => q.id === 'g-ordre-phases');
+  assert.equal(extraireLienEtape(qGenerale).href, 'modularisation.html#route-et-role');
 });
 
 test('meilleur score est mémorisé et ne régresse jamais (stockage injectable)', () => {

@@ -70,7 +70,10 @@ test('effacerProgression supprime progression, scores et rôle mais préserve an
   ecrireJSON(CLES_STOCKAGE.meilleursScores, { cadrer: 100 }, mem);
   ecrireJSON(CLES_STOCKAGE.roleChoisi, 'pilote', mem);
 
-  assert.equal(effacerProgression(mem), true);
+  const session = creerStockageMemoire();
+  ecrireJSON(CLES_STOCKAGE.roleChoisi, 'expert', session);
+  assert.equal(effacerProgression(mem, session), true);
+  assert.equal(session.getItem(CLES_STOCKAGE.roleChoisi), null);
   assert.equal(lireJSON(CLES_STOCKAGE.progression, null, mem), null);
   assert.equal(lireJSON(CLES_STOCKAGE.meilleursScores, null, mem), null);
   assert.equal(lireJSON(CLES_STOCKAGE.roleChoisi, null, mem), null);

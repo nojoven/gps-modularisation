@@ -1,0 +1,148 @@
+/** Vue d'ensemble — route, couloirs et dossier transmis. */
+.couloir-entete,
+.couloir-commandes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+}
+
+.couloir-entete {
+  justify-content: space-between;
+  margin-bottom: var(--espace-m);
+}
+
+.couloir-entete h2 { margin: 0; }
+
+.couloir-commandes .bouton {
+  padding: var(--espace-s) var(--espace-m);
+  min-height: 44px;
+  font-size: var(--taille-petit);
+}
+
+.couloir-commandes button:disabled { cursor: not-allowed; }
+
+.couloir-panneau,
+.couloir-liste li {
+  background: var(--couleur-surface);
+  border-radius: var(--rayon-m);
+  box-shadow: var(--ombre-carte);
+  padding: var(--espace-m);
+}
+
+.couloir-plan {
+  display: block;
+  width: 100%;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--couleur-encre);
+}
+
+.couloir-plan [data-ligne] text,
+.couloir-plan [data-bloc] text { fill: currentColor; }
+.couloir-plan .couloir-moi { display: none; }
+.couloir-plan .choisi .couloir-moi { display: block; font-size: 18px; }
+.couloir-plan .choisi text:first-of-type { transform: translateY(-9px); }
+.couloir-plan .choisi rect { stroke: var(--trait-role); stroke-width: 3; }
+.couloir-plan .recoit rect { stroke: var(--trait-role); stroke-width: 4; stroke-dasharray: 9 4; }
+.couloir-reception { display: none; fill: none; stroke: var(--trait-role); stroke-width: 4; }
+.recoit .couloir-reception { display: block; }
+
+.couloir-axe,
+.couloir-traces {
+  fill: none;
+  stroke: var(--couleur-texte-secondaire);
+  stroke-width: 2;
+}
+
+.couloir-traces .choisi {
+  stroke: var(--trait-role);
+  stroke-width: 4;
+}
+
+.couloir-plan [data-bloc] rect {
+  fill: var(--fond-phase);
+  stroke: var(--texte-phase);
+  stroke-width: 1.5;
+}
+
+.couloir-controle {
+  fill: var(--couleur-orange-fond);
+  stroke: var(--couleur-orange-texte);
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.couloir-plan .actif .couloir-controle { fill: var(--couleur-orange-picto); }
+.couloir-dossier { stroke: var(--couleur-surface); stroke-width: 1.5; fill: var(--couleur-indigo); stroke-linejoin: round; }
+
+.couloir-plan .actif rect,
+.couloir-plan .actif .couloir-controle { stroke-width: 4; }
+.couloir-arrivee {
+  color: var(--couleur-surface);
+  background: var(--trait-role);
+  padding: 0 var(--espace-s);
+  border-radius: var(--rayon-s);
+}
+/* Si toute l’équipe reçoit le dossier, aucune personne ne la représente seule. */
+.couloir-liste .recoit [data-passe] { outline: 2px dashed var(--trait-role, var(--couleur-texte-secondaire)); }
+
+.couloir-fiche {
+  margin-top: var(--espace-s);
+  padding: var(--espace-s) var(--espace-m);
+  background: var(--couleur-case-role, var(--couleur-surface));
+  border: 2px solid var(--trait-role, transparent);
+  border-radius: var(--rayon-s);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-xs) var(--espace-l);
+  line-height: 1.4;
+}
+
+.couloir-fiche > strong:first-child { color: var(--couleur-encre); }
+.couloir-note { color: var(--couleur-orange-texte); background-color: var(--couleur-orange-fond); font-weight: 700; }
+.couloir-note .losange { display: inline-block; }
+#couloirs .badge-role.choisi { outline: 2px solid var(--trait-role); outline-offset: 2px; }
+#couloirs [data-passe].choisi { text-decoration: underline; text-underline-offset: 3px; }
+
+.couloir-ordre,
+.couloir-suivi {
+  max-width: none;
+  margin: var(--espace-s) 0 0;
+  line-height: 1.4;
+}
+
+.couloir-suivi { font-weight: 700; color: var(--couleur-encre); }
+.couloir-liste { display: none; }
+
+@media (width < 1100px) {
+  .couloir-plan { display: none; }
+  .couloir-commandes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .couloir-commandes .bouton { padding: var(--espace-s); white-space: normal; }
+  .couloir-panneau { padding: var(--espace-s); }
+  .couloir-fiche { margin: 0; display: grid; }
+  .couloir-liste {
+    display: grid;
+    padding: 0;
+    gap: var(--espace-m);
+    list-style: none;
+  }
+  .couloir-liste li { display: grid; gap: var(--espace-xs); }
+  .couloir-liste .actif { outline: 3px solid var(--couleur-indigo); }
+  .couloir-liste h3 { margin: 0; color: var(--couleur-encre); }
+  .couloir-liste .actif > strong:first-of-type::before {
+    content: "";
+    display: inline-block;
+    width: 1.2em;
+    height: 1em;
+    margin-right: var(--espace-s);
+    background: var(--couleur-indigo);
+    clip-path: polygon(0 0, 40% 0, 50% 20%, 100% 20%, 100% 100%, 0 100%);
+  }
+  .couloir-liste summary { cursor: pointer; color: var(--couleur-indigo-fonce); font-weight: 700; }
+  .couloir-liste details span { display: block; }
+}

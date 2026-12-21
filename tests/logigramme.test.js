@@ -16,6 +16,10 @@ import {
   nettoyerTexteEtape
 } from '../js/logique/logigramme.js';
 import { ROLES } from '../donnees/processus.js';
+import { ETAPES, PHASES } from '../donnees/processus.js';
+import { QUI_FAIT_QUOI } from '../donnees/kit.js';
+import { VALIDATION_PAR_ETAPE } from '../donnees/responsabilites.js';
+import { rendreEtapesEclatees } from '../js/vues/phase-etapes.js';
 
 describe('Logigramme — reconstruction des cinq phases', () => {
   it('reconstruit les 5 phases principales dans le bon ordre avec les bonnes plages', () => {
@@ -75,7 +79,7 @@ describe('Logigramme — reconstruction des cinq phases', () => {
     const etape17 = produire.cases.find((c) => c.numero === 17);
     assert.ok(etape17);
     assert.equal(etape17.couleurPrincipale, couleursParId.get('lms'));
-    assert.equal(etape17.couleurPrincipale, '#FFD6F5');
+    assert.equal(etape17.couleurPrincipale, '#F9D5E6');
   });
 
   it('n’active la revue de validation (3 réponses) qu’aux postes 5, 8, 11, 15 et 20, pas au poste 18', () => {
@@ -137,11 +141,90 @@ describe('Postes de contrôle — trois réponses et demi-tour sur refus', () =>
       'Validé avec réserves : les réserves sont listées par écrit.'
     );
     assert.equal(refuse.declencheDemiTour, true);
-    assert.equal(refuse.etapeRetour, 4);
+    assert.equal(refuse.etapeRetour, null);
 
     // Aucun statut ne contourne jamais le poste de contrôle
     for (const s of statuts) {
       assert.equal(s.contourneControle, false);
     }
+  });
+});
+
+describe('Fiches d’étape et relais vers la phase suivante', () => {
+  const sections = PHASES.map(phase => rendreEtapesEclatees(construireRangeeLogigramme(phase.id)));
+  const fiches = sections.flatMap(html => [...html.matchAll(/<article\s+id="etape-(\d+)"[^>]*>(.*?)<\/article>/gs)]);
+
+  function texte(html) {
+    return html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function libelles(etape) {
+    return etape.porteurs.map(id => ROLES.find(role => role.id === id).libelle);
+  }
+
+  function livrable(numero) {
+    return QUI_FAIT_QUOI.find(ligne => ligne.etape === numero).livrable;
+  }
+
+  it('indique la provenance du travail sur les vingt fiches, dans l’ordre des porteurs', () => {
+    assert.equal(fiches.length, 20);
+    assert.deepEqual(fiches.map(([, numero]) => Number(numero)), ETAPES.map(e => e.numero));
+    for (const [, numero, html] of fiches) {
+      const n = Number(numero);
+      const precedente = ETAPES.find(e => e.numero === n - 1);
+      const attendu = n === 1 ? 'Point de départ du processus'
+        : [3, 9].includes(n) ? "Même porteur que l'étape précédente"
+        : `${libelles(precedente).join(' et ')} — ${livrable(n - 1)}`;
+      const pieces = [...html.matchAll(/class="etape-piece etape-piece-reception"[^>]*>(.*?)<\/div>/gs)];
+      assert.equal(pieces.length, 1);
+      assert.equal(texte(pieces[0][1]), 'Reçoit la main de ' + attendu, 'Étape ' + n);
+    }
+  });
+
+  it('rend dix-neuf validations conformes à la table et aucune pièce vide à l’étape 16', () => {
+    let nombre = 0;
+    for (const [, numero, html] of fiches) {
+      const validation = VALIDATION_PAR_ETAPE[numero];
+      const pieces = [...html.matchAll(/class="etape-piece etape-piece-validation"[^>]*>(.*?)<\/div>/gs)];
+      if (numero === '16') {
+        assert.equal(validation, null);
+        assert.equal(pieces.length, 0);
+        assert.doesNotMatch(html, /Qui valide ce travail|à confirmer/i);
+        assert.equal(html.match(/data-etape-piece/g).length, 7);
+        continue;
+      }
+      const etape = ETAPES.find(e => e.numero === Number(numero));
+      const attendu = etape.estPointDeControle
+        ? 'Cette étape est elle-même un poste de contrôle.'
+        : validation.texte;
+      assert.equal(pieces.length, 1);
+      assert.equal(texte(pieces[0][1]), 'Qui valide ce travail ' + attendu, 'Étape ' + numero);
+      nombre++;
+    }
+    assert.equal(nombre, 19);
+  });
+
+  it('termine les quatre premières sections par le relais et le lien vers la fiche suivante', () => {
+    const passages = [
+      [3, 4, 'phase-2-concevoir.html'], [8, 9, 'phase-3-identifier.html'],
+      [12, 13, 'phase-4-produire.html'], [17, 18, 'phase-5-integrer.html']
+    ];
+    for (const [index, [de, vers, page]] of passages.entries()) {
+      const html = sections[index];
+      const fin = html.slice(html.lastIndexOf('</article>') + '</article>'.length);
+      assert.equal(html.match(/class="relais-bloc relais-final"/g).length, 1);
+      assert.ok(fin.includes(`data-relais-transition="${de}-${vers}"`));
+      assert.ok(fin.includes(`href="${page}#etape-${vers}"`));
+      assert.ok(sections[index + 1].includes(`id="etape-${vers}"`));
+      assert.ok(texte(fin).includes(livrable(de)));
+      const extremites = fin.split('<div class="relais-extremite">').slice(1);
+      assert.equal(extremites.length, 2);
+      for (const [cote, numero] of [de, vers].entries()) {
+        const badges = [...extremites[cote].matchAll(/<span class="badge-role"[^>]*>(.*?)<\/span>/gs)];
+        assert.deepEqual(badges.map(m => texte(m[1])), libelles(ETAPES.find(e => e.numero === numero)));
+      }
+    }
+    assert.doesNotMatch(sections[4], /relais-final/);
+    assert.match(sections[4], /<\/article>\s*<\/div>$/);
   });
 });

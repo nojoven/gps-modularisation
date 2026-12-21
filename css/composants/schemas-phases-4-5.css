@@ -10,13 +10,13 @@
   padding: var(--espace-m) var(--espace-l);
   border-radius: var(--rayon-m);
   background: var(--phase-4-fond);
-  border: 1.5px solid rgba(147, 51, 234, 0.3);
+  border: 1.5px solid color-mix(in srgb, var(--phase-4) 30%, transparent);
 }
 
 .boucle-produire-entree h4,
 .boucle-noeud h4 {
   margin: var(--espace-xs) 0;
-  font-size: 1.15rem;
+  font-size: var(--taille-h4);
 }
 
 .boucle-produire-entree p,
@@ -30,21 +30,15 @@
   display: inline-block;
   padding: 0.16rem 0.65rem;
   border-radius: var(--rayon-pilule);
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--phase-4-texte);
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--couleur-encre);
+  color: var(--couleur-surface);
 }
 
 .boucle-produire-cadre {
   display: grid;
   gap: var(--espace-m);
-}
-
-.boucle-produire-svg {
-  display: block;
-  width: 100%;
-  height: 4.5rem;
 }
 
 .boucle-retour-legende {
@@ -60,16 +54,77 @@
 
 .boucle-produire-grille {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--espace-m);
+  --carte: minmax(0, 1fr);
+  grid-template-columns: var(--carte) 28px var(--carte) 112px var(--carte) 28px var(--carte);
+}
+
+.boucle-liaison {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4rem;
+}
+
+.boucle-fleche {
+  position: relative;
+  height: 3px;
+  color: var(--phase-4);
+  background: currentColor;
+}
+
+.boucle-fleche::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-block: 6px solid transparent;
+  border-left: 10px solid currentColor;
+}
+
+.boucle-commentaire { color: var(--couleur-orange-picto); }
+
+.boucle-commentaire span {
+  background: var(--couleur-surface);
+  position: absolute;
+  bottom: 8px;
+  width: 100%;
+  text-align: center;
+  color: var(--couleur-orange-texte);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+  .boucle-liaison {
+    flex-direction: row;
+    height: 40px;
+    gap: 40px;
+  }
+
+  .boucle-liaison:has(.boucle-commentaire) { padding-right: 90px; }
+  .boucle-fleche { width: 3px; height: 100%; }
+
+  .boucle-fleche::after {
+    inset: auto auto 0 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top: 10px solid currentColor;
+    border-bottom: 0;
+  }
+
+  .boucle-commentaire span {
+    left: 10px;
+    width: max-content;
+  }
 }
 
 .boucle-noeud {
-  padding: var(--espace-l);
+  overflow-wrap: anywhere;
+  padding: 12px;
   border-radius: var(--rayon-m);
-  background: var(--couleur-case-role, var(--couleur-fond-page));
-  border: 2px solid rgba(25, 25, 41, 0.16);
-  box-shadow: var(--ombre-carte);
+  background: var(--couleur-case-role, var(--phase-4-fond));
+  border: 2px solid var(--phase-4);
 }
 
 .boucle-noeud.est-controle {
@@ -78,7 +133,14 @@
 }
 
 .boucle-noeud.est-sortie {
-  border-color: var(--phase-4-texte);
+  background: var(--phase-4-fond);
+}
+
+.boucle-porteurs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+  margin-top: var(--espace-m);
 }
 
 /* Phase 5 — Intégrer : alignement des 3 codes + arrivée */
@@ -94,8 +156,8 @@
   gap: var(--espace-m);
   padding: var(--espace-m) var(--espace-l);
   border-radius: var(--rayon-m);
-  background: var(--couleur-fond-page);
-  border: 1px solid var(--couleur-bordure);
+  background: var(--phase-5-fond);
+  border: 1px solid var(--phase-5);
 }
 
 .alignement-etape {
@@ -110,10 +172,8 @@
 }
 
 .alignement-code-bloc {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   gap: var(--espace-s);
   padding: 0.65rem var(--espace-l);
   border-radius: var(--rayon-s);
@@ -122,13 +182,32 @@
 }
 
 .alignement-code-puce {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-s);
+  padding: 0.3rem;
+  background: var(--phase-5-texte);
+  border-radius: var(--rayon-pilule);
   font-family: var(--police-titre);
-  font-size: 1.08rem;
+  font-size: var(--taille-texte);
   font-weight: 700;
-  color: var(--phase-5-texte);
+  color: var(--couleur-surface);
 }
 
+.alignement-code-puce::before {
+  content: "";
+  flex: 0 0 0.8rem;
+  height: 0.8rem;
+  background: currentColor;
+}
+
+.code-bloc::before { border-radius: 0.1rem; }
+.code-module::before { border-radius: 50%; }
+.code-objectif::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
 .alignement-code-etat {
+  grid-column: 1 / -1;
   font-size: var(--taille-texte);
   color: var(--couleur-encre);
 }
@@ -146,7 +225,7 @@
 
 .alignement-arrivee h4 {
   margin: 0 0 0.25rem;
-  font-size: 1.2rem;
+  font-size: var(--taille-h4);
 }
 
 .alignement-arrivee p {
@@ -159,4 +238,65 @@
   max-width: 68ch;
   margin: 0;
   color: var(--couleur-encre);
+}
+
+/* Les deux badges de sortie suivent l’ordre des porteurs de l’étape 17. */
+.boucle-porteurs .badge-role:first-child { border: 2px solid var(--role-controleur-trait); }
+.boucle-porteurs .badge-role:last-child { border: 2px solid var(--role-lms-trait); }
+.boucle-noeud[data-teinte] { border: 2px solid var(--trait-role); }
+
+/* Les quatre niveaux, puis le parcours qui contourne le bloc acquis. */
+.exemple-mobile { display: none; }
+
+@media (width < 1100px) {
+  #exemple-concret .schema-svg { display: none; }
+  .exemple-mobile {
+    display: grid;
+    gap: var(--espace-s);
+    color: var(--couleur-texte-secondaire);
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  .exemple-mobile ol {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    gap: var(--espace-l);
+    list-style: none;
+    text-align: center;
+    color: var(--couleur-encre);
+  }
+  .exemple-mobile li {
+    position: relative;
+    display: grid;
+    align-content: center;
+    padding: var(--espace-xs);
+    border-radius: var(--rayon-m);
+  }
+  .exemple-structure li {
+    border: 2px solid var(--trait);
+    background: var(--fond);
+  }
+  .exemple-structure :is(strong, b) { color: var(--titre); }
+  .exemple-structure b {
+    position: absolute;
+    top: 100%;
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+  .exemple-mobile .exemple-parcours {
+    gap: var(--espace-xs);
+    border-left: 4px solid var(--phase-5);
+    padding-left: var(--espace-s);
+  }
+  .exemple-parcours li:nth-child(2) {
+    color: var(--couleur-texte-secondaire);
+    background: var(--couleur-fond-page);
+    border: 2px dashed var(--phase-5);
+  }
+  .exemple-parcours li:nth-child(3) { border: 2px solid var(--phase-1); }
+  .exemple-parcours li:nth-child(3) span { color: var(--phase-1-texte); }
+  .exemple-parcours li:nth-child(4) { border: 2px solid var(--phase-2); }
+  .exemple-parcours li:nth-child(4) span { color: var(--schema-module); }
+  .exemple-parcours li:last-child { color: var(--phase-5-texte); }
 }

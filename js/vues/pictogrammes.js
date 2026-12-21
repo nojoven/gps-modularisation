@@ -4,7 +4,7 @@
  * ============================================================================
  *  Pictogrammes au trait uniforme (stroke-width 1.85, extrémités arrondies) :
  *  un par phase (1 à 5), losange de contrôle, marqueur GPS, rôle, alerte,
- *  aide, quatre pictogrammes distincts pour « Ce qu'INNOPIA n'est pas » et
+ *  aide, trois pictogrammes distincts pour « Ce qu'INNOPIA n'est pas » et
  *  commandes d'interface.
  */
 
@@ -43,15 +43,6 @@ const TRACES_PICTOGRAMMES = Object.freeze({
   // Centre de formation / campus
   centre:
     '<path d="M4 20h16"/><path d="M6 20V8l6-4 6 4v12"/><path d="M10 20v-5h4v5"/><line x1="9.5" y1="10.5" x2="9.5" y2="10.6"/><line x1="14.5" y1="10.5" x2="14.5" y2="10.6"/>',
-  // Ce qu'INNOPIA n'est pas : 4 pictogrammes distincts
-  'mythe-label':
-    '<path d="M20.2 13.2l-7 7a2 2 0 0 1-2.8 0L3.5 13.3V4.5a1 1 0 0 1 1-1h8.8l6.9 6.9a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.1" fill="currentColor"/><line x1="4" y1="20" x2="20" y2="4"/>',
-  'mythe-hybride':
-    '<rect x="2.5" y="4.5" width="11.5" height="8" rx="1.5"/><line x1="5.8" y1="15.5" x2="10.8" y2="15.5"/><circle cx="17.8" cy="11.2" r="2.4"/><path d="M13.5 19.5a4.3 4.3 0 0 1 8.6 0"/>',
-  'mythe-duree':
-    '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>',
-  'mythe-organisation':
-    '<circle cx="12" cy="5.5" r="2.4"/><circle cx="5.5" cy="17.5" r="2.4"/><circle cx="18.5" cy="17.5" r="2.4"/><line x1="10.8" y1="7.7" x2="6.7" y2="15.3"/><line x1="13.2" y1="7.7" x2="17.3" y2="15.3"/><line x1="7.9" y1="17.5" x2="16.1" y2="17.5"/>',
   // Validation humaine / décision pédagogique
   humain:
     '<path d="M12 3l7 3v5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10V6l7-3z"/><polyline points="9 12.2 11.2 14.4 15.5 9.8"/>',
@@ -67,8 +58,6 @@ const TRACES_PICTOGRAMMES = Object.freeze({
     '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',
   lecture:
     '<polygon points="7 5 19 12 7 19 7 5"/>',
-  rejouer:
-    '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/>',
   passer:
     '<polygon points="5 5 14 12 5 19 5 5"/><line x1="18" y1="5" x2="18" y2="19"/>',
   menu:
@@ -80,7 +69,25 @@ const TRACES_PICTOGRAMMES = Object.freeze({
   'fleche-haut':
     '<line x1="12" y1="19" x2="12" y2="5"/><polyline points="6 11 12 5 18 11"/>',
   'fleche-bas':
-    '<line x1="12" y1="5" x2="12" y2="19"/><polyline points="6 13 12 19 18 13"/>'
+    '<line x1="12" y1="5" x2="12" y2="19"/><polyline points="6 13 12 19 18 13"/>',
+  // Quatre raisons de transformer une formation
+  'raison-acquis':
+    '<line x1="5" y1="19" x2="5" y2="14"/><line x1="10" y1="19" x2="10" y2="10"/><line x1="15" y1="19" x2="15" y2="6"/><polyline points="16.5 11.5 18.5 13.5 22 9"/>',
+  'raison-besoins':
+    '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><line x1="12" y1="2.5" x2="12" y2="5.5"/><line x1="12" y1="18.5" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5.5" y2="12"/><line x1="18.5" y1="12" x2="21.5" y2="12"/>',
+  'raison-mutualiser':
+    '<circle cx="8.5" cy="9" r="3.5"/><circle cx="15.5" cy="9" r="3.5"/><circle cx="12" cy="15.5" r="3.5"/>',
+  'raison-pratiques':
+    '<path d="M4 12h6"/><path d="M10 12c2.5 0 3.5-5 6.5-5H20"/><path d="M10 12c2.5 0 3.5 5 6.5 5H20"/><polyline points="17.5 4.5 20 7 17.5 9.5"/><polyline points="17.5 14.5 20 17 17.5 19.5"/>',
+  // États des modules dans l'animation du parcours adapté (forme + couleur)
+  'etat-suivre':
+    '<circle cx="12" cy="12" r="7.5"/><polyline points="10.5 8.5 14.5 12 10.5 15.5"/>',
+  'etat-acquis':
+    '<circle cx="12" cy="12" r="8"/><polyline points="8.5 12.2 11 14.8 16 9.5"/>',
+  'etat-renforcer':
+    '<polyline points="7 15 12 10 17 15"/><polyline points="7 10 12 5 17 10"/><line x1="6" y1="19" x2="18" y2="19"/>',
+  'etat-non-suivi':
+    '<path d="M4 15c2.5-6 13.5-6 16 0"/><polyline points="17 12.5 20 15 17.5 17.5"/><circle cx="12" cy="16" r="2.2"/>'
 });
 
 /**

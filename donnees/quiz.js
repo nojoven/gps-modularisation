@@ -33,15 +33,15 @@ export const QUESTIONS = [
       "Identifier, Cadrer, Concevoir, Intégrer, Produire"
     ],
     bonne: 0,
-    explication: "On cadre d'abord le projet, on conçoit ensuite l'architecture pédagogique, puis on identifie les ressources existantes avant de produire celles qui manquent, et l'on intègre enfin la formation dans l'appli INNOP'IA.",
+    explication: "On cadre d'abord le projet, on conçoit ensuite l'architecture pédagogique, puis on identifie les ressources existantes avant de produire celles qui manquent, et l'on intègre enfin la formation dans l'espace INNOPIA.",
     source: "Excel, feuille PROCESS, colonne PHASE ; logigramme"
   },
   {
     id: "g-nb-controles", phase: "general",
-    question: "Combien de points de contrôle jalonnent les vingt étapes jusqu'à la mise en exploitation ?",
+    question: "Combien de postes de contrôle jalonnent les vingt étapes jusqu'à la mise en exploitation ?",
     choix: ["Trois", "Quatre", "Six", "Huit"],
     bonne: 2,
-    explication: "Six points de contrôle : les étapes 5, 8, 11, 15, 18 et 20. Ce sont les losanges du logigramme.",
+    explication: "Six postes de contrôle : les étapes 5, 8, 11, 15, 18 et 20. Ce sont les losanges du logigramme.",
     source: "Excel (lignes ombrées) ; logigramme (losanges) ; kit §5"
   },
   {
@@ -56,20 +56,6 @@ export const QUESTIONS = [
     bonne: 0,
     explication: "À l'étape 20, après avoir vérifié le rendu et la codification unique, le pilote annonce la mise en exploitation au consortium (copie au commanditaire) via le modèle M9. Le processus de modularisation s'achève alors.",
     source: "Excel, étape 20 ; kit §8, modèle M9"
-  },
-
-  {
-    id: "g-rotation", phase: "general",
-    question: "Qu'est-ce qu'une rotation pour un apprenti ?",
-    choix: [
-      "Trois semaines : une semaine à l'école, deux semaines en entreprise",
-      "Une semaine à l'école, une semaine en entreprise",
-      "Un changement d'entreprise d'accueil",
-      "Un changement de formateur à chaque module"
-    ],
-    bonne: 0,
-    explication: "Une rotation dure trois semaines : une à l'école, deux en entreprise. Dans le tableau de modularisation, onglet « 4. ORDONNANCEMENT HORAIRE », chaque rotation s'appelle un « Stage ».",
-    source: "Définition de l'équipe INNOP'IA ; tableau de modularisation, onglet 4"
   },
 
   // --- Cadrer ---------------------------------------------------------------
@@ -88,7 +74,7 @@ export const QUESTIONS = [
       "La fiche de cadrage est complète et le dossier MOD est prêt",
       "La date d'ouverture de la formation est annoncée",
       "Les capsules numériques sont commandées",
-      "Le référentiel est importé dans l'appli INNOP'IA"
+      "Le référentiel est importé dans l'espace INNOPIA"
     ],
     bonne: 0,
     explication: "Le kit en fait la condition de démarrage de chaque filière : fiche de cadrage complète, dossier MOD prêt, chaque rôle attribué à une personne qui a accepté, et dates des validations 5, 8 et 11 posées dans les agendas.",
@@ -127,10 +113,10 @@ export const QUESTIONS = [
   },
   {
     id: "co-controle", phase: "concevoir",
-    question: "Parmi ces étapes de la phase Concevoir, laquelle est un point de contrôle ?",
+    question: "Parmi ces étapes de la phase Concevoir, laquelle est un poste de contrôle ?",
     choix: ["Étape 4 — Ingénierie de modularisation", "Étape 5 — Validation métier", "Étape 6 — Ingénierie pédagogique", "Étape 7 — Finalisation"],
     bonne: 1,
-    explication: "La validation métier (étape 5) est un point de contrôle. La phase Concevoir en compte un second : l'étape 8.",
+    explication: "La validation métier (étape 5) est un poste de contrôle. La phase Concevoir en compte un second : l'étape 8.",
     source: "Excel (lignes ombrées) ; logigramme"
   },
   {
@@ -169,7 +155,7 @@ export const QUESTIONS = [
     question: "Que se passe-t-il entre la validation qualité (étape 8) et la conception des ressources digitales (étape 13) ?",
     choix: [
       "On recense et on valide les ressources existantes, puis on commande ce qui manque",
-      "On importe la formation dans l'appli INNOP'IA",
+      "On importe la formation dans l'espace INNOPIA",
       "On organise la réunion de lancement",
       "Rien : la production démarre aussitôt"
     ],
@@ -203,9 +189,9 @@ export const QUESTIONS = [
   {
     id: "p-recettage", phase: "produire",
     question: "Qui relit et recette les ressources digitales produites ?",
-    choix: ["L'équipe pédagogique", "Le commanditaire", "L'administrateur pédagogique INNOP'IA", "Le pilote de programme"],
+    choix: ["L'équipe pédagogique", "Le commanditaire", "L'administrateur pédagogique INNOPIA", "Le pilote de programme"],
     bonne: 0,
-    explication: "À l'étape 15, point de contrôle, un référent par discipline vérifie la pertinence pédagogique, remplit la feuille 04 de la grille qualité et laisse ses commentaires dans le LMS.",
+    explication: "À l'étape 15, poste de contrôle, un référent par discipline vérifie la pertinence pédagogique, remplit la feuille 04 de la grille qualité et laisse ses commentaires dans le LMS.",
     source: "Excel, étape 15"
   },
 
@@ -221,10 +207,10 @@ export const QUESTIONS = [
   // --- Intégrer -------------------------------------------------------------
   {
     id: "in-admin", phase: "integrer",
-    question: "Qui administre le parcours dans l'appli INNOP'IA ?",
-    choix: ["L'administrateur pédagogique INNOP'IA", "Le gestionnaire LMS", "Le concepteur numérique", "L'ingénieur modularisation"],
+    question: "Qui administre le parcours dans l'espace INNOPIA ?",
+    choix: ["L'administrateur pédagogique INNOPIA", "Le gestionnaire LMS", "Le concepteur numérique", "L'ingénieur modularisation"],
     bonne: 0,
-    explication: "À l'étape 19, l'administrateur pédagogique INNOP'IA complète la feuille 6, l'importe et saisit le parcours de positionnement.",
+    explication: "À l'étape 19, l'administrateur pédagogique INNOPIA complète la feuille 6, l'importe et saisit le parcours de positionnement.",
     source: "Excel, étape 19"
   },
   {
@@ -289,7 +275,7 @@ export const QUESTIONS = [
       "Reporter le premier retard sur l'expert métier, faute de date pour la validation de l'étape 5",
       "Aucun : les dates se fixeront au fil de l'eau",
       "Devoir refaire la fiche de cadrage",
-      "Bloquer l'import dans l'appli INNOP'IA"
+      "Bloquer l'import dans l'espace INNOPIA"
     ],
     bonne: 0,
     explication: "Le kit cite cet écueil : finir sans dates de validation dans les agendas reporte le premier retard sur l'expert métier. Les dates des validations 5, 8 et 11 font partie des conditions de démarrage.",
@@ -352,12 +338,85 @@ export const QUESTIONS = [
     question: "Mise en situation. À l'import, plusieurs lignes sont en erreur parce que les codes des modules diffèrent entre le tableau et le LMS. Quelle parade le kit prévoit-il ?",
     choix: [
       "Appliquer la charte d'indexation dès l'étape 4, et la rappeler au lancement",
-      "Renommer les modules à la main dans l'appli INNOP'IA",
+      "Renommer les modules à la main dans l'espace INNOPIA",
       "Ignorer les lignes en erreur",
       "Refaire toute la phase Produire"
     ],
     bonne: 0,
     explication: "La codification divergente figure au registre des risques. La parade consiste à appliquer la charte d'indexation dès l'étape 4 et à la rappeler au lancement, car l'étape 20 vérifie que la codification est identique partout.",
     source: "Kit §9 et §4, règle 4"
+  },
+
+  // --- À qui de jouer ? -----------------------------------------------------
+  {
+    id: "s-relais-expert", phase: "concevoir",
+    question: "Mise en situation. Vous êtes expert métier et vous venez de valider les feuilles 2, 3 et 4 du tableau de modularisation. À qui passez-vous la main ?",
+    choix: ["À l'équipe pédagogique", "À l'ingénieur modularisation", "Au pilote de programme", "Au contrôleur qualité pédagogique"],
+    bonne: 0,
+    explication: "Après la validation métier (étape 5), l'équipe pédagogique prend le relais pour l'ingénierie pédagogique, à l'étape 6. L'ingénieur modularisation intervient de nouveau à l'étape 7, pour finaliser le tableau.",
+    source: "Excel, étape 5 ; kit §5, étape 5"
+  },
+  {
+    id: "s-relais-controleur", phase: "identifier",
+    question: "Mise en situation. Vous êtes contrôleur qualité pédagogique et toutes les ressources existantes transmises sont conformes. À qui passez-vous la main ?",
+    choix: ["Au pilote de programme", "Au concepteur numérique", "À l'équipe pédagogique", "Au gestionnaire LMS"],
+    bonne: 0,
+    explication: "À l'étape 11, le contrôleur qualité pédagogique passe la main au pilote de programme. Le pilote lance ensuite la commande de production auprès du concepteur numérique, à l'étape 12.",
+    source: "Excel, étape 11 ; kit §5, étape 11"
+  },
+  {
+    id: "p-brouillon", phase: "produire",
+    question: "Qui met les ressources produites en brouillon dans le LMS et demande leur recettage ?",
+    choix: ["Le gestionnaire LMS", "Le concepteur numérique", "L'équipe pédagogique", "Le contrôleur qualité pédagogique"],
+    bonne: 0,
+    explication: "À l'étape 14, le gestionnaire LMS met les capsules et non capsules à la disposition de l'équipe pédagogique, en mode brouillon. Il lui envoie aussi un mail pour demander le recettage.",
+    source: "Excel, étape 14 ; kit §5, étape 14"
+  },
+  {
+    id: "p-recette-croisee", phase: "produire",
+    question: "Avant la mise en brouillon dans le LMS, qui assure la recette croisée des ressources produites ?",
+    choix: ["Les concepteurs numériques", "L'équipe pédagogique", "Le contrôleur qualité pédagogique", "Le gestionnaire LMS"],
+    bonne: 0,
+    explication: "Le critère de sortie de l'étape 13 est une recette croisée entre concepteurs. Le recettage dans le LMS vient plus tard, à l'étape 15.",
+    source: "Kit §5, étape 13"
+  },
+  {
+    id: "in-cloture", phase: "integrer",
+    question: "Qui valide la fin de l'ingénierie et demande l'import de la formation dans l'espace INNOPIA ?",
+    choix: ["Le pilote de programme", "Le commanditaire", "L'ingénieur modularisation", "Le contrôleur qualité pédagogique"],
+    bonne: 0,
+    explication: "À l'étape 18, le pilote de programme valide la finalisation de la phase Ingénierie. Il écrit aussi à l'administrateur pédagogique INNOPIA pour que la formation puisse être importée.",
+    source: "Excel, étape 18 ; kit §5, étape 18"
+  },
+  {
+    id: "s-relais-import", phase: "integrer",
+    question: "Mise en situation. Vous êtes administrateur pédagogique INNOPIA. L'import est terminé sans ligne en erreur et le parcours de positionnement est saisi. À qui passez-vous la main ?",
+    choix: ["Au pilote de programme", "Au commanditaire", "Au gestionnaire LMS", "À l'équipe pédagogique"],
+    bonne: 0,
+    explication: "À l'étape 19, l'administrateur pédagogique INNOPIA passe la main au pilote de programme. Le pilote vérifie alors l'import, à l'étape 20, dernier poste de contrôle du processus.",
+    source: "Excel, étape 19 ; kit §5, étape 19"
+  },
+  {
+    id: "s-tableau-a-finaliser", phase: "general",
+    question: "Mise en situation. L'équipe pédagogique a rempli les feuilles modules, et le pilote de programme attend un tableau complet à valider. Qui doit agir maintenant ?",
+    choix: ["L'ingénieur modularisation", "L'expert métier", "L'équipe pédagogique", "Le contrôleur qualité pédagogique"],
+    bonne: 0,
+    explication: "À l'étape 7, l'ingénieur modularisation réajuste les feuilles 2 et 4 et s'assure que l'ensemble du fichier est complet et cohérent. Il passe ensuite la main au pilote de programme, qui valide à l'étape 8.",
+    source: "Excel, étape 7 ; kit §5, étape 7"
   }
 ];
+
+/** Composition du quiz de toute la route : 1 + 2 questions générales, puis 2 par phase, soit 13. */
+export const QUIZ_TOUTE_LA_ROUTE = Object.freeze({
+  toujours: Object.freeze(["g-ordre-phases"]),
+  generalesATirer: Object.freeze([
+    "g-nb-controles",
+    "g-fin-processus",
+    "g-silence",
+    "g-statuts",
+    "s-deux-versions",
+    "s-tableau-a-finaliser"
+  ]),
+  nombreGeneralesTirees: 2,
+  nombreParPhase: 2
+});
