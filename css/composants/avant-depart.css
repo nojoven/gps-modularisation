@@ -313,7 +313,7 @@
 }
 
 .avant-depart-video-mention {
-  font-size: var(--taille-petit);
+  font-size: var(--taille-mention-ia);
   color: var(--couleur-texte-secondaire);
 }
 

@@ -128,6 +128,7 @@ Utilise Source Serif 4 en gras et les cinq variables de `css/variables.css` sans
 
 - Compose le texte en Source Sans 3, avec `--taille-texte` de 17 à 19 px, `--taille-petit` à 17 px au moins, des chapeaux plus grands et des lignes proches de 70 caractères pour faciliter la lecture continue.
 - Réserve les 14 à 16 px aux badges et surtitres en capitales et garde les onglets et l’interrupteur à 16 px au moins pour rendre les commandes lisibles.
+- Seule exception, décidée par écrit le 21/12/2026 : la mention d'IA générative d'une vidéo s'écrit à 10 px (`--taille-mention-ia`). Aucun autre texte ne descend sous 14 px.
 - Mesure les libellés de schéma après toute mise à l’échelle, y compris celle du SVG, et recompose la vue avant de descendre sous 14 px effectifs pour éviter de réduire le texte avec le dessin.
 
 ### Trois styles d’éléments cliquables et leurs états
