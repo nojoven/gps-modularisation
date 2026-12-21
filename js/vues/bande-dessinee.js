@@ -9,9 +9,9 @@
  */
 
 import Splide from '../../vendor/splide/splide.esm.js';
-import { BANDES_DESSINEES } from '../../donnees/bandes-dessinees.js?v=9.34';
-import { preparerQuestion, corrigerReponse } from '../logique/quiz.js?v=9.34';
-import { rendreBandeDessineeHtml, rendreRetourBandeHtml } from './bande-dessinee-rendu.js?v=9.34';
+import { BANDES_DESSINEES } from '../../donnees/bandes-dessinees.js?v=9.35';
+import { preparerQuestion, corrigerReponse } from '../logique/quiz.js?v=9.35';
+import { rendreBandeDessineeHtml, rendreRetourBandeHtml } from './bande-dessinee-rendu.js?v=9.35';
 
 /**
  * Ouvre le carrousel jusqu'à 640 px et le détruit au-delà, où les quatre

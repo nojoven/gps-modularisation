@@ -5,20 +5,23 @@
  *  Monte depuis `donnees/page-modularisation.js` :
  *  - l'entrée de page et la carte « Fiche de route » (`monterEntreeModularisation`) ;
  *  - la section « Quatre raisons de transformer une formation » (`monterQuatreRaisons`) ;
- *  - la section « Votre mission » et ses deux visuels SVG (`monterVotreMission`).
+ *  - la section « Votre mission », ses deux visuels SVG et, juste avant les
+ *    cinq phases, la vidéo « La modularisation » (`monterVotreMission`).
  */
 
 import {
   ENTREE_MODULARISATION,
   QUATRE_RAISONS,
   MISSION_MODULARISATION
-} from '../../donnees/page-modularisation.js?v=9.34';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.34';
+} from '../../donnees/page-modularisation.js?v=9.35';
+import { VIDEO_MODULARISATION } from '../../donnees/medias.js?v=9.35';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.35';
+import { rendreEncartVideo } from './video.js?v=9.35';
 import {
   illustrationEntreeRouteSvg,
   illustrationCarteFormationSvg,
   illustrationCarteParcoursSvg
-} from './modularisation-illustrations.js?v=9.34';
+} from './modularisation-illustrations.js?v=9.35';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -229,6 +232,7 @@ export function monterVotreMission(conteneur) {
             ${visuelsHtml}
           </div>
         </div>
+        ${rendreEncartVideo(VIDEO_MODULARISATION)}
       </div>
     </section>
   `;

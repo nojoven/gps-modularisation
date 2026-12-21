@@ -189,7 +189,8 @@ modularisation.html              La modularisation : entrée (« Votre destinati
                                  pour tous au parcours de chacun », ce qui change pour vous (section
                                  sombre), la route des 5 phases et « Où suis-je ? » (sélection temporaire
                                  d'une étape, d'un rôle ou d'une phase, fiche de rôle et suivi explicite
-                                 dans les phases et la vue d'ensemble), votre mission, puis départ vers Cadrer
+                                 dans les phases et la vue d'ensemble), votre mission et la vidéo
+                                 « La modularisation » qui la termine, puis départ vers Cadrer
 phase-1-cadrer.html              Étapes 1 à 3, avec la section sur les délais
 phase-2-concevoir.html           Étapes 4 à 8
 phase-3-identifier.html          Étapes 9 à 12

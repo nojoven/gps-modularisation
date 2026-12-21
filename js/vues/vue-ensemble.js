@@ -9,14 +9,14 @@
  *  4. Navigation de fin vers Intégrer et l'accueil.
  */
 
-import { rendreCouloirs } from './couloirs.js?v=9.34';
-import { construireFicheRole } from '../logique/fiche-role.js?v=9.34';
-import { rendreFicheRoleHtml } from './fiche-role.js?v=9.34';
+import { rendreCouloirs } from './couloirs.js?v=9.35';
+import { construireFicheRole } from '../logique/fiche-role.js?v=9.35';
+import { rendreFicheRoleHtml } from './fiche-role.js?v=9.35';
 import {
   monterLogigrammeComplet,
   surlignerRoleLogigramme
-} from './logigramme.js?v=9.34';
-import { preparerQuiz } from './approche.js?v=9.34';
+} from './logigramme.js?v=9.35';
+import { preparerQuiz } from './approche.js?v=9.35';
 
 /**
  * Monte le contenu complet de `vue-ensemble.html` dans `#vue-ensemble-racine`.

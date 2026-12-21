@@ -3,7 +3,8 @@
  *  VUE COMPOSANT VIDÉO RÉUTILISABLE — GPS INNOPIA (AGENTS.md § 9)
  * ============================================================================
  *  Lit uniquement des fichiers MP4 locaux, avec sous-titres VTT locaux
- *  et transcription dépliable.
+ *  et transcription dépliable. `rendreEncartVideo` présente une vidéo
+ *  transversale dans une carte : texte d'appel et mention d'IA, puis lecteur.
  */
 
 /**
@@ -78,4 +79,26 @@ export function rendreVideo(media) {
       </details>
     </div>
   `;
+}
+
+/**
+ * Rend une vidéo transversale dans une carte : un court texte d'appel et la
+ * mention d'IA à gauche, le lecteur à droite sur grand écran, l'un sous
+ * l'autre sur mobile. Rien n'est affiché si la vidéo n'est pas valide.
+ * @param {object|undefined} media Déclaration de la vidéo dans donnees/medias.js (avec `id`).
+ * @returns {string} HTML de la carte, ou chaîne vide.
+ */
+export function rendreEncartVideo(media) {
+  const lecteur = rendreVideo(media);
+  if (!lecteur || !/^[a-z0-9-]+$/.test(media.id ?? '')) return '';
+  return `
+    <div class="encart-video" id="${media.id}">
+      <div class="encart-video-texte">
+        <p class="section-surtitre">En vidéo</p>
+        <h3 class="encart-video-titre">${echapperHtml(media.titre)}</h3>
+        <p>${echapperHtml(media.description)}</p>
+        <p class="encart-video-mention">${echapperHtml(media.mention)}</p>
+      </div>
+      ${lecteur}
+    </div>`;
 }

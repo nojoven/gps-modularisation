@@ -7,9 +7,9 @@
  *  « refusé » illustre la reprise avant un nouveau passage par le même poste.
  */
 
-import { phaseDeLEtape, urlDeLaPhase } from '../logique/navigation.js?v=9.34';
-import { statutsPosteDeControle } from '../logique/logigramme.js?v=9.34';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.34';
+import { phaseDeLEtape, urlDeLaPhase } from '../logique/navigation.js?v=9.35';
+import { statutsPosteDeControle } from '../logique/logigramme.js?v=9.35';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.35';
 
 /**
  * Échappe les caractères spéciaux HTML.

@@ -1,6 +1,6 @@
 /** Cycle de vie commun aux scènes Three.js. Le repli reste en place jusqu'au premier rendu. */
 
-import { lireAnimationsReduites } from '../logique/stockage.js?v=9.34';
+import { lireAnimationsReduites } from '../logique/stockage.js?v=9.35';
 
 let arreterSceneActive = null;
 const LARGEUR_MIN = 1024;

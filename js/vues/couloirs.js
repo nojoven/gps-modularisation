@@ -1,8 +1,8 @@
 /** Vue commune aux couloirs SVG, à la fiche annoncée et à la liste mobile. */
-import { PHASES } from '../../donnees/processus.js?v=9.34';
-import { TEXTES_COULOIRS as t } from '../../donnees/couloirs.js?v=9.34';
-import { construireCouloirs } from '../logique/couloirs.js?v=9.34';
-import { echapperHtml as h } from './echapper-html.js?v=9.34';
+import { PHASES } from '../../donnees/processus.js?v=9.35';
+import { TEXTES_COULOIRS as t } from '../../donnees/couloirs.js?v=9.35';
+import { construireCouloirs } from '../logique/couloirs.js?v=9.35';
+import { echapperHtml as h } from './echapper-html.js?v=9.35';
 
 const { roles, relais } = construireCouloirs();
 const x = n => 325 + (n - 1) * 43;

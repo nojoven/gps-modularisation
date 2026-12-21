@@ -6,15 +6,15 @@
  *  en respectant le rythme alterné des fonds (`AGENTS.md § 2`).
  */
 
-import { rendreEntreePhase } from './entree-phase.js?v=9.34';
-import { VIDEOS } from '../../donnees/medias.js?v=9.34';
-import { rendreVideo } from './video.js?v=9.34';
-import { mailsPourPhase } from '../logique/fiches.js?v=9.34';
-import { urlDeLaPhase } from '../logique/navigation.js?v=9.34';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.34';
+import { rendreEntreePhase } from './entree-phase.js?v=9.35';
+import { VIDEOS } from '../../donnees/medias.js?v=9.35';
+import { rendreVideo } from './video.js?v=9.35';
+import { mailsPourPhase } from '../logique/fiches.js?v=9.35';
+import { urlDeLaPhase } from '../logique/navigation.js?v=9.35';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.35';
 
-import { echapperHtml } from './echapper-html.js?v=9.34';
-import { BANDES_DESSINEES } from '../../donnees/bandes-dessinees.js?v=9.34';
+import { echapperHtml } from './echapper-html.js?v=9.35';
+import { BANDES_DESSINEES } from '../../donnees/bandes-dessinees.js?v=9.35';
 
 /**
  * Construit le HTML complet de la page de phase (sans branchement d'événements).
