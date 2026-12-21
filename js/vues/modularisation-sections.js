@@ -13,15 +13,15 @@ import {
   ENTREE_MODULARISATION,
   QUATRE_RAISONS,
   MISSION_MODULARISATION
-} from '../../donnees/page-modularisation.js?v=9.36';
-import { VIDEO_MODULARISATION } from '../../donnees/medias.js?v=9.36';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.36';
-import { rendreEncartVideo } from './video.js?v=9.36';
+} from '../../donnees/page-modularisation.js?v=9.37';
+import { VIDEO_MODULARISATION } from '../../donnees/medias.js?v=9.37';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.37';
+import { rendreEncartVideo } from './video.js?v=9.37';
 import {
   illustrationEntreeRouteSvg,
   illustrationCarteFormationSvg,
   illustrationCarteParcoursSvg
-} from './modularisation-illustrations.js?v=9.36';
+} from './modularisation-illustrations.js?v=9.37';
 
 /**
  * Échappe les caractères spéciaux HTML.

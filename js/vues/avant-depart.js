@@ -12,19 +12,19 @@
  *     logique du retard, qui naît le plus souvent d'une validation attendue.
  */
 
-import { CONDITIONS_DE_DEMARRAGE } from '../../donnees/kit.js?v=9.36';
+import { CONDITIONS_DE_DEMARRAGE } from '../../donnees/kit.js?v=9.37';
 import {
   preparerFicheDeCadrage,
   evaluerBarriereDemarrage,
   PHRASE_TEMPS_LIBERE
-} from '../logique/fiches.js?v=9.36';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.36';
+} from '../logique/fiches.js?v=9.37';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.37';
 import {
   rendreAlerteTraficHtml,
   brancherAlerteTrafic
-} from './alerte-trafic.js?v=9.36';
-import { VIDEO_POSTES_DE_CONTROLE } from '../../donnees/medias.js?v=9.36';
-import { rendreEncartVideo } from './video.js?v=9.36';
+} from './alerte-trafic.js?v=9.37';
+import { VIDEO_POSTES_DE_CONTROLE } from '../../donnees/medias.js?v=9.37';
+import { rendreEncartVideo } from './video.js?v=9.37';
 
 /**
  * Échappe les caractères spéciaux HTML.

@@ -20,7 +20,7 @@ export function preparerQuiz(hote, options) {
   titre.textContent = options.titre;
   hote.append(titre);
   aApproche(section, async () => {
-    const { monterQuiz } = await import('./quiz.js?v=9.36');
+    const { monterQuiz } = await import('./quiz.js?v=9.37');
     const actif = document.activeElement === titre;
     monterQuiz(hote, options);
     const nouveauTitre = hote.querySelector('h2');

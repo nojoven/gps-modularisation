@@ -60,7 +60,7 @@ La première version de l'accueil était **fade** : texte à gauche et moitié d
 1. **Une couleur par phase.** Applique la palette du [système visuel](#système-visuel) pour reconnaître chaque phase de la route au quiz.
 2. **Les phases ne sont jamais une grille de cartes.** Elles forment une **route** : horizontale sur grand écran, verticale sur mobile, avec cinq arrêts numérotés, les postes de contrôle en losange à leur vraie place, et le marqueur GPS.
 3. **Chaque section a un visuel** qui explique : schéma SVG animé, illustration, pictogrammes. Aucune section faite de texte seul.
-4. **Du rythme.** Alterne blanc, fond de page #F8F8FC et teinte de phase claire pour distinguer les sections voisines. Réserve une section sombre #3730A3 par page au message essentiel, selon les [règles de contraste](#actions-alertes-et-contrastes).
+4. **Du rythme.** Alterne blanc, fond de page #F8F8FC et teinte de phase claire pour distinguer les sections voisines. Réserve une section sombre #1B1B2E par page au message essentiel, selon les [règles de contraste](#actions-alertes-et-contrastes).
 5. **Un en-tête de page qui remplit l'écran** : le haut de l'accueil occupe au moins 80 % de la hauteur visible, texte d'un côté, visuel animé de l'autre (la route qui se dessine), et un fond discret de carte (courbes de niveau ou quadrillage, en SVG ou CSS, très faible opacité). Aucune moitié d'écran vide.
 6. **Une typographie affirmée.** Suis l’[échelle des titres](#échelle-des-titres-et-libellés-de-schéma) et traite les numéros d’étape comme des repères graphiques pour faciliter le balayage de la page.
 7. **De la profondeur et de la matière** : ombres en couches douces, coins arrondis cohérents, états de survol animés, un jeu de pictogrammes SVG maison au trait uniforme (un par phase et par notion clé).
@@ -104,7 +104,7 @@ Place `data-teinte` et le contour complet de 2 px sur la carte ou la fiche elle-
 - Préserve les supports inactifs de la 9.27 (sous-tracé de route, frise, traverses, bornes, tirets du module non suivi, axe et relais ordinaires des couloirs) avec #7A7A94 ou #4E4E60 pour laisser la couleur à l’explication. N’ajoute aucun rail, axe ou tracé ordinaire indigo. Les socles et la chaussée 3D peuvent garder #EFEFFE pour séparer les voies du fond.
 - Réserve l’orange #F17127 aux pictogrammes, badges, cadres et tracés d’alerte, de retard ou de contrôle, avec #B4500F pour le texte orange sur blanc ou #FEF8F4, car l’orange vif est trop clair pour le texte sur blanc.
 - Réserve l’encre #191929 au texte, utilise le gris secondaire #4E4E60 pour le texte courant sur fond clair et exige au moins 7:1 pour les deux afin de faciliter la lecture. Exclus le cyan pour éviter une couleur sans fonction définie.
-- Sur les sections sombres #3730A3 et le pied bleu nuit #12123A, sépare les cartes par un fond #312E81 et garde textes, boutons et liens clairs pour éviter les superpositions indigo sur indigo.
+- Sur les sections sombres #1B1B2E et le pied #121220, sépare les cartes par un fond #26263F et garde textes, boutons et liens clairs pour garder des fonds sombres neutres.
 - Vérifie un contraste d’au moins 4,5 pour le texte et de 3 pour les traits indispensables sur le fond réel afin que l’éclairage, l’opacité et les états interactifs ne fassent pas disparaître l’information.
 
 ### Itinéraires et scènes Three.js

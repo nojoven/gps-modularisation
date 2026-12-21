@@ -11,10 +11,10 @@
  *    en évidence l'étape en cours et permet de sauter en un clic vers chaque étape.
  */
 
-import { genererSlugTitre } from '../logique/sommaire.js?v=9.36';
-import { construireRangeeLogigramme } from '../logique/logigramme.js?v=9.36';
-import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js?v=9.36';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.36';
+import { genererSlugTitre } from '../logique/sommaire.js?v=9.37';
+import { construireRangeeLogigramme } from '../logique/logigramme.js?v=9.37';
+import { phasesPrincipales, urlDeLaPhase } from '../logique/navigation.js?v=9.37';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.37';
 
 /**
  * Échappe les caractères spéciaux HTML.

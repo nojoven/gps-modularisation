@@ -11,7 +11,7 @@ import {
   ETAPES,
   ROLES,
   DESTINATAIRES_COLLECTIFS
-} from '../../donnees/processus.js?v=9.36';
+} from '../../donnees/processus.js?v=9.37';
 
 /**
  * Adresses relatives des pages associées à chaque identifiant de phase.
