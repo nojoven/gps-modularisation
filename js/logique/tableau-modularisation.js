@@ -1,6 +1,6 @@
 /** Modèle commun de la pile, des annonces et des deux présentations de la grille. */
-import { ROLES } from '../../donnees/processus.js?v=9.34';
-import { ETAPES_MOD, FEUILLES_MOD, TEXTES_MOD as t } from '../../donnees/tableau-modularisation.js?v=9.34';
+import { ROLES } from '../../donnees/processus.js?v=9.35';
+import { ETAPES_MOD, FEUILLES_MOD, TEXTES_MOD as t } from '../../donnees/tableau-modularisation.js?v=9.35';
 
 /** Renvoie les colonnes ordonnées et les seules feuilles touchées à chaque passage. */
 export function colonnesTableau(roleSuivi = null) {

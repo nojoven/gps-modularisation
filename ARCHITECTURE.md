@@ -63,7 +63,7 @@ Pour mesurer les huit pages, démarrer le serveur local puis lancer `node outils
 ### Ajouter une vidéo
 1. Renseigner `src`, `sousTitres` et `transcription` dans `donnees/medias.js` pour la phase concernée. Tant que `src` vaut `null`, le gabarit omet la section et le sommaire omet son titre. Avec un fichier local, la section réapparaît entre l’entrée de phase et le logigramme.
 2. Utiliser uniquement des fichiers locaux pour la vidéo MP4 de moins de 50 Mo et ses sous-titres `.vtt`. Le lecteur affiche la transcription dépliable, un paragraphe par partie séparée d’une ligne vide, et propose les sous-titres sans les imposer. La CSP des huit pages conserve `frame-src 'none'`.
-3. La vidéo transversale des postes de contrôle (`VIDEO_POSTES_DE_CONTROLE`, fichiers sous `medias/videos/` : MP4 720p, affiche WebP, `.vtt`) s’affiche sur Cadrer sous l’alerte trafic (`avant-depart.js`).
+3. Deux vidéos transversales, fichiers sous `medias/videos/` (MP4 720p, affiche WebP, `.vtt`), s’affichent dans une carte commune (`rendreEncartVideo`, `video.js`, styles `.encart-video` dans `video.css`) : les postes de contrôle (`VIDEO_POSTES_DE_CONTROLE`) sur Cadrer, sous l’alerte trafic (`avant-depart.js`) ; « La modularisation » (`VIDEO_MODULARISATION`) à la fin de « Votre mission », juste avant les cinq phases (`modularisation-sections.js`).
 
 ### Ajouter une section
 1. Créer un module de vue dédié dans `js/vues/` (≤ 300 lignes) et, si nécessaire, un module CSS dans `css/composants/` (≤ 400 lignes) référencé dans les pages HTML concernées avec `?v=`.

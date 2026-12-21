@@ -34,3 +34,43 @@
 .video-transcription p + p {
   margin-top: var(--espace-m);
 }
+
+/* Carte d'une vidéo transversale (postes de contrôle sur Cadrer, modularisation
+   à la fin de « Votre mission ») : texte d'appel, mention d'IA, lecteur. */
+.encart-video {
+  display: grid;
+  gap: var(--espace-l);
+  padding: var(--espace-l);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-l);
+  background: var(--couleur-surface);
+  box-shadow: var(--ombre-carte);
+}
+
+.encart-video-texte > * {
+  margin: 0 0 var(--espace-s);
+}
+
+.encart-video-titre {
+  font-size: var(--taille-h3);
+}
+
+/* Sur La modularisation, la carte suit « Votre mission » et précède la route. */
+.mission-grille + .encart-video {
+  margin-top: var(--espace-xl);
+}
+
+/* Seule exception à l'échelle typographique (AGENTS.md) : 10 px. */
+.encart-video-mention {
+  font-size: var(--taille-mention-ia);
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Texte à gauche, lecteur à droite : la vidéo garde une taille lisible
+   sans occuper toute la largeur des grands écrans. */
+@media (min-width: 1024px) {
+  .encart-video {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}

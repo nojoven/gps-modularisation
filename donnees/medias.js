@@ -105,3 +105,35 @@ export const VIDEO_POSTES_DE_CONTROLE = Object.freeze({
     "Vous connaissez maintenant les six postes de contrôle, qui valide à chacun, et comment on y répond. Une seule question reste à vous poser : quelle validation attend votre réponse ?"
   ].join('\n\n')
 });
+
+/**
+ * Vidéo transversale « La modularisation : une route, neuf rôles », placée sur
+ * la page La modularisation, à la fin de « Votre mission », juste avant les
+ * cinq phases. Texte vérifié le 21/12/2026 contre l'Excel PROCESS, le logigramme
+ * et la présentation de référence. Transcription tirée mot pour mot des
+ * sous-titres : un paragraphe par partie, séparés par une ligne vide.
+ */
+export const VIDEO_MODULARISATION = Object.freeze({
+  id: 'video-modularisation',
+  titre: 'La modularisation : une route, neuf rôles',
+  description: "Ce que l'on construit, la route des cinq phases, ses six postes de contrôle et les neuf rôles qui se passent le travail.",
+  mention: "Vidéo réalisée avec des outils d'IA générative, puis vérifiée contre les documents du processus.",
+  src: 'medias/videos/modularisation.mp4',
+  type: 'mp4',
+  sousTitres: 'medias/videos/modularisation.vtt',
+  affiche: 'medias/videos/modularisation-affiche.webp',
+  transcription: [
+    "Bonjour. Cette vidéo explique la modularisation des formations dans le cadre d'INNOPIA, et la place que vous y tenez. Prenez votre temps : vous pouvez la mettre en pause, revenir en arrière ou activer les sous-titres.",
+    "Modulariser une formation, c'est l'organiser en blocs, puis en modules, dans le respect du référentiel de certification. Chaque module a ses compétences, ses objectifs, son positionnement et son évaluation. Au lieu d'un parcours identique pour tous, on peut alors proposer plusieurs combinaisons de modules, qui mènent à la même certification.",
+    "Pour modulariser une formation, on suit toujours le même chemin. Imaginons-le comme un itinéraire sur un GPS : vingt étapes, réparties en cinq régions.",
+    "Première région, Cadrer : on décide d'ouvrir la formation modularisée, puis on prépare et on lance les travaux.",
+    "Deuxième région, Concevoir : on réalise l'ingénierie de modularisation, puis l'ingénierie pédagogique.",
+    "Troisième région, Identifier : on recense les ressources pédagogiques qui existent déjà, puis on commande la production des ressources numériques.",
+    "Quatrième région, Produire : on conçoit ces ressources, on les relit, on les ajuste, puis on les publie.",
+    "Cinquième et dernière région, Intégrer : on clôt l'ingénierie, puis la formation est importée et vérifiée dans l'espace INNOPIA.",
+    "Au bout du trajet, la formation est mise en exploitation. En chemin, six étapes sont marquées d'un losange : ce sont les postes de contrôle. On ne les franchit qu'une fois la validation donnée.",
+    "Sur cette route, neuf rôles se partagent le travail. Les voici, dans l'ordre où ils entrent en jeu. Le commanditaire. Le pilote de programme. L'ingénieur modularisation. L'expert métier. L'équipe pédagogique. Le contrôleur qualité pédagogique. Le concepteur numérique. Le gestionnaire LMS. Et l'administrateur pédagogique INNOPIA.",
+    "Chaque étape est confiée à un rôle. D'une étape à l'autre, le travail passe de main en main, comme un carnet de route. Un responsable de filière, par exemple, peut tenir le rôle d'expert métier : c'est alors lui qui donne la validation métier, à l'étape 5.",
+    "Personne ne porte seul ce chemin : chacun tient son rôle, à son moment. À vous, maintenant. Repérez votre rôle sur la route."
+  ].join('\n\n')
+});

@@ -8,10 +8,10 @@
  *  - invitation initiale et barre de réponse aux sélections.
  */
 
-import { resumerRole } from '../logique/roles.js?v=9.34';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.34';
+import { resumerRole } from '../logique/roles.js?v=9.35';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.35';
 
-import { echapperHtml } from './echapper-html.js?v=9.34';
+import { echapperHtml } from './echapper-html.js?v=9.35';
 
 /**
  * Construit le balisage des neuf cartes de rôles officiels (aux couleurs du
