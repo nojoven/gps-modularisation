@@ -63,7 +63,7 @@
   background: var(--couleur-surface-sombre);
   color: var(--couleur-texte-sur-sombre);
   font-family: var(--police-texte);
-  font-size: 0.8rem;
+  font-size: var(--taille-badge);
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;

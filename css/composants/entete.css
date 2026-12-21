@@ -1,6 +1,11 @@
 /** En-tête fixe, navigation par onglets et interrupteur d'animations. */
 
 /* --- En-tête fixe sur une ligne : marque | onglets | interrupteur animations --- */
+/* Réserver la barre avant le chargement du module de navigation. */
+#entete-site:empty {
+  min-height: 4.1rem;
+}
+
 #entete-site {
   position: sticky;
   top: 0;
@@ -135,7 +140,18 @@
   flex-shrink: 0;
 }
 
-.interrupteur-animations:hover {
+.interrupteur-animations:disabled {
+  max-width: 13.5rem;
+  white-space: normal;
+  text-wrap: balance;
+  border-radius: var(--rayon-m);
+}
+
+.interrupteur-animations:disabled .interrupteur-piste {
+  display: none;
+}
+
+.interrupteur-animations:enabled:hover {
   background: var(--couleur-indigo-survol);
   border-color: var(--couleur-indigo);
 }
@@ -228,3 +244,10 @@
 }
 
 .navigation-onglet[aria-current="page"] .navigation-pastille { display: none; }
+
+@media (width < 1025px) {
+  /* Sur l'accueil déjà lisible en HTML, les commandes occupent une seconde ligne. */
+  #entete-site:empty {
+    min-height: calc(4.1rem + 52px);
+  }
+}

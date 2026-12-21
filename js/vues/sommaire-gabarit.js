@@ -7,7 +7,7 @@
  *  rendu HTML de la liste ordonnée des titres `h2`.
  */
 
-import { pictogrammeSvg } from './pictogrammes.js?v=9.35';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.36';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -55,7 +55,7 @@ export function construireBalisageSommaire() {
 
     <div id="voile-sommaire" class="sommaire-voile" hidden></div>
 
-    <aside
+    <div
       id="panneau-sommaire"
       class="sommaire-tiroir"
       role="dialog"
@@ -113,7 +113,7 @@ export function construireBalisageSommaire() {
       <nav class="sommaire-tiroir-nav" aria-label="Sommaire de la page">
         <ol id="sommaire-tiroir-liste" class="sommaire-tiroir-liste"></ol>
       </nav>
-    </aside>
+    </div>
   `;
 }
 

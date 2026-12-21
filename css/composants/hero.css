@@ -68,6 +68,7 @@
 
 .hero-chapeau {
   margin-bottom: 0;
+  color: var(--couleur-encre);
 }
 
 .hero-actions {
@@ -158,7 +159,7 @@
   background: var(--couleur-indigo-survol);
   border: 1px solid var(--couleur-indigo);
   color: var(--couleur-indigo-fonce);
-  font-size: 0.85rem;
+  font-size: var(--taille-badge);
   font-weight: 600;
   text-decoration: none;
 }

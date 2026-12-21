@@ -12,19 +12,19 @@
  *     logique du retard, qui naît le plus souvent d'une validation attendue.
  */
 
-import { CONDITIONS_DE_DEMARRAGE } from '../../donnees/kit.js?v=9.35';
+import { CONDITIONS_DE_DEMARRAGE } from '../../donnees/kit.js?v=9.36';
 import {
   preparerFicheDeCadrage,
   evaluerBarriereDemarrage,
   PHRASE_TEMPS_LIBERE
-} from '../logique/fiches.js?v=9.35';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.35';
+} from '../logique/fiches.js?v=9.36';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.36';
 import {
   rendreAlerteTraficHtml,
   brancherAlerteTrafic
-} from './alerte-trafic.js?v=9.35';
-import { VIDEO_POSTES_DE_CONTROLE } from '../../donnees/medias.js?v=9.35';
-import { rendreEncartVideo } from './video.js?v=9.35';
+} from './alerte-trafic.js?v=9.36';
+import { VIDEO_POSTES_DE_CONTROLE } from '../../donnees/medias.js?v=9.36';
+import { rendreEncartVideo } from './video.js?v=9.36';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -109,7 +109,7 @@ export function monterAvantDePrendreLaRoute(conteneur) {
           2. La barrière de démarrage
         </h3>
         <p class="avant-depart-sous-titre">
-          La réunion de lancement n'a lieu que si les trois conditions sont cochées (cases non enregistrées).
+          La réunion de lancement n'a lieu que si les trois conditions sont remplies. Cochez-les pour vous entraîner : rien n'est enregistré.
         </p>
 
         <div class="barriere-scene" data-barriere-scene>
@@ -196,7 +196,7 @@ function adapterDeplis(conteneur) {
     }
     for (const carte of conteneur.querySelectorAll('.avant-depart-carte:not([data-anim-fiche])')) {
       const titre = carte.querySelector('.avant-depart-entete');
-      deplierSurMobile(carte, titre, false);
+      deplierSurMobile(carte, titre, carte.id === 'alerte-trafic');
     }
   }
 

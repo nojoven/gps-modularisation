@@ -1,5 +1,5 @@
 /** Rendu et état accessible de la commande de lecture des deux routes GPS. */
-import { pictogrammeSvg } from './pictogrammes.js?v=9.35';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.36';
 
 /** Renvoie le bouton masqué jusqu'à la prise en compte des préférences de mouvement. */
 export function rendreBoutonLectureRoute() {

@@ -165,8 +165,7 @@
     padding-inline: 2.75rem;
   }
 
-  .kit-carrousel .splide__arrow {
-    width: 2.25rem;
-    height: 2.25rem;
+  :is(.kit-carrousel, .bd-bande) {
+    --cible: 44px;
   }
 }

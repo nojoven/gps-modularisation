@@ -7,9 +7,9 @@
  *  « refusé » illustre la reprise avant un nouveau passage par le même poste.
  */
 
-import { phaseDeLEtape, urlDeLaPhase } from '../logique/navigation.js?v=9.35';
-import { statutsPosteDeControle } from '../logique/logigramme.js?v=9.35';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.35';
+import { phaseDeLEtape, urlDeLaPhase } from '../logique/navigation.js?v=9.36';
+import { statutsPosteDeControle } from '../logique/logigramme.js?v=9.36';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.36';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -66,7 +66,7 @@ export function monterPosteDeControle(conteneur, numeroEtape) {
         <div>
           <p class="controle-surtitre">Poste de contrôle · Étape ${numeroEtape}</p>
           <p class="controle-intro">
-            Le silence ne vaut pas validation : cliquez sur une issue pour voir l'effet sur l'itinéraire.
+            Le silence ne vaut pas validation : choisissez une réponse pour voir son effet sur l'itinéraire.
           </p>
         </div>
       </div>

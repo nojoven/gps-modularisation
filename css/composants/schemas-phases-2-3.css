@@ -130,7 +130,7 @@
   display: block;
   margin-top: 0.25rem;
   font-size: var(--taille-texte);
-  color: var(--couleur-texte-secondaire);
+  color: var(--couleur-encre);
 }
 
 .arbo-connecteur {
@@ -164,7 +164,7 @@
 .arbo-branche p {
   margin: 0;
   font-size: var(--taille-texte);
-  color: var(--couleur-texte-secondaire);
+  color: var(--couleur-encre);
 }
 
 .arbo-sous-dossiers {
@@ -189,7 +189,7 @@
 .arbo-feuille span {
   display: block;
   font-size: var(--taille-texte);
-  color: var(--couleur-texte-secondaire);
+  color: var(--couleur-encre);
 }
 
 .tri-ressources-grille {

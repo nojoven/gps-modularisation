@@ -137,7 +137,16 @@
   opacity: 1;
 }
 
+/* Réserver la place du sélecteur entre le chapeau et la route. */
+#bandeau-role-phase:empty {
+  min-height: 7rem;
+}
+
 @media (max-width: 960px) {
+  #bandeau-role-phase:empty {
+    min-height: 12rem;
+  }
+
   .suivi-role {
     grid-template-columns: minmax(0, 1fr);
     padding: var(--espace-m);

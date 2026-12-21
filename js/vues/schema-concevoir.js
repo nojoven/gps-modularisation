@@ -5,9 +5,9 @@
  *  Découpage « Référentiel → Blocs de compétences → Modules → Objectifs »
  */
 
-import { rendreTableau } from './tableau-modularisation.js?v=9.35';
-import { aApproche } from './approche.js?v=9.35';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.35';
+import { rendreTableau } from './tableau-modularisation.js?v=9.36';
+import { aApproche } from './approche.js?v=9.36';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.36';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -61,7 +61,7 @@ export function monterSchemaConcevoir(conteneur) {
   const niveauxHtml = niveaux
     .map(
       (n, idx) => `
-      <div class="schema-niveau" data-schema-element>
+      <div class="schema-niveau" role="listitem" data-schema-element>
         <span class="schema-niveau-rang">${n.rang}</span>
         <h4 class="schema-niveau-titre">${echapperHtml(n.titre)}</h4>
         <p class="schema-niveau-texte">${echapperHtml(n.texte)}</p>
@@ -103,7 +103,7 @@ export function monterSchemaConcevoir(conteneur) {
   let suivre;
   let role;
   aApproche(tableau, async () => {
-    const { initialiserTableau } = await import('../animations/tableau-modularisation.js?v=9.35');
+    const { initialiserTableau } = await import('../animations/tableau-modularisation.js?v=9.36');
     suivre = initialiserTableau(tableau);
     suivre(role);
   });

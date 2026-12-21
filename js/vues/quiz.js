@@ -11,6 +11,7 @@
  *  Le rendu HTML pur est délégué à `js/vues/quiz-rendu.js`.
  */
 
+import { annoncerQuestion } from './focus-question.js?v=9.36';
 import {
   DUREE_ANNULATION_MS,
   preparerPartie,
@@ -20,13 +21,13 @@ import {
   listerQuestionsARevoir,
   lireMeilleurScore,
   enregistrerMeilleurScore
-} from '../logique/quiz.js?v=9.35';
-import { creerControleurRouteQuiz } from '../animations/reussite.js?v=9.35';
+} from '../logique/quiz.js?v=9.36';
+import { creerControleurRouteQuiz } from '../animations/reussite.js?v=9.36';
 import {
   construireCoquilleQuiz,
   rendreQuestionHtml,
   rendreBilanHtml
-} from './quiz-rendu.js?v=9.35';
+} from './quiz-rendu.js?v=9.36';
 
 /**
  * Monte un quiz complet dans un conteneur HTML donné.
@@ -104,7 +105,7 @@ export function monterQuiz(
   }
 
   /** Rend la question courante (avec ou sans retour immédiat après validation). */
-  function rendreQuestion() {
+  function rendreQuestion(annoncer = true) {
     const questions = etat.partie.questions;
     if (questions.length === 0) {
       zoneCorps.innerHTML = `<p>Aucune question n'est disponible pour cette section.</p>`;
@@ -123,6 +124,10 @@ export function monterQuiz(
       choixSelectionne: etat.choixSelectionne,
       correction
     });
+
+    if (annoncer) {
+      annoncerQuestion(zoneCorps.querySelector(correction ? '.quiz-retour' : '.quiz-question'));
+    }
 
     // Sélection modifiable avant validation explicite
     zoneCorps.querySelectorAll('input[type="radio"]').forEach((radio) => {
@@ -183,12 +188,14 @@ export function monterQuiz(
     }
 
     zoneCorps.innerHTML = rendreBilanHtml({
+      identifiant,
       score,
       reussi,
       seuilReussite: etat.partie.seuilReussite,
       aRevoir
     });
 
+    annoncerQuestion(zoneCorps.querySelector('.quiz-bilan'));
     zoneCorps
       .querySelector('[data-action="recommencer-bilan"]')
       ?.addEventListener('click', () => recommencerAvecAnnulation());
@@ -264,5 +271,5 @@ export function monterQuiz(
   // Montage initial
   monterRoute();
   afficherMeilleurScore();
-  rendreQuestion();
+  rendreQuestion(false);
 }

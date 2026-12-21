@@ -1,5 +1,5 @@
 /** Navigation dans les interventions d'un rôle, dans l'ordre du processus. */
-import { phaseParId } from './navigation.js?v=9.35';
+import { phaseParId } from './navigation.js?v=9.36';
 
 const VUE_ENSEMBLE = { url: 'vue-ensemble.html#logigramme-complet' };
 

@@ -4,8 +4,8 @@ import {
   TITRE_LECON_INNOPIA_1,
   HISTORIQUE,
   LECON_INNOPIA_1
-} from '../../donnees/innopia.js?v=9.35';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.35';
+} from '../../donnees/innopia.js?v=9.36';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.36';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -58,7 +58,7 @@ export function rendreSectionReperes() {
           </ol>
         </div>
 
-        <aside class="lecon-encart" aria-label="Enseignement d'INNOP'IA 1">
+        <div role="note" class="lecon-encart" aria-label="Enseignement d'INNOP'IA 1">
           <span class="lecon-icone" aria-hidden="true">
             ${pictogrammeSvg('humain', { taille: 22 })}
           </span>
@@ -66,7 +66,7 @@ export function rendreSectionReperes() {
             <p class="lecon-titre">${echapperHtml(TITRE_LECON_INNOPIA_1)}</p>
             <p class="lecon-texte">${echapperHtml(LECON_INNOPIA_1)}</p>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
   `;

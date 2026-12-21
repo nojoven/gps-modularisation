@@ -1,8 +1,8 @@
 /** Modèles de mails à copier dans Splide et liste compacte des pièces de la phase. */
 
 import Splide from '../../vendor/splide/splide.esm.js';
-import { piecesDuKitPourPhase, mailsPourPhase } from '../logique/fiches.js?v=9.35';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.35';
+import { piecesDuKitPourPhase, mailsPourPhase } from '../logique/fiches.js?v=9.36';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.36';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -72,7 +72,7 @@ function rendreListePieces(pieces) {
  * avec son bouton « Copier ».
  *
  * @param {object} mail Mail enrichi issu de `mailsPourPhase`.
- * @returns {string} HTML de la diapositive `<li>`.
+ * @returns {string} HTML de la diapositive neutre.
  */
 function rendreSlideMail(mail) {
   const paragraphesHtml = mail.paragraphes
@@ -95,7 +95,7 @@ function rendreSlideMail(mail) {
       : `Étape ${mail.etapes[0]}`;
 
   return `
-    <li class="splide__slide">
+    <div class="splide__slide">
       <article class="kit-carte kit-carte-mail">
         <div class="kit-carte-entete">
           <div>
@@ -120,7 +120,7 @@ function rendreSlideMail(mail) {
           ${suiteHtml}
         </div>
       </article>
-    </li>
+    </div>
   `;
 }
 
@@ -139,7 +139,7 @@ export function rendreKitPhase(idPhase, mails = mailsPourPhase(idPhase)) {
       <div class="splide kit-carrousel" aria-label="Modèles de mails de cette phase">
         <p class="kit-position" role="status" aria-live="polite" aria-atomic="true">Modèle 1 sur ${mails.length}</p>
         <div class="splide__track">
-          <ul class="splide__list">${mails.map(rendreSlideMail).join('')}</ul>
+          <div class="splide__list">${mails.map(rendreSlideMail).join('')}</div>
         </div>
       </div>
       <div>${liste}</div>

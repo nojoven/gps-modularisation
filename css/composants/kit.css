@@ -100,7 +100,7 @@
 }
 
 .kit-carrousel button {
-  scroll-margin-block: 9rem 6rem;
+  scroll-margin-block: var(--marge-defilement-section) 6rem;
 }
 
 .kit-carrousel .splide__arrow:hover:not(:disabled) {

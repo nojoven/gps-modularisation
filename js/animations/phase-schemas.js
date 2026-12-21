@@ -1,5 +1,5 @@
 /** Schémas de phase et logigrammes, lisibles avant tout défilement. */
-import { fondreAuDefilement } from './fondu.js?v=9.35';
+import { fondreAuDefilement } from './fondu.js?v=9.36';
 
 /** Anime seulement les éléments qui arrivent dans la fenêtre. */
 export function animerSchemasPhase(racine) {

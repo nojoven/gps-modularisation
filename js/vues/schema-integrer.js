@@ -9,8 +9,8 @@
  *    `vue-ensemble.html`.
  */
 
-import { DEPLOIEMENT } from '../../donnees/innopia.js?v=9.35';
-import { pictogrammeSvg } from './pictogrammes.js?v=9.35';
+import { DEPLOIEMENT } from '../../donnees/innopia.js?v=9.36';
+import { pictogrammeSvg } from './pictogrammes.js?v=9.36';
 
 /**
  * Échappe les caractères spéciaux HTML.
@@ -125,6 +125,11 @@ export function monterSuiteIntegrer(conteneur) {
       <div class="conteneur">
         <p class="section-surtitre">Fin du processus de modularisation</p>
         <h2 id="titre-deploiement-commercial">Et ensuite ?</h2>
+        <div class="deploiement-relais" aria-hidden="true">
+          <div>Formation intégrée<strong>Fin de la modularisation</strong></div>
+          <span>→</span>
+          <div>Déploiement commercial<strong>Relais à d'autres équipes</strong></div>
+        </div>
         <p class="chapeau deploiement-mention">${echapperHtml(DEPLOIEMENT)}</p>
       </div>
     </section>
