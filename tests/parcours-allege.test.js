@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { PIECES_DU_KIT, MAILS } from '../donnees/kit.js';
 import { VIDEOS } from '../donnees/medias.js';
+import { BANDES_DESSINEES } from '../donnees/bandes-dessinees.js';
 import { PHASES } from '../donnees/processus.js';
 import { rendreKitPhase } from '../js/vues/carrousel-kit.js';
 import { construireStructurePagePhase } from '../js/vues/phase-structure.js';
@@ -45,7 +46,9 @@ for (const phase of PHASES) {
         'entree', ...(avecVideo ? ['video-phase'] : []),
         'logigramme-phase', 'etapes-phase', 'section-specifique-phase',
         ...(integrer ? ['exemple-concret'] : []),
-        'principe-a-retenir', 'pieces-du-kit', 'quiz-phase',
+        'principe-a-retenir', 'pieces-du-kit',
+        ...(BANDES_DESSINEES[phase.id] ? ['bande-dessinee'] : []),
+        'quiz-phase',
         ...(integrer ? ['deploiement-commercial'] : []), 'navigation'
       ]);
       for (const [index, section] of sections.entries()) {

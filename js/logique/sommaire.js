@@ -17,7 +17,7 @@ import {
   etapeParNumero,
   phaseDeLEtape,
   urlDeLaPhase
-} from './navigation.js?v=9.30';
+} from './navigation.js?v=9.31';
 
 /** Largeur du sommaire ancré en marge gauche (en px). */
 export const LARGEUR_SOMMAIRE_ANCRE = 232;

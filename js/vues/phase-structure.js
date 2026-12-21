@@ -6,14 +6,15 @@
  *  en respectant le rythme alterné des fonds (`AGENTS.md § 2`).
  */
 
-import { rendreEntreePhase } from './entree-phase.js?v=9.30';
-import { VIDEOS } from '../../donnees/medias.js?v=9.30';
-import { rendreVideo } from './video.js?v=9.30';
-import { mailsPourPhase } from '../logique/fiches.js?v=9.30';
-import { urlDeLaPhase } from '../logique/navigation.js?v=9.30';
-import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.30';
+import { rendreEntreePhase } from './entree-phase.js?v=9.31';
+import { VIDEOS } from '../../donnees/medias.js?v=9.31';
+import { rendreVideo } from './video.js?v=9.31';
+import { mailsPourPhase } from '../logique/fiches.js?v=9.31';
+import { urlDeLaPhase } from '../logique/navigation.js?v=9.31';
+import { pictogrammeSvg, pictoDeLaPhase } from './pictogrammes.js?v=9.31';
 
-import { echapperHtml } from './echapper-html.js?v=9.30';
+import { echapperHtml } from './echapper-html.js?v=9.31';
+import { BANDES_DESSINEES } from '../../donnees/bandes-dessinees.js?v=9.31';
 
 /**
  * Construit le HTML complet de la page de phase (sans branchement d'événements).
@@ -161,6 +162,23 @@ export function construireStructurePagePhase({
         <div id="hote-carrousel-kit"></div>
       </div>
     </section>
+
+    <!-- 7b. Bande dessinée : une situation vécue, puis la question au lecteur -->
+    ${BANDES_DESSINEES[phase.id] ? `
+    <section
+      id="bande-dessinee"
+      class="section-bande section-fond-page"
+      aria-labelledby="titre-bande-dessinee"
+    >
+      <div class="conteneur">
+        <p class="section-surtitre">Mise en situation</p>
+        <h2 id="titre-bande-dessinee">À votre place, que feriez-vous ?</h2>
+        <p class="chapeau section-chapeau">
+          Lisez la scène case par case, choisissez votre réponse : le dénouement s'affiche ensuite.
+        </p>
+        <div id="hote-bande-dessinee"></div>
+      </div>
+    </section>` : ''}
 
     <!-- 8. Quiz de la phase -->
     <section

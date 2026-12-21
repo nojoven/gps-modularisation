@@ -209,7 +209,7 @@ bouton mène à #route-et-role et le dernier à Cadrer.
 
 Chaque phase présente l'entrée avec la route et le suivi, la vidéo si elle existe,
 le logigramme, les fiches et les relais, puis l'explication propre à la phase.
-Viennent ensuite le principe à retenir, le kit, le quiz et la navigation. Sur Intégrer,
+Viennent ensuite le principe à retenir, le kit, la bande dessinée éventuelle (`donnees/bandes-dessinees.js`), le quiz et la navigation. Sur Intégrer,
 l'exemple concret suit l'explication et « Et ensuite ? » suit le quiz.
 Le kit réunit une liste compacte des pièces utiles à la phase et, si elle comporte
 des modèles de mails, un carrousel réservé à ces mails.
